@@ -71,7 +71,7 @@ jobs:
           cd .
           node --version
           npm --version
-          npx --yes npm@10.9.3 install --package-lock-only --ignore-scripts --no-audit --no-fund || { find "$HOME/.npm/_logs" -name '*debug-0.log' -printf '%T@ %p\n' | sort -nr | head -n 1 | cut -d' ' -f2- | xargs -r grep -E 'verbose stack|error|verbose npm|verbose node' || true; exit 1; }
+          npx --yes npm@11.19.0 install --package-lock-only --ignore-scripts --no-audit --no-fund || { echo 'Pinned npm 11 resolver failed'; exit 1; }
           npx --yes npm@10.9.3 ci --ignore-scripts --no-audit --no-fund
       - name: Audit candidate with repository severity policy
         id: audit
