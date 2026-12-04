@@ -25,16 +25,9 @@ jobs:
           set -euo pipefail
           test "$GITHUB_REF_NAME" = "fix/security-baseline-20261203"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          set +e
-          git grep -n -I -E 'socket[.]io|engine[.]io' -- . ':!package.json' ':!package-lock.json' ':!.github/workflows/security-baseline-candidate.yml' ':!*.md' ':!*.mdx' > /tmp/trai-socket-usage.txt
-          usage_status=$?
-          set -e
-          cat /tmp/trai-socket-usage.txt
-          if [ "$usage_status" -ne 1 ]; then echo "Socket runtime references found or grep failed; do not remove dependencies"; exit 1; fi
-          echo "SOCKET_RUNTIME_REFERENCES=0"
           node --input-type=module <<'NODE'
           import fs from "node:fs";
-          const config = {"n":"trai-portfolio","manager":"npm","node":"22","dir":".","direct":{"axios":"1.20.0","zod":"4.6.7","vite":"8.2.4","vitest":"4.1.12"},"overrides":{"proxy-addr":"2.0.8","source-map-js":"1.2.2","follow-redirects":"1.16.2","body-parser":"2.4.0","qs":"6.16.1","postcss-selector-parser":"6.1.5","dompurify":"3.4.18","katex":"0.18.2","cross-spawn":"7.1.0"}};
+          const config = {"n":"trai-portfolio","manager":"npm","node":"22","dir":".","direct":{"axios":"1.20.0","zod":"4.6.7","vite":"8.2.4","vitest":"4.1.12"},"overrides":{"proxy-addr":"2.0.8","source-map-js":"1.2.2","follow-redirects":"1.16.2","body-parser":"2.4.0","qs":"6.16.1","postcss-selector-parser":"6.1.5","dompurify":"3.4.18","katex":"0.18.2","cross-spawn":"7.1.0","engine.io":">6.6.12 <7","ws":">8.22.2 <9","socket.io-adapter":">2.5.8 <3"}};
           const file = config.dir === "." ? "package.json" : config.dir + "/package.json";
           const p = JSON.parse(fs.readFileSync(file, "utf8"));
           for (const [name, version] of Object.entries(config.direct)) {
@@ -60,11 +53,6 @@ jobs:
           } else {
             p.overrides = { ...p.overrides, ...config.overrides };
           }
-          for (const name of ["socket.io", "socket.io-client", "@types/socket.io"]) {
-            if (!Object.hasOwn(p.dependencies, name)) throw new Error("Expected socket dependency missing: " + name);
-            delete p.dependencies[name];
-          }
-          delete p.overrides["engine.io"];
           fs.writeFileSync(file, JSON.stringify(p, null, 2) + "\n");
           if (config.python) {
             const file = "backend/requirements.txt";
@@ -83,6 +71,11 @@ jobs:
           cd .
           node --version
           npm --version
+          npm view ws version
+          npm view ws versions --json | node -e 'let s=""; process.stdin.on("data", c=>s+=c); process.stdin.on("end",()=>console.log(JSON.parse(s).slice(-16)))'
+          npm view 'ws@>8.22.2 <9' version --json
+          npm view 'engine.io@>6.6.12 <7' version --json
+          npm view 'socket.io-adapter@>2.5.8 <3' version --json
           npx --yes npm@11.19.0 install --package-lock-only --ignore-scripts --no-audit --no-fund || { echo 'Pinned npm 11 resolver failed'; exit 1; }
           npx --yes npm@10.9.3 ci --ignore-scripts --no-audit --no-fund
       - name: Audit candidate with repository severity policy
