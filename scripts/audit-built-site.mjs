@@ -522,8 +522,10 @@ async function captureCinematicAtlasMaster() {
   if (baseUrl.origin !== "http://127.0.0.1:4173") return;
   const check = "4K artwork raster capture";
   activeCheck = check;
-  const url = new URL("media/cinematic/sovereign-atlas.svg", baseUrl).href;
-  const response = await fetch(url);
+  const issueStart = report.runtimeIssues.length;
+  const assetUrl = new URL("media/cinematic/sovereign-atlas.svg", baseUrl).href;
+  const url = new URL("media/cinematic/atlas-view.html", baseUrl).href;
+  const response = await fetch(assetUrl);
   if (!response.ok || !response.headers.get("content-type")?.includes("image/svg+xml")) {
     throw new Error("Atlas asset response is not a local SVG");
   }
@@ -531,11 +533,18 @@ async function captureCinematicAtlasMaster() {
   await send("Emulation.setTouchEmulationEnabled", { enabled: false });
   const navigation = await send("Page.navigate", { url });
   if (navigation?.errorText) throw new Error("Atlas navigation failed");
-  await waitFor("standalone atlas render", "document.readyState === 'complete' && document.documentElement.localName === 'svg' && innerWidth === 3840 && innerHeight === 2160");
+  await waitFor("standalone atlas render", "document.readyState === 'complete' && innerWidth === 3840 && innerHeight === 2160 && document.images.length === 1 && document.images[0].complete && document.images[0].naturalWidth === 3840 && document.images[0].naturalHeight === 2160 && document.images[0].getBoundingClientRect().width === 3840 && document.images[0].getBoundingClientRect().height === 2160");
+  if (!(await evaluate("document.images[0].src === " + JSON.stringify(assetUrl)))) {
+    throw new Error("Atlas capture loaded the wrong image");
+  }
   const capture = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
   const png = Buffer.from(capture.data, "base64");
   if (png.length < 10000 || png.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" || png.readUInt32BE(16) !== 3840 || png.readUInt32BE(20) !== 2160) {
     throw new Error("Expected a nonempty 3840x2160 PNG capture");
+  }
+  await sleep(500);
+  if (report.runtimeIssues.length !== issueStart) {
+    throw new Error("Unexpected artwork capture runtime errors: " + JSON.stringify(report.runtimeIssues.slice(issueStart)));
   }
   writeFileSync("/tmp/trai-atlas-4k.png", png);
   report.checks.push({ check, status: "passed", width: 3840, height: 2160, bytes: png.length });

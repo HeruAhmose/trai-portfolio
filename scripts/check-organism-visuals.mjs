@@ -41,6 +41,7 @@ const hero = readFileSync("client/src/pages/HomeSovereign.tsx", "utf8");
 const organIds = [...atlas.matchAll(/id="organ-([1-7])"/g)].map(match => match[1]);
 if (
   !atlas.includes('width="3840" height="2160" viewBox="0 0 3840 2160"') ||
+  Buffer.byteLength(atlas, "utf8") > 65536 ||
   organIds.length !== 7 ||
   new Set(organIds).size !== 7 ||
   /<script\b|<foreignObject\b|\bhref\s*=/i.test(atlas) ||
