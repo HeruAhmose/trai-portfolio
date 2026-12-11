@@ -3,7 +3,6 @@ import {
   motion,
   useScroll,
   useTransform,
-  useReducedMotion,
   AnimatePresence,
 } from "framer-motion";
 import { useLocation } from "wouter";
@@ -143,7 +142,18 @@ export default function HomeSovereign() {
     null
   );
   const sound = useSovereignSound();
-  const reduceMotion = useReducedMotion();
+  const [reduceMotion, setReduceMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const synchronize = () => setReduceMotion(preference.matches);
+    synchronize();
+    preference.addEventListener("change", synchronize);
+    return () => preference.removeEventListener("change", synchronize);
+  }, []);
   const { scrollY } = useScroll();
   const heroParallax = useTransform(scrollY, [0, 600], [0, -120]);
   const activeFlywheelStage =
