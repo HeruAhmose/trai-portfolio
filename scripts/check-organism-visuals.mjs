@@ -33,6 +33,28 @@ for (const contract of contracts) {
   }
 }
 
+// The original vector master has a 4K UHD artboard and exactly seven organ
+// symbols. The hero uses the shared deployment-base helper, not an absolute
+// root URL. Keep conceptual visual provenance and reduced-motion behavior.
+const atlas = readFileSync("client/public/media/cinematic/sovereign-atlas.svg", "utf8");
+const hero = readFileSync("client/src/pages/HomeSovereign.tsx", "utf8");
+const organIds = [...atlas.matchAll(/id="organ-([1-7])"/g)].map(match => match[1]);
+if (
+  !atlas.includes('width="3840" height="2160" viewBox="0 0 3840 2160"') ||
+  organIds.length !== 7 ||
+  new Set(organIds).size !== 7 ||
+  /<script\b|<foreignObject\b|\bhref\s*=/i.test(atlas) ||
+  !hero.includes('asset("/media/cinematic/sovereign-atlas.svg")') ||
+  !hero.includes("Not a measured or operational system diagram.") ||
+  !hero.includes('style={{ y: reduceMotion ? 0 : heroParallax }}') ||
+  !hero.includes('aria-label="Explore the seven organs"')
+) {
+  console.error("CINEMATIC_ATLAS_CONTRACT=FAIL");
+  failures += 1;
+} else {
+  console.log("CINEMATIC_ATLAS_CONTRACT=PASS");
+}
+
 if (failures > 0) {
   process.exit(1);
 }
