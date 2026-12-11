@@ -183,7 +183,10 @@ export default function HomeSovereign() {
       />
 
       {/* HERO */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
+      <section
+        data-cinematic-motion={reduceMotion ? "reduced" : "standard"}
+        className="relative min-h-screen flex items-center overflow-hidden"
+      >
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none z-0"
