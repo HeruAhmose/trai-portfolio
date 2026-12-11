@@ -452,6 +452,106 @@ async function handleSectionIntro(route, check) {
   );
 }
 
+async function auditCinematicAtlas(viewport, checkPortal) {
+  const check = viewport + ":/ cinematic atlas";
+  activeCheck = check;
+  const issueStart = report.runtimeIssues.length;
+  await waitFor("decoded Sovereignty Atlas", "Boolean([...document.images].find(img => img.src.endsWith('/media/cinematic/sovereign-atlas.svg') && img.complete && img.naturalWidth > 0))");
+  const state = JSON.parse(await evaluate("JSON.stringify((" + (() => {
+    const image = [...document.images].find(img => img.src.endsWith("/media/cinematic/sovereign-atlas.svg"));
+    const group = document.querySelector('[role="group"][aria-label="Explore the seven organs"]');
+    const buttons = [...(group?.querySelectorAll("button") || [])];
+    const r = image.getBoundingClientRect();
+    return {
+      width: image.naturalWidth, height: image.naturalHeight,
+      source: new URL(image.src).pathname,
+      fitted: r.width > 0 && r.height > 0 && r.width <= innerWidth + 2,
+      labels: buttons.map(button => button.getAttribute("aria-label")),
+      operable: buttons.every(button => !button.disabled && button.getClientRects().length > 0),
+      provenance: image.closest("figure")?.innerText.includes("Concept illustration"),
+      motion: image.closest("section")?.dataset.cinematicMotion
+    };
+  }).toString() + ")())"));
+  if (
+    state.width !== 3840 || state.height !== 2160 ||
+    state.source !== new URL("media/cinematic/sovereign-atlas.svg", baseUrl).pathname ||
+    !state.fitted || !state.operable || !state.provenance ||
+    state.labels.length !== 7 || new Set(state.labels).size !== 7 ||
+    state.labels.some(label => !label || !label.startsWith("Explore "))
+  ) recordFailure(check, "Cinematic atlas image, provenance or organ-control contract failed", state);
+
+  if (checkPortal) {
+    const selector = '[role="group"][aria-label="Explore the seven organs"] button';
+    const dialog = '[role="dialog"][aria-label="Tamerian Materials — Skeleton"]';
+    await send("Page.bringToFront");
+    // Let the previous intro exit and its focus-restoration effects settle.
+    await sleep(700);
+    await evaluate("document.querySelector(" + JSON.stringify(selector) + ").focus()");
+    await waitFor("atlas button focus", "document.activeElement === document.querySelector(" + JSON.stringify(selector) + ")");
+    await send("Input.dispatchKeyEvent", { type: "keyDown", key: " ", code: "Space", windowsVirtualKeyCode: 32, nativeVirtualKeyCode: 32, text: " ", unmodifiedText: " " });
+    await send("Input.dispatchKeyEvent", { type: "keyUp", key: " ", code: "Space", windowsVirtualKeyCode: 32, nativeVirtualKeyCode: 32 });
+    try {
+      await waitFor("keyboard-opened organ portal", "Boolean(document.querySelector(" + JSON.stringify(dialog) + "))");
+      await waitFor("keyboard-opened portal focus", "Boolean(document.querySelector(" + JSON.stringify(dialog) + ")?.contains(document.activeElement))");
+    } catch (error) {
+      const diagnostics = await evaluate("JSON.stringify({active: document.activeElement?.getAttribute('aria-label'), tag: document.activeElement?.tagName, dialogs: [...document.querySelectorAll('[role=dialog]')].map(node => node.getAttribute('aria-label'))})");
+      console.error("CINEMATIC_ATLAS_KEYBOARD_DIAGNOSTICS", diagnostics);
+      throw error;
+    }
+    await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+    await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+    await waitFor("portal dismissed by keyboard", "!document.querySelector(" + JSON.stringify(dialog) + ")");
+    if (!(await evaluate("document.activeElement === document.querySelector(" + JSON.stringify(selector) + ")"))) {
+      recordFailure(check, "Organ portal did not restore keyboard focus");
+    }
+    await send("Emulation.setEmulatedMedia", { media: "screen", features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+    await waitFor("reduced hero motion", "document.querySelector('[data-cinematic-motion]')?.dataset.cinematicMotion === 'reduced'");
+    await send("Emulation.setEmulatedMedia", { media: "screen", features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+    await waitFor("standard hero motion restored", "document.querySelector('[data-cinematic-motion]')?.dataset.cinematicMotion === 'standard'");
+  }
+  report.checks.push({
+    check,
+    status: report.failures.some(f => f.check === check) ? "failed" : "passed",
+    ...state,
+    runtimeIssues: report.runtimeIssues.length - issueStart,
+  });
+  console.log("CINEMATIC_ATLAS_" + viewport.toUpperCase() + "=" + (report.failures.some(f => f.check === check) ? "FAIL" : "PASS"));
+}
+
+async function captureCinematicAtlasMaster() {
+  if (baseUrl.origin !== "http://127.0.0.1:4173") return;
+  const check = "4K artwork raster capture";
+  activeCheck = check;
+  const issueStart = report.runtimeIssues.length;
+  const assetUrl = new URL("media/cinematic/sovereign-atlas.svg", baseUrl).href;
+  const url = new URL("media/cinematic/atlas-view.html", baseUrl).href;
+  const response = await fetch(assetUrl);
+  if (!response.ok || !response.headers.get("content-type")?.includes("image/svg+xml")) {
+    throw new Error("Atlas asset response is not a local SVG");
+  }
+  await send("Emulation.setDeviceMetricsOverride", { width: 3840, height: 2160, deviceScaleFactor: 1, mobile: false });
+  await send("Emulation.setTouchEmulationEnabled", { enabled: false });
+  const navigation = await send("Page.navigate", { url });
+  if (navigation?.errorText) throw new Error("Atlas navigation failed");
+  await waitFor("standalone atlas render", "document.readyState === 'complete' && innerWidth === 3840 && innerHeight === 2160 && document.images.length === 1 && document.images[0].complete && document.images[0].naturalWidth === 3840 && document.images[0].naturalHeight === 2160 && document.images[0].getBoundingClientRect().width === 3840 && document.images[0].getBoundingClientRect().height === 2160");
+  if (!(await evaluate("document.images[0].src === " + JSON.stringify(assetUrl)))) {
+    throw new Error("Atlas capture loaded the wrong image");
+  }
+  const capture = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
+  const png = Buffer.from(capture.data, "base64");
+  if (png.length < 10000 || png.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" || png.readUInt32BE(16) !== 3840 || png.readUInt32BE(20) !== 2160) {
+    throw new Error("Expected a nonempty 3840x2160 PNG capture");
+  }
+  await sleep(500);
+  if (report.runtimeIssues.length !== issueStart) {
+    throw new Error("Unexpected artwork capture runtime errors: " + JSON.stringify(report.runtimeIssues.slice(issueStart)));
+  }
+  writeFileSync("/tmp/trai-atlas-4k.png", png);
+  report.checks.push({ check, status: "passed", width: 3840, height: 2160, bytes: png.length });
+  console.log("CINEMATIC_ATLAS_RASTER_4K=PASS");
+  await setViewport(viewports[0]);
+}
+
 async function auditRootDesktop() {
   const check = "desktop:/ intro progression";
   activeCheck = check;
@@ -486,6 +586,8 @@ async function auditRootDesktop() {
     "ceremonial intro to close",
     `!document.querySelector('[role="dialog"][aria-label="TRAI ceremonial introduction"]')`
   );
+  await auditCinematicAtlas("desktop", true);
+  activeCheck = check;
 
   const sweptOverflow = await sweepPage();
   const page = await snapshot();
@@ -524,6 +626,8 @@ async function auditRootMobileAndHk() {
     "mobile ceremonial intro to close",
     `!document.querySelector('[role="dialog"][aria-label="TRAI ceremonial introduction"]')`
   );
+  await auditCinematicAtlas("mobile", false);
+  activeCheck = check;
 
   const opened = await evaluate(`(() => {
     const launcher = document.querySelector('button[aria-label="Open H.K. Assistant"]');
@@ -708,6 +812,8 @@ async function main() {
       await auditRoute(route, viewport);
     }
   }
+
+  await captureCinematicAtlasMaster();
 
   const apiLeaks = [...requestUrls.values()].filter(url =>
     /\/api\/trpc\//.test(url)

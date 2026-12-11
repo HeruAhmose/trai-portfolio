@@ -22,7 +22,7 @@ import {
   TechnologyGrid,
   VideoPanel,
 } from "@/components/MediaSystem";
-import { VIDEO } from "@/lib/media";
+import { asset, VIDEO } from "@/lib/media";
 
 const C = {
   gold: "#d8aa43",
@@ -142,6 +142,18 @@ export default function HomeSovereign() {
     null
   );
   const sound = useSovereignSound();
+  const [reduceMotion, setReduceMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const synchronize = () => setReduceMotion(preference.matches);
+    synchronize();
+    preference.addEventListener("change", synchronize);
+    return () => preference.removeEventListener("change", synchronize);
+  }, []);
   const { scrollY } = useScroll();
   const heroParallax = useTransform(scrollY, [0, 600], [0, -120]);
   const activeFlywheelStage =
@@ -181,23 +193,27 @@ export default function HomeSovereign() {
       />
 
       {/* HERO */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none z-0">
-          <SovereignNebulaGL />
-        </div>
-        <div className="absolute inset-0 pointer-events-none z-[1] opacity-35">
-          <SovereignStarfield />
-        </div>
+      <section
+        data-cinematic-motion={reduceMotion ? "reduced" : "standard"}
+        className="relative min-h-screen flex items-center overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none z-0"
+          style={{
+            background: "radial-gradient(ellipse at 76% 48%, #15282b 0%, #070b0f 42%, #050709 78%)",
+          }}
+        />
         <motion.div
           className="relative z-10 w-full max-w-[1380px] mx-auto px-6 lg:px-12 py-32"
-          style={{ y: heroParallax }}
+          style={{ y: reduceMotion ? 0 : heroParallax }}
         >
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <motion.p
                 className="text-xs tracking-[0.25em] uppercase mb-8 font-sans"
                 style={{ color: `${C.gold}80` }}
-                initial={{ opacity: 0, y: 10 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
@@ -210,7 +226,7 @@ export default function HomeSovereign() {
                   WebkitTextFillColor: C.cream,
                   fontFamily: '"Cormorant Garamond", serif',
                 }}
-                initial={{ opacity: 0, y: 20 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35, ease: [0.23, 1, 0.32, 1] }}
               >
@@ -223,7 +239,7 @@ export default function HomeSovereign() {
               <motion.p
                 className="text-xl font-sans leading-relaxed mb-10 max-w-lg"
                 style={{ color: `${C.cream}60` }}
-                initial={{ opacity: 0, y: 16 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
@@ -232,7 +248,7 @@ export default function HomeSovereign() {
               </motion.p>
               <motion.div
                 className="flex flex-wrap gap-4"
-                initial={{ opacity: 0, y: 12 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.65 }}
               >
@@ -241,7 +257,7 @@ export default function HomeSovereign() {
                     sound.navigate();
                     document
                       .getElementById("seven-organs")
-                      ?.scrollIntoView({ behavior: "smooth" });
+                      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
                   }}
                   className="px-8 py-3.5 font-sans font-bold text-sm tracking-[0.12em] uppercase transition-opacity hover:opacity-90 active:scale-[0.97]"
                   style={{ background: C.gold, color: C.dark }}
@@ -254,7 +270,7 @@ export default function HomeSovereign() {
                     sound.click();
                     document
                       .getElementById("remembered-world")
-                      ?.scrollIntoView({ behavior: "smooth" });
+                      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
                   }}
                   className="px-8 py-3.5 font-sans text-sm tracking-[0.12em] uppercase border transition-colors hover:border-[#d8aa43]/60"
                   style={{ borderColor: `${C.gold}30`, color: `${C.cream}60` }}
@@ -264,82 +280,51 @@ export default function HomeSovereign() {
                 </button>
               </motion.div>
             </div>
-            <motion.div
-              className="flex items-center justify-center"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                delay: 0.4,
-                duration: 1.2,
-                ease: [0.23, 1, 0.32, 1],
-              }}
-            >
-              <div className="relative w-[320px] h-[320px] lg:w-[400px] lg:h-[400px]">
-                <motion.div
-                  className="absolute inset-0 rounded-full border"
-                  style={{ borderColor: `${C.gold}20` }}
-                  animate={{ rotate: 360 }}
-                  transition={{
-                    duration: 80,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
+            <div className="min-w-0">
+              <figure className="relative isolate overflow-hidden border border-[#d8aa43]/25 bg-[#050709]">
+                <img
+                  src={asset("/media/cinematic/sovereign-atlas.svg")}
+                  alt="Seven distinct organ symbols connected to a luminous central architecture."
+                  width={3840}
+                  height={2160}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="block h-auto w-full"
                 />
-                <motion.div
-                  className="absolute inset-6 rounded-full border"
-                  style={{ borderColor: `${C.gold}30` }}
-                  animate={{ rotate: -360 }}
-                  transition={{
-                    duration: 50,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                />
-                <motion.div
-                  className="absolute inset-12 rounded-full border"
-                  style={{ borderColor: `${C.gold}50` }}
-                  animate={{ rotate: 360 }}
-                  transition={{
-                    duration: 30,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                />
-                <motion.div
-                  className="absolute inset-16 rounded-full"
-                  style={{
-                    background: `radial-gradient(circle at 35% 35%, ${C.gold}ee, ${C.gold}88, ${C.gold}33)`,
-                    boxShadow: `0 0 60px ${C.gold}40, 0 0 120px ${C.gold}20`,
-                  }}
-                  animate={{ scale: [1, 1.04, 1] }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
-                {Array.from({ length: 12 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="absolute"
-                    style={{
-                      width: 2,
-                      height: i % 3 === 0 ? 10 : 5,
-                      background: `${C.gold}${i % 3 === 0 ? "70" : "30"}`,
-                      top: "50%",
-                      left: "50%",
-                      transformOrigin: "0 -148px",
-                      transform: `rotate(${i * 30}deg) translateX(-1px)`,
-                    }}
-                  />
+                <figcaption className="border-t border-[#d8aa43]/20 px-5 py-4">
+                  <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#d8aa43]">
+                    Prologue · The Sovereignty Atlas
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#f4f0e6]/80">
+                    Concept illustration · Seven organs, one living architecture.
+                    Not a measured or operational system diagram.
+                  </p>
+                </figcaption>
+              </figure>
+              <div
+                role="group"
+                aria-label="Explore the seven organs"
+                className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
+              >
+                {ORGANS.map(organ => (
+                  <button
+                    type="button"
+                    key={organ.num}
+                    onClick={() => handleOrganClick(organ)}
+                    aria-label={`Explore ${organ.name}: ${organ.role}`}
+                    className="min-h-11 border border-[#d8aa43]/25 px-3 py-2 text-left text-xs font-mono text-[#f4f0e6]/85 transition-colors hover:border-[#d8aa43] hover:bg-[#d8aa43]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8aa43]"
+                  >
+                    <span className="mr-2 text-[#d8aa43]">{organ.num}</span>
+                    {organ.role}
+                  </button>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
           <motion.div
             className="mt-20 pt-8 border-t grid grid-cols-3 gap-8 max-w-lg"
             style={{ borderColor: `${C.gold}15` }}
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9 }}
           >
@@ -370,8 +355,8 @@ export default function HomeSovereign() {
         </motion.div>
         <motion.div
           className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+          animate={reduceMotion ? { y: 0 } : { y: [0, 8, 0] }}
+          transition={{ duration: reduceMotion ? 0 : 2.5, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
         >
           <span
             className="text-[9px] font-mono tracking-[0.2em] uppercase"
