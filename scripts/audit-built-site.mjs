@@ -483,10 +483,21 @@ async function auditCinematicAtlas(viewport, checkPortal) {
   if (checkPortal) {
     const selector = '[role="group"][aria-label="Explore the seven organs"] button';
     const dialog = '[role="dialog"][aria-label="Tamerian Materials — Skeleton"]';
+    await send("Page.bringToFront");
+    // Let the previous intro exit and its focus-restoration effects settle.
+    await sleep(700);
     await evaluate("document.querySelector(" + JSON.stringify(selector) + ").focus()");
-    await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
-    await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
-    await waitFor("keyboard-opened organ portal", "Boolean(document.querySelector(" + JSON.stringify(dialog) + ")?.contains(document.activeElement))");
+    await waitFor("atlas button focus", "document.activeElement === document.querySelector(" + JSON.stringify(selector) + ")");
+    await send("Input.dispatchKeyEvent", { type: "keyDown", key: " ", code: "Space", windowsVirtualKeyCode: 32, nativeVirtualKeyCode: 32, text: " ", unmodifiedText: " " });
+    await send("Input.dispatchKeyEvent", { type: "keyUp", key: " ", code: "Space", windowsVirtualKeyCode: 32, nativeVirtualKeyCode: 32 });
+    try {
+      await waitFor("keyboard-opened organ portal", "Boolean(document.querySelector(" + JSON.stringify(dialog) + "))");
+      await waitFor("keyboard-opened portal focus", "Boolean(document.querySelector(" + JSON.stringify(dialog) + ")?.contains(document.activeElement))");
+    } catch (error) {
+      const diagnostics = await evaluate("JSON.stringify({active: document.activeElement?.getAttribute('aria-label'), tag: document.activeElement?.tagName, dialogs: [...document.querySelectorAll('[role=dialog]')].map(node => node.getAttribute('aria-label'))})");
+      console.error("CINEMATIC_ATLAS_KEYBOARD_DIAGNOSTICS", diagnostics);
+      throw error;
+    }
     await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
     await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
     await waitFor("portal dismissed by keyboard", "!document.querySelector(" + JSON.stringify(dialog) + ")");
