@@ -141,10 +141,10 @@ export default function NuTaMeri() {
           className="relative lg:absolute lg:inset-0"
         >
           <img
-            src={asset("/media/cinematic/nu-ta-meri-canopy-city.svg")}
-            alt="Conceptual terraced city on a waterway with planted elevated paths, mountain ridges and warm lights at blue hour"
-            width={3840}
-            height={2160}
+            src={asset("/media/cinematic/nu-ta-meri-blue-hour-r19.webp")}
+            alt="Conceptual terraced city built into a wooded mountain valley with warm-lit architecture, landscaped bridges and a reflective waterway at blue hour"
+            width={1672}
+            height={941}
             fetchPriority="high"
             decoding="async"
             className="block aspect-video w-full object-cover lg:h-full lg:aspect-auto lg:object-right"
@@ -155,7 +155,7 @@ export default function NuTaMeri() {
             style={{ background: "linear-gradient(90deg, #020b13 0%, rgba(2,11,19,.97) 22%, rgba(2,11,19,.88) 39%, rgba(2,11,19,.36) 56%, transparent 76%), linear-gradient(0deg, rgba(2,11,19,.84), transparent 24%)" }}
           />
           <figcaption className="border-t border-white/15 bg-[#020b13] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:z-20 lg:left-14 lg:top-6 lg:max-w-[calc(100%-9rem)] lg:w-fit lg:border lg:border-white/20 lg:bg-[#020b13]/95 lg:px-5 lg:py-2">
-            Concept illustration · Canopy City at Blue Hour. Original vector artwork, not photographic evidence of constructed infrastructure.
+            Concept illustration · Canopy City at Blue Hour. AI-generated architectural concept, not photographic evidence of constructed infrastructure.
           </figcaption>
         </figure>
       </section>

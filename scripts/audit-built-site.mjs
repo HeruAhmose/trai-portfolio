@@ -772,7 +772,7 @@ async function auditRoute(route, viewport) {
       const clear = inViewport && [.1,.5,.9].every(f => [.25,.75].every(v => caption.contains(document.elementFromPoint(rect.left + rect.width*f, rect.top + rect.height*v))));
       return { loaded: !!img?.complete && img.naturalWidth > 0, width: img?.naturalWidth, height: img?.naturalHeight, provenance: caption?.innerText || "", imageWidth: img?.getBoundingClientRect().width || 0, captionClear: clear };
     })()`);
-    if (!concept.loaded || concept.width !== 3840 || concept.height !== 2160 || concept.imageWidth < 200 || !concept.provenance.includes("not photographic evidence")) recordFailure(check, "Nu Ta Meri concept illustration contract failed", concept);
+    if (!concept.loaded || concept.width !== 1672 || concept.height !== 941 || concept.imageWidth < 200 || !concept.provenance.includes("AI-generated architectural concept") || !concept.provenance.includes("not photographic evidence")) recordFailure(check, "Nu Ta Meri concept illustration contract failed", concept);
     if (viewport.name === "desktop" && !concept.captionClear) recordFailure(check, "Nu Ta Meri desktop provenance caption obscured or outside viewport", concept);
     if (baseUrl.origin === "http://127.0.0.1:4173") {
       const capturePath = viewport.name === "desktop" ? "/tmp/nu-ta-meri-desktop.png" : "/tmp/nu-ta-meri-mobile.png";

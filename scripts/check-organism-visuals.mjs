@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const contracts = [
   {
@@ -58,10 +59,17 @@ if (
 
 const city = readFileSync("client/public/media/cinematic/nu-ta-meri-canopy-city.svg", "utf8");
 const cityPage = readFileSync("client/src/pages/NuTaMeri.tsx", "utf8");
+const cityArtwork = readFileSync("client/public/media/cinematic/nu-ta-meri-blue-hour-r19.webp");
+const cityArtworkSha = createHash("sha256").update(cityArtwork).digest("hex");
 if (!city.includes('width="3840" height="2160"') ||
     Buffer.byteLength(city, "utf8") > 65536 ||
     /<script\b|<foreignObject\b|\bhref\s*=/i.test(city) ||
-    !cityPage.includes('asset("/media/cinematic/nu-ta-meri-canopy-city.svg")') ||
+    cityArtwork.length !== 371394 ||
+    cityArtwork.toString("ascii", 0, 4) !== "RIFF" ||
+    cityArtwork.toString("ascii", 8, 12) !== "WEBP" ||
+    cityArtworkSha !== "78e7ccc0b3487ce4c4076b970c3f468d9a89018b7a2dd99c725e1439839d77e4" ||
+    !cityPage.includes('asset("/media/cinematic/nu-ta-meri-blue-hour-r19.webp")') ||
+    !cityPage.includes("AI-generated architectural concept") ||
     !cityPage.includes("not photographic evidence of constructed infrastructure") ||
     !cityPage.includes("<CityField active={active} />")) {
   console.error("NU_TA_MERI_CONCEPT_ART_CONTRACT=FAIL");
