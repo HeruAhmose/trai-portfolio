@@ -769,6 +769,24 @@ async function auditRoute(route, viewport) {
       return { loaded: !!img?.complete && img.naturalWidth > 0, width: img?.naturalWidth, height: img?.naturalHeight, provenance: figure?.querySelector("figcaption")?.innerText || "", imageWidth: img?.getBoundingClientRect().width || 0 };
     })()`);
     if (!concept.loaded || concept.width !== 3840 || concept.height !== 2160 || concept.imageWidth < 200 || !concept.provenance.includes("not photographic evidence")) recordFailure(check, "Nu Ta Meri concept illustration contract failed", concept);
+    if (baseUrl.origin === "http://127.0.0.1:4173") {
+      const capturePath = viewport.name === "desktop" ? "/tmp/nu-ta-meri-desktop.png" : "/tmp/nu-ta-meri-mobile.png";
+      await evaluate("window.scrollTo(0, 0)");
+      await sleep(500);
+      const capture = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
+      const png = Buffer.from(capture.data, "base64");
+      if (png.length < 10000 || png.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" || png.readUInt32BE(16) !== viewport.width || png.readUInt32BE(20) !== viewport.height) recordFailure(check, "Nu Ta Meri viewport capture invalid");
+      else writeFileSync(capturePath, png);
+      if (viewport.name === "mobile") {
+        await evaluate('document.querySelector("[data-nu-ta-meri-concept-art]").scrollIntoView({block:"center",behavior:"instant"})');
+        await sleep(500);
+        const detail = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
+        const bytes = Buffer.from(detail.data, "base64");
+        if (bytes.length < 10000 || bytes.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" || bytes.readUInt32BE(16) !== viewport.width || bytes.readUInt32BE(20) !== viewport.height) recordFailure(check, "Nu Ta Meri mobile artwork detail invalid");
+        else writeFileSync("/tmp/nu-ta-meri-mobile-art.png", bytes);
+        await evaluate("window.scrollTo(0, 0)");
+      }
+    }
   }
   const routeIssues = report.runtimeIssues.slice(issueStart);
   if (routeIssues.length)
