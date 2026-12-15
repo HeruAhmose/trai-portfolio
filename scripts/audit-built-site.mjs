@@ -762,6 +762,14 @@ async function auditRoute(route, viewport) {
   const sweptOverflow = await sweepPage();
   const page = await snapshot();
   validateSnapshot(check, page, route.required, sweptOverflow);
+  if (route.path === "nu-ta-meri") {
+    const concept = await evaluate(`(() => {
+      const figure = document.querySelector('[data-nu-ta-meri-concept-art="true"]');
+      const img = figure?.querySelector("img");
+      return { loaded: !!img?.complete && img.naturalWidth > 0, width: img?.naturalWidth, height: img?.naturalHeight, provenance: figure?.querySelector("figcaption")?.innerText || "", imageWidth: img?.getBoundingClientRect().width || 0 };
+    })()`);
+    if (!concept.loaded || concept.width !== 3840 || concept.height !== 2160 || concept.imageWidth < 200 || !concept.provenance.includes("not photographic evidence")) recordFailure(check, "Nu Ta Meri concept illustration contract failed", concept);
+  }
   const routeIssues = report.runtimeIssues.slice(issueStart);
   if (routeIssues.length)
     recordFailure(check, "Runtime or same-origin network errors", routeIssues);

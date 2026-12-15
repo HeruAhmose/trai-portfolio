@@ -56,6 +56,20 @@ if (
   console.log("CINEMATIC_ATLAS_CONTRACT=PASS");
 }
 
+const city = readFileSync("client/public/media/cinematic/nu-ta-meri-canopy-city.svg", "utf8");
+const cityPage = readFileSync("client/src/pages/NuTaMeri.tsx", "utf8");
+if (!city.includes('width="3840" height="2160"') ||
+    Buffer.byteLength(city, "utf8") > 65536 ||
+    /<script\b|<foreignObject\b|\bhref\s*=/i.test(city) ||
+    !cityPage.includes('asset("/media/cinematic/nu-ta-meri-canopy-city.svg")') ||
+    !cityPage.includes("not photographic evidence of constructed infrastructure") ||
+    !cityPage.includes("<CityField active={active} />")) {
+  console.error("NU_TA_MERI_CONCEPT_ART_CONTRACT=FAIL");
+  failures += 1;
+} else {
+  console.log("NU_TA_MERI_CONCEPT_ART_CONTRACT=PASS");
+}
+
 if (failures > 0) {
   process.exit(1);
 }

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "wouter";
+import { asset } from "@/lib/media";
 
 const SYSTEMS = [
   {
@@ -100,22 +101,22 @@ export default function NuTaMeri() {
   const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-[#020b13] text-[#f4f0e6]">
-      <section className="relative min-h-[94vh] overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(216,170,67,.13),transparent_25%),radial-gradient(circle_at_16%_70%,rgba(45,139,177,.17),transparent_28%),linear-gradient(135deg,#02080e,#061a2a_62%,#02070c)]" />
-        <div className="relative z-10 mx-auto grid min-h-[94vh] max-w-[1560px] items-center gap-16 px-6 py-28 lg:grid-cols-[.86fr_1.14fr] lg:px-14">
-          <div>
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#020b13]">
+
+        <div className="relative z-10 mx-auto flex max-w-[1560px] items-center px-6 py-14 lg:min-h-[84svh] lg:px-14 lg:py-24">
+          <div className="max-w-[690px] lg:max-w-[47%]">
             <p className="mb-8 text-[10px] uppercase tracking-[.34em] text-[#d8aa43]">
               Civilization layer /// proposed city system
             </p>
             <h1
-              className="mb-8 text-[clamp(4.2rem,9vw,9rem)] leading-[.78] tracking-[-.05em]"
+              className="mb-8 text-[clamp(3.2rem,6.7vw,7.4rem)] leading-[.9] tracking-[-.05em]"
               style={{ fontFamily: '"Cormorant Garamond",serif' }}
             >
               Nu Ta Meri
               <br />
               <span className="text-[#7cc7ff]">as proposition.</span>
             </h1>
-            <p className="max-w-[700px] border-l border-[#d8aa43]/35 pl-6 text-[clamp(1.15rem,2vw,1.65rem)] leading-[1.5] text-white/64">
+            <p className="max-w-[700px] border-l border-[#d8aa43]/35 pl-6 text-[clamp(1.15rem,2vw,1.65rem)] leading-[1.5] text-white/85">
               The supplied government proposal describes a carbon-negative,
               energy-independent smart-city concept in North Carolina that
               combines ecological integration, advanced infrastructure, future
@@ -123,7 +124,7 @@ export default function NuTaMeri() {
               presents that proposal architecture without treating unbuilt
               systems as deployed fact.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.19em] text-white/38">
+            <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.19em] text-white/75">
               <span className="border border-white/10 px-4 py-2">
                 proposed Pisgah site
               </span>
@@ -135,8 +136,29 @@ export default function NuTaMeri() {
               </span>
             </div>
           </div>
-          <CityField active={active} />
         </div>
+        <figure
+          data-nu-ta-meri-concept-art="true"
+          className="relative lg:absolute lg:inset-0 lg:z-0"
+        >
+          <img
+            src={asset("/media/cinematic/nu-ta-meri-canopy-city.svg")}
+            alt="Conceptual terraced city on a waterway with planted elevated paths, mountain ridges and warm lights at blue hour"
+            width={3840}
+            height={2160}
+            fetchPriority="high"
+            decoding="async"
+            className="block aspect-video w-full object-cover lg:h-full lg:aspect-auto lg:object-right"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden lg:block"
+            style={{ background: "linear-gradient(90deg, #020b13 0%, rgba(2,11,19,.97) 22%, rgba(2,11,19,.88) 39%, rgba(2,11,19,.36) 56%, transparent 76%), linear-gradient(0deg, rgba(2,11,19,.84), transparent 24%)" }}
+          />
+          <figcaption className="border-t border-white/15 bg-[#020b13] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:bottom-8 lg:right-14 lg:max-w-[44%] lg:border lg:border-white/20 lg:bg-[#020b13]/90 lg:px-5">
+            Concept illustration · Canopy City at Blue Hour. Original vector artwork, not photographic evidence of constructed infrastructure.
+          </figcaption>
+        </figure>
       </section>
 
       <section className="border-b border-white/10 py-28">
@@ -167,6 +189,7 @@ export default function NuTaMeri() {
                 <button
                   key={d.id}
                   onClick={() => setActive(i)}
+                  aria-pressed={active === i}
                   className={`w-full border px-5 py-5 text-left transition ${active === i ? "border-[#d8aa43]/45 bg-[#d8aa43]/[.05]" : "border-white/10 hover:border-white/20"}`}
                 >
                   <div className="flex justify-between text-[9px] uppercase tracking-[.2em] text-white/30">
@@ -204,6 +227,9 @@ export default function NuTaMeri() {
                   </p>
                 </motion.div>
               </AnimatePresence>
+              <div className="mt-8">
+                <CityField active={active} />
+              </div>
             </div>
           </div>
         </div>
