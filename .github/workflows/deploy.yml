@@ -266,6 +266,7 @@ jobs:
           retention-days: 7
 
       - name: Retain Nu Ta Meri viewport evidence
+        if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: nu-ta-meri-concept-viewports
@@ -276,6 +277,9 @@ jobs:
             /tmp/melanina-desktop.png
             /tmp/melanina-mobile.png
             /tmp/melanina-mobile-art.png
+            /tmp/mela-nation-desktop.png
+            /tmp/mela-nation-mobile.png
+            /tmp/mela-nation-mobile-art.png
             /tmp/trai-browser-audit.json
           if-no-files-found: error
           retention-days: 7

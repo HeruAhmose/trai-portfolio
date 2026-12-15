@@ -96,6 +96,23 @@ if (fashionArtwork.length !== 215924 ||
   console.log("MELANINA_CAMPAIGN_CONCEPT_CONTRACT=PASS");
 }
 
+const mobilityArtwork = readFileSync("client/public/media/cinematic/mela-nation-movement-r19.webp");
+const mobilityPage = readFileSync("client/src/pages/MelaNation.tsx", "utf8");
+if (mobilityArtwork.length !== 265450 ||
+    mobilityArtwork.toString("ascii", 0, 4) !== "RIFF" ||
+    mobilityArtwork.toString("ascii", 8, 12) !== "WEBP" ||
+    createHash("sha256").update(mobilityArtwork).digest("hex") !== "750c3bd09909970273e9b4c192cfee234ceda7094a10570ec5dbc10a80bdce9e" ||
+    !mobilityPage.includes('asset("/media/cinematic/mela-nation-movement-r19.webp")') ||
+    !mobilityPage.includes("AI-generated logistics concept") ||
+    !mobilityPage.includes("Not evidence of actual employees, facilities or operating fleet") ||
+    !mobilityPage.includes("No current operations are represented") ||
+    !mobilityPage.includes("<MobilityField active={active} />")) {
+  console.error("MELA_NATION_MOBILITY_CONCEPT_CONTRACT=FAIL");
+  failures += 1;
+} else {
+  console.log("MELA_NATION_MOBILITY_CONCEPT_CONTRACT=PASS");
+}
+
 if (failures > 0) {
   process.exit(1);
 }

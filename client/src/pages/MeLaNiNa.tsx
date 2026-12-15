@@ -177,8 +177,8 @@ export default function MeLaNiNa() {
   const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
-      <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#0b0806]">
-        <div className="relative z-10 mx-auto flex max-w-[1500px] items-center px-6 py-14 lg:min-h-[max(84svh,56.28vw)] lg:px-14 lg:pb-24 lg:pt-32">
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#0b0806] lg:grid">
+        <div className="relative z-10 mx-auto flex max-w-[1500px] items-center px-6 py-14 lg:col-start-1 lg:row-start-1 lg:w-full lg:px-14 lg:pb-24 lg:pt-32">
           <div className="max-w-[600px] lg:max-w-[40%]">
             <p className="mb-6 text-[10px] uppercase tracking-[.34em]" style={{ color: GOLD }}>
               05 · Skin · Identity Sovereignty
@@ -198,7 +198,7 @@ export default function MeLaNiNa() {
             </div>
           </div>
         </div>
-        <figure data-melanina-campaign-concept="true" className="relative lg:absolute lg:inset-0">
+        <figure data-melanina-campaign-concept="true" className="relative lg:col-start-1 lg:row-start-1 lg:self-start">
           <img
             src={asset("/media/cinematic/melanina-collection-concept-r19.webp")}
             alt="Three imagined fashion figures in sculptural ebony, ivory and bronze garments in a warmly lit stone gallery"
@@ -206,7 +206,7 @@ export default function MeLaNiNa() {
             height={941}
             fetchPriority="high"
             decoding="async"
-            className="block aspect-video w-full object-cover lg:h-full lg:aspect-auto lg:object-[right_top]"
+            className="block h-auto w-full"
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block" style={{ background: "linear-gradient(90deg, #0b0806 0%, rgba(11,8,6,.94) 20%, rgba(11,8,6,.76) 34%, rgba(11,8,6,.24) 51%, transparent 68%)" }} />
           <figcaption className="border-t border-white/15 bg-[#0b0806] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:z-20 lg:left-14 lg:top-6 lg:max-w-[min(33rem,calc(100%-9rem))] lg:w-fit lg:border lg:border-white/20 lg:bg-[#0b0806]/95 lg:px-5 lg:py-2">
