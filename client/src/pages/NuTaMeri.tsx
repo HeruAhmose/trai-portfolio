@@ -102,28 +102,26 @@ export default function NuTaMeri() {
   return (
     <div className="min-h-screen bg-[#020b13] text-[#f4f0e6]">
       <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#020b13]">
-        <div className="relative z-10 mx-auto flex max-w-[1560px] items-center px-6 py-14 lg:min-h-[84svh] lg:px-14 lg:pb-24 lg:pt-32">
-          <div className="max-w-[690px] lg:max-w-[47%]">
-            <p className="mb-8 text-[10px] uppercase tracking-[.34em] text-[#d8aa43]">
+        <div className="relative z-10 mx-auto flex max-w-[1560px] items-center px-6 py-14 lg:min-h-[84svh] lg:px-14 lg:pb-24 lg:pt-28">
+          <div className="max-w-[620px] lg:max-w-[43%]">
+            <p className="mb-6 text-[10px] uppercase tracking-[.34em] text-[#d8aa43]">
               Civilization layer /// proposed city system
             </p>
             <h1
-              className="mb-8 text-[clamp(3.2rem,6.7vw,7.4rem)] leading-[.9] tracking-[-.05em]"
+              className="mb-6 text-[clamp(3.15rem,5.6vw,6.6rem)] leading-[.94] tracking-[-.045em]"
               style={{ fontFamily: '"Cormorant Garamond",serif' }}
             >
               Nu Ta Meri
-              <br />
-              <span className="text-[#7cc7ff]">as proposition.</span>
+              <span className="mt-3 block text-[.52em] leading-[1.08] text-[#7cc7ff]">A city imagined as a living system.</span>
             </h1>
-            <p className="max-w-[700px] border-l border-[#d8aa43]/35 pl-6 text-[clamp(1.15rem,2vw,1.65rem)] leading-[1.5] text-white/85">
-              The supplied government proposal describes a carbon-negative,
-              energy-independent smart-city concept in North Carolina that
-              combines ecological integration, advanced infrastructure, future
-              mobility, and Queen Califia management concepts. This page
-              presents that proposal architecture without treating unbuilt
-              systems as deployed fact.
+            <p className="max-w-[540px] border-l border-[#d8aa43]/45 pl-5 text-[clamp(1rem,1.35vw,1.25rem)] leading-[1.65] text-white/85">
+              A proposed North Carolina smart city, designed around ecological
+              integration, future mobility and resilient infrastructure.
+              Carbon-negative and energy-independent operation are proposal
+              objectives, not demonstrated performance. Queen Califia management
+              concepts remain proposed, not deployed.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.19em] text-white/75">
+            <div className="mt-7 flex flex-wrap gap-2 text-[10px] uppercase tracking-[.13em] text-white/85">
               <span className="border border-white/10 px-4 py-2">
                 proposed Pisgah site
               </span>
@@ -154,7 +152,7 @@ export default function NuTaMeri() {
             className="pointer-events-none absolute inset-0 hidden lg:block"
             style={{ background: "linear-gradient(90deg, #020b13 0%, rgba(2,11,19,.97) 22%, rgba(2,11,19,.88) 39%, rgba(2,11,19,.36) 56%, transparent 76%), linear-gradient(0deg, rgba(2,11,19,.84), transparent 24%)" }}
           />
-          <figcaption className="border-t border-white/15 bg-[#020b13] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:z-20 lg:left-14 lg:top-6 lg:max-w-[calc(100%-9rem)] lg:w-fit lg:border lg:border-white/20 lg:bg-[#020b13]/95 lg:px-5 lg:py-2">
+          <figcaption className="border-t border-white/15 bg-[#020b13] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:z-20 lg:left-14 lg:top-6 lg:max-w-[min(36rem,calc(100%-9rem))] lg:w-fit lg:border lg:border-white/20 lg:bg-[#020b13]/95 lg:px-5 lg:py-2">
             Concept illustration · Canopy City at Blue Hour. AI-generated architectural concept, not photographic evidence of constructed infrastructure.
           </figcaption>
         </figure>
