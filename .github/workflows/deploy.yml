@@ -273,6 +273,9 @@ jobs:
             /tmp/nu-ta-meri-desktop.png
             /tmp/nu-ta-meri-mobile.png
             /tmp/nu-ta-meri-mobile-art.png
+            /tmp/melanina-desktop.png
+            /tmp/melanina-mobile.png
+            /tmp/melanina-mobile-art.png
             /tmp/trai-browser-audit.json
           if-no-files-found: error
           retention-days: 7

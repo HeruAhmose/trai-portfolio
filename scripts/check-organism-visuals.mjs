@@ -78,6 +78,24 @@ if (!city.includes('width="3840" height="2160"') ||
   console.log("NU_TA_MERI_CONCEPT_ART_CONTRACT=PASS");
 }
 
+const fashionArtwork = readFileSync("client/public/media/cinematic/melanina-collection-concept-r19.webp");
+const fashionPage = readFileSync("client/src/pages/MeLaNiNa.tsx", "utf8");
+if (fashionArtwork.length !== 215924 ||
+    fashionArtwork.toString("ascii", 0, 4) !== "RIFF" ||
+    fashionArtwork.toString("ascii", 8, 12) !== "WEBP" ||
+    createHash("sha256").update(fashionArtwork).digest("hex") !== "94e97cd1f3facb42a15499d1890b26076bef133c43fa236f22aed3d030792b59" ||
+    !fashionPage.includes('asset("/media/cinematic/melanina-collection-concept-r19.webp")') ||
+    !fashionPage.includes("AI-generated campaign concept") ||
+    !fashionPage.includes("not photographs of actual models or manufactured garments") ||
+    !fashionPage.includes("VIDEO.melanina.poster") ||
+    !fashionPage.includes("PyramidMark") ||
+    !fashionPage.includes("FashionStudy")) {
+  console.error("MELANINA_CAMPAIGN_CONCEPT_CONTRACT=FAIL");
+  failures += 1;
+} else {
+  console.log("MELANINA_CAMPAIGN_CONCEPT_CONTRACT=PASS");
+}
+
 if (failures > 0) {
   process.exit(1);
 }

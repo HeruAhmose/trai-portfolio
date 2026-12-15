@@ -793,6 +793,37 @@ async function auditRoute(route, viewport) {
       }
     }
   }
+  if (route.path === "melanina") {
+    const concept = await evaluate(`(() => {
+      const figure = document.querySelector('[data-melanina-campaign-concept="true"]');
+      const img = figure?.querySelector("img");
+      const caption = figure?.querySelector("figcaption");
+      const rect = caption?.getBoundingClientRect();
+      const inViewport = !!rect && rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
+      const clear = inViewport && [.1,.5,.9].every(f => [.25,.75].every(v => caption.contains(document.elementFromPoint(rect.left + rect.width*f, rect.top + rect.height*v))));
+      return { loaded: !!img?.complete && img.naturalWidth > 0, width: img?.naturalWidth, height: img?.naturalHeight, provenance: caption?.innerText || "", imageWidth: img?.getBoundingClientRect().width || 0, captionClear: clear };
+    })()`);
+    if (!concept.loaded || concept.width !== 1672 || concept.height !== 941 || concept.imageWidth < 200 || !concept.provenance.includes("AI-generated campaign concept") || !concept.provenance.includes("not photographs of actual models or manufactured garments")) recordFailure(check, "MeLaNiNa concept illustration contract failed", concept);
+    if (viewport.name === "desktop" && !concept.captionClear) recordFailure(check, "MeLaNiNa desktop provenance caption obscured or outside viewport", concept);
+    if (baseUrl.origin === "http://127.0.0.1:4173") {
+      const capturePath = viewport.name === "desktop" ? "/tmp/melanina-desktop.png" : "/tmp/melanina-mobile.png";
+      await evaluate("window.scrollTo(0, 0)");
+      await sleep(500);
+      const capture = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
+      const png = Buffer.from(capture.data, "base64");
+      if (png.length < 10000 || png.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" || png.readUInt32BE(16) !== viewport.width || png.readUInt32BE(20) !== viewport.height) recordFailure(check, "MeLaNiNa viewport capture invalid");
+      else writeFileSync(capturePath, png);
+      if (viewport.name === "mobile") {
+        await evaluate('document.querySelector("[data-melanina-campaign-concept]").scrollIntoView({block:"center",behavior:"instant"})');
+        await sleep(500);
+        const detail = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
+        const bytes = Buffer.from(detail.data, "base64");
+        if (bytes.length < 10000 || bytes.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" || bytes.readUInt32BE(16) !== viewport.width || bytes.readUInt32BE(20) !== viewport.height) recordFailure(check, "MeLaNiNa mobile artwork detail invalid");
+        else writeFileSync("/tmp/melanina-mobile-art.png", bytes);
+        await evaluate("window.scrollTo(0, 0)");
+      }
+    }
+  }
   const routeIssues = report.runtimeIssues.slice(issueStart);
   if (routeIssues.length)
     recordFailure(check, "Runtime or same-origin network errors", routeIssues);
