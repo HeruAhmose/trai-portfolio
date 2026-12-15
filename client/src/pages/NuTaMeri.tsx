@@ -102,8 +102,7 @@ export default function NuTaMeri() {
   return (
     <div className="min-h-screen bg-[#020b13] text-[#f4f0e6]">
       <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#020b13]">
-
-        <div className="relative z-10 mx-auto flex max-w-[1560px] items-center px-6 py-14 lg:min-h-[84svh] lg:px-14 lg:py-24">
+        <div className="relative z-10 mx-auto flex max-w-[1560px] items-center px-6 py-14 lg:min-h-[84svh] lg:px-14 lg:pb-24 lg:pt-32">
           <div className="max-w-[690px] lg:max-w-[47%]">
             <p className="mb-8 text-[10px] uppercase tracking-[.34em] text-[#d8aa43]">
               Civilization layer /// proposed city system
@@ -155,7 +154,7 @@ export default function NuTaMeri() {
             className="pointer-events-none absolute inset-0 hidden lg:block"
             style={{ background: "linear-gradient(90deg, #020b13 0%, rgba(2,11,19,.97) 22%, rgba(2,11,19,.88) 39%, rgba(2,11,19,.36) 56%, transparent 76%), linear-gradient(0deg, rgba(2,11,19,.84), transparent 24%)" }}
           />
-          <figcaption className="border-t border-white/15 bg-[#020b13] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:bottom-8 lg:right-14 lg:max-w-[44%] lg:border lg:border-white/20 lg:bg-[#020b13]/90 lg:px-5">
+          <figcaption className="border-t border-white/15 bg-[#020b13] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:left-14 lg:top-6 lg:max-w-[calc(100%-9rem)] lg:w-fit lg:border lg:border-white/20 lg:bg-[#020b13]/95 lg:px-5 lg:py-2">
             Concept illustration · Canopy City at Blue Hour. Original vector artwork, not photographic evidence of constructed infrastructure.
           </figcaption>
         </figure>
