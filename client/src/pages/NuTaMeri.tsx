@@ -138,7 +138,7 @@ export default function NuTaMeri() {
         </div>
         <figure
           data-nu-ta-meri-concept-art="true"
-          className="relative lg:absolute lg:inset-0 lg:z-0"
+          className="relative lg:absolute lg:inset-0"
         >
           <img
             src={asset("/media/cinematic/nu-ta-meri-canopy-city.svg")}
@@ -154,7 +154,7 @@ export default function NuTaMeri() {
             className="pointer-events-none absolute inset-0 hidden lg:block"
             style={{ background: "linear-gradient(90deg, #020b13 0%, rgba(2,11,19,.97) 22%, rgba(2,11,19,.88) 39%, rgba(2,11,19,.36) 56%, transparent 76%), linear-gradient(0deg, rgba(2,11,19,.84), transparent 24%)" }}
           />
-          <figcaption className="border-t border-white/15 bg-[#020b13] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:left-14 lg:top-6 lg:max-w-[calc(100%-9rem)] lg:w-fit lg:border lg:border-white/20 lg:bg-[#020b13]/95 lg:px-5 lg:py-2">
+          <figcaption className="border-t border-white/15 bg-[#020b13] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:z-20 lg:left-14 lg:top-6 lg:max-w-[calc(100%-9rem)] lg:w-fit lg:border lg:border-white/20 lg:bg-[#020b13]/95 lg:px-5 lg:py-2">
             Concept illustration · Canopy City at Blue Hour. Original vector artwork, not photographic evidence of constructed infrastructure.
           </figcaption>
         </figure>
