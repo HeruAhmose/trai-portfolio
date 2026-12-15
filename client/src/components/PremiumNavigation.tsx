@@ -41,11 +41,16 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
     { id: "case-studies", label: "Validation Plans", icon: "✓" },
     { id: "true-melange", label: "True Mélange Φ", icon: "🌿" },
     { id: "queen-califia", label: "Queen Califia", icon: "👑" },
+    { id: "mela-nation", label: "Mela Nation", icon: "↗" },
+    { id: "melanina", label: "MeLaNiNa", icon: "◇" },
+    { id: "nu-ta-meri", label: "Nu Ta Meri", icon: "▦" },
     { id: "trai-coin", label: "TRAI Coin", icon: "◇" },
     { id: "founder", label: "Jonathan Peoples", icon: "◉" },
     { id: "peoples-foundation", label: "The Peoples Foundation", icon: "◈" },
     { id: "contact", label: "Contact", icon: "◎" },
   ];
+
+  const activeMoreItem = moreNav.find(item => item.id === activeTab);
 
   const handleNavClick = (id: string) => {
     onTabChange(id);
@@ -87,6 +92,7 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
               <motion.button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
+                aria-current={activeTab === item.id ? "page" : undefined}
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-all relative ${
                   activeTab === item.id
                     ? "text-accent-gold"
@@ -109,7 +115,8 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
             <div className="relative">
               <motion.button
                 onClick={() => setMoreOpen(!moreOpen)}
-                className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition-all"
+                className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all ${activeMoreItem ? "text-accent-gold" : "text-gray-400 hover:text-white"}`}
+                aria-label={activeMoreItem ? `More pages — current: ${activeMoreItem.label}` : "More pages"}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 aria-expanded={moreOpen}
@@ -132,13 +139,14 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95, y: -5 }}
                       transition={{ duration: 0.12 }}
-                      className="absolute top-full left-0 mt-1 w-52 bg-[#0a0d10] border border-[#d6a33a]/20 rounded-xl shadow-2xl z-50 overflow-hidden py-1"
+                      className="absolute top-full right-0 mt-1 w-60 max-h-[calc(100dvh-5rem)] overflow-y-auto bg-[#0a0d10] border border-[#d6a33a]/20 rounded-xl shadow-2xl z-50 py-1"
                       role="menu"
                     >
                       {moreNav.map(item => (
                         <button
                           key={item.id}
                           onClick={() => handleNavClick(item.id)}
+                aria-current={activeTab === item.id ? "page" : undefined}
                           className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-sm transition-colors hover:bg-[#d6a33a]/10 ${
                             activeTab === item.id
                               ? "text-[#d6a33a]"
@@ -210,7 +218,7 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              className="lg:hidden pb-4 space-y-1 border-t border-white/5 pt-3"
+              className="lg:hidden pb-4 space-y-1 border-t border-white/5 pt-3 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -219,6 +227,7 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
                 <motion.button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
+                aria-current={activeTab === item.id ? "page" : undefined}
                   className={`block w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
                     activeTab === item.id
                       ? "bg-[#d6a33a]/20 text-[#d6a33a]"

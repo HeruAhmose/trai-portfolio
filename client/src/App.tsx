@@ -25,6 +25,7 @@ import { SovereignAudioEngine } from "./components/SovereignAudioEngine";
 import { SovereignCursor } from "./components/SovereignCursor";
 import { ScrollProgressIndicator } from "./components/ScrollProgressIndicator";
 import { useSovereignSound } from "./hooks/useSovereignSound";
+import { estatePathForTab, estateTabForPath } from "./lib/estateRoutes";
 
 const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 const MaterialsScience = lazy(() => import("./pages/MaterialsScience"));
@@ -157,30 +158,7 @@ function SovereignRuntime() {
   }, [sound]);
 
   const handleTabChange = (tabId: string) => {
-    const routeMap: Record<string, string> = {
-      hero: "/",
-      sovereign: "/",
-      materials: "/materials",
-      energy: "/energy",
-      manufacturing: "/manufacturing",
-      quantum: "/quantum",
-      applications: "/applications",
-      patents: "/patent-claims",
-      community: "/community",
-      research: "/research",
-      timeline: "/timeline",
-      "case-studies": "/case-studies",
-      "true-melange": "/true-melange",
-      "queen-califia": "/queen-califia",
-      founder: "/founder",
-      "peoples-foundation": "/peoples-foundation",
-      contact: "/contact",
-      "mela-nation": "/mela-nation",
-      melanina: "/melanina",
-      "nu-ta-meri": "/nu-ta-meri",
-      "trai-coin": "/trai-coin",
-    };
-    const route = routeMap[tabId] || "/";
+    const route = estatePathForTab(tabId);
     sound.navigate();
     const transition = (window as any).TRAIOrganismV5?.transitionInternal;
     if (typeof transition === "function") {
@@ -190,26 +168,6 @@ function SovereignRuntime() {
     setLocation(route);
   };
 
-  const getCurrentTab = (): string => {
-    if (location === "/") return "hero";
-    if (location === "/materials") return "materials";
-    if (location === "/energy") return "energy";
-    if (location === "/manufacturing") return "manufacturing";
-    if (location === "/quantum") return "quantum";
-    if (location === "/applications") return "applications";
-    if (location === "/community") return "community";
-    if (location === "/research") return "research";
-    if (location === "/timeline") return "timeline";
-    if (location === "/patent-claims") return "patents";
-    if (location === "/case-studies") return "case-studies";
-    if (location === "/mela-nation") return "mela-nation";
-    if (location === "/melanina") return "melanina";
-    if (location === "/nu-ta-meri") return "nu-ta-meri";
-    if (location === "/trai-coin") return "trai-coin";
-    if (location === "/founder") return "founder";
-    if (location === "/peoples-foundation") return "peoples-foundation";
-    return "hero";
-  };
 
   return (
     <VoicePreferencesProvider>
@@ -230,7 +188,7 @@ function SovereignRuntime() {
               <CeremonialIntro onComplete={() => setIntroPhase("done")} />
             )}
             <PremiumNavigation
-              activeTab={getCurrentTab()}
+              activeTab={estateTabForPath(location)}
               onTabChange={handleTabChange}
               isMuted={!preferences.enabled}
               onMuteToggle={toggleSound}
