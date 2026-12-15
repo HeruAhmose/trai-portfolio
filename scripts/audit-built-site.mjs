@@ -629,6 +629,15 @@ async function auditRootMobileAndHk() {
   await auditCinematicAtlas("mobile", false);
   activeCheck = check;
 
+  const utilities = await evaluate(`(() => {
+    const nav = document.querySelector('[data-premium-navigation]');
+    const visible = el => !!el?.getClientRects().length;
+    const hk = document.querySelector('button[aria-label="Open H.K. Assistant"]');
+    const worlds = document.querySelector('[data-mobile-world-launcher]');
+    return { hkInHeader: !!nav?.contains(hk) && visible(hk), worldInHeader: !!nav?.contains(worlds) && visible(worlds), originalWorldHidden: !visible(document.querySelector('.trai-v5-launcher[data-trai-self="trai"]')), duplicateAudioHidden: !visible(document.querySelector('[data-sovereign-audio-control]')) && !visible(document.querySelector('[data-audio-opt-in-prompt]')), navSoundVisible: visible(nav?.querySelector('[data-navigation-sound-toggle]')) };
+  })()`);
+  if (!Object.values(utilities).every(Boolean)) recordFailure(check, "Mobile utility header containment failed", utilities);
+
   const opened = await evaluate(`(() => {
     const launcher = document.querySelector('button[aria-label="Open H.K. Assistant"]');
     if (!launcher || !launcher.getClientRects().length) return false;
@@ -801,9 +810,10 @@ async function auditRoute(route, viewport) {
       const rect = caption?.getBoundingClientRect();
       const inViewport = !!rect && rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
       const clear = inViewport && [.1,.5,.9].every(f => [.25,.75].every(v => caption.contains(document.elementFromPoint(rect.left + rect.width*f, rect.top + rect.height*v))));
-      return { loaded: !!img?.complete && img.naturalWidth > 0, width: img?.naturalWidth, height: img?.naturalHeight, provenance: caption?.innerText || "", imageWidth: img?.getBoundingClientRect().width || 0, captionClear: clear };
+      return { loaded: !!img?.complete && img.naturalWidth > 0, width: img?.naturalWidth, height: img?.naturalHeight, provenance: caption?.innerText || "", imageWidth: img?.getBoundingClientRect().width || 0, imageHeight: img?.getBoundingClientRect().height || 0, captionClear: clear };
     })()`);
     if (!concept.loaded || concept.width !== 1672 || concept.height !== 941 || concept.imageWidth < 200 || !concept.provenance.includes("AI-generated campaign concept") || !concept.provenance.includes("not photographs of actual models or manufactured garments")) recordFailure(check, "MeLaNiNa concept illustration contract failed", concept);
+    if (viewport.name === "desktop" && concept.imageHeight + 2 < concept.imageWidth * 941 / 1672) recordFailure(check, "MeLaNiNa desktop campaign vertically cropped", concept);
     if (viewport.name === "desktop" && !concept.captionClear) recordFailure(check, "MeLaNiNa desktop provenance caption obscured or outside viewport", concept);
     if (baseUrl.origin === "http://127.0.0.1:4173") {
       const capturePath = viewport.name === "desktop" ? "/tmp/melanina-desktop.png" : "/tmp/melanina-mobile.png";

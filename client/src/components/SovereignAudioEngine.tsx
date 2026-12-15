@@ -168,7 +168,7 @@ export const SovereignAudioEngine: React.FC<{
         onClick={handleToggle}
         aria-label={enabled ? 'Mute sound' : 'Enable sound'}
         aria-pressed={enabled}
-        className="fixed bottom-20 right-4 z-40 flex items-center gap-2 border px-3 py-2 text-xs font-mono transition-all"
+        className="fixed bottom-20 right-4 z-40 hidden items-center gap-2 border px-3 py-2 text-xs font-mono transition-all lg:flex"
         style={{
           background: enabled ? 'rgba(216,170,67,0.15)' : 'rgba(5,7,9,0.88)',
           borderColor: enabled ? 'rgba(216,170,67,0.5)' : 'rgba(216,170,67,0.25)',
@@ -202,7 +202,7 @@ export const SovereignAudioEngine: React.FC<{
         {showPrompt && !enabled && (
           <motion.div
             data-audio-opt-in-prompt="true"
-            className="fixed bottom-32 right-4 z-40 max-w-[210px] border border-[#d8aa43]/20 p-3 text-xs font-sans leading-relaxed text-[#f4f0e6]/60"
+            className="fixed bottom-32 right-4 z-40 hidden max-w-[210px] border border-[#d8aa43]/20 p-3 text-xs font-sans leading-relaxed text-[#f4f0e6]/60 lg:block"
             style={{ background: 'rgba(5,7,9,0.92)', backdropFilter: 'blur(10px)' }}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
