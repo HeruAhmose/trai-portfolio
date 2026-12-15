@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "wouter";
 import { IdentityTextileVisual } from "@/components/OrganVisuals";
-import { PROVENANCE_LABEL, VIDEO } from "@/lib/media";
+import { asset, PROVENANCE_LABEL, VIDEO } from "@/lib/media";
 
 const SKIN = "#d98758";
 const GOLD = "#d6b66a";
@@ -177,41 +177,42 @@ export default function MeLaNiNa() {
   const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
-      <section className="relative min-h-[92vh] overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_34%,rgba(217,135,88,.15),transparent_31%),radial-gradient(circle_at_18%_90%,rgba(214,182,106,.08),transparent_27%),linear-gradient(135deg,#050505_0%,#0b0908_55%,#050505_100%)]" />
-        <div className="relative z-10 mx-auto grid min-h-[92vh] max-w-[1500px] items-center gap-16 px-6 py-28 lg:grid-cols-[1fr_.72fr] lg:px-14">
-          <div>
-            <p
-              className="mb-8 text-[10px] uppercase tracking-[.34em]"
-              style={{ color: SKIN }}
-            >
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#0b0806] lg:grid">
+        <div className="relative z-10 mx-auto flex max-w-[1500px] items-center px-6 py-14 lg:col-start-1 lg:row-start-1 lg:w-full lg:px-14 lg:pb-24 lg:pt-32">
+          <div className="max-w-[600px] lg:max-w-[40%]">
+            <p className="mb-6 text-[10px] uppercase tracking-[.34em]" style={{ color: GOLD }}>
               05 · Skin · Identity Sovereignty
             </p>
-            <h1
-              className="mb-8 text-[clamp(4.5rem,10vw,9rem)] font-semibold leading-[.78] tracking-[-.055em]"
-              style={{ fontFamily: '"Cormorant Garamond",serif' }}
-            >
+            <h1 className="mb-5 text-[clamp(3.5rem,6.6vw,7rem)] font-semibold leading-[.94] tracking-[-.055em]" style={{ fontFamily: '"Cormorant Garamond",serif' }}>
               MeLa<span style={{ color: SKIN }}>Ni</span>Na
             </h1>
-            <p className="max-w-[690px] border-l border-[#d98758]/35 pl-6 text-[clamp(1.2rem,2vw,1.7rem)] leading-[1.48] text-white/68">
-              A luxury hemp fashion house built around melanated identity,
-              sculptural tailoring, cultural memory, ethical production, and
-              value that returns through the larger TRAI organism.
+            <p className="mb-7 text-[clamp(1.6rem,2.7vw,2.65rem)] leading-[1.12]" style={{ fontFamily: '"Cormorant Garamond",serif' }}>
+              Identity, woven into form.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.18em] text-white/35">
-              <span className="border border-white/10 px-4 py-2">
-                hemp-led textile direction
-              </span>
-              <span className="border border-white/10 px-4 py-2">
-                ebony · ivory · bronze
-              </span>
-              <span className="border border-white/10 px-4 py-2">
-                private-house restraint
-              </span>
+            <p className="max-w-[480px] border-l border-[#d98758]/50 pl-5 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.65] text-white/85">
+              A luxury hemp fashion house in development, built around melanated identity, sculptural tailoring, cultural memory, ethical production, and value that returns through the larger TRAI organism.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-2 text-[10px] uppercase tracking-[.13em] text-white/80">
+              <span className="border border-white/15 px-4 py-2">Hemp-led direction</span>
+              <span className="border border-white/15 px-4 py-2">Ebony · ivory · bronze</span>
             </div>
           </div>
-          <FashionStudy geometry={LOOKS[active].geometry} active />
         </div>
+        <figure data-melanina-campaign-concept="true" className="relative lg:col-start-1 lg:row-start-1 lg:self-start">
+          <img
+            src={asset("/media/cinematic/melanina-collection-concept-r19.webp")}
+            alt="Three imagined fashion figures in sculptural ebony, ivory and bronze garments in a warmly lit stone gallery"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block" style={{ background: "linear-gradient(90deg, #0b0806 0%, rgba(11,8,6,.94) 20%, rgba(11,8,6,.76) 34%, rgba(11,8,6,.24) 51%, transparent 68%)" }} />
+          <figcaption className="border-t border-white/15 bg-[#0b0806] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:z-20 lg:left-14 lg:top-6 lg:max-w-[min(33rem,calc(100%-9rem))] lg:w-fit lg:border lg:border-white/20 lg:bg-[#0b0806]/95 lg:px-5 lg:py-2">
+            Collection 001 · AI-generated campaign concept, not photographs of actual models or manufactured garments.
+          </figcaption>
+        </figure>
       </section>
 
       <section className="relative overflow-hidden border-b border-white/10 bg-[#080706] py-28">
@@ -332,6 +333,7 @@ export default function MeLaNiNa() {
                 <button
                   key={look.id}
                   onClick={() => setActive(i)}
+                  aria-pressed={active === i}
                   className="text-left"
                 >
                   <FashionStudy

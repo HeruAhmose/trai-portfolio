@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { VesselNetworkVisual } from "@/components/OrganVisuals";
 import { Link } from "wouter";
+import { asset } from "@/lib/media";
 
 const ROUTES = [
   {
@@ -83,44 +84,41 @@ export default function MelaNation() {
   const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-[#04080d] text-[#f4f0e6]">
-      <section className="relative min-h-[90vh] overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(31,102,173,.24),transparent_31%),radial-gradient(circle_at_18%_82%,rgba(216,170,67,.08),transparent_22%),linear-gradient(135deg,#03070b,#07111d_62%,#020508)]" />
-        <div className="relative z-10 mx-auto grid min-h-[90vh] max-w-[1500px] items-center gap-14 px-6 py-28 lg:grid-cols-[.9fr_1.1fr] lg:px-14">
-          <div>
-            <p className="mb-7 text-[10px] uppercase tracking-[0.32em] text-[#7bc4ff]/75">
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#04080d] lg:grid">
+        <div className="relative z-10 mx-auto flex max-w-[1500px] items-center px-6 py-14 lg:col-start-1 lg:row-start-1 lg:w-full lg:px-14 lg:pb-24 lg:pt-32">
+          <div className="max-w-[600px] lg:max-w-[40%]">
+            <p className="mb-6 text-[10px] uppercase tracking-[.32em] text-[#7bc4ff]">
               04 · Vessels · Mobility Sovereignty
             </p>
-            <h1
-              className="mb-7 text-[clamp(4rem,8vw,8rem)] leading-[.82] tracking-[-.045em]"
-              style={{ fontFamily: '"Cormorant Garamond", serif' }}
-            >
-              Mela
-              <br />
-              <span className="text-[#7bc4ff]">Nation.</span>
+            <h1 className="mb-5 text-[clamp(3.5rem,6.6vw,7rem)] leading-[.94] tracking-[-.045em]" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
+              Mela <span className="text-[#7bc4ff]">Nation.</span>
             </h1>
-            <p className="max-w-[650px] text-[clamp(1.15rem,2vw,1.65rem)] leading-[1.5] text-white/62">
-              An early-development North Carolina logistics concept built around
-              last-mile and regional delivery, flexible service for underserved
-              small businesses, route discipline, and a gradual lower-emission
-              fleet strategy. No current operations are represented.
+            <p className="mb-7 text-[clamp(1.6rem,2.7vw,2.65rem)] leading-[1.12]" style={{ fontFamily: '"Cormorant Garamond", serif' }}>
+              The architecture of movement.
             </p>
-            <div className="mt-10 grid max-w-[650px] grid-cols-2 gap-px bg-white/10 text-[9px] uppercase tracking-[.18em] md:grid-cols-4">
-              <div className="bg-[#06111d] p-4">
-                <span className="block text-[#d8aa43]">01</span>Last-mile
-              </div>
-              <div className="bg-[#06111d] p-4">
-                <span className="block text-[#d8aa43]">02</span>Regional
-              </div>
-              <div className="bg-[#06111d] p-4">
-                <span className="block text-[#d8aa43]">03</span>Subscription
-              </div>
-              <div className="bg-[#06111d] p-4">
-                <span className="block text-[#d8aa43]">04</span>EV path
-              </div>
+            <p className="max-w-[480px] border-l border-[#7bc4ff]/50 pl-5 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.65] text-white/85">
+              An early-development North Carolina logistics concept built around last-mile and regional delivery, flexible service for underserved small businesses, route discipline, and a gradual lower-emission fleet strategy. No current operations are represented.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-2 text-[10px] uppercase tracking-[.13em] text-white/80">
+              {["Last-mile", "Regional", "Subscription", "EV path"].map(label => <span key={label} className="border border-white/15 px-4 py-2">{label}</span>)}
             </div>
           </div>
-          <MobilityField active={active} />
         </div>
+        <figure data-mela-nation-mobility-concept="true" className="relative lg:col-start-1 lg:row-start-1 lg:self-start">
+          <img
+            src={asset("/media/cinematic/mela-nation-movement-r19.webp")}
+            alt="Imagined delivery professional beside a box truck at a small brick logistics facility at dawn"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block" style={{ background: "linear-gradient(90deg, #04080d 0%, rgba(4,8,13,.94) 20%, rgba(4,8,13,.78) 34%, rgba(4,8,13,.24) 51%, transparent 68%)" }} />
+          <figcaption className="border-t border-white/15 bg-[#04080d] px-6 py-4 text-xs leading-6 text-white/80 lg:absolute lg:z-20 lg:left-14 lg:top-6 lg:max-w-[33rem] lg:w-fit lg:border lg:border-white/20 lg:bg-[#04080d]/95 lg:px-5 lg:py-2">
+            AI-generated logistics concept · Not evidence of actual employees, facilities or operating fleet.
+          </figcaption>
+        </figure>
       </section>
 
       <section className="border-b border-white/10 py-28">
@@ -151,6 +149,7 @@ export default function MelaNation() {
                 <button
                   key={route.id}
                   onClick={() => setActive(i)}
+                  aria-pressed={active === i}
                   className={`w-full border px-5 py-5 text-left transition ${active === i ? "border-[#7bc4ff]/45 bg-[#7bc4ff]/[.06]" : "border-white/10 hover:border-white/20"}`}
                 >
                   <div className="flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-white/30">
@@ -188,6 +187,7 @@ export default function MelaNation() {
                   </p>
                 </motion.div>
               </AnimatePresence>
+              <div className="mt-8"><MobilityField active={active} /></div>
             </div>
           </div>
         </div>

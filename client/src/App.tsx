@@ -109,6 +109,8 @@ function SovereignRuntime() {
   const hkLauncherRef = useRef<HTMLButtonElement>(null);
   const [hkAssistantOpen, setHkAssistantOpen] = useState(false);
   const [hkAssistantLoaded, setHkAssistantLoaded] = useState(false);
+  const [mobileHeader, setMobileHeader] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches);
+  const [worldPortalReady, setWorldPortalReady] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [commandPaletteLoaded, setCommandPaletteLoaded] = useState(false);
   const [location, setLocation] = useLocation();
@@ -126,6 +128,20 @@ function SovereignRuntime() {
 
   useEffect(() => {
     document.documentElement.classList.add("dark");
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1023px)");
+    const sync = () => setMobileHeader(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    const ready = () => setWorldPortalReady(typeof (window as any).TRAIOrganismV5?.open === "function");
+    window.addEventListener("trai:organism-ready", ready);
+    ready();
+    return () => {
+      query.removeEventListener("change", sync);
+      window.removeEventListener("trai:organism-ready", ready);
+    };
   }, []);
 
   const toggleSound = useCallback(() => {
@@ -169,6 +185,58 @@ function SovereignRuntime() {
   };
 
 
+  const hkLauncher = (<motion.button
+              ref={hkLauncherRef}
+              onClick={() => {
+                sound.unlock();
+                setHkAssistantOpen(!hkAssistantOpen);
+              }}
+              onMouseEnter={sound.hover}
+              className={mobileHeader ? "flex min-h-11 items-center justify-center rounded-lg px-2 text-[#d6a33a] hover:bg-white/5" : "fixed bottom-4 left-4 z-[2147482400] flex h-14 items-center gap-2 rounded-full px-4 shadow-2xl"}
+              style={mobileHeader ? undefined : {
+                background: "linear-gradient(135deg, #D4AF37, #B87333)",
+                boxShadow: "0 0 30px rgba(212,175,55,0.5)",
+              }}
+              whileHover={mobileHeader ? undefined : {
+                scale: 1.06,
+                boxShadow: "0 0 50px rgba(212,175,55,0.8)",
+              }}
+              whileTap={{ scale: 0.94 }}
+              title="Open H.K. Assistant"
+              aria-label={
+                hkAssistantOpen
+                  ? "Close H.K. Assistant"
+                  : "Open H.K. Assistant"
+              }
+              aria-expanded={hkAssistantOpen}
+            >
+              <span className={mobileHeader ? "text-xs font-bold tracking-wider" : "text-base font-black tracking-[0.12em] text-black"}>
+                H.K.
+              </span>
+              {!mobileHeader && <span className="hidden text-[9px] font-bold uppercase tracking-[0.18em] text-black/70 sm:inline">Assistant</span>}
+            </motion.button>);
+  const mobileUtilities = mobileHeader ? (
+    <>
+      {hkLauncher}
+      {worldPortalReady && (
+        <button
+          type="button"
+          data-mobile-world-launcher="true"
+          aria-label="Open TRAI worlds"
+          aria-haspopup="dialog"
+          className="min-h-11 rounded-lg px-2 text-xs font-medium text-[#d6a33a] hover:bg-white/5"
+          onClick={event => {
+            const portal = (window as any).TRAIOrganismV5;
+            const next = portal?.manifest?.worlds?.find((world: { id: string }) => world.id !== portal.world);
+            portal?.open?.(next?.id, event.currentTarget);
+          }}
+        >
+          Worlds
+        </button>
+      )}
+    </>
+  ) : null;
+
   return (
     <VoicePreferencesProvider>
       <GestureNavigationProvider>
@@ -192,6 +260,7 @@ function SovereignRuntime() {
               onTabChange={handleTabChange}
               isMuted={!preferences.enabled}
               onMuteToggle={toggleSound}
+              mobileUtilities={mobileUtilities}
               onSearchOpen={() => {
                 sound.click();
                 setCommandPaletteOpen(true);
@@ -215,38 +284,7 @@ function SovereignRuntime() {
               masterVolume={preferences.masterVolume}
               onToggle={toggleSound}
             />
-            <motion.button
-              ref={hkLauncherRef}
-              onClick={() => {
-                sound.unlock();
-                setHkAssistantOpen(!hkAssistantOpen);
-              }}
-              onMouseEnter={sound.hover}
-              className="fixed bottom-4 left-4 z-[2147482400] flex h-14 items-center gap-2 rounded-full px-4 shadow-2xl"
-              style={{
-                background: "linear-gradient(135deg, #D4AF37, #B87333)",
-                boxShadow: "0 0 30px rgba(212,175,55,0.5)",
-              }}
-              whileHover={{
-                scale: 1.06,
-                boxShadow: "0 0 50px rgba(212,175,55,0.8)",
-              }}
-              whileTap={{ scale: 0.94 }}
-              title="Open H.K. Assistant"
-              aria-label={
-                hkAssistantOpen
-                  ? "Close H.K. Assistant"
-                  : "Open H.K. Assistant"
-              }
-              aria-expanded={hkAssistantOpen}
-            >
-              <span className="text-base font-black tracking-[0.12em] text-black">
-                H.K.
-              </span>
-              <span className="hidden text-[9px] font-bold uppercase tracking-[0.18em] text-black/70 sm:inline">
-                Assistant
-              </span>
-            </motion.button>
+            {!mobileHeader && hkLauncher}
             {hkAssistantLoaded && (
               <Suspense fallback={null}>
                 <HKAssistant

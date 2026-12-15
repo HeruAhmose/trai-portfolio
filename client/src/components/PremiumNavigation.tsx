@@ -9,6 +9,7 @@ interface PremiumNavigationProps {
   isMuted: boolean;
   onMuteToggle: () => void;
   onSearchOpen?: () => void;
+  mobileUtilities?: React.ReactNode;
 }
 
 /**
@@ -20,6 +21,7 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
   isMuted,
   onMuteToggle,
   onSearchOpen,
+  mobileUtilities,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -165,7 +167,8 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            {mobileUtilities}
             <motion.button
               onClick={onSearchOpen}
               className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#d6a33a]/30 hover:bg-[#d6a33a]/5 transition-all text-sm text-white/50 hover:text-white"

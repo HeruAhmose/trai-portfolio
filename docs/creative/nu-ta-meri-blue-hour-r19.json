@@ -1,0 +1,16 @@
+{
+  "schema": "r19-cinematic-asset-v1",
+  "asset": "client/public/media/cinematic/nu-ta-meri-blue-hour-r19.webp",
+  "role": "Nu Ta Meri hero concept",
+  "nativeWidth": 1672,
+  "nativeHeight": 941,
+  "format": "image/webp",
+  "bytes": 371394,
+  "sha256": "78e7ccc0b3487ce4c4076b970c3f468d9a89018b7a2dd99c725e1439839d77e4",
+  "gitBlob": "0f1717dfc97ed57c3b3ea6a9bd9350a8f8b3b6df",
+  "provenance": "AI-generated architectural concept, not a photograph or evidence of constructed infrastructure",
+  "native4k": false,
+  "referenceVector": "client/public/media/cinematic/nu-ta-meri-canopy-city.svg",
+  "creativeAcceptance": "pending rendered review",
+  "operationalAuthorization": false
+}
