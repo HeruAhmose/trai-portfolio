@@ -119,7 +119,7 @@ export default function NuTaMeri() {
               integration, future mobility and resilient infrastructure.
               Carbon-negative and energy-independent operation are proposal
               objectives, not demonstrated performance. Queen Califia management
-              concepts remain proposed, not deployed.
+              concepts are shown without treating unbuilt systems as deployed fact.
             </p>
             <div className="mt-7 flex flex-wrap gap-2 text-[10px] uppercase tracking-[.13em] text-white/85">
               <span className="border border-white/10 px-4 py-2">
