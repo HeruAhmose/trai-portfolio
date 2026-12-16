@@ -28,7 +28,11 @@ export function Photo({ name, mode = "still", lazy = false }: Props) {
     <img data-photo={name} width={3840} height={2160} alt=""
       src={file(1920)}
       srcSet={[960,1920,3840].map(w=>file(w)+" "+w+"w").join(", ")}
-      sizes={mode === "backdrop" ? "100vw" : "(min-width: 1024px) 60vw, 100vw"}
+      sizes={mode === "backdrop"
+        ? name === "ridge"
+          ? "(max-width: 767px) 3000px, max(100vw, 178vh)"
+          : "max(100vw, 178vh, 1100px)"
+        : "100vw"}
       loading={lazy?"lazy":"eager"} fetchPriority={lazy?"auto":"high"} decoding="async" />
     <figcaption>{subjects[name]} · <a href={root+"credits.html#"+name} target="_blank" rel="noopener noreferrer">Photo credit</a></figcaption>
   </figure>;
