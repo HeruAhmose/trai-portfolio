@@ -180,7 +180,7 @@ export default function MeLaNiNa() {
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
       <section className="relative min-h-[92vh] overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_34%,rgba(217,135,88,.15),transparent_31%),radial-gradient(circle_at_18%_90%,rgba(214,182,106,.08),transparent_27%),linear-gradient(135deg,#050505_0%,#0b0908_55%,#050505_100%)]" />
-        <div className="relative z-10 mx-auto grid min-h-[92vh] max-w-[1500px] items-center gap-16 px-6 py-28 lg:grid-cols-[1fr_.72fr] lg:px-14">
+        <div className="studio-opening relative z-10 mx-auto grid min-h-[92vh] max-w-[1500px] items-center gap-16 px-6 py-28 lg:grid-cols-[.84fr_1.16fr] lg:px-14">
           <div>
             <p
               className="mb-8 text-[10px] uppercase tracking-[.34em]"
@@ -195,9 +195,7 @@ export default function MeLaNiNa() {
               MeLa<span style={{ color: SKIN }}>Ni</span>Na
             </h1>
             <p className="max-w-[690px] border-l border-[#d98758]/35 pl-6 text-[clamp(1.2rem,2vw,1.7rem)] leading-[1.48] text-white/68">
-              A luxury hemp fashion house built around melanated identity,
-              sculptural tailoring, cultural memory, ethical production, and
-              value that returns through the larger TRAI organism.
+              An ivory column, a charcoal mantle and a clay wrap. MeLaNiNa explores how hemp can hold a sharp line, move with the wearer and frame melanated skin in changing light.
             </p>
             <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.18em] text-white/35">
               <span className="border border-white/10 px-4 py-2">
@@ -211,7 +209,7 @@ export default function MeLaNiNa() {
               </span>
             </div>
           </div>
-          <div className="min-w-0"><Photo name="loom" /><details className="concept-study"><summary>Explore the concept illustration</summary><FashionStudy geometry={LOOKS[active].geometry} active /></details></div>
+          <div className="min-w-0"><Photo name="loom" study="melanina" /><details className="concept-study"><summary>Explore the concept illustration</summary><FashionStudy geometry={LOOKS[active].geometry} active /></details></div>
         </div>
       </section>
 

@@ -1,0 +1,206 @@
+{
+  "edition": "The Living Blueprint · Design Studies",
+  "description": "AI-generated interpretations. People and products are illustrative. Separate UHD photographs are credited individually.",
+  "scenes": [
+    {
+      "id": "tamerian",
+      "num": "01",
+      "title": "Tamerian Materials",
+      "label": "Matter",
+      "cap": "The cut edge",
+      "body": "Under the lens, the torn edge exposes a stack of thin layers. The Tamerian proposal begins with hemp-derived carbon and asks whether a crystal layer could help the material sense strain.",
+      "alt": "A dark layered sample held on a brass microscope stage, its torn edge lit from the side.",
+      "photo": "optic",
+      "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#optic",
+      "photoAlt": "Microscope objective lenses",
+      "url": "https://tamerian-materials.com/",
+      "link": "Explore the material",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "b6998cf82faecefff62fcbefcf331a830188c3c557fd49dfb9779333d94018c2",
+      "webSHA256": "948dbbbf66f59a643cd32d8820a3acad3a505422594f6e0102796124e8fc49d2",
+      "backdropSize": [
+        3840,
+        2160
+      ],
+      "backdropSHA256": "4e754dcd89856b177bfa11ee511a48feaff20c775718a5b83ac86e8e7481626e"
+    },
+    {
+      "id": "helm",
+      "num": "02",
+      "title": "Tamerian Helm",
+      "label": "Interface",
+      "cap": "A crown at rest",
+      "body": "The green points rise from a narrow band of brass. On the bench, the Helm asks a design question. How might a person wear a proposed neural interface and still feel in command?",
+      "alt": "The imagined Helm with green crystal points and a V-shaped brass rim on a workbench.",
+      "photo": "quartz",
+      "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#quartz",
+      "photoAlt": "Close view of quartz crystals",
+      "url": "https://heruahmose.github.io/trai-portfolio/research/",
+      "link": "Visit the research lab",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "2dffa5fe43a8675948e96a1afe5c2abaacc71ff97d2344aeecf0cc09417520d9",
+      "webSHA256": "3a7a026c8e6524ceb630439fddd6b4599978c27195348fa1528d6f01c359bfc8",
+      "backdropSize": [
+        3840,
+        2160
+      ],
+      "backdropSHA256": "53b487d41fa3dc4f6f8e5b0f5754f558ffcc3f24411bd32cd6a87db04b35b28d"
+    },
+    {
+      "id": "califia",
+      "num": "03",
+      "title": "Queen Califia",
+      "label": "Authority",
+      "cap": "Before the command",
+      "body": "A face appears in the glass between two rows of servers. Queen Califia gives the software a human presence. In the command demo, a person still decides what happens next.",
+      "alt": "Queen Califia in a blue and gold diadem, reflected in the glass of a server cabinet.",
+      "photo": "servers",
+      "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#servers",
+      "photoAlt": "Cables inside server racks",
+      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+      "link": "Enter the demo",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "3c812f197dbc1b6a2a3314f9ef99a5aeb346bf7bb5342b358fbf65e4e4d7e7b8",
+      "webSHA256": "bca6c9052743c860bbf3ab2df3b3e89d1a426eea06158b8a580aaa2398fb62d0",
+      "backdropSize": [
+        3840,
+        2160
+      ],
+      "backdropSHA256": "f08ff6e25ebb2bb0373ac11e4265526b525171307c871665e41b8bad0210aadf"
+    },
+    {
+      "id": "bridge",
+      "num": "04",
+      "title": "TechBridge",
+      "label": "Access",
+      "cap": "Her hands on the keys",
+      "body": "At the library, a navigator pulls up a chair. The laptop stays in her hands. That small distance between them is the point of the proposed help desk. She leaves knowing how to do it herself.",
+      "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
+      "photo": "access",
+      "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#access",
+      "photoAlt": "Hands at a laptop keyboard",
+      "url": "https://techbridge-collective.org/get-help",
+      "link": "Explore local support",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "aaa0e62fa1ef3381348a822cf5e7998b8a7684f22553bc4c69689b56e0f41a94",
+      "webSHA256": "7de640eb7276de300660bd9c0a2be8de3da6f1f778fe026d0ec6502f94e8fde4",
+      "backdropSize": [
+        3840,
+        2160
+      ],
+      "backdropSHA256": "808559040a7403de05e95afebf161d4d6a0806b7a418fbc9ec2ca3968d1c205e"
+    },
+    {
+      "id": "melange",
+      "num": "05",
+      "title": "True Mélange Φ",
+      "label": "Ritual",
+      "cap": "The first pour",
+      "body": "A few saffron threads catch the last light on the counter. Across the glass, the color returns in the brushed gold of a proposed Blue-Gold Daily can.",
+      "alt": "Blue and gold packaging concept beside an amber drink and saffron threads in window light.",
+      "photo": "saffron",
+      "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#saffron",
+      "photoAlt": "Saffron threads in a wooden spoon",
+      "url": "https://heruahmose.github.io/blue-gold-daily/product.html",
+      "link": "See the product proposal",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "6bdbda70451db7cfec8512f429b1fa710093d30871ca4b7b0ff17790d158bac6",
+      "webSHA256": "e3d84b7808b08191cbcbc84212f48e09356caaa655f1f2ebc84ee4e85532a3c4",
+      "backdropSize": [
+        3840,
+        2160
+      ],
+      "backdropSHA256": "f702796f43680dcfcbcc94b871af40244f59c727d89b0e6bba7c3b247056de73"
+    },
+    {
+      "id": "melanina",
+      "num": "06",
+      "title": "MeLaNiNa",
+      "label": "Cloth",
+      "cap": "Three ways to hold a line",
+      "body": "A clay wrap catches the air. An ivory column holds its shape. A charcoal mantle falls from one shoulder. The proposed hemp collection starts with how a fabric moves against the body.",
+      "alt": "Three models in a folded clay wrap, an ivory column and a charcoal mantle in a sunlit stone gallery.",
+      "photo": "loom",
+      "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#loom",
+      "photoAlt": "A hand at a loom",
+      "url": "https://heruahmose.github.io/trai-portfolio/melanina/",
+      "link": "Explore the silhouettes",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "0896e7407da00c6e9c5cd0f07a96211e28ef6eb0e567044fc20427db059dca17",
+      "webSHA256": "bdb8ed2849efa84128b97a3908d87c3cbe4e92e7045a6296195aa0642167a491",
+      "backdropSize": [
+        3840,
+        2160
+      ],
+      "backdropSHA256": "114d554175acc6c63443e575625ad2deeb85977e268cb64333e38f44363293f7"
+    },
+    {
+      "id": "mobility",
+      "num": "07",
+      "title": "Mela Nation",
+      "label": "Exchange",
+      "cap": "The handoff",
+      "body": "On a wet Carolina evening a shopkeeper passes a parcel across her threshold. The proposed delivery pilot begins here, with two people agreeing on who has it and where it goes.",
+      "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
+      "photo": "mobility",
+      "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#mobility",
+      "photoAlt": "Traffic at night in a long exposure",
+      "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/",
+      "link": "Trace the proposed route",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "8ff93e736802a6b3cc955c13ffa464542a29ccac3c3b67fe645ced99026f81c8",
+      "webSHA256": "2cdbdce48da5d8dbb9b4cfd537105203a7f1d946d66adff42fec96da58273935",
+      "backdropSize": [
+        3840,
+        2160
+      ],
+      "backdropSHA256": "a109c85749b03e7960f6e86dc051cb01e93b069e920a7caf19b19d0ef219c16f"
+    },
+    {
+      "id": "nutameri",
+      "num": "08",
+      "title": "Nu Ta Meri",
+      "label": "Habitat",
+      "cap": "The walk home",
+      "body": "The last mile becomes a footbridge. In this unbuilt vision for the North Carolina mountains, a resident can follow the water from a working street to a garden at the door.",
+      "alt": "A pedestrian bridge follows the river past timber terraces and planted balconies in an imagined mountain city at dusk.",
+      "photo": "ridge",
+      "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#ridge",
+      "photoAlt": "Mountain ridges at dusk",
+      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
+      "link": "Explore the city proposal",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "829d3918dc651e7ff44efb69b790481fa1e1fcb3a753e98437e4bda458c4daa6",
+      "webSHA256": "0a9250d85b690cb3893313e2d930fdd9c8c814fa96ab7a9f1df05ba011ed5eb0",
+      "backdropSize": [
+        3840,
+        2160
+      ],
+      "backdropSHA256": "c6e761830c21e8de87fffc76d458055e1f0cb5db995114a58ac364eb1e1ddc37"
+    }
+  ]
+}

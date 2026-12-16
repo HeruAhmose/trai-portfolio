@@ -1,4 +1,4 @@
-import { Photo } from "@/components/Photo";
+import { Photo, StudioPlate } from "@/components/Photo";
 import { motion } from "framer-motion";
 
 export default function ResearchLab() {
@@ -27,7 +27,20 @@ export default function ResearchLab() {
             performance.
           </p>
         </motion.div>
-      <Photo name="optic" /></section>
+      <Photo name="optic" study="tamerian" /></section>
+
+      <section className="photo-split container mx-auto border-t border-border px-4 py-16" id="helm">
+        <StudioPlate id="helm" lazy />
+        <div>
+          <p className="text-xs uppercase tracking-widest text-[#dbbe8e]">Design study 02 / Interface</p>
+          <h2 className="my-5 font-serif text-4xl">The Tamerian Helm</h2>
+          <p className="max-w-xl text-lg leading-relaxed text-foreground/80">
+            How could a wearable interface leave the person in control? The crown
+            explores the shape of a proposed device. Its crystal points are a design
+            idea. Neural performance has yet to be demonstrated.
+          </p>
+        </div>
+      </section>
 
       {/* Featured Publication */}
       <section className="container mx-auto px-4 py-16 border-t border-border">

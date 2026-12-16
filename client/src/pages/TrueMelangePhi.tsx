@@ -1,4 +1,4 @@
-import { Photo } from "@/components/Photo";
+import { Photo, StudioPlate } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import { motion } from "framer-motion";
 
@@ -116,7 +116,7 @@ export default function TrueMelangePhi() {
   return (
     <div className="min-h-screen bg-[#050709] text-[#f4f0e6]">
       {/* Hero */}
-      <section className="photo-hero relative min-h-[60vh] flex items-center overflow-hidden">
+      <section className="studio-row photo-hero relative min-h-[60vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <SovereignNebulaGL variant="saffron" />
         </div>
@@ -176,6 +176,7 @@ export default function TrueMelangePhi() {
             ))}
           </motion.div>
         </div>
+        <StudioPlate id="melange" />
       </section>
 
       {/* The Φ Layer System */}

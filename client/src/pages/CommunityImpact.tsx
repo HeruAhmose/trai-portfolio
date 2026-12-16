@@ -93,7 +93,7 @@ export default function CommunityImpact() {
               ))}
             </div>
           </motion.div>
-        <Photo name="study" /></section>
+        <Photo name="study" study="bridge" /></section>
 
         <section className="container mx-auto border-t border-border px-4 py-12">
           <motion.div
