@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Filter, ChevronDown, Copy, Download } from "lucide-react";
@@ -93,6 +94,7 @@ export const SearchablePatentClaims: React.FC = () => {
         <h2 className="text-4xl font-bold text-primary mb-2">
           Provisional Application Claims Explorer
         </h2>
+<Photo name="weave" />
         <p className="text-foreground/70">
           U.S. Provisional Application 63/934,269 · 25 application claims. These
           descriptions are claim language—not measured results or a granted

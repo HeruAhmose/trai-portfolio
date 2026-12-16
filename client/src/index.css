@@ -1019,3 +1019,54 @@ a:active {
     rgba(5, 7, 9, 0.9) 100%
   );
 }
+
+
+/* Photographic plates remain distinct from data, diagrams and personal archives. */
+.editorial-photo { margin: 0; min-width: 0; position: relative; isolation: isolate; }
+.editorial-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.editorial-photo figcaption { color: #d4c8b6; font: 500 12px/1.5 system-ui, sans-serif; letter-spacing: .015em; }
+.editorial-photo figcaption a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.editorial-photo figcaption a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.photo-still { margin-block: clamp(1.25rem, 3vw, 3rem); text-align: left; }
+.photo-still img { height: clamp(12rem, 21vw, 30rem); }
+.photo-still figcaption { border-left: 2px solid #b39862; padding: .55rem .85rem; background: #10171c; }
+.photo-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 6rem); align-items: center; }
+.photo-split > * { min-width: 0; }
+.photo-split .photo-still { margin-block: 0; }
+.photo-split .photo-still img { aspect-ratio: 1.45; height: auto; }
+.photo-backdrop { position: absolute; inset: 0; pointer-events: none; }
+.photo-backdrop::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#040a10fa 0%,#040a10de 30%,#040a1099 55%,#05091012 82%),linear-gradient(0deg,#05090e9c,transparent 30%); }
+.photo-backdrop figcaption { position:absolute; z-index:1; right:6vw; bottom:5.8rem; padding:.4rem .75rem; color:#eee8de; background:#060c10dc; pointer-events:auto; }
+.photo-hero > div.relative { width:100%; pointer-events:none }
+.photo-hero > div.relative :is(a,button,input,select,textarea,summary) { pointer-events:auto }
+.photo-hero > div.relative p { max-width:40rem; color:#ebe5db; }
+.photo-hero .photo-backdrop { z-index:1 }
+.photo-hero:has(.photo-backdrop) > div.relative { z-index:2 }
+.photo-hero:has(.photo-backdrop) > div.relative > :is(p,h1) { text-wrap:balance }
+@media(max-width:850px) {
+ .photo-split { grid-template-columns: minmax(0,1fr); }
+ .photo-split .photo-still { order:-1; }
+ .photo-split .photo-still img { aspect-ratio: 1.9; }
+ .photo-backdrop::after { background:linear-gradient(0deg,#061015f5 0%,#061015b0 70%,#06101540); }
+ .photo-backdrop figcaption { font-size:11px; top:1rem; bottom:auto; left:1rem; right:auto; max-width:calc(100% - 2rem); }
+ .photo-hero > div.relative { padding-top:9rem; }
+}
+
+
+main[data-sovereign-route-motion] h1 { text-wrap: balance; overflow-wrap:anywhere; }
+main[data-sovereign-route-motion] h1 .neon-text,main[data-sovereign-route-motion] h1 .bg-clip-text { text-shadow:none; -webkit-text-fill-color:#f4eee0; color:#f4eee0; }
+main[data-sovereign-route-motion] h1 + p { line-height:1.52; }
+.photo-split h1 { font-size:clamp(2rem,4vw,4rem) }
+.concept-study { border-block:1px solid #ffffff2d; color:#d4cbb7; }
+.concept-study summary { padding: 1rem .3rem; cursor:pointer; font:500 .95rem/1.5 system-ui,sans-serif; }
+.concept-study summary:hover,.concept-study summary:focus-visible { color:white; }
+.atlas-opening .photo-backdrop::after {background:linear-gradient(90deg,#080b12d9,#050a1233),linear-gradient(0deg,#050709e8,transparent 85%)}
+.atlas-opening .photo-backdrop figcaption,.founder-main .photo-backdrop figcaption{ left:6vw;right:auto;bottom:2.5rem;z-index:5; }
+.founder-main .photo-backdrop figcaption{bottom:5.25rem}
+.atlas-opening .photo-backdrop,.founder-main .photo-backdrop {isolation:auto}
+.atlas-opening > div.relative,.founder-main > div.relative {pointer-events:none}
+.atlas-opening > div.relative :is(a,button),.founder-main > div.relative :is(a,button){pointer-events:auto}
+.photo-hero > div.relative {margin-inline:auto}
+main .photo-hero > div.relative p {color:#e8e1d6}
+@media(max-width:850px){.atlas-opening .photo-backdrop figcaption,.founder-main .photo-backdrop figcaption{bottom:auto;top:1.5rem} .atlas-opening .photo-backdrop::after{background:linear-gradient(#06101b59,#050709 60%)}.atlas-opening h1{font-size:clamp(2.45rem,10vw,4rem)}}
+

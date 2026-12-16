@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { motion } from 'framer-motion';
 import InteractiveTimeline from '@/components/InteractiveTimeline';
 
@@ -15,7 +16,7 @@ export default function Timeline() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10">
+      <div className="relative z-10"><Photo name="network" />
         <InteractiveTimeline />
       </div>
     </motion.div>

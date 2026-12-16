@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import { motion } from "framer-motion";
 
@@ -115,7 +116,7 @@ export default function TrueMelangePhi() {
   return (
     <div className="min-h-screen bg-[#050709] text-[#f4f0e6]">
       {/* Hero */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden">
+      <section className="photo-hero relative min-h-[60vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <SovereignNebulaGL variant="saffron" />
         </div>
@@ -126,7 +127,8 @@ export default function TrueMelangePhi() {
               "radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200,80,42,0.12) 0%, transparent 70%)",
           }}
         />
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 lg:px-12 py-24">
+        <Photo name="saffron" mode="backdrop" />
+<div className="relative z-10 max-w-[1380px] mx-auto px-6 lg:px-12 py-24">
           <motion.p
             className="text-xs tracking-[0.22em] uppercase text-[#d8aa43]/70 mb-4 font-sans"
             initial={{ opacity: 0 }}

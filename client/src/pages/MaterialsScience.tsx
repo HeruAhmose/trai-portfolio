@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { useState } from "react";
 import { asset } from "@/lib/media";
 import { motion } from "framer-motion";
@@ -21,7 +22,7 @@ export default function MaterialsScience() {
       </div>
       <div className="relative z-[1]">
         {/* Header */}
-        <section className="container mx-auto px-4 py-16">
+        <section className="photo-split container mx-auto px-4 py-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -42,7 +43,7 @@ export default function MaterialsScience() {
               Integrated performance remains unvalidated.
             </p>
           </motion.div>
-        </section>
+        <Photo name="quartz" /></section>
 
         {/* Tab Navigation */}
         <section className="container mx-auto px-4 py-8">

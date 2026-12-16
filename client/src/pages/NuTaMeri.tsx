@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "wouter";
@@ -135,7 +136,7 @@ export default function NuTaMeri() {
               </span>
             </div>
           </div>
-          <CityField active={active} />
+          <div className="min-w-0"><Photo name="charlotte" /><details className="concept-study"><summary>Explore the concept illustration</summary><CityField active={active} /></details></div>
         </div>
       </section>
 

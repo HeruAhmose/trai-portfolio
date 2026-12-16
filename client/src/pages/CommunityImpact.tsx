@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { motion } from "framer-motion";
 import TechMinutesDashboard from "@/components/TechMinutesDashboard";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
@@ -51,7 +52,7 @@ export default function CommunityImpact() {
       </div>
 
       <div className="relative z-[1]">
-        <section className="container mx-auto px-4 py-16">
+        <section className="photo-split container mx-auto px-4 py-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -92,7 +93,7 @@ export default function CommunityImpact() {
               ))}
             </div>
           </motion.div>
-        </section>
+        <Photo name="study" /></section>
 
         <section className="container mx-auto border-t border-border px-4 py-12">
           <motion.div

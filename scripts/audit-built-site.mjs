@@ -409,13 +409,18 @@ function validateSnapshot(check, page, required, sweptOverflow = 0) {
 }
 
 async function handleSectionIntro(route, check) {
-  const dialogLabel = await evaluate(`(() => {
+  const introLabel = `(() => {
     const dialog = [...document.querySelectorAll('[role="dialog"]')].find(node =>
       node.getClientRects().length > 0 &&
       / introduction$/i.test(node.getAttribute("aria-label") || "")
     );
     return dialog?.getAttribute("aria-label") || null;
-  })()`);
+  })()`;
+  // The navigation shell can paint before the lazy route mounts its dialog.
+  if (route.sectionIntro) {
+    await waitFor(`section introduction on /${route.path}`, introLabel);
+  }
+  const dialogLabel = await evaluate(introLabel);
 
   if (!route.sectionIntro) {
     if (dialogLabel)

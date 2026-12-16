@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Filter, ShieldCheck } from "lucide-react";
@@ -336,6 +337,7 @@ export default function CaseStudies() {
               Evidence Before Claims
             </span>
           </h1>
+<Photo name="access" />
           <p className="mx-auto max-w-3xl text-lg text-foreground/70">
             These are governed plans and documented public states—not customer
             case studies or completed outcome reports. Each card separates what

@@ -1,4 +1,4 @@
-import { SovereignNebulaGL } from '@/components/SovereignNebulaGL';
+import { Photo } from "@/components/Photo";
 import { asset } from '@/lib/media';
 import React from 'react';
 import { motion } from 'framer-motion';
@@ -118,10 +118,10 @@ export default function FounderPage() {
   return (
     <div className="min-h-screen" style={{ background: C.dark }}>
       {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-center overflow-hidden">
-        <SovereignNebulaGL />
+      <section className="founder-main relative min-h-[70vh] flex items-center overflow-hidden">
+        <Photo name="ridge" mode="backdrop" />
         {/* Large portrait — right side */}
-        <div className="absolute right-0 top-0 bottom-0 w-1/2 lg:w-2/5 overflow-hidden pointer-events-none">
+        <div className="absolute right-0 top-0 bottom-0 w-1/2 lg:w-2/5 max-w-[1024px] overflow-hidden pointer-events-none">
           <img
             src={PHOTOS.headshot}
             alt="Jonathan Peoples"

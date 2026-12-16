@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import React from "react";
 import { motion } from "framer-motion";
@@ -36,9 +37,10 @@ export default function PeoplesFoundation() {
   return (
     <div className="min-h-screen" style={{ background: C.dark }}>
       {/* Hero */}
-      <section className="relative min-h-[60vh] flex items-end overflow-hidden">
+      <section className="photo-hero relative min-h-[60vh] flex items-end overflow-hidden">
         <SovereignNebulaGL />
-        <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-32 sm:px-6 lg:px-12">
+        <Photo name="stacks" mode="backdrop" />
+<div className="relative z-10 mx-auto max-w-[1200px] px-4 py-32 sm:px-6 lg:px-12">
           <motion.p
             className="ceremonial-label mb-6"
             initial={{ opacity: 0 }}

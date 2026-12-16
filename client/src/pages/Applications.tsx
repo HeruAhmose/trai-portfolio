@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { CinematicIntro } from "../components/CinematicIntro";
@@ -132,6 +133,7 @@ export const Applications: React.FC = () => {
             Proposed Application Directions
           </span>
         </h1>
+<Photo name="systems" />
         <p className="mx-auto max-w-3xl text-lg leading-relaxed text-cyan-100/70">
           These directions explain why the architecture may be worth testing.
           TRAI represents no active deployment, commercialization timetable,

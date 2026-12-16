@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { InteractiveBlochSphere } from "@/components/InteractiveBlochSphere";
@@ -12,16 +13,7 @@ import {
 export default function QuantumResearchEnhanced() {
   const [showIntro, setShowIntro] = useState(true);
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950">
-      {/* Holographic grid background */}
-      <HolographicGrid cellSize={60} opacity={0.08} />
-
-      {/* Animated background elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 right-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-20 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
-      </div>
-
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-[#0f1921] to-slate-950">
       {/* Main content */}
       <section className="relative z-10 container mx-auto px-4 py-12">
         {/* Header */}
@@ -43,7 +35,8 @@ export default function QuantumResearchEnhanced() {
             </div>
           </div>
 
-          {/* Intro text */}
+          <Photo name="servers" />
+{/* Intro text */}
           {showIntro && (
             <HolographicPanel intensity={0.8}>
               <p className="text-cyan-200 leading-relaxed">
