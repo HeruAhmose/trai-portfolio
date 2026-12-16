@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1015" />
+    <meta
+      name="description"
+      content="An interactive photographic essay in six chapters about Jonathan Peoples and the questions behind TRAI."
+    />
+    <title>The Living Blueprint · HeruAhmose Studios</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --paper: #fcf6e9;
+        --gold: #edc487;
+        --margin: clamp(24px, 5vw, 140px);
+        --ink: #0a1116;
+        background: var(--ink);
+        color: var(--paper);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      p,
+      figure {
+        margin: 0;
+      }
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        text-decoration: none;
+        touch-action: manipulation;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #ffe2aa;
+        outline-offset: 5px;
+      }
+      button:hover,
+      a:hover {
+        color: var(--gold);
+      }
+      button:disabled {
+        opacity: 0.32;
+        cursor: default;
+      }
+      main {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+        overflow: hidden;
+      }
+      #frame,
+      #frame img,
+      #frame:after {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #frame {
+        z-index: -1;
+        overflow: hidden;
+        background: #0b131a;
+      }
+      #frame img {
+        display: block;
+        object-fit: cover;
+      }
+      #frame:after {
+        content: "";
+        background:
+          linear-gradient(
+            0deg,
+            rgba(3, 8, 12, 0.97) 0%,
+            rgba(3, 8, 12, 0.53) 24%,
+            transparent 82%
+          ),
+          linear-gradient(
+            90deg,
+            rgba(4, 10, 16, 0.76),
+            rgba(4, 10, 16, 0.39) 42%,
+            transparent 80%
+          ),
+          linear-gradient(180deg, rgba(2, 7, 11, 0.77), transparent 22%);
+      }
+      header,
+      footer,
+      .brand,
+      .controls,
+      .inline,
+      .pager,
+      .status,
+      .row {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        padding: clamp(18px, 3.7vh, 56px) var(--margin);
+        gap: 16px;
+      }
+      .brand {
+        gap: 14px;
+        font-family: Georgia, serif;
+        font-size: clamp(17px, 1.45vw, 29px);
+      }
+      .brand svg {
+        width: 35px;
+        color: var(--gold);
+      }
+      .brand span {
+        display: block;
+        font: 500 9px/1.25 system-ui;
+        letter-spacing: 0.33em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .controls,
+      .pager,
+      .status {
+        gap: clamp(14px, 2vw, 36px);
+      }
+      .inline {
+        gap: 9px;
+        white-space: nowrap;
+        min-height: 42px;
+      }
+      header button,
+      footer button,
+      footer a,
+      #link,
+      #reset,
+      .row {
+        font-weight: 500;
+        font-size: clamp(13px, 1vw, 21px);
+      }
+      svg {
+        width: 1.32em;
+        height: auto;
+        flex: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #quality {
+        padding: 0.12rem 0.52rem;
+        min-height: 31px;
+        letter-spacing: 0.04em;
+        border: 1px solid #f7f0dc85;
+        border-radius: 4px;
+        font-size: clamp(12px, 0.86vw, 18px);
+      }
+      #quality[aria-pressed="true"] {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #10171b;
+      }
+      article {
+        margin-top: auto;
+        padding: 8vh var(--margin) clamp(28px, 7vh, 120px);
+        width: min(75%, 125rem);
+        text-shadow: 0 2px 16px #0006;
+      }
+      #act,
+      #count,
+      #contents small,
+      .note,
+      .label {
+        font-size: clamp(11px, 0.87vw, 18px);
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--gold);
+      }
+      #act {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      #act:before {
+        content: "";
+        height: 1px;
+        width: 44px;
+        background: var(--gold);
+      }
+      h1 {
+        font:
+          400 clamp(58px, 6.55vw, 166px)/0.98 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.052em;
+        text-wrap: balance;
+        margin: 0.23em 0 0.31em;
+      }
+      h1 em {
+        font-weight: 400;
+        color: #ffdfad;
+      }
+      #copy {
+        color: #f4f2ee;
+        font-size: clamp(17px, 1.35vw, 32px);
+        line-height: 1.52;
+        max-width: 48ch;
+        text-wrap: pretty;
+      }
+      #link {
+        display: inline-flex;
+        gap: 1.2em;
+        align-items: center;
+        border-bottom: 1px solid #e9b8669c;
+        padding: 0.45em 0;
+        margin-top: 1.06em;
+        color: #f8d79f;
+      }
+      #link:hover {
+        border-color: currentColor;
+      }
+      footer {
+        margin: 0 var(--margin);
+        position: relative;
+        min-height: clamp(90px, 12svh, 155px);
+        gap: 10px;
+      }
+      #track {
+        display: flex;
+        gap: 4px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+        height: 24px;
+      }
+      #track button {
+        flex: 1;
+        position: relative;
+        padding: 0;
+      }
+      #track button:before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: #fff5;
+      }
+      #track button[aria-current="true"]:before,
+      #track button:hover:before {
+        background: #ffdfad;
+        height: 4px;
+      }
+      #track button.done:before {
+        background: #cb9a58;
+      }
+      #track button.break {
+        margin-left: 9px;
+      }
+      #count {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      #credits {
+        color: #dbd7ce;
+        font-size: clamp(12px, 0.9vw, 19px);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+      }
+      .orbit {
+        border: 1px solid #eee7dc88;
+        display: grid;
+        place-items: center;
+        width: clamp(42px, 3.45vw, 68px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+      }
+      .orbit:last-child {
+        background: var(--paper);
+        color: #0a1013;
+      }
+      .orbit:hover {
+        background: #e5ba78;
+        color: #0a1013;
+        border-color: #e5ba78;
+      }
+      .orbit svg {
+        width: 56%;
+      }
+      #notice {
+        position: absolute;
+        left: var(--margin);
+        top: 110px;
+        background: #0c1219;
+        color: #f6e8dc;
+        padding: 8px 14px;
+        font-size: 0.87rem;
+        z-index: 2;
+      }
+      #notice:empty {
+        display: none;
+      }
+      dialog {
+        width: min(1024px, 94vw);
+        max-height: 90svh;
+        background: #0d171c;
+        color: inherit;
+        border: 1px solid #c7d4db38;
+        padding: 0 4%;
+        overscroll-behavior: contain;
+      }
+      dialog::backdrop {
+        background: #010609dc;
+      }
+      dialog .row {
+        position: sticky;
+        z-index: 2;
+        top: 0;
+        padding: 22px 0;
+        background: #0d171c;
+        border-bottom: 1px solid #eadaba50;
+      }
+      dialog .row button {
+        min-height: 44px;
+      }
+      h2 {
+        font:
+          normal clamp(29px, 3.5vw, 52px) Georgia,
+          serif;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      #contents {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2em 3em;
+        margin: 1.8em 0;
+      }
+      #contents section {
+        border-top: 1px solid #f4efdf33;
+        padding-top: 1.1em;
+      }
+      #contents section button {
+        display: flex;
+        text-align: left;
+        min-height: 44px;
+        align-items: center;
+        gap: 1em;
+        width: 100%;
+        border-bottom: 1px solid #fff1;
+        font:
+          normal 1.1rem/1.2 Georgia,
+          serif;
+        padding: 10px 0;
+      }
+      #contents button[aria-current="true"] {
+        color: #ffdc9b;
+      }
+      #contents button span {
+        font: 400 12px monospace;
+        color: #cbb897;
+      }
+      .details {
+        color: #c2cbca;
+        max-width: 70ch;
+        line-height: 1.6;
+        font-size: 14px;
+        margin: 1.4em 0 2.6em;
+      }
+      #restore {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        background: #101620d6;
+        padding: 0.5rem 1rem;
+        border-radius: 3px;
+        z-index: 3;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body.clean {
+        background: #010304;
+      }
+      body.clean main {
+        min-height: 100dvh;
+      }
+      body.clean main #frame {
+        position: absolute;
+        inset: 0;
+        height: 100dvh;
+        width: 100%;
+        background: #010304;
+      }
+      body.clean main #frame img {
+        object-fit: contain;
+      }
+      body.clean #frame:after,
+      body.clean main :is(header, article, footer) {
+        display: none;
+      }
+      @media (max-width: 800px), (max-aspect-ratio: 4/5) {
+        main {
+          background: #0b1319;
+        }
+        header {
+          padding: 14px var(--margin);
+          order: 0;
+          min-height: 64px;
+        }
+        #frame {
+          position: relative;
+          z-index: 0;
+          height: auto;
+          aspect-ratio: 16/9;
+          order: 1;
+          flex: none;
+        }
+        #frame:after {
+          display: none;
+        }
+        article {
+          order: 2;
+          padding: clamp(25px, 4.1vh, 45px) var(--margin) 30px;
+          width: 100%;
+          margin: 0;
+        }
+        #act {
+          gap: 9px;
+          font-size: 10px;
+          letter-spacing: 0.14em;
+        }
+        #act:before {
+          width: 22px;
+        }
+        h1 {
+          font-size: clamp(42px, 11.3vw, 78px);
+          margin: 0.35em 0;
+        }
+        #copy {
+          font-size: clamp(16px, 2.9vw, 20px);
+        }
+        #link {
+          margin-top: 0.8em;
+        }
+        footer {
+          order: 3;
+          margin-top: auto;
+          min-height: 90px;
+        }
+        .brand {
+          gap: 9px;
+          font-size: 17px;
+        }
+        .brand span {
+          font-size: 8px;
+        }
+        .brand svg {
+          width: 28px;
+        }
+        .controls {
+          gap: 16px;
+        }
+        header button span,
+        #play span {
+          display: none;
+        }
+        .inline svg {
+          width: 20px;
+        }
+        #count {
+          font-size: 10px;
+          letter-spacing: 0.06em;
+        }
+        #credits {
+          font-size: 11px;
+        }
+        .status,
+        .pager {
+          gap: 12px;
+        }
+        #track {
+          gap: 3px;
+        }
+        #track button.break {
+          margin-left: 2px;
+        }
+        #contents {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        #notice {
+          top: 74px;
+        }
+      }
+      @media (max-width: 410px) {
+        :root {
+          --margin: 18px;
+        }
+        .brand {
+          font-size: 15px;
+        }
+        .controls {
+          gap: 13px;
+        }
+        .pager,
+        .status {
+          gap: 8px;
+        }
+        .orbit {
+          width: 39px;
+        }
+        #credits {
+          font-size: 10px;
+        }
+        #count {
+          font-size: 10px;
+        }
+      }
+      @media (max-width: 350px) {
+        article {
+          padding: 16px var(--margin) 20px;
+        }
+        h1 {
+          font-size: 34px;
+          margin: 0.24em 0;
+        }
+        #copy {
+          font-size: 15px;
+        }
+        footer {
+          min-height: 72px;
+        }
+        #act {
+          font-size: 9px;
+        }
+        #link {
+          margin-top: 0.32em;
+        }
+        .brand svg {
+          display: none;
+        }
+        .pager,
+        .status {
+          gap: 6px;
+        }
+        .controls {
+          gap: 9px;
+        }
+        #credits {
+          max-width: 50px;
+        }
+      }
+      @media (min-width: 801px) and (max-height: 620px) {
+        article {
+          padding-top: 2vh;
+          padding-bottom: 5vh;
+        }
+        h1 {
+          font-size: clamp(42px, 5vw, 68px);
+        }
+        footer {
+          min-height: 70px;
+        }
+        header {
+          padding-top: 10px;
+          padding-bottom: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #frame img.arrive {
+          animation: light 0.46s ease-out;
+        }
+        @keyframes light {
+          from {
+            opacity: 0.1;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 42 42" aria-hidden="true">
+            <circle cx="21" cy="21" r="19" />
+            <path d="M3 25q18-23 36 0M5 30l11-10 7 7 5-5 8 8M21 2v7M12 34h18" />
+            <circle cx="21" cy="15" r="3" />
+          </svg>
+          <div>HeruAhmose<span>Studios</span></div>
+        </div>
+        <div class="controls">
+          <button
+            id="quality"
+            aria-label="Load 4K images"
+            aria-pressed="false"
+            title="Load full 3840 × 2160 files"
+          >
+            4K
+          </button>
+          <button
+            id="fit"
+            class="inline"
+            aria-label="See the full photograph"
+            title="See the full photograph"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5" /></svg
+            ><span>Full frame</span>
+          </button>
+          <button
+            id="index"
+            class="inline"
+            aria-label="Open scenes"
+            aria-haspopup="dialog"
+            aria-controls="drawer"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 6h18m-18 6h18M3 18h18" /></svg
+            ><span>Scenes</span>
+          </button>
+        </div>
+      </header>
+      <figure id="frame"></figure>
+      <div id="notice" role="status"></div>
+      <article aria-live="polite" aria-atomic="true">
+        <p id="act"></p>
+        <h1 id="title">The Living Blueprint</h1>
+        <p id="copy"></p>
+        <a id="link"
+          ><span></span
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+      </article>
+      <footer>
+        <div id="track" role="group" aria-label="Jump to a photograph"></div>
+        <div class="status">
+          <span id="count"></span
+          ><a id="credits" target="_blank" rel="noopener noreferrer"
+            >Photo credit</a
+          >
+        </div>
+        <div class="pager">
+          <button id="play" class="inline" aria-label="Play the story">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path id="symbol" d="M7 4 20 12 7 20Z" /></svg
+            ><span>Play story</span>
+          </button>
+          <button class="orbit" id="prev" aria-label="Previous photograph">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20 12H4m7-7-7 7 7 7" />
+            </svg>
+          </button>
+          <button class="orbit" id="next" aria-label="Next photograph">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 12h16m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+    <button id="restore" hidden>Back to story</button>
+    <dialog id="drawer" aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading">The Living Blueprint</h2>
+        <button id="close" aria-label="Close scenes">Close ×</button>
+      </div>
+      <div id="contents"></div>
+      <p class="details">
+        A photographic essay in six chapters. These editorial photographs
+        illustrate places, processes and ideas. The library scenes are imagined.
+        No image establishes a customer outcome, a working prototype or a
+        completed city. Open the credit on any frame for its photographer and
+        license. Choose 4K to load the largest source. Use the arrow keys to
+        move through the story and Escape to return.
+      </p>
+    </dialog>
+    <noscript
+      >Enable JavaScript to view the 22 photographs and their credits.</noscript
+    >
+    <script>
+      "use strict";
+      const shots = [
+        {
+          key: "ridge",
+          chapter: 1,
+          title: "The Living Blueprint",
+          copy: "Jonathan Peoples grew up in Kannapolis, North Carolina. His work starts with a question you can ask from any front porch. What would it take to build a future here?",
+          cta: "Meet Jonathan",
+          url: "https://heruahmose.github.io/peoples-portfolio/",
+          alt: "Mountain ridges at dusk",
+          author: "Pexels · 35390101 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#ridge",
+        },
+        {
+          key: "study",
+          chapter: 1,
+          title: "A place to begin",
+          copy: "You find a book, pull out a chair and stay until closing. At the next table, someone has a question the book can’t answer.",
+          cta: "Explore the research",
+          url: "https://heruahmose.github.io/peoples-portfolio/research/",
+          alt: "A reading room in natural light",
+          author: "Pexels · 22717408 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#study",
+        },
+        {
+          key: "viaduct",
+          chapter: 2,
+          title: "The way across",
+          copy: "Look where the road disappears behind the trees. The Linn Cove Viaduct carries a road around a mountain. TechBridge starts with a smaller distance that can be just as hard to cross.",
+          cta: "Visit TechBridge",
+          url: "https://techbridge-collective.org/",
+          alt: "Linn Cove Viaduct, North Carolina",
+          author: "Adam Chivers · CC BY-SA 4.0",
+          base: "https://techbridge-collective.org/photography/",
+          credit:
+            "https://techbridge-collective.org/photography/credits.html#viaduct",
+        },
+        {
+          key: "stacks",
+          chapter: 2,
+          title: "Pull up a chair",
+          copy: "Imagine a neighbor arriving at a library with a job application due at five. The computer is free. The application has already timed out twice.",
+          cta: "Explore a neighborhood hub",
+          url: "https://techbridge-collective.org/host-a-hub",
+          alt: "A library reading room",
+          author: "Pexels · 9572619 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#stacks",
+        },
+        {
+          key: "access",
+          chapter: 2,
+          title: "Leave the keys in their hands",
+          copy: "A navigator can point to the field that needs fixing. The person applying keeps the keyboard, makes the correction and presses Submit. Tomorrow they know where to look.",
+          cta: "Find technology help",
+          url: "https://techbridge-collective.org/get-help",
+          alt: "Hands at a laptop keyboard",
+          author: "Pexels · 37771535 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#access",
+        },
+        {
+          key: "quartz",
+          chapter: 3,
+          title: "Look closer",
+          copy: "A seam catches the light inside a piece of quartz. At Tamerian Materials the question is what might happen when a crystalline phase meets a carbon framework.",
+          cta: "Explore the materials",
+          url: "https://tamerian-materials.com/#comp",
+          alt: "Close view of quartz crystals",
+          author: "James Petts from London, England · CC BY-SA 2.0",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#quartz",
+        },
+        {
+          key: "optic",
+          chapter: 3,
+          title: "What would count as proof?",
+          copy: "A lens can show where two surfaces meet. To learn whether a proposed composite can sense a load, someone still has to apply a known force and measure the response.",
+          cta: "Read the research questions",
+          url: "https://heruahmose.github.io/trai-portfolio/research/",
+          alt: "Microscope objective lenses",
+          author: "Shixart1985 · CC BY 2.0",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#optic",
+        },
+        {
+          key: "milling",
+          chapter: 3,
+          title: "Make it twice",
+          copy: "The metal curls away from the cutting edge. Now imagine making a second sample. Which dimensions, surface details and conditions would have to match for a fair comparison?",
+          cta: "See the proposed process",
+          url: "https://heruahmose.github.io/trai-portfolio/manufacturing/",
+          alt: "A milling tool cutting metal",
+          author: "Pexels · 10406128 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#milling",
+        },
+        {
+          key: "board",
+          chapter: 4,
+          title: "A signal leaves the bench",
+          copy: "Follow one of the fine lines on the board. By the time a reading reaches a screen, it has passed through decisions about what to keep and what to leave out.",
+          cta: "Meet Queen Califia",
+          url: "https://heruahmose.github.io/trai-portfolio/queen-califia/",
+          alt: "Detail of a computer motherboard",
+          author:
+            "Jonathan Cutrer from San Angelo, Texas, United States · CC BY 2.0",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#board",
+        },
+        {
+          key: "servers",
+          chapter: 4,
+          title: "Who has the last word?",
+          copy: "Picture a warning arriving late at night. Queen Califia’s public demonstration asks what a person should be able to inspect before authorizing a response.",
+          cta: "Open the public demo",
+          url: "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+          alt: "Cables inside server racks",
+          author: "Pexels · 5480781 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#servers",
+        },
+        {
+          key: "network",
+          chapter: 4,
+          title: "One light among thousands",
+          copy: "A long exposure turns traffic into a single bright line. You can see the flow. You can no longer pick out one driver. What disappears when a dashboard does the same?",
+          cta: "Explore the training view",
+          url: "https://heruahmose.github.io/QueenCalifia-CyberAI/?qc_training=1",
+          alt: "Traffic moving through a city after dark",
+          author: "Pexels · 34961778 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#network",
+        },
+        {
+          key: "thread",
+          chapter: 5,
+          title: "A field of red",
+          copy: "Step closer and the field breaks into individual saffron threads. A change of scale can turn an impression into a question you can measure.",
+          cta: "Discover True Mélange Φ",
+          url: "https://heruahmose.github.io/blue-gold-daily/layers.html",
+          alt: "A close study of saffron threads",
+          author: "Pexels · 33654800 · Pexels",
+          base: "https://heruahmose.github.io/blue-gold-daily/assets/photography/",
+          credit:
+            "https://heruahmose.github.io/blue-gold-daily/assets/photography/credits.html#thread",
+        },
+        {
+          key: "saffron",
+          chapter: 5,
+          title: "How much is in the spoon?",
+          copy: "The color gives no reliable answer. Blue-Gold Daily’s proposed formulation starts with an amount that can be weighed and a source that can be checked.",
+          cta: "Read the ingredient notes",
+          url: "https://heruahmose.github.io/blue-gold-daily/science.html",
+          alt: "Saffron threads in a wooden spoon",
+          author: "Pexels · 10487658 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#saffron",
+        },
+        {
+          key: "pour",
+          chapter: 5,
+          title: "The second cup",
+          copy: "The first pour is easy to picture. The harder question is whether the next batch will taste the same. That’s work for a formulation trial.",
+          cta: "Explore the tea concept",
+          url: "https://heruahmose.github.io/blue-gold-daily/product.html",
+          alt: "Tea being poured into a glass",
+          author: "Pexels · 36101268 · Pexels",
+          base: "https://heruahmose.github.io/blue-gold-daily/assets/photography/",
+          credit:
+            "https://heruahmose.github.io/blue-gold-daily/assets/photography/credits.html#pour",
+        },
+        {
+          key: "loom",
+          chapter: 6,
+          title: "A hand finds the thread",
+          copy: "At a loom, one finger can separate a single thread from hundreds. For MeLaNiNa, the first design decision comes before the cut of a jacket.",
+          cta: "Explore MeLaNiNa",
+          url: "https://heruahmose.github.io/trai-portfolio/melanina/",
+          alt: "A hand at a loom",
+          author: "Pexels · 37892690 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#loom",
+        },
+        {
+          key: "carbon",
+          chapter: 6,
+          title: "Under tension",
+          copy: "Each thread follows a path through the loom. Change the spacing and the fabric changes. Follow the pattern far enough and you can almost read the maker’s decisions.",
+          cta: "Trace the seven ventures",
+          url: "https://heruahmose.github.io/trai-portfolio/",
+          alt: "Threads on a loom",
+          author: "Pexels · 32655889 · Pexels",
+          base: "https://heruahmose.github.io/blue-gold-daily/assets/photography/",
+          credit:
+            "https://heruahmose.github.io/blue-gold-daily/assets/photography/credits.html#carbon",
+        },
+        {
+          key: "weave",
+          chapter: 6,
+          title: "Where the light lands",
+          copy: "Gold appears one glint at a time along the folds. Imagine the same cloth on a shoulder as someone steps from a doorway into the afternoon sun.",
+          cta: "Visit the fashion concept",
+          url: "https://heruahmose.github.io/trai-portfolio/melanina/",
+          alt: "Light across a gold textile",
+          author: "Pexels · 10611758 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#weave",
+        },
+        {
+          key: "sun",
+          chapter: 6,
+          title: "The last hour of sunlight",
+          copy: "On the roof, the same light falls across a different grid. When the sun drops behind the ridge, the neighborhood still needs power.",
+          cta: "Explore energy research",
+          url: "https://heruahmose.github.io/trai-portfolio/energy/",
+          alt: "Solar panels at sunset",
+          author: "Pexels · 18316988 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#sun",
+        },
+        {
+          key: "systems",
+          chapter: 6,
+          title: "Beyond one rooftop",
+          copy: "From a distance, the panels and turbines share a horizon. A city has to bring generation, storage and demand into the same plan.",
+          cta: "Explore proposed applications",
+          url: "https://heruahmose.github.io/trai-portfolio/applications/",
+          alt: "Solar panels and wind turbines",
+          author: "Pexels · 35105445 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#systems",
+        },
+        {
+          key: "mobility",
+          chapter: 6,
+          title: "The last mile",
+          copy: "Follow the tail lights. Behind every route is a destination, a delivery window and someone who has to be there when the door opens.",
+          cta: "Meet Mela Nation",
+          url: "https://heruahmose.github.io/trai-portfolio/mela-nation/",
+          alt: "Traffic at night in a long exposure",
+          author: "Pexels · 38822053 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#mobility",
+        },
+        {
+          key: "charlotte",
+          chapter: 6,
+          title: "A city you can question",
+          copy: "This is Charlotte after dark. Nu Ta Meri is a proposed city. Start with one resident and trace a day from home to work, to a library and back. Where does the route break?",
+          cta: "Walk through Nu Ta Meri",
+          url: "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
+          alt: "Charlotte, North Carolina, at night",
+          author: "Amebrahtu1997 · CC BY-SA 4.0",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#charlotte",
+        },
+        {
+          key: "daybreak",
+          chapter: 6,
+          title: "Back at the table",
+          copy: "Morning reaches the ridge. The person who needed help yesterday returns to the library. This time, someone else takes the chair beside them and asks how to begin.",
+          cta: "Return to the founder’s story",
+          url: "https://heruahmose.github.io/peoples-portfolio/timeline/",
+          alt: "Sunrise colors above a forested ridge",
+          author: "Pexels · 35390103 · Pexels",
+          base: "https://heruahmose.github.io/trai-portfolio/photography/",
+          credit:
+            "https://heruahmose.github.io/trai-portfolio/photography/credits.html#daybreak",
+        },
+      ];
+      const local = null;
+      const chapters = [
+        "Jonathan Peoples",
+        "TechBridge Collective",
+        "Tamerian Materials",
+        "Queen Califia",
+        "True Mélange Φ",
+        "The TRAI ventures",
+      ];
+      const by = id => document.getElementById(id);
+      let current = -1,
+        chosen = -1,
+        sequence = 0,
+        ultra = Boolean(local),
+        playing = false,
+        timer,
+        resize;
+      const number = x => String(x).padStart(2, "0");
+      const hashIndex = () =>
+        Math.max(
+          0,
+          shots.findIndex(s => s.key === location.hash.slice(1))
+        );
+      function source(i) {
+        const s = shots[i];
+        if (local) return local[s.key];
+        const span = matchMedia("(max-width:800px),(max-aspect-ratio:4/5)")
+          .matches
+          ? innerWidth
+          : Math.max(innerWidth, (innerHeight * 16) / 9);
+        const w = span * devicePixelRatio;
+        return (
+          s.base +
+          s.key +
+          "-" +
+          (ultra || w > 1920 ? 3840 : w > 960 ? 1920 : 960) +
+          ".webp"
+        );
+      }
+      function tick() {
+        clearTimeout(timer);
+        if (playing)
+          timer = setTimeout(() => {
+            if (current === shots.length - 1) play(false);
+            else show(current + 1);
+          }, 12000);
+      }
+      function play(on) {
+        playing = on;
+        by("play").lastElementChild.textContent = playing
+          ? "Pause"
+          : "Play story";
+        by("play").setAttribute(
+          "aria-label",
+          playing ? "Pause the story" : "Play the story"
+        );
+        by("symbol").setAttribute(
+          "d",
+          playing ? "M7 4h3v16H7ZM15 4h3v16h-3Z" : "M7 4 20 12 7 20Z"
+        );
+        tick();
+      }
+      async function show(n) {
+        clearTimeout(timer);
+        const i = (n + shots.length) % shots.length,
+          s = shots[i],
+          id = ++sequence;
+        chosen = i;
+        const preload = new Image();
+        preload.alt = s.alt;
+        preload.decoding = "async";
+        const msg = setTimeout(() => {
+          if (sequence === id) by("notice").textContent = "Loading photograph…";
+        }, 700);
+        try {
+          preload.src = source(i);
+          await preload.decode();
+          if (id !== sequence) return;
+          if (
+            ultra &&
+            (preload.naturalWidth !== 3840 || preload.naturalHeight !== 2160)
+          )
+            throw Error("size");
+        } catch (e) {
+          if (id !== sequence) return;
+          play(false);
+          chosen = current;
+          by("notice").textContent =
+            "Photograph unavailable. Select another scene or try again.";
+          return;
+        } finally {
+          clearTimeout(msg);
+        }
+        current = i;
+        by("notice").textContent = "";
+        by("frame").replaceChildren(preload);
+        preload.className = "arrive";
+        by("title").textContent = s.title;
+        if (i === 0) {
+          const em = document.createElement("em");
+          em.textContent = "Blueprint";
+          by("title").replaceChildren("The Living ", em);
+        }
+        by("copy").textContent = s.copy;
+        by("act").textContent =
+          number(s.chapter) + "  /  " + chapters[s.chapter - 1];
+        by("link").href = s.url;
+        by("link").firstElementChild.textContent = s.cta;
+        by("credits").href = s.credit;
+        by("credits").title = s.author;
+        by("count").textContent = number(i + 1) + " / " + number(shots.length);
+        by("quality").setAttribute("aria-pressed", String(ultra));
+        by("quality").title = ultra
+          ? "3840 × 2160 loaded"
+          : "Load 3840 × 2160 files";
+        by("next").setAttribute(
+          "aria-label",
+          i === shots.length - 1
+            ? "Return to first photograph"
+            : "Next photograph"
+        );
+        for (const el of document.querySelectorAll("[data-i]")) {
+          el.setAttribute("aria-current", String(+el.dataset.i === i));
+          el.classList.toggle("done", +el.dataset.i < i);
+        }
+        if (location.hash !== "#" + s.key) {
+          try {
+            history.replaceState(null, "", "#" + s.key);
+          } catch {}
+        }
+        document.title = s.title + " · HeruAhmose Studios";
+        tick();
+      }
+      function move(n) {
+        play(false);
+        show(n);
+      }
+      function mode(active) {
+        play(false);
+        document.body.classList.toggle("clean", active);
+        by("restore").hidden = !active;
+        if (active) by("restore").focus();
+        else by("fit").focus();
+      }
+      chapters.forEach((c, i) => {
+        const group = document.createElement("section"),
+          tag = document.createElement("small");
+        tag.textContent = number(i + 1) + " / " + c;
+        group.append(tag);
+        by("contents").append(group);
+      });
+      shots.forEach((s, i) => {
+        const item = document.createElement("button"),
+          seg = document.createElement("button"),
+          nm = document.createElement("span");
+        nm.textContent = number(i + 1);
+        item.append(nm, s.title);
+        item.dataset.i = i;
+        seg.dataset.i = i;
+        seg.setAttribute("aria-label", number(i + 1) + " " + s.title);
+        seg.title = s.title;
+        if (i && s.chapter !== shots[i - 1].chapter) seg.className = "break";
+        item.onclick = () => {
+          by("drawer").close();
+          move(i);
+        };
+        seg.onclick = () => move(i);
+        by("contents").children[s.chapter - 1].append(item);
+        by("track").append(seg);
+      });
+      by("index").onclick = () => {
+        play(false);
+        by("drawer").showModal();
+        by("drawer").scrollTop = 0;
+        by("close").focus();
+      };
+      by("close").onclick = () => by("drawer").close();
+      by("play").onclick = () => {
+        if (current === shots.length - 1 && !playing) show(0);
+        play(!playing);
+      };
+      by("prev").onclick = () => move(chosen - 1);
+      by("next").onclick = () => move(chosen + 1);
+      by("fit").onclick = () => mode(true);
+      by("restore").onclick = () => mode(false);
+      by("frame").onclick = () => {
+        if (document.body.classList.contains("clean")) mode(false);
+      };
+      if (local) by("quality").disabled = true;
+      by("quality").onclick = () => {
+        ultra = !ultra;
+        move(Math.max(0, chosen));
+      };
+      addEventListener("keydown", e => {
+        if (e.ctrlKey || e.altKey || e.metaKey || by("drawer").open) return;
+        if (e.key === "ArrowRight") move(chosen + 1);
+        else if (e.key === "ArrowLeft") move(chosen - 1);
+        else if (e.key === "Home") move(0);
+        else if (e.key === "End") move(shots.length - 1);
+        else if (
+          e.key === "Escape" &&
+          document.body.classList.contains("clean")
+        )
+          mode(false);
+        else return;
+        e.preventDefault();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) play(false);
+      });
+      addEventListener("hashchange", () => move(hashIndex()));
+      addEventListener("resize", () => {
+        clearTimeout(resize);
+        resize = setTimeout(() => {
+          const img = by("frame").firstElementChild;
+          if (img && current === chosen && source(current) !== img.src)
+            show(current);
+        }, 300);
+      });
+      show(hashIndex());
+    </script>
+  </body>
+</html>
