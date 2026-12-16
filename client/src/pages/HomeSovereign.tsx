@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import React, { useState, useEffect } from "react";
 import {
   motion,
@@ -195,24 +196,18 @@ export default function HomeSovereign() {
       {/* HERO */}
       <section
         data-cinematic-motion={reduceMotion ? "reduced" : "standard"}
-        className="relative min-h-screen flex items-center overflow-hidden"
+        className="relative min-h-screen flex items-center overflow-hidden atlas-opening"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none z-0"
-          style={{
-            background: "radial-gradient(ellipse at 76% 48%, #15282b 0%, #070b0f 42%, #050709 78%)",
-          }}
-        />
+        <Photo name="ridge" mode="backdrop" />
         <motion.div
-          className="relative z-10 w-full max-w-[1380px] mx-auto px-6 lg:px-12 py-32"
+          className="relative z-10 w-full max-w-[1480px] mx-auto px-6 lg:px-12 pt-32 pb-40"
           style={{ y: reduceMotion ? 0 : heroParallax }}
         >
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <motion.p
                 className="text-xs tracking-[0.25em] uppercase mb-8 font-sans"
-                style={{ color: `${C.gold}80` }}
+                style={{ color: `${C.gold}ea` }}
                 initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
@@ -238,7 +233,7 @@ export default function HomeSovereign() {
               </motion.h1>
               <motion.p
                 className="text-xl font-sans leading-relaxed mb-10 max-w-lg"
-                style={{ color: `${C.cream}60` }}
+                style={{ color: `${C.cream}d9` }}
                 initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
@@ -273,7 +268,7 @@ export default function HomeSovereign() {
                       ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
                   }}
                   className="px-8 py-3.5 font-sans text-sm tracking-[0.12em] uppercase border transition-colors hover:border-[#d8aa43]/60"
-                  style={{ borderColor: `${C.gold}30`, color: `${C.cream}60` }}
+                  style={{ borderColor: `${C.gold}30`, color: `${C.cream}d9` }}
                   onMouseEnter={() => sound.hover()}
                 >
                   See the remembered world →

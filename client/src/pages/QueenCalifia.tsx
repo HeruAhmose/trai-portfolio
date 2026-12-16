@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -93,7 +94,7 @@ export default function QueenCalifia() {
   return (
     <div className="min-h-screen bg-[#050709] text-[#f4f0e6] overflow-x-hidden">
       {/* ── HERO ── */}
-      <section className="relative min-h-[80vh] flex items-center overflow-hidden">
+      <section className="photo-hero relative min-h-[80vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 pointer-events-none z-0">
           <SovereignNebulaGL variant="cyber" />
         </div>
@@ -109,7 +110,8 @@ export default function QueenCalifia() {
         <div className="absolute right-0 top-0 w-1/2 h-full pointer-events-none opacity-30 z-[1]">
           <NeuralNetworkViz />
         </div>
-        <div className="relative z-[2] max-w-[1380px] mx-auto px-6 lg:px-12 py-32">
+        <Photo name="board" mode="backdrop" />
+<div className="relative z-[2] max-w-[1380px] mx-auto px-6 lg:px-12 py-32">
           <motion.p
             className="text-xs tracking-[0.22em] uppercase text-[#00d9ff]/70 mb-4 font-sans"
             initial={{ opacity: 0 }}

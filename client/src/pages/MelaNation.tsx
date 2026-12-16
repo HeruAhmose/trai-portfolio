@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { VesselNetworkVisual } from "@/components/OrganVisuals";
@@ -119,7 +120,7 @@ export default function MelaNation() {
               </div>
             </div>
           </div>
-          <MobilityField active={active} />
+          <div className="min-w-0"><Photo name="mobility" /><details className="concept-study"><summary>Explore the concept illustration</summary><MobilityField active={active} /></details></div>
         </div>
       </section>
 

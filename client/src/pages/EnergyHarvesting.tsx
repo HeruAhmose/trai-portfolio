@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { motion } from "framer-motion";
 
 const mechanisms = [
@@ -52,6 +53,7 @@ export const EnergyHarvesting: React.FC = () => {
             Energy-Harvesting Research Directions
           </span>
         </h1>
+<Photo name="sun" />
         <p className="mx-auto max-w-3xl text-lg leading-relaxed text-cyan-100/70">
           U.S. Provisional Application 63/934,269 describes proposed
           piezoelectric, thermoelectric, and magnetic coupling pathways. The

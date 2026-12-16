@@ -1,0 +1,524 @@
+{
+  "ridge": {
+    "subject": "Mountain ridges at dusk",
+    "source": "https://www.pexels.com/photo/golden-hour-at-blue-ridge-mountains-asheville-35390101/",
+    "credit": "Pexels · 35390101",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      6000,
+      4000
+    ],
+    "sourceSha256": "27896c78cf98922cf58809247019fd5bb081c739ee8683ea1d4bc598860099bd",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 7164,
+        "sha256": "93a74f8b3b36b70e43ad64c652fe6ebe0b5b29df825a24ff3fea627db2753aaa"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 17886,
+        "sha256": "f3afd6b326193a27df888da5e1254d875844e41031cce4be27602e5e30512fa5"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 54794,
+        "sha256": "c6e761830c21e8de87fffc76d458055e1f0cb5db995114a58ac364eb1e1ddc37"
+      }
+    }
+  },
+  "daybreak": {
+    "subject": "Sunrise colors above a forested ridge",
+    "source": "https://www.pexels.com/photo/golden-sunset-over-blue-ridge-mountains-35390103/",
+    "credit": "Pexels · 35390103",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      6000,
+      4000
+    ],
+    "sourceSha256": "17546bc6d4be6e12f99579053e4dd27b097a37c537e803acdfa825e481344c6d",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 15804,
+        "sha256": "81c78e3b6d598d0be9bb9bd28ece2bc1a9b63f17e31e807756303f10380a312b"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 40838,
+        "sha256": "4c850dc2017c53ac69d47582c053d99abb5b542adcca1875991bb7f770603358"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 114856,
+        "sha256": "50cb433e8b596ad6212d525b571550e34c23aef86dd6ccff71d7ef7813648456"
+      }
+    }
+  },
+  "study": {
+    "subject": "A reading room in natural light",
+    "source": "https://www.pexels.com/photo/bookcases-in-a-library-22717408/",
+    "credit": "Pexels · 22717408",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      4240,
+      2832
+    ],
+    "sourceSha256": "03bc765a8d7f942d40318a6aa8f5c6e96700651de71183c166ef2f280937feba",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 65676,
+        "sha256": "68dfa07e6430040c4aa529fced54998824673514e877561ba6359254fc904f3f"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 174398,
+        "sha256": "9c673ca0a79a2871e35452c9aed295edfa5ea369f9b96a9f743c1d820c38f2ed"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 496968,
+        "sha256": "48dfa8fa09f73e7afcc21712f2bc6e2df552c56a3d0bb8b5221e6cc03826135e"
+      }
+    }
+  },
+  "access": {
+    "subject": "Hands at a laptop keyboard",
+    "source": "https://www.pexels.com/photo/close-up-of-hands-typing-on-a-laptop-keyboard-37771535/",
+    "credit": "Pexels · 37771535",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      6000,
+      4000
+    ],
+    "sourceSha256": "afc466e53416e4ae9797eebe2955f09f842f746634440b843be5edab1c59090f",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 30274,
+        "sha256": "c3812dd95eda2a0030136aac4d51467437a6ddc97500b356ab775c8ea033070d"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 72164,
+        "sha256": "57a75a085d99b1162e39dde6f01f64af250d625ecb81bf1db0e0b6809cbe74a2"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 210668,
+        "sha256": "808559040a7403de05e95afebf161d4d6a0806b7a418fbc9ec2ca3968d1c205e"
+      }
+    }
+  },
+  "stacks": {
+    "subject": "A library reading room",
+    "source": "https://www.pexels.com/photo/collection-of-books-in-library-9572619/",
+    "credit": "Pexels · 9572619",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      5704,
+      3803
+    ],
+    "sourceSha256": "59644847210e98f4b8fa29df69bcea56a22afedb70ccb945a4a00dccae57c490",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 116444,
+        "sha256": "77518aeca090b7752f377cf6b1d14032f81d8990ea9ef203d96d9a1fdfe91206"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 343494,
+        "sha256": "bb5ba4638efb356c075b221ebf7e5609f02065fe99d81a52caa65cda594bcd80"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 1174526,
+        "sha256": "5699e0ef1c6a1728f2e4d004f74218e7033e9ea705ff3cf62d71fa7c3c8b9ba2"
+      }
+    }
+  },
+  "optic": {
+    "subject": "Microscope objective lenses",
+    "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_the_objective_lenses_of_a_microscope.jpg",
+    "credit": "Shixart1985",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0/",
+    "sourcePixels": [
+      7360,
+      4912
+    ],
+    "sourceSha256": "4c1dadd41303f39c022ec5f0390faa436908c5da4183fd81706403a0e62eeca6",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 22422,
+        "sha256": "06e8953b5d13fb635fef492f02acb0ffbe095599c19e958e94485c814e8ab782"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 56736,
+        "sha256": "e1e4304a22b3ed8d5a42265cb43f41bda2aa42d81241dc5ee448f82a24990e9f"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 358552,
+        "sha256": "4e754dcd89856b177bfa11ee511a48feaff20c775718a5b83ac86e8e7481626e"
+      }
+    }
+  },
+  "quartz": {
+    "subject": "Close view of quartz crystals",
+    "source": "https://commons.wikimedia.org/wiki/File:Quartz_crystals_(12250160103).jpg",
+    "credit": "James Petts from London, England",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourcePixels": [
+      4608,
+      3456
+    ],
+    "sourceSha256": "15b1f10dfccac2acd8c2b346b4329ffbb1e32f8fb5abaf6d6bc72287a5788925",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 17782,
+        "sha256": "ee36fb456fed259f847cac116eb58c86cf782ae92b7c5f86d18353057e2d427b"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 44196,
+        "sha256": "2689a46b54c31c2afcd0f54646571db2682a0171355244e7ef7a53cfbb28f07d"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 149526,
+        "sha256": "53b487d41fa3dc4f6f8e5b0f5754f558ffcc3f24411bd32cd6a87db04b35b28d"
+      }
+    }
+  },
+  "milling": {
+    "subject": "A milling tool cutting metal",
+    "source": "https://www.pexels.com/photo/close-up-photo-of-metal-tool-10406128/",
+    "credit": "Pexels · 10406128",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      4349,
+      4000
+    ],
+    "sourceSha256": "743d2ed52e5596d5a84d3a3c1bac8045cbd0deeb6c4e125e7021ae77eb5d226c",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 29742,
+        "sha256": "6344eb312c08ac2093e264fd183db84ddaa521637f5854fd2dadd4c776580ec8"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 120022,
+        "sha256": "22104c711b2dcead57e53f75aefb40b5e2d5daa8ce5bddc9ac0993990aae68ec"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 725960,
+        "sha256": "61664117413b0b92f230e5070314f6c55f967c5c41d41668230e470d5fc2233e"
+      }
+    }
+  },
+  "systems": {
+    "subject": "Solar panels and wind turbines",
+    "source": "https://www.pexels.com/photo/renewable-energy-windmills-and-solar-panels-at-sunset-35105445/",
+    "credit": "Pexels · 35105445",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      5316,
+      3541
+    ],
+    "sourceSha256": "75635b241cdaac002412c2f1ff0384b7a444b85ae5b8ce0e025ed0ace3c8254a",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 90564,
+        "sha256": "b73a32602f7b748ca13b71bde03251e9788081b605d103a78c6c24221c95d47b"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 356230,
+        "sha256": "834d8689ebb663bf9f673bdd2a0a3cdc0e65e807fddf2c18ce0d0aa530ea9b52"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 1702722,
+        "sha256": "283f2c32bc3921292af34bd8eb57bb349dff09298291e1e353b3f6af5709ff8f"
+      }
+    }
+  },
+  "sun": {
+    "subject": "Solar panels at sunset",
+    "source": "https://www.pexels.com/photo/solar-panels-at-sunset-18316988/",
+    "credit": "Pexels · 18316988",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      5911,
+      3941
+    ],
+    "sourceSha256": "0c9f03fc589de61d4359511176bf1f1451f21ec2f5bebcd5f443509e8952e909",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 30026,
+        "sha256": "7c9cc4acfcda130e4d0b7a4a52d092656f8da7e917da87fd051dbda599d9ce87"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 75732,
+        "sha256": "9ae62f1b676fc5a10445aafae531223908a54d25113b1ef802ccca166888471f"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 213716,
+        "sha256": "88106bab37639da601e2cfa3549cb2b700bd383a1732c4879f73f12729506b6c"
+      }
+    }
+  },
+  "saffron": {
+    "subject": "Saffron threads in a wooden spoon",
+    "source": "https://www.pexels.com/photo/red-saffron-spice-on-brown-wooden-spoon-10487658/",
+    "credit": "Pexels · 10487658",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      4983,
+      3322
+    ],
+    "sourceSha256": "3dcf82474264c6c8290fb2120a43f083ff685b16ab8a12f7a34d301744d3f48a",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 51228,
+        "sha256": "49d8cefdcf46a18cc484056dcea9375528049a5d35fd7d488844fdfed2b06e9e"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 143884,
+        "sha256": "076d9b45f7ca38c0a692d424fbd17a4532683512d9f09d902891669ca7602f1c"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 439074,
+        "sha256": "f702796f43680dcfcbcc94b871af40244f59c727d89b0e6bba7c3b247056de73"
+      }
+    }
+  },
+  "loom": {
+    "subject": "A hand at a loom",
+    "source": "https://www.pexels.com/photo/close-up-of-a-hand-weaving-on-a-traditional-loom-37892690/",
+    "credit": "Pexels · 37892690",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      4000,
+      5000
+    ],
+    "sourceSha256": "713c96f8d9003fd9acbe03af29e75f70edcd01cdf271aa694e587f40d80ace92",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 58210,
+        "sha256": "fa4aee6b03c89a22c4942c68237f271f49fb099ef08ee0a71a693eac203febfb"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 299570,
+        "sha256": "50e7b5af78d96aad1b80bc3f0045e9ac4fad2245d1cec94e7c605727389e81f4"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 1409514,
+        "sha256": "114d554175acc6c63443e575625ad2deeb85977e268cb64333e38f44363293f7"
+      }
+    }
+  },
+  "weave": {
+    "subject": "Light across a gold textile",
+    "source": "https://www.pexels.com/photo/close-up-photo-of-gold-textile-10611758/",
+    "credit": "Pexels · 10611758",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      6000,
+      4000
+    ],
+    "sourceSha256": "b656651e16f6cb9373e02f1754af4d0748ac2415a3956ed0115c5f264424f06f",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 156754,
+        "sha256": "ea57ff8628e063589e8c215fceef2f846e8cb09d33fcef6c71e1d17954033c43"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 565340,
+        "sha256": "67933fdcca32ed40685bf7970a3eb27b4d4bab27d5d0dfe0f081d2cf29e66eaf"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 2847100,
+        "sha256": "a36bc3e4f49bb1c2bb26952977803d058cd5b319300760ad6f547cd08ad62b57"
+      }
+    }
+  },
+  "mobility": {
+    "subject": "Traffic at night in a long exposure",
+    "source": "https://www.pexels.com/photo/nighttime-long-exposure-of-urban-highway-traffic-38822053/",
+    "credit": "Pexels · 38822053",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      6016,
+      4000
+    ],
+    "sourceSha256": "6c6c53087f6cf6a3496bde8431e8a28dc5e7aed27525e2637fe9158f226f42be",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 61026,
+        "sha256": "e9623cf0bf0e9aab197e6c58209f979e1330c566aa776778f45c47fb8acc6458"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 169836,
+        "sha256": "6cb6f4e4e89f271cb1301674c4664cb4ab74786fb802ceb3cbbb7941e4495d83"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 452178,
+        "sha256": "a109c85749b03e7960f6e86dc051cb01e93b069e920a7caf19b19d0ef219c16f"
+      }
+    }
+  },
+  "charlotte": {
+    "subject": "Charlotte, North Carolina, at night",
+    "source": "https://commons.wikimedia.org/wiki/File:Timelapse_of_Charlotte_Skyline.jpg",
+    "credit": "Amebrahtu1997",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourcePixels": [
+      6000,
+      4000
+    ],
+    "sourceSha256": "b222f61f225ca726079a862036ddd1cbcbc4e6933e19367f05b84acab722ca75",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 63694,
+        "sha256": "27ffde56da15df844ae33560cfec39aacd9bcf94ce1a37d81765dfe6a6acdfd4"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 171880,
+        "sha256": "67a404e02a20d17ea87ffd6d23f441161f10ee5d6fe05dd30127bd64dcaa9a34"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 431458,
+        "sha256": "8e5412d0e303f0e51295bebeb3b93e0424ede45193d398378b5432e93a983353"
+      }
+    }
+  },
+  "board": {
+    "subject": "Detail of a computer motherboard",
+    "source": "https://commons.wikimedia.org/wiki/File:B%26W_motherboard_circuits_(38855379565).jpg",
+    "credit": "Jonathan Cutrer from San Angelo, Texas, United States",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0/",
+    "sourcePixels": [
+      3967,
+      2558
+    ],
+    "sourceSha256": "d1c138ab89cce6f4c883e1361b7ded8ffba5a3d4215f99f6c949e2c98092e53a",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 83708,
+        "sha256": "00defafe5bbe03c9635464c4c7baceb5de4d1186e00a5185137923eff37b2368"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 218696,
+        "sha256": "9098dbbb0cd51ea470355c8626c05caaacee649c52fa67ded778822e282a8d6e"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 628126,
+        "sha256": "f62fae3e87f07c5d9aa13627f61c0e31905303d8bc2f636d7d45a909de63efea"
+      }
+    }
+  },
+  "network": {
+    "subject": "Traffic moving through a city after dark",
+    "source": "https://www.pexels.com/photo/night-traffic-long-exposure-urban-highway-34961778/",
+    "credit": "Pexels · 34961778",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      5568,
+      3712
+    ],
+    "sourceSha256": "75057eef5618ee33a1e1796f63eb0f730723d91192ab5a988de4ed0ec437c9f5",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 77062,
+        "sha256": "2c20de59bbbac36ab12c915ad160115a1ab153f03b0f6ff5f302599ec1ff7852"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 229192,
+        "sha256": "7d430afeb624f48618e0d61e3b99018f6c74d9418053c1af1e90a88c67fcd537"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 624652,
+        "sha256": "bdd058b30fa9b85f69e7a7aa5f9673b0199cb747dca6e31fbfa22021ff7b66f2"
+      }
+    }
+  },
+  "servers": {
+    "subject": "Cables inside server racks",
+    "source": "https://www.pexels.com/photo/server-racks-on-data-center-5480781/",
+    "credit": "Pexels · 5480781",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [
+      6048,
+      4024
+    ],
+    "sourceSha256": "b4a0bd4dade2bc8f14dbbc8ac462e735650fe2c8fa878d32acd54bce5fe1a139",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 130198,
+        "sha256": "becf3f9a6c2c61cabbabcba990376d295bbe2b7a5610666d1494cdaada7842a6"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 523756,
+        "sha256": "b851cfd0ba27aa336ffe7a7a0cbedebf200648794c60fb94d7230f6c6d703a4d"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 1757834,
+        "sha256": "f08ff6e25ebb2bb0373ac11e4265526b525171307c871665e41b8bad0210aadf"
+      }
+    }
+  }
+}

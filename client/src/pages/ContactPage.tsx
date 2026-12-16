@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
@@ -83,7 +84,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen" style={{ background: C.dark }}>
       {/* Hero */}
-      <section className="relative min-h-[55vh] flex items-end overflow-hidden">
+      <section className="photo-hero relative min-h-[55vh] flex items-end overflow-hidden">
         <div className="absolute inset-0 pointer-events-none z-0 opacity-60">
           <SovereignNebulaGL />
         </div>
@@ -94,7 +95,8 @@ export default function ContactPage() {
               "linear-gradient(to top, #050709 20%, transparent 100%)",
           }}
         />
-        <div className="relative z-[2] max-w-[1200px] mx-auto px-6 lg:px-12 py-28">
+        <Photo name="daybreak" mode="backdrop" />
+<div className="relative z-[2] max-w-[1200px] mx-auto px-6 lg:px-12 py-28">
           <motion.p
             className="ceremonial-label mb-6"
             initial={{ opacity: 0 }}

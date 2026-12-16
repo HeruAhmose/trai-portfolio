@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { CinematicIntro } from "../components/CinematicIntro";
@@ -46,6 +47,7 @@ export const Manufacturing: React.FC = () => {
             Proposed Manufacturing Sequence
           </span>
         </h1>
+<Photo name="milling" />
         <p className="mx-auto max-w-3xl text-lg leading-relaxed text-white/65">
           Application 63/934,269 describes a seven-step route from hemp-fiber
           preparation through characterization and electrode integration. TRAI

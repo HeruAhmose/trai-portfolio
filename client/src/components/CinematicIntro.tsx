@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -57,17 +58,9 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           transition={{ duration: 0.22 }}
           className="fixed inset-0 z-[2147483000] flex items-center justify-center bg-black/90 p-5 backdrop-blur-sm"
         >
-          <motion.div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage: `linear-gradient(0deg, transparent 24%, ${color}40 25%, ${color}40 26%, transparent 27%, transparent 74%, ${color}40 75%, ${color}40 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, ${color}40 25%, ${color}40 26%, transparent 27%, transparent 74%, ${color}40 75%, ${color}40 76%, transparent 77%, transparent)`,
-              backgroundSize: "50px 50px",
-            }}
-            animate={{ backgroundPosition: ["0 0", "50px 50px"] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            aria-hidden="true"
-          />
-
+          <div className="absolute inset-0 opacity-50">
+            <Photo name={title==="Manufacturing"?"milling":"systems"} mode="backdrop" />
+          </div>
           <button
             type="button"
             onClick={finish}
