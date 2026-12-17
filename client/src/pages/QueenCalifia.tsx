@@ -1,6 +1,6 @@
 import { SourceStudies } from "@/components/SourceStudies";
-import { Photo, StudioPlate } from "@/components/Photo";
-import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
+import { DispatchStory } from "@/components/DispatchStory";
+
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -95,98 +95,7 @@ export default function QueenCalifia() {
   return (
     <div className="min-h-screen bg-[#050709] text-[#f4f0e6] overflow-x-hidden">
       {/* ── HERO ── */}
-      <section className="studio-row photo-hero relative min-h-[80vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none z-0">
-          <SovereignNebulaGL variant="cyber" />
-        </div>
-        {/* Cyan/sapphire glow — Califia's color */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 60% at 65% 50%, rgba(0,100,180,0.18) 0%, rgba(0,40,80,0.10) 50%, transparent 80%)",
-          }}
-        />
-        {/* Neural network always-on background */}
-        <div className="absolute right-0 top-0 w-1/2 h-full pointer-events-none opacity-30 z-[1]">
-          <NeuralNetworkViz />
-        </div>
-        <Photo name="board" mode="backdrop" />
-<div className="relative z-[2] max-w-[1380px] mx-auto px-6 lg:px-12 py-32">
-          <motion.p
-            className="text-xs tracking-[0.22em] uppercase text-[#00d9ff]/70 mb-4 font-sans"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
-            03 · Intelligence · Cognitive Sovereignty
-          </motion.p>
-          <motion.h1
-            className="text-[clamp(3rem,7vw,6rem)] font-bold leading-[1.05] mb-6 max-w-[700px]"
-            style={{ color: "#f4f0e6", WebkitTextFillColor: "#f4f0e6" }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
-            Queen Califia.
-          </motion.h1>
-          <motion.p
-            className="text-xl text-[#f4f0e6]/60 max-w-[560px] leading-relaxed font-sans mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            Human-authorized, evidence-bound cybersecurity command demo.
-            Flask/React stack, triple-core architecture. The nervous system of
-            the TRAI organism.
-          </motion.p>
-          <motion.div
-            className="flex flex-wrap gap-4 items-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-          >
-            <a
-              href="https://heruahmose.github.io/QueenCalifia-CyberAI/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3.5 font-sans font-bold text-sm tracking-[0.12em] uppercase text-[#050709] active:scale-[0.97] transition-transform"
-              style={{ background: "#00d9ff" }}
-            >
-              Enter Queen Califia ↗
-            </a>
-            <a
-              href="https://calendly.com/aitconsult22/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3.5 font-sans font-bold text-sm tracking-[0.12em] uppercase text-[#00d9ff] border border-[#00d9ff]/40 hover:border-[#00d9ff] transition-colors"
-            >
-              Book a Call
-            </a>
-          </motion.div>
-          <motion.div
-            className="flex gap-8 mt-16 pt-8 border-t border-[#00d9ff]/10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-          >
-            {[
-              ["03", "system layer"],
-              ["Flask/React", "tech stack"],
-              ["Dual", "product + ops role"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <span className="text-xl font-bold text-[#00d9ff] font-mono">
-                  {n}
-                </span>
-                <span className="text-xs font-sans text-[#f4f0e6]/40 ml-2">
-                  {l}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-        <StudioPlate id="califia" />
-      </section>
+      <DispatchStory kind="decision" />
       <SourceStudies collection="califia" />
 
 

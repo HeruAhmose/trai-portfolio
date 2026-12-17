@@ -11,24 +11,27 @@ type IntroPhase = 0 | 1 | 2;
 
 const phaseCopy = [
   {
-    eyebrow: "The Sovereignty Stack",
-    title: "Seven organs. One living system.",
-    body: "Each organ is independently viable. Together they form a mutually reinforcing architecture.",
+    eyebrow: "HeruAhmose Studios  /  The Living Blueprint",
+    title: "Five minutes to six.",
+    body: "A shop in Concord is closing. A MeLaNiNa jacket still has to cross town. At the door, a Mela Nation driver takes the last box.",
+    art: "mobility",
   },
   {
-    eyebrow: "Operating doctrine",
-    title: "Authority must be earned.",
-    body: "The Mandate of Mistrust requires evidence, provenance, and human authorization before a claim or system receives authority.",
+    eyebrow: "Queen Califia  /  Mandate of Mistrust",
+    title: "A warning at dispatch.",
+    body: "In a simulated case, someone wants the workstation taken offline. Queen Califia checks who asked. Even a score of 0.96 cannot give a viewer that authority.",
+    art: "califia",
   },
   {
-    eyebrow: "Tamerian Renaissance Alliance Initiative",
-    title: "TRAI",
-    body: "Enter the documented public record: current states, validation boundaries, and next gates.",
+    eyebrow: "Mela Nation  /  A delivery concept",
+    title: "A light in the window.",
+    body: "The driver knocks. Inside, the same triangle that passed in gold on the side of the truck lies stitched in bronze on the jacket.",
+    art: "arrival",
   },
 ] as const;
 
 export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+
   const completedRef = useRef(false);
   const exitTimerRef = useRef<number | null>(null);
   const [phase, setPhase] = useState<IntroPhase>(0);
@@ -78,98 +81,8 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [advance, finish]);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    let animationFrame = 0;
-    let start = performance.now();
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      start = performance.now();
-    };
-
-    const draw = (timestamp: number) => {
-      const width = canvas.width;
-      const height = canvas.height;
-      const centerX = width / 2;
-      const centerY = height * 0.38;
-      const elapsed = reducedMotion ? 0 : timestamp - start;
-      const pulse = reducedMotion
-        ? 0.5
-        : 0.5 + Math.sin(elapsed * 0.0016) * 0.5;
-      const radius =
-        Math.min(width, height) * (0.11 + phase * 0.012) + pulse * 6;
-
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = "#050709";
-      context.fillRect(0, 0, width, height);
-
-      const outerGlow = context.createRadialGradient(
-        centerX,
-        centerY,
-        0,
-        centerX,
-        centerY,
-        radius * 3.4
-      );
-      outerGlow.addColorStop(0, `rgba(216, 170, 67, ${0.2 + pulse * 0.06})`);
-      outerGlow.addColorStop(0.45, "rgba(180, 130, 40, 0.08)");
-      outerGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
-      context.fillStyle = outerGlow;
-      context.beginPath();
-      context.arc(centerX, centerY, radius * 3.4, 0, Math.PI * 2);
-      context.fill();
-
-      const orb = context.createRadialGradient(
-        centerX - radius * 0.22,
-        centerY - radius * 0.22,
-        0,
-        centerX,
-        centerY,
-        radius
-      );
-      orb.addColorStop(0, "#ffe69a");
-      orb.addColorStop(0.3, "#d8aa43");
-      orb.addColorStop(0.67, "#96691c");
-      orb.addColorStop(0.9, "#3c2608");
-      orb.addColorStop(1, "#080602");
-      context.fillStyle = orb;
-      context.beginPath();
-      context.arc(centerX, centerY, radius, 0, Math.PI * 2);
-      context.fill();
-
-      context.save();
-      context.translate(centerX, centerY);
-      context.rotate(reducedMotion ? 0 : elapsed * 0.00018);
-      context.strokeStyle = "rgba(216, 170, 67, 0.48)";
-      context.lineWidth = 1;
-      context.beginPath();
-      context.ellipse(0, 0, radius * 1.75, radius * 0.72, 0.38, 0, Math.PI * 2);
-      context.stroke();
-      context.restore();
-
-      if (!reducedMotion) animationFrame = window.requestAnimationFrame(draw);
-    };
-
-    resize();
-    draw(performance.now());
-    window.addEventListener("resize", resize);
-
-    return () => {
-      window.cancelAnimationFrame(animationFrame);
-      window.removeEventListener("resize", resize);
-    };
-  }, [phase]);
-
   const current = phaseCopy[phase];
+  const picture = import.meta.env.BASE_URL + "studio/" + phaseCopy[phase].art;
 
   return (
     <AnimatePresence>
@@ -179,18 +92,16 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
           aria-modal="true"
           aria-label="TRAI ceremonial introduction"
           data-ceremonial-sound={preferences.enabled ? "on" : "off"}
-          className="fixed inset-0 z-[2147483000] flex items-center justify-center overflow-hidden"
+          className="first-light-prologue fixed inset-0 z-[2147483000]"
           style={{ background: "#050709" }}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.24 }}
         >
-          <canvas
-            ref={canvasRef}
-            className="absolute inset-0 h-full w-full"
-            aria-hidden="true"
-          />
-
+          <img className="prologue-still" key={picture} src={picture+".webp"}
+            srcSet={picture+".webp 1672w, "+picture+"-uhd.webp 3840w"}
+            sizes="100vw" alt="" fetchPriority="high" />
+          <span className="prologue-imprint">TRAI &nbsp; / &nbsp; 0{phase+1} — 03</span>
           <div className="absolute right-4 top-4 z-20 flex items-center gap-2 sm:right-8 sm:top-8">
             <button
               type="button"
@@ -210,7 +121,7 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
             </button>
           </div>
 
-          <div className="relative z-10 mx-auto flex min-h-full w-full max-w-4xl flex-col items-center justify-end px-5 pb-12 pt-[45vh] text-center sm:pb-16">
+          <div className="prologue-words">
             <AnimatePresence mode="wait">
               <motion.div
                 key={phase}

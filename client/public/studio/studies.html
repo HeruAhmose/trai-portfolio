@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1010">
 <title>Design studies · The Living Blueprint</title>
-<style>
+<link rel="stylesheet" href="type.css"><style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#f8f3e8;--brass:#edc890;--rule:#fff3dc42;--pad:clamp(1.1rem,5vw,12rem)}
 body{background:#0d1010;color:var(--ink);font:clamp(16px,1.28vw,44px)/1.55 system-ui,sans-serif;margin:0}
@@ -96,7 +96,7 @@ figcaption{padding:0;font-size:10px}
 #archive .source-study a{display:inline-block;margin-top:1.4rem;font:500 clamp(14px,1.1vw,20px)/1.45 system-ui,sans-serif;color:var(--brass)}
 #top{display:block;margin:2rem auto;min-height:44px;color:var(--brass);font-size:max(.8em,15px)}
 @media(max-width:520px){#archive-link{margin:.3em 1em .3em 0}#visit{margin-right:1.35em}}
-</style>
+h1,h2,.source-print{font-family:"Archive Serif",serif}body{font-family:"Relay Sans",sans-serif}</style>
 </head>
 <body>
 <div id="stage">
@@ -149,12 +149,12 @@ const scenes=[
     "title": "Queen Califia",
     "label": "Authority",
     "cap": "Before the command",
-    "body": "A face appears in the glass between two rows of servers. Queen Califia gives the software a human presence. In the command demo, a person still decides what happens next.",
-    "alt": "Queen Califia in a blue and gold diadem, reflected in the glass of a server cabinet.",
+    "body": "At 0.96, the analyst clears both checks. In approval mode, the last decision belongs to a person. This exercise ends before anyone acts. Outside, the driver still has a promise to keep.",
+    "alt": "An operator studies Queen Califia’s portrait on a screen at blue hour.",
     "photo": "servers",
     "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#servers",
     "photoAlt": "Cables inside server racks",
-    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#mirror",
     "link": "Enter the demo"
   },
   {
@@ -204,8 +204,8 @@ const scenes=[
     "num": "07",
     "title": "Mela Nation",
     "label": "Exchange",
-    "cap": "The handoff",
-    "body": "On a wet Carolina evening a shopkeeper passes a parcel across her threshold. The proposed delivery pilot begins here, with two people agreeing on who has it and where it goes.",
+    "cap": "Five minutes to six",
+    "body": "The shopkeeper has one order left. She hands the courier a jacket bound for the other side of Concord. In this imagined Mela Nation pilot, responsibility changes hands at the door.",
     "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
     "photo": "mobility",
     "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#mobility",
@@ -231,31 +231,31 @@ const scenes=[
 const media=null;
 const collections={
   "califia": {
-    "tag": "Queen Califia  /  AI concept art",
-    "title": "A breath between them",
-    "text": "From the ridge, Califia hears a cry beneath the thunder. She runs the length of the bridge. When the dragon lowers its head, she sees a tear caught between two scales. She waits.",
+    "tag": "Queen Califia  /  Synthetic dispatch exercise",
+    "title": "Before the command",
+    "text": "The cybersecurity AI can propose a response. Its policy checks authority and confidence. Four recorded decisions let you follow the review and see what happens when a score changes.",
     "items": [
       {
         "file": "ridge.webp",
         "uhd": "ridge-uhd.webp",
-        "title": "The watch",
-        "alt": "Queen Califia watches the morning fog lift over the Blue Ridge.",
+        "title": "Who can ask?",
+        "alt": "A role check denies the request because the viewer lacks analyst privileges.",
         "width": 1672,
         "height": 941
       },
       {
         "file": "motion.webp",
         "uhd": "motion-uhd.webp",
-        "title": "The crossing",
-        "alt": "Rain catches the light as Califia runs between the posts of a timber bridge.",
+        "title": "One hundredth short",
+        "alt": "A circular scale places 0.91 below the 0.92 confidence floor.",
         "width": 1672,
         "height": 941
       },
       {
         "file": "vow.webp",
         "uhd": "vow-uhd.webp",
-        "title": "The encounter",
-        "alt": "Califia meets a blue dragon eye to eye above the valley. A single tear runs down its cheek.",
+        "title": "A change in the record",
+        "alt": "Four verified records form a linked golden orbit.",
         "width": 1672,
         "height": 941
       }
@@ -303,6 +303,82 @@ const collections={
         "alt": "A hand rests on a circular design model with two rings of clear lenses around a woven copper core.",
         "width": 1672,
         "height": 941
+      }
+    ]
+  },
+  "aether": {
+    "tag": "Project Aether  /  AI concept art",
+    "title": "Where the light holds still",
+    "text": "Two ribbons seem to breathe around a fixed point. This artistic interpretation of resonance introduces a question for Project Aether. Where does motion give way to stillness?",
+    "items": [
+      {
+        "file": "aether.webp",
+        "uhd": "aether-uhd.webp",
+        "title": "Resonance",
+        "alt": "Symmetric blue and gold waves converge at a luminous center.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "foundation": {
+    "tag": "The Peoples Foundation  /  AI concept art",
+    "title": "The first tomato",
+    "text": "At the end of the row, two generations compare the first fruit of the season. An imagined community garden gives the foundation’s proposal a human scale.",
+    "items": [
+      {
+        "file": "harvest.webp",
+        "uhd": "harvest-uhd.webp",
+        "title": "Community",
+        "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "filament": {
+    "tag": "Tamerian Materials  /  AI concept art",
+    "title": "A strand of light",
+    "text": "One raw fiber catches the sun before it disappears into the dark weave. Follow that thread from the field to the bench.",
+    "items": [
+      {
+        "file": "filament.webp",
+        "uhd": "filament-uhd.webp",
+        "title": "Fiber studies",
+        "alt": "Clear beads gather between strands of flaxen fiber and a dark twill weave.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "mobility": {
+    "tag": "Mela Nation  /  Concord, North Carolina",
+    "title": "One last order",
+    "text": "A MeLaNiNa jacket leaves the shop at dusk. Follow the proposed delivery from the first exchange to the moment the box opens.",
+    "items": [
+      {
+        "file": "mobility.webp",
+        "uhd": "mobility-uhd.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
+        "title": "Five minutes to six"
+      },
+      {
+        "file": "road.webp",
+        "uhd": "road-uhd.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A navy Mela Nation box truck reflected in the rain on a North Carolina street at dusk.",
+        "title": "The last turn"
+      },
+      {
+        "file": "arrival.webp",
+        "uhd": "arrival-uhd.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "At a kitchen window, a woman lifts a black jacket with a bronze triangle from a parcel.",
+        "title": "The other side of town"
       }
     ]
   }
@@ -383,7 +459,7 @@ function render(){
  menu.forEach((a,i)=>i===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  el('.count').textContent=s.num+' / 08';
  const id=s.id==='helm'?'tamerian':s.id;
- el('#archive-link').textContent=id==='califia'?'Califia and the dragon ↓':id==='nutameri'?'The waterfront ↓':id==='melanina'?'Pyramid No Scheme ↓':id==='tamerian'?'See the Engine ↓':'More scenes ↓';
+ el('#archive-link').textContent=id==='califia'?'Review the decision ↓':id==='mobility'?'Follow the delivery ↓':id==='nutameri'?'The waterfront ↓':id==='melanina'?'Pyramid No Scheme ↓':id==='tamerian'?'See the Engine ↓':'More scenes ↓';
  el('#archive').replaceChildren(...chapters.slice().sort((a,b)=>Number(b.dataset.collection===id)-Number(a.dataset.collection===id)));
 }
 function move(step){location.hash=scenes[(current+scenes.length+step)%scenes.length].id}

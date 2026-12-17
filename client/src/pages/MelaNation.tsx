@@ -1,4 +1,4 @@
-import { Photo } from "@/components/Photo";
+import { DispatchStory } from "@/components/DispatchStory";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { VesselNetworkVisual } from "@/components/OrganVisuals";
@@ -84,71 +84,32 @@ export default function MelaNation() {
   const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-[#04080d] text-[#f4f0e6]">
-      <section className="relative min-h-[90vh] overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(31,102,173,.24),transparent_31%),radial-gradient(circle_at_18%_82%,rgba(216,170,67,.08),transparent_22%),linear-gradient(135deg,#03070b,#07111d_62%,#020508)]" />
-        <div className="studio-opening relative z-10 mx-auto grid min-h-[90vh] max-w-[1500px] items-center gap-14 px-6 py-28 lg:grid-cols-[.9fr_1.1fr] lg:px-14">
-          <div>
-            <p className="mb-7 text-[10px] uppercase tracking-[0.32em] text-[#7bc4ff]/75">
-              04 · Vessels · Mobility Sovereignty
-            </p>
-            <h1
-              className="mb-7 text-[clamp(4rem,8vw,8rem)] leading-[.82] tracking-[-.045em]"
-              style={{ fontFamily: '"Cormorant Garamond", serif' }}
-            >
-              Mela
-              <br />
-              <span className="text-[#7bc4ff]">Nation.</span>
-            </h1>
-            <p className="max-w-[650px] text-[clamp(1.15rem,2vw,1.65rem)] leading-[1.5] text-white/62">
-              A shop closes at six. Its last order still needs to cross town. Mela Nation is an early-development North Carolina logistics concept for small businesses, starting with local routes and a gradual shift to lower-emission vehicles. No current operations are represented.
-            </p>
-            <div className="mt-10 grid max-w-[650px] grid-cols-2 gap-px bg-white/10 text-[9px] uppercase tracking-[.18em] md:grid-cols-4">
-              <div className="bg-[#06111d] p-4">
-                <span className="block text-[#d8aa43]">01</span>Last-mile
-              </div>
-              <div className="bg-[#06111d] p-4">
-                <span className="block text-[#d8aa43]">02</span>Regional
-              </div>
-              <div className="bg-[#06111d] p-4">
-                <span className="block text-[#d8aa43]">03</span>Subscription
-              </div>
-              <div className="bg-[#06111d] p-4">
-                <span className="block text-[#d8aa43]">04</span>EV path
-              </div>
-            </div>
-          </div>
-          <div className="min-w-0"><Photo name="mobility" study="mobility" /><details className="concept-study"><summary>Explore the concept illustration</summary><MobilityField active={active} /></details></div>
-        </div>
-      </section>
+      <DispatchStory kind="delivery" />
 
       <section className="border-b border-white/10 py-28">
         <div className="mx-auto max-w-[1500px] px-6 lg:px-14">
           <div className="mb-14 grid gap-8 lg:grid-cols-[.75fr_1.25fr] lg:items-end">
             <div>
               <p className="mb-4 text-[10px] uppercase tracking-[.3em] text-[#d8aa43]">
-                Documented launch plan
+                04 · Vessels · Mobility Sovereignty<br />Documented launch plan
               </p>
               <h2
                 className="text-[clamp(2.6rem,5vw,5rem)] leading-[.95]"
                 style={{ fontFamily: '"Cormorant Garamond", serif' }}
               >
-                Start practical. Scale with discipline.
+                What fits on the first route?
               </h2>
             </div>
             <p className="max-w-[690px] text-lg leading-8 text-white/48 lg:justify-self-end">
-              The supplied plan describes a small launch fleet, local and
-              regional delivery, route optimization, subscription services, and
-              a staged transition toward electric vehicles. The page keeps that
-              near-term operating model distinct from TRAI’s larger future-city
-              vision.
+              Mela Nation Transportation Services is an early-development North Carolina logistics concept. The proposal starts with a small fleet serving local businesses. A repeat route could connect shops to regular customers before regional service or electric vehicles enter the picture. No current operations are represented.
             </p>
           </div>
           <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
-            <div className="space-y-2">
+            <div className="route-register">
               {ROUTES.map((route, i) => (
                 <button
                   key={route.id}
-                  onClick={() => setActive(i)}
+                  aria-pressed={active === i} onClick={() => setActive(i)}
                   className={`w-full border px-5 py-5 text-left transition ${active === i ? "border-[#7bc4ff]/45 bg-[#7bc4ff]/[.06]" : "border-white/10 hover:border-white/20"}`}
                 >
                   <div className="flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-white/30">
@@ -164,7 +125,8 @@ export default function MelaNation() {
                 </button>
               ))}
             </div>
-            <div className="border border-[#7bc4ff]/15 bg-[#06111d]/60 p-8 md:p-12">
+            <div className="route-field">
+              <MobilityField active={active} />
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
@@ -238,20 +200,16 @@ export default function MelaNation() {
         <div className="relative z-10 mx-auto max-w-[1500px] px-6 lg:px-14">
           <div className="max-w-[800px]">
             <p className="mb-4 text-[10px] uppercase tracking-[.3em] text-[#d8aa43]">
-              Future organism interface
+              The next route
             </p>
             <h2
               className="mb-7 text-[clamp(3rem,6vw,6rem)] leading-[.88]"
               style={{ fontFamily: '"Cormorant Garamond", serif' }}
             >
-              The vessels can scale beyond the first fleet.
+              What else could the driver carry?
             </h2>
             <p className="mb-8 text-lg leading-8 text-white/52">
-              Within TRAI, Mela Nation can conceptually extend into TechBridge
-              partner movement, MeLaNiNa fulfillment, True Mélange distribution,
-              and future Nu Ta Meri circulation. That integration is a
-              systems-design direction, not a claim that those routes or city
-              services operate today.
+              Imagine a device on its way to a TechBridge hub, a case of True Mélange Φ for a neighborhood shop or a MeLaNiNa return heading back to the maker. Each trip asks what the future streets of Nu Ta Meri should make easier.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
