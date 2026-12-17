@@ -180,7 +180,7 @@ export default function MeLaNiNa() {
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
       <BlueprintChapter
-        index="05 / Identity" title="MeLaNiNa"
+        index="05 · Skin · Identity Sovereignty" title="MeLaNiNa"
         line="Pyramid No Scheme." frame="fashion" tone="identity" focus="65% center"
         alt="A model looks over their shoulder in a dark, geometrically seamed jacket inside a textile mill."
         description="Collection 001 takes the pyramid off the print and puts it into the cut. The film’s mill jacket uses facets of copper and indigo across the back; the everyday direction pairs that geometry with a relaxed workwear silhouette. Concept only. The collection remains in development."
