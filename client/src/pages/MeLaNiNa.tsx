@@ -1,5 +1,5 @@
 import { SourceStudies } from "@/components/SourceStudies";
-import { Photo } from "@/components/Photo";
+import { BlueprintChapter } from "@/components/BlueprintChapter";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "wouter";
@@ -179,40 +179,14 @@ export default function MeLaNiNa() {
   const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
-      <section className="relative min-h-[92vh] overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_34%,rgba(217,135,88,.15),transparent_31%),radial-gradient(circle_at_18%_90%,rgba(214,182,106,.08),transparent_27%),linear-gradient(135deg,#050505_0%,#0b0908_55%,#050505_100%)]" />
-        <div className="studio-opening relative z-10 mx-auto grid min-h-[92vh] max-w-[1500px] items-center gap-16 px-6 py-28 lg:grid-cols-[.84fr_1.16fr] lg:px-14">
-          <div>
-            <p
-              className="mb-8 text-[10px] uppercase tracking-[.34em]"
-              style={{ color: SKIN }}
-            >
-              05 · Skin · Identity Sovereignty
-            </p>
-            <h1
-              className="mb-8 text-[clamp(4.5rem,10vw,9rem)] font-semibold leading-[.78] tracking-[-.055em]"
-              style={{ fontFamily: '"Cormorant Garamond",serif' }}
-            >
-              MeLa<span style={{ color: SKIN }}>Ni</span>Na
-            </h1>
-            <p className="max-w-[690px] border-l border-[#d98758]/35 pl-6 text-[clamp(1.2rem,2vw,1.7rem)] leading-[1.48] text-white/68">
-              An ivory column, a charcoal mantle and a clay wrap. MeLaNiNa explores how hemp can hold a sharp line, move with the wearer and frame melanated skin in changing light.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.18em] text-white/35">
-              <span className="border border-white/10 px-4 py-2">
-                hemp-led textile direction
-              </span>
-              <span className="border border-white/10 px-4 py-2">
-                ebony · ivory · bronze
-              </span>
-              <span className="border border-white/10 px-4 py-2">
-                private-house restraint
-              </span>
-            </div>
-          </div>
-          <div className="min-w-0"><Photo name="loom" study="melanina" /><details className="concept-study"><summary>Explore the concept illustration</summary><FashionStudy geometry={LOOKS[active].geometry} active /></details></div>
-        </div>
-      </section>
+      <BlueprintChapter
+        index="05 / Identity" title="MeLaNiNa"
+        line="Pyramid No Scheme." frame="fashion" tone="identity" focus="65% center"
+        alt="A model looks over their shoulder in a dark, geometrically seamed jacket inside a textile mill."
+        description="Collection 001 takes the pyramid off the print and puts it into the cut. The film’s mill jacket uses facets of copper and indigo across the back; the everyday direction pairs that geometry with a relaxed workwear silhouette. Concept only. The collection remains in development."
+        scene={{ id: "fashion", label: "The mill jacket" }}
+        next={{ id: "mobility", label: "The Mela Nation pickup" }}
+      />
 
       <section className="relative overflow-hidden border-b border-white/10 bg-[#080706] py-28">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_42%,rgba(214,182,106,.10),transparent_28%),radial-gradient(circle_at_22%_60%,rgba(217,135,88,.09),transparent_24%)]" />
