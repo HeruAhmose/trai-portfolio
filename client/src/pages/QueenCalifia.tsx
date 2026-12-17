@@ -1,3 +1,4 @@
+import { SourceStudies } from "@/components/SourceStudies";
 import { Photo, StudioPlate } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import React, { useState } from "react";
@@ -186,6 +187,8 @@ export default function QueenCalifia() {
         </div>
         <StudioPlate id="califia" />
       </section>
+      <SourceStudies collection="califia" />
+
 
       {/* ── TRIPLE-CORE ARCHITECTURE ── */}
       <section className="py-32 bg-[#070b0f]">

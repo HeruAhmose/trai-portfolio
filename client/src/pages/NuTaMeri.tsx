@@ -1,3 +1,4 @@
+import { SourceStudies } from "@/components/SourceStudies";
 import { Photo } from "@/components/Photo";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -132,6 +133,8 @@ export default function NuTaMeri() {
           <div className="min-w-0"><Photo name="charlotte" study="nutameri" /><details className="concept-study"><summary>Explore the concept illustration</summary><CityField active={active} /></details></div>
         </div>
       </section>
+      <SourceStudies collection="nutameri" />
+
 
       <section className="border-b border-white/10 py-28">
         <div className="mx-auto max-w-[1560px] px-6 lg:px-14">
@@ -299,10 +302,7 @@ export default function NuTaMeri() {
               infrastructure.
             </p>
             <p>
-              The visual boards are used for artistic direction—scale, color,
-              landscape integration, ceremonial architecture, elevated transit,
-              and water-rich composition. They are not treated as photographic
-              evidence of a built city.
+              The drawings explore water, public space and transit without treating unbuilt systems as deployed fact.
             </p>
           </div>
         </div>

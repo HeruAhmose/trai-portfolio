@@ -1,3 +1,4 @@
+import { SourceStudies } from "@/components/SourceStudies";
 import { Photo } from "@/components/Photo";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -232,11 +233,7 @@ export default function MeLaNiNa() {
               <span className="text-white/35">No Scheme.</span>
             </h2>
             <p className="mt-8 max-w-[610px] text-lg leading-8 text-white/52">
-              The first named MeLaNiNa collection establishes a sharper skin
-              language: pyramid architecture, melanin-inspired molecular
-              graphics, prism fields, fractured geometry, and declarative
-              typography. The supplied artwork is treated as collection source
-              material—not as evidence of manufactured inventory.
+              How much of a pyramid can you take away before its shape disappears? On black cloth, broken lines of gold, clay and teal carry the shape across a moving body. The archive shows the design process. The collection remains in development.
             </p>
             <div className="mt-9 border-l border-[#d6b66a]/30 pl-5 text-[10px] uppercase leading-6 tracking-[.2em] text-white/35">
               black ground · warm metal · clay · blush · teal · spectral
@@ -268,6 +265,8 @@ export default function MeLaNiNa() {
             </figcaption>
           </figure>
         </div>
+
+      <SourceStudies collection="melanina" />
         <div className="relative mx-auto mt-20 max-w-[1500px] px-6 lg:px-14">
           <div className="grid border-y border-white/10 md:grid-cols-4">
             {PYRAMID_LANGUAGE.map(([label, title, copy], i) => (

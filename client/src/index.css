@@ -1130,3 +1130,35 @@ main .photo-hero > div.relative p {color:#e8e1d6}
  .studio-row.photo-hero{padding-top:6rem}
  .studio-row.photo-hero>div.relative>div:last-child{gap:1rem;margin-top:2rem}
 }
+
+/* Cinematic sequences */
+.source-study{position:relative;isolation:isolate;margin-inline:auto;width:min(100%,1800px);padding:clamp(3rem,6vw,7rem) clamp(1.45rem,5vw,6rem);border-block:1px solid #ead8b329;color:#f7f1e5;text-align:left;background:#0d1010}
+.source-study .source-head{display:grid;align-items:end;gap:1.4rem 6%;grid-template-columns:.93fr 1fr;margin-bottom:clamp(2rem,3.2vw,4rem)}
+.source-study .source-head span,.source-study .source-index{display:block;font:550 clamp(11px,.8vw,14px)/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:#e6c390}
+.source-study .source-head h2{font:400 clamp(2.5rem,4.6vw,5.4rem)/1.02 Georgia,serif;color:#f7f1e5;letter-spacing:-.047em;text-wrap:balance;margin:1rem 0 0}
+.source-study .source-head p{font:400 clamp(16px,1.25vw,22px)/1.65 system-ui,sans-serif;color:#d3d2cb;max-width:54ch;margin:0;text-wrap:pretty}
+.source-frames{display:grid;align-items:start;gap:clamp(1.3rem,2vw,2.4rem);grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+.source-frames .source-print{display:block;background:none;border:none;text-align:left;font:400 clamp(1.25rem,1.9vw,2rem)/1.25 Georgia,serif;text-decoration:none;color:#efe9de;padding:0;min-width:0;width:100%;cursor:zoom-in}
+.source-frames .source-print img{display:block;object-fit:contain;height:auto;width:100%;border:none;max-height:none;box-shadow:0 1rem 2rem #0002}
+.source-study .source-index{margin:1.15rem 0 .4rem;display:flex;align-items:center;gap:.9em}
+.source-index:after{content:"";height:1px;background:#fff3dc3b;flex:1}
+.source-print:hover img,.source-print:focus-visible img{outline:2px solid #e6c390;outline-offset:4px}
+.source-print:hover,.source-print:focus-visible{color:#e6c390}
+
+@media(max-width:980px){
+.source-study .source-head{grid-template-columns:1fr}
+
+}
+@media(max-width:720px){
+.source-study .source-frames{grid-template-columns:1fr;gap:2.35rem}
+.source-study[data-collection="melanina"] .source-frames{gap:2.2rem 1rem}
+.source-study .source-index{margin:.8rem 0 .3rem}
+.source-frames .source-print{font-size:1.18rem}
+}
+
+@media(min-width:981px){
+.source-study:not([data-collection="califia"]){display:grid;grid-template-columns:minmax(0, .68fr) minmax(0,1.32fr);align-items:center;gap:5vw}
+.source-study:not([data-collection="califia"]) .source-head{grid-template-columns:1fr;margin:0}
+.source-study:not([data-collection="califia"]) .source-head h2{font-size:clamp(2.5rem,4.2vw,5rem)}
+}
+.source-study .source-print{max-width:1672px}

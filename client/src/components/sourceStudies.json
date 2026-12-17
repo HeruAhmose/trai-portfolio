@@ -1,0 +1,78 @@
+{
+  "califia": {
+    "tag": "Queen Califia  /  AI concept art",
+    "title": "A breath between them",
+    "text": "From the ridge, Califia hears a cry beneath the thunder. She runs the length of the bridge. When the dragon lowers its head, she sees a tear caught between two scales. She waits.",
+    "items": [
+      {
+        "file": "ridge.webp",
+        "uhd": "ridge-uhd.webp",
+        "title": "The watch",
+        "alt": "Queen Califia watches the morning fog lift over the Blue Ridge.",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "file": "motion.webp",
+        "uhd": "motion-uhd.webp",
+        "title": "The crossing",
+        "alt": "Rain catches the light as Califia runs between the posts of a timber bridge.",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "file": "vow.webp",
+        "uhd": "vow-uhd.webp",
+        "title": "The encounter",
+        "alt": "Califia meets a blue dragon eye to eye above the valley. A single tear runs down its cheek.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "melanina": {
+    "tag": "MeLaNiNa  /  Pyramid No Scheme  /  AI concept art",
+    "title": "Cut on the turn",
+    "text": "A turn of the shoulder breaks the pyramid into copper, indigo and linen. Seen from behind, the jacket carries the pleats of the ivory dress across the room. This new interpretation of Collection 001 imagines the print sewn in pieces.",
+    "items": [
+      {
+        "file": "fashion.webp",
+        "uhd": "fashion-uhd.webp",
+        "title": "The mill jacket",
+        "alt": "A model turns in a sunlit mill, revealing a split copper pyramid pieced into the back of a black jacket.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "nutameri": {
+    "tag": "Nu Ta Meri  /  AI concept art",
+    "title": "The first boat out",
+    "text": "Before the path reaches the water, the oars are already moving. Across the inlet, the morning sun catches a garden two stories above the shore. A new view of the proposed mountain city imagines the walk to the landing.",
+    "items": [
+      {
+        "file": "city.webp",
+        "uhd": "city-uhd.webp",
+        "title": "Morning at the landing",
+        "alt": "A woman walks down stone steps toward a river, planted timber terraces and a domed conservatory.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "tamerian": {
+    "tag": "Tamerian Engine  /  AI concept art",
+    "title": "The last lens",
+    "text": "A hand steadies the upper ring. Daylight passes through the clear points and catches the copper lattice below. This imagined scale model explores the geometry of the proposed Engine. Its performance remains unverified.",
+    "items": [
+      {
+        "file": "engine.webp",
+        "uhd": "engine-uhd.webp",
+        "title": "At the workbench",
+        "alt": "A hand rests on a circular design model with two rings of clear lenses around a woven copper core.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  }
+}

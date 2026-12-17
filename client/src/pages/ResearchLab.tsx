@@ -1,3 +1,4 @@
+import { SourceStudies } from "@/components/SourceStudies";
 import { Photo, StudioPlate } from "@/components/Photo";
 import { motion } from "framer-motion";
 
@@ -41,6 +42,8 @@ export default function ResearchLab() {
           </p>
         </div>
       </section>
+      <SourceStudies collection="tamerian" />
+
 
       {/* Featured Publication */}
       <section className="container mx-auto px-4 py-16 border-t border-border">

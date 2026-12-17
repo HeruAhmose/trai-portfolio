@@ -202,5 +202,309 @@
       ],
       "backdropSHA256": "c6e761830c21e8de87fffc76d458055e1f0cb5db995114a58ac364eb1e1ddc37"
     }
-  ]
+  ],
+  "sequences": {
+    "califia": {
+      "tag": "Queen Califia  /  AI concept art",
+      "title": "A breath between them",
+      "text": "From the ridge, Califia hears a cry beneath the thunder. She runs the length of the bridge. When the dragon lowers its head, she sees a tear caught between two scales. She waits.",
+      "items": [
+        {
+          "file": "ridge.webp",
+          "uhd": "ridge-uhd.webp",
+          "title": "The watch",
+          "alt": "Queen Califia watches the morning fog lift over the Blue Ridge.",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "file": "motion.webp",
+          "uhd": "motion-uhd.webp",
+          "title": "The crossing",
+          "alt": "Rain catches the light as Califia runs between the posts of a timber bridge.",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "file": "vow.webp",
+          "uhd": "vow-uhd.webp",
+          "title": "The encounter",
+          "alt": "Califia meets a blue dragon eye to eye above the valley. A single tear runs down its cheek.",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    "melanina": {
+      "tag": "MeLaNiNa  /  Pyramid No Scheme  /  AI concept art",
+      "title": "Cut on the turn",
+      "text": "A turn of the shoulder breaks the pyramid into copper, indigo and linen. Seen from behind, the jacket carries the pleats of the ivory dress across the room. This new interpretation of Collection 001 imagines the print sewn in pieces.",
+      "items": [
+        {
+          "file": "fashion.webp",
+          "uhd": "fashion-uhd.webp",
+          "title": "The mill jacket",
+          "alt": "A model turns in a sunlit mill, revealing a split copper pyramid pieced into the back of a black jacket.",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    "nutameri": {
+      "tag": "Nu Ta Meri  /  AI concept art",
+      "title": "The first boat out",
+      "text": "Before the path reaches the water, the oars are already moving. Across the inlet, the morning sun catches a garden two stories above the shore. A new view of the proposed mountain city imagines the walk to the landing.",
+      "items": [
+        {
+          "file": "city.webp",
+          "uhd": "city-uhd.webp",
+          "title": "Morning at the landing",
+          "alt": "A woman walks down stone steps toward a river, planted timber terraces and a domed conservatory.",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    "tamerian": {
+      "tag": "Tamerian Engine  /  AI concept art",
+      "title": "The last lens",
+      "text": "A hand steadies the upper ring. Daylight passes through the clear points and catches the copper lattice below. This imagined scale model explores the geometry of the proposed Engine. Its performance remains unverified.",
+      "items": [
+        {
+          "file": "engine.webp",
+          "uhd": "engine-uhd.webp",
+          "title": "At the workbench",
+          "alt": "A hand rests on a circular design model with two rings of clear lenses around a woven copper core.",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    }
+  },
+  "assets": {
+    "califia": {
+      "sourceSHA256": "3c812f197dbc1b6a2a3314f9ef99a5aeb346bf7bb5342b358fbf65e4e4d7e7b8",
+      "webSHA256": "bca6c9052743c860bbf3ab2df3b3e89d1a426eea06158b8a580aaa2398fb62d0",
+      "uhdSHA256": "07dfa4ff817e3c8389a108c5258c6798123046c10db29f1d98adb592bfc346c0",
+      "webFile": "califia.webp",
+      "uhdFile": "califia-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "nutameri": {
+      "sourceSHA256": "829d3918dc651e7ff44efb69b790481fa1e1fcb3a753e98437e4bda458c4daa6",
+      "webSHA256": "0a9250d85b690cb3893313e2d930fdd9c8c814fa96ab7a9f1df05ba011ed5eb0",
+      "uhdSHA256": "1b0c3650e1c49d59c2afade1c9d97b17b4c441f922939603accd7b5e1a56f20f",
+      "webFile": "nutameri.webp",
+      "uhdFile": "nutameri-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "tamerian": {
+      "sourceSHA256": "b6998cf82faecefff62fcbefcf331a830188c3c557fd49dfb9779333d94018c2",
+      "webSHA256": "948dbbbf66f59a643cd32d8820a3acad3a505422594f6e0102796124e8fc49d2",
+      "uhdSHA256": "29fb2db291a22209dedd0e47ba71ed866e6fe2c730fe9e51775204bb1cfd3dc6",
+      "webFile": "tamerian.webp",
+      "uhdFile": "tamerian-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "melanina": {
+      "sourceSHA256": "0896e7407da00c6e9c5cd0f07a96211e28ef6eb0e567044fc20427db059dca17",
+      "webSHA256": "bdb8ed2849efa84128b97a3908d87c3cbe4e92e7045a6296195aa0642167a491",
+      "uhdSHA256": "c5c2c3ed9393de659cd01be7d27785ec86133dc42e761e63828e8b4bd7588618",
+      "webFile": "melanina.webp",
+      "uhdFile": "melanina-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "helm": {
+      "sourceSHA256": "2dffa5fe43a8675948e96a1afe5c2abaacc71ff97d2344aeecf0cc09417520d9",
+      "webSHA256": "3a7a026c8e6524ceb630439fddd6b4599978c27195348fa1528d6f01c359bfc8",
+      "uhdSHA256": "a2862b2687af89530deb51b4bd3d1792d6691e462ee81df20a636d84cb589cb2",
+      "webFile": "helm.webp",
+      "uhdFile": "helm-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "bridge": {
+      "sourceSHA256": "aaa0e62fa1ef3381348a822cf5e7998b8a7684f22553bc4c69689b56e0f41a94",
+      "webSHA256": "7de640eb7276de300660bd9c0a2be8de3da6f1f778fe026d0ec6502f94e8fde4",
+      "uhdSHA256": "3bca0c1edbd47facecf37d064d5188a7dfdaa4ae4108941d4ee0c3e8ced1fbf2",
+      "webFile": "bridge.webp",
+      "uhdFile": "bridge-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "melange": {
+      "sourceSHA256": "6bdbda70451db7cfec8512f429b1fa710093d30871ca4b7b0ff17790d158bac6",
+      "webSHA256": "e3d84b7808b08191cbcbc84212f48e09356caaa655f1f2ebc84ee4e85532a3c4",
+      "uhdSHA256": "4545851f906ac3e4d3f7d1364108d94e3993cd4b6b82b8217aefe537d7916432",
+      "webFile": "melange.webp",
+      "uhdFile": "melange-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "mobility": {
+      "sourceSHA256": "8ff93e736802a6b3cc955c13ffa464542a29ccac3c3b67fe645ced99026f81c8",
+      "webSHA256": "2cdbdce48da5d8dbb9b4cfd537105203a7f1d946d66adff42fec96da58273935",
+      "uhdSHA256": "58e3dd3dd9b2cb743d83face56f119f9904e4adb463fb6e3c72bb47cd0b51cbc",
+      "webFile": "mobility.webp",
+      "uhdFile": "mobility-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "ridge": {
+      "sourceSHA256": "c6aae530e87d71e8c756c76e943f83fb9ffaebc0d5b591cf5dda64d59fda3013",
+      "webSHA256": "00dd6457562bbd78a9d6960a097f13946e33de3f628ccab29fb2f3d4f79f169f",
+      "uhdSHA256": "59c9955df7d038f05773335c646ccf82587d24784f2d2c9109af5bab9d42522a",
+      "webFile": "ridge.webp",
+      "uhdFile": "ridge-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "motion": {
+      "sourceSHA256": "05ae17b841cee8014aa05f0a478b29a8bea770d453350c35978b924740c7bf90",
+      "webSHA256": "2ce83e220a6d29730b9759bc31bcdf8980a42824bcac242fbbd52db32747bf4a",
+      "uhdSHA256": "72c89d650e943985b21a4667ac696ce9a63defef9f0ca1eab4442ee05ad54ffc",
+      "webFile": "motion.webp",
+      "uhdFile": "motion-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "vow": {
+      "sourceSHA256": "3e0df6b94e8af4f66fd3f1550234455ef2df6d0dac5788a6a3fb60227257f35a",
+      "webSHA256": "63a9f4b03a5a696b9a77171e8956da92a6467b995091e27a7d4dcbe61e67fdea",
+      "uhdSHA256": "1f9738e896a9a5b851e03006920022bbe58c7bffa2426a1556a0c3532586b3ec",
+      "webFile": "vow.webp",
+      "uhdFile": "vow-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "fashion": {
+      "sourceSHA256": "c61e511e7f565c354c849d55977cac77d8feb10f085ade2a2eef1bf47a720c30",
+      "webSHA256": "db0cafd2a1c3dade19cacbd4d045fa64907a9376fbc2e21e4df46ff3e74c2163",
+      "uhdSHA256": "961c4d3932133c7ecc97021d647eb197d27e5966a1ee66c46252b52302ccb27d",
+      "webFile": "fashion.webp",
+      "uhdFile": "fashion-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "city": {
+      "sourceSHA256": "e4a9edcacbb64bd0fd4bff3ac0612b22f787b90d00c7bf76c07b68d009bef5cf",
+      "webSHA256": "bead8344183752e8547565644f5c5dc5c845c68e72459f2f9e7f9b23c8343bc4",
+      "uhdSHA256": "0246ca3e6b17acf6fb4c46b41e9dd3cc88b7e70fe8803c37edef5cf91f9c2101",
+      "webFile": "city.webp",
+      "uhdFile": "city-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    },
+    "engine": {
+      "sourceSHA256": "f9147bcbc099c6c5c4af011527a0c4c9c5a3dc10f9573098a0a816c32ba111c4",
+      "webSHA256": "8130f243d2820b2e75c7466eb8c9c98ae9eff78cc22da00540263ff51f813ae6",
+      "uhdSHA256": "d7e4802894074cc667f4e4e620d9070da0f1ec52f832af80f97d53759a78cbb6",
+      "webFile": "engine.webp",
+      "uhdFile": "engine-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos"
+    }
+  }
 }
