@@ -1,3 +1,4 @@
+import { SourceStudies } from "@/components/SourceStudies";
 import { Photo } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import React from "react";
@@ -90,6 +91,8 @@ export default function PeoplesFoundation() {
           </motion.p>
         </div>
       </section>
+      <SourceStudies collection="foundation" />
+
 
       <hr className="sovereign-rule" />
 

@@ -2,403 +2,492 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d1010">
-<title>Design studies · The Living Blueprint</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>The Living Blueprint · HeruAhmose Studios</title>
 <style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#f8f3e8;--brass:#edc890;--rule:#fff3dc42;--pad:clamp(1.1rem,5vw,12rem)}
-body{background:#0d1010;color:var(--ink);font:clamp(16px,1.28vw,44px)/1.55 system-ui,sans-serif;margin:0}
-a,button{color:inherit;text-underline-offset:.32em;cursor:pointer}
-button{background:none;border:none;padding:0;font:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
-a:hover,button:hover{color:var(--brass)}
-#stage{position:relative;isolation:isolate;max-width:3840px;min-height:100svh;margin:auto;display:flex;flex-direction:column;padding-inline:var(--pad)}
-#back,#stage:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-#stage:before{content:'';z-index:-1;background:linear-gradient(90deg,#080e10f0,#081013ad 50%,#08101335),linear-gradient(#06090cb0,transparent 31%,#04080bd4)}
-header,footer,nav,.line,figcaption,.controls{display:flex;align-items:center;justify-content:space-between;gap:1.2em}
-header,footer{padding-block:clamp(20px,2vw,70px);font-size:max(.79em,13px)}
-header{border-bottom:1px solid var(--rule)}
-header>a{text-decoration:none;font:1.6em Georgia,serif;letter-spacing:-.035em}
-.kicker,figcaption,.count{font-size:max(.7em,11px);text-transform:uppercase;letter-spacing:.15em;font-weight:550}
-.kicker{color:var(--brass)}
-main{display:grid;grid-template-columns:minmax(0, .82fr) minmax(0,1.3fr);align-items:center;gap:5vw;padding-block:clamp(36px,4.8vw,160px);margin-block:auto}
-article{max-width:33em}
-h1,h2,p{margin:0}
-h1{font:400 clamp(2.8rem,5.25vw,12.5rem)/.98 Georgia,serif;letter-spacing:-.052em;margin:.32em 0;text-wrap:balance;overflow-wrap:anywhere}
-h2{font:italic 1.45em/1.18 Georgia,serif;color:var(--brass)}
-p{margin:1em 0 1.5em;max-width:35em;color:#eee9de;text-wrap:pretty}
-#visit{font-size:max(.84em,14px);display:inline-block;border-bottom:1px solid var(--brass);text-decoration:none;padding:.3em 0}
-figure{margin:0;width:100%;max-width:1672px;justify-self:end}
-#open,#art{display:block;width:100%;height:auto}
-#open{box-shadow:0 1em 4em #0007;outline:1px solid #fff2}
-#open:hover,#open:focus-visible{outline:2px solid var(--brass)}
-figcaption{padding-top:1em;letter-spacing:.09em}
-#expand{color:var(--brass);text-transform:inherit;letter-spacing:inherit;min-height:36px}
-nav{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1vw;font-size:max(.75em,12px)}
-nav a{text-decoration:none;border-top:2px solid var(--rule);padding:1em .15em 1.4em;display:flex;flex-direction:column;gap:.45em;color:#e4e0d7}
-nav a span{font-size:.85em;color:#c2bdaf;letter-spacing:.12em}
-nav a[aria-current],nav a:hover{border-color:var(--brass);color:var(--brass)}
-.controls button{min-height:44px}
-dialog{background:#080a0c;border:1px solid var(--rule);width:max-content;max-width:min(96vw,3880px);padding:1rem;color:inherit}
-dialog::backdrop{background:#020609ed}
-dialog img{display:block;max-height:78svh;width:auto;height:auto;max-width:min(90vw,100%);margin:auto}
-dialog .line{margin-top:1rem;flex-wrap:wrap;font-size:clamp(13px,1.2vw,28px)}dialog #close{min-height:40px}dialog #uhd{color:var(--brass)}
-@media(max-width:900px){
-main{display:flex;flex-direction:column;gap:1.5rem;align-items:start;padding-block:1.5rem}
-figure{order:-1}article{max-width:none}
-h1{font-size:clamp(2.35rem,10vw,4.8rem)}
-nav{grid-template-columns:repeat(4,1fr);gap:.4em}
-nav a{padding:.6em 0 .8em;gap:.1em}
-footer{flex-wrap:wrap-reverse;justify-content:center}
-header{gap:1em}header>a{font-size:1.35em}header .kicker{letter-spacing:.1em;text-align:right}
-figcaption{padding:0;font-size:10px}
-#back{height:min(100%,105vh);mask-image:linear-gradient(black 10%,transparent)}
+*{box-sizing:border-box}html{background:#06070a;color:#fff7e9;color-scheme:dark;--gold:#f4d096;--rule:#edc68c55;--gutter:clamp(20px,4.4vw,190px);font-family:Georgia,'Times New Roman',serif}
+body,h1,h2,p,figure{margin:0}body{-webkit-font-smoothing:antialiased}button,a{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}button{font:inherit;border:0;padding:0;background:none}
+:focus-visible{outline:2px solid #ffe0a3;outline-offset:5px}button:hover,a:hover{color:var(--gold)}
+[hidden]{display:none!important}
+#cover{height:100svh;min-height:560px;display:grid;grid-template-rows:81% 19%;isolation:isolate;overflow:hidden;background:#06080c}
+#worlds{position:relative;isolation:isolate;overflow:hidden;background:#090a0d}
+.tile{position:absolute;display:block;text-align:center;isolation:isolate;overflow:hidden;background:#0c111a}
+.tile img,.tile:before,.tile:after{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50%) center}
+.tile:after{content:"";background:linear-gradient(0deg,#03050af2,rgba(5,6,10,.62) 18%,transparent 49%)}
+.tile .caption{position:absolute;bottom:9%;left:45%;width:90%;transform:translateX(-50%);z-index:2;display:block;text-shadow:0 1px 8px #000,0 1px 4px #000}
+.caption strong{display:block;font-size:clamp(15px,1.35vw,62px);font-weight:400;line-height:1.16;letter-spacing:.013em;text-wrap:balance}
+.caption small,.micro{display:block;text-transform:uppercase;letter-spacing:.19em;font:500 clamp(10px,.83vw,36px)/1.4 system-ui,sans-serif;letter-spacing:.17em}
+.caption small{font-size:max(9px,.58vw);color:#ffe0ae;margin-top:.56em}
+.tile.main .caption{bottom:6%}
+.tile.main strong{font-size:clamp(30px,3vw,150px);letter-spacing:-.02em}
+.tile.main small{font-size:max(10px,.73vw);letter-spacing:.28em}
+.tile[data-id=califia] .caption{left:36%;width:69%}
+.tile[data-id=califia]:after{background:linear-gradient(0deg,#04060bf5,transparent 38%)}
+.tile[data-id=nutameri]:after{background:linear-gradient(0deg,#040508f7,transparent 40%)}
+.tile[data-id=nutameri] .caption{left:48%;bottom:9%}
+.tile:focus-visible{outline:0}
+.tile:is(:focus-visible,:hover) img{filter:brightness(1.11)}
+.tile:is(:focus-visible,:hover) .caption strong{color:#ffe3ab;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+#join{width:100%;height:100%;inset:0;position:absolute;pointer-events:none;z-index:4;overflow:visible}
+#signature{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1vh;isolation:isolate;background:radial-gradient(ellipse at 50% -8%,#94561b55,transparent 39%),linear-gradient(180deg,#080a0e,#050508)}
+#signature:before,#signature:after{content:"";position:absolute;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#c88240 23%,#fff4bc 50%,#c88240 77%,transparent);z-index:-1}
+#signature:after{width:40%;height:2px;box-shadow:0 0 20px #ffb634a1;filter:blur(1px)}
+h1{font-size:clamp(34px,min(4.15vw,8vh),184px);letter-spacing:.155em;line-height:1.05;text-align:center;background:linear-gradient(168deg,#cf9148,#ffedbf 24%,#fff5d9 43%,#e4b575 68%,#fff2d3);color:transparent;background-clip:text;text-transform:uppercase;font-weight:400;padding-left:.155em}
+#signature p{font:500 clamp(10px,.83vw,40px)/1.35 system-ui,sans-serif;color:#ebd5b1;letter-spacing:.48em;text-transform:uppercase;padding-left:.48em}
+#signature button{position:absolute;right:2.4vw;bottom:1.2vw;display:flex;align-items:center;gap:.8em;min-height:44px}
+#signature button svg{width:1.5em;height:1.5em}
+#signature b{position:absolute;left:2.4vw;bottom:1.2vw;min-height:44px;display:flex;align-items:center;color:#e3c394}
+#light{position:absolute;top:0;width:10vw;height:10vw;transform:translateY(-50%);pointer-events:none;background:radial-gradient(ellipse closest-side,#fffce5db,rgba(255,186,76,.35) 7%,transparent 82%);mix-blend-mode:screen;z-index:-1}
+#light:after{content:"";display:block;position:absolute;inset:6% 48%;background:linear-gradient(transparent,#fff6be,transparent);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#view{position:relative;isolation:isolate;height:100svh;min-height:540px;display:grid;grid-template-rows:auto 1fr auto;background:#06080c;overflow:hidden}
+#still,#veil{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:var(--focus) center}
+#veil{z-index:-1;background:linear-gradient(#01040a99,transparent 17%,transparent 57%,#03050bde),linear-gradient(90deg,#04060ac5,transparent 56%)}
+#view header,#view footer,#tray header{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-inline:var(--gutter)}
+#view header,#tray header{padding-block:clamp(18px,2.3vw,80px)}
+.brand{display:flex;gap:.8em;align-items:center;font-size:clamp(18px,1.58vw,62px);letter-spacing:-.02em}
+.emblem{width:1.75em;height:1.75em;flex:none;color:var(--gold)}
+#tools,.transport,.actions,.traytools{display:flex;gap:clamp(18px,2.1vw,88px);align-items:center}
+#tools button,.actions a,.transport button,.traytools button,.traytools a{display:flex;gap:.8em;align-items:center;min-height:44px}
+#tools svg,.transport svg,.traytools svg{width:clamp(18px,1.33vw,52px);height:auto}
+#story{margin:0 var(--gutter);align-self:end;max-width:min(40vw,1400px);padding-bottom:clamp(28px,5.2vh,150px);text-shadow:0 2px 16px #03050875}
+#scene{display:flex;align-items:center;color:var(--gold);gap:1.5em}
+#scene:before{content:'';width:3.5em;height:1px;background:#dbb37b}
+h2{font-size:clamp(46px,6.1vw,248px);line-height:.97;letter-spacing:-.045em;font-weight:400;text-wrap:balance;margin:.21em 0}
+#copy{max-width:35ch;font:400 clamp(16px,1.24vw,50px)/1.55 system-ui,sans-serif;text-wrap:pretty;color:#eee9e0}
+.actions{margin-top:1.15em;font-size:clamp(14px,1.17vw,48px)}
+.actions a{font:inherit;border-bottom:1px solid var(--gold);padding:.22em 0}
+#view footer{position:relative;padding-block:clamp(14px,1.6vw,72px);border-top:1px solid var(--rule)}
+#meter{position:absolute;height:2px;background:#e1b166;top:-1.5px;left:0}
+#info{color:#edddc6;font:400 clamp(12px,.9vw,38px)/1.4 system-ui,sans-serif}
+#info a{text-decoration:underline;text-underline-offset:.3em}
+.transport button{width:clamp(40px,3.5vw,100px);justify-content:center}
+.transport svg{width:clamp(28px,2.4vw,86px)}
+#view.clean #still{object-fit:contain}
+#view.clean :is(#veil,#story,footer,.brand,#index){opacity:0;pointer-events:none;visibility:hidden}
+#view.clean #fit{background:#05070bbb;padding:.5rem .8rem}
+#tray{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;color:#f6ecd8;padding:0;background:#080a0e;overscroll-behavior:contain}
+#tray header{position:sticky;top:0;z-index:3;background:#080a0ef7;border-bottom:1px solid var(--rule)}
+#frames{padding:2.8vw var(--gutter) 6vw;display:grid;gap:2.4vw 1.6vw;grid-template-columns:repeat(3,minmax(0,1fr))}
+#frames a img{display:block;height:auto;width:100%;margin-bottom:.8em}
+#frames .micro{color:var(--gold);font-size:max(10px,.66vw)}
+#frames a strong{display:block;font-size:clamp(18px,1.65vw,74px);font-weight:400;margin-top:.16em}
+#frames a[aria-current] img{outline:2px solid var(--gold);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.tile img{transition:filter .48s,transform 1s cubic-bezier(.2,.65,.27,1)}.tile:hover img{transform:scale(1.035)}#meter{transition:width .45s ease-out}#frames a:hover img{filter:brightness(1.15)}}
+@media(max-width:1000px),(max-aspect-ratio:5/4){
+#cover{height:auto;display:flex;flex-direction:column;overflow:visible}
+#signature{order:-1;padding:2.5rem 1rem 1.6rem;gap:1rem}
+#signature button{position:static;font-size:11px}
+#signature b,#join,#light{display:none}
+#signature p{font-size:10px;letter-spacing:.32em}
+h1{font-size:clamp(2rem,7vw,4.5rem);letter-spacing:.13em;text-wrap:balance}
+#worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#a77c475e}
+.tile{position:relative!important;inset:auto!important;clip-path:none!important;width:100%!important;height:auto!important;aspect-ratio:1.12}
+.tile.main{grid-column:1/-1;aspect-ratio:1.8}
+.tile[data-id=califia]{order:-2;aspect-ratio:1.38}
+.tile[data-id=nutameri]{order:-1}
+.tile .caption,.tile[data-id] .caption{left:50%;width:96%;bottom:9%}
+.tile .caption strong{font-size:clamp(18px,3.6vw,30px)}
+.tile.main strong{font-size:clamp(31px,6.8vw,64px)}
+.tile .caption small{font-size:9px;letter-spacing:.1em}
+#story{max-width:min(84vw,560px)}
+#copy{font-size:clamp(15px,2.1vw,22px)}
+h2{font-size:clamp(46px,9.4vw,84px)}
+#veil{background:linear-gradient(#020408b5,transparent 16%,transparent 35%,#030508e6 85%,#040509)}
+#frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
 }
-@media(max-width:355px){nav{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:no-preference){#art{animation:appear .35s ease-out}@keyframes appear{from{opacity:.5}to{opacity:1}}}
-/* Cinematic sequences */
-.source-study{position:relative;isolation:isolate;margin-inline:auto;width:min(100%,1800px);padding:clamp(3rem,6vw,7rem) clamp(1.45rem,5vw,6rem);border-block:1px solid #ead8b329;color:#f7f1e5;text-align:left;background:#0d1010}
-.source-study .source-head{display:grid;align-items:end;gap:1.4rem 6%;grid-template-columns:.93fr 1fr;margin-bottom:clamp(2rem,3.2vw,4rem)}
-.source-study .source-head span,.source-study .source-index{display:block;font:550 clamp(11px,.8vw,14px)/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:#e6c390}
-.source-study .source-head h2{font:400 clamp(2.5rem,4.6vw,5.4rem)/1.02 Georgia,serif;color:#f7f1e5;letter-spacing:-.047em;text-wrap:balance;margin:1rem 0 0}
-.source-study .source-head p{font:400 clamp(16px,1.25vw,22px)/1.65 system-ui,sans-serif;color:#d3d2cb;max-width:54ch;margin:0;text-wrap:pretty}
-.source-frames{display:grid;align-items:start;gap:clamp(1.3rem,2vw,2.4rem);grid-template-columns:repeat(var(--count),minmax(0,1fr))}
-.source-frames .source-print{display:block;background:none;border:none;text-align:left;font:400 clamp(1.25rem,1.9vw,2rem)/1.25 Georgia,serif;text-decoration:none;color:#efe9de;padding:0;min-width:0;width:100%;cursor:zoom-in}
-.source-frames .source-print img{display:block;object-fit:contain;height:auto;width:100%;border:none;max-height:none;box-shadow:0 1rem 2rem #0002}
-.source-study .source-index{margin:1.15rem 0 .4rem;display:flex;align-items:center;gap:.9em}
-.source-index:after{content:"";height:1px;background:#fff3dc3b;flex:1}
-.source-print:hover img,.source-print:focus-visible img{outline:2px solid #e6c390;outline-offset:4px}
-.source-print:hover,.source-print:focus-visible{color:#e6c390}
-
-@media(max-width:980px){
-.source-study .source-head{grid-template-columns:1fr}
-
+@media(max-width:600px){
+.brand{font-size:17px;gap:.45em}#tools span,.traytools a,.traytools span,#info .note{display:none}
+#tray .traytools a{display:block;font-size:9px;min-height:0}
+#tools button{width:34px;justify-content:center}#tools{gap:10px}
+#story{padding-bottom:26px;margin-inline:6vw;max-width:none}
+#view header,#view footer{margin-inline:6vw;gap:6px}
+#story .micro{letter-spacing:.13em}
+#copy{font-size:15px;line-height:1.45;max-width:32ch}
+.actions{margin-top:.7rem;font-size:16px}
+.transport{gap:6px}
+#info{max-width:132px;font-size:11px}#frames{padding-top:22px}
+#frames a strong{font-size:17px}#frames .micro{font-size:9px;letter-spacing:.11em}
 }
-@media(max-width:720px){
-.source-study .source-frames{grid-template-columns:1fr;gap:2.35rem}
-.source-study[data-collection="melanina"] .source-frames{gap:2.2rem 1rem}
-.source-study .source-index{margin:.8rem 0 .3rem}
-.source-frames .source-print{font-size:1.18rem}
+@media(max-height:680px){#story{padding-bottom:14px}h2{font-size:clamp(34px,6vw,68px)}#view header,#view footer{padding-block:6px}#copy{font-size:14px}.actions{margin-top:5px}}
+#tray .traytools button{min-width:38px;justify-content:center;font-size:max(14px,.88vw)}
+#view header{position:relative;z-index:2;text-shadow:0 1px 8px #000a}
+@media(min-width:1001px){
+ #veil{background:linear-gradient(#01040a99,transparent 17%,transparent 52%,#03050bde),linear-gradient(90deg,#04060ac9,rgba(4,6,10,.38) 28%,transparent 56%)}
 }
-
-@media(min-width:981px){
-.source-study:not([data-collection="califia"]){display:grid;grid-template-columns:minmax(0, .68fr) minmax(0,1.32fr);align-items:center;gap:5vw}
-.source-study:not([data-collection="califia"]) .source-head{grid-template-columns:1fr;margin:0}
-.source-study:not([data-collection="califia"]) .source-head h2{font-size:clamp(2.5rem,4.2vw,5rem)}
+@media(max-aspect-ratio:4/5){
+ #view:not(.clean) #still{height:67%;top:5.5%;mask-image:linear-gradient(transparent,#000 9%,#000 68%,transparent 100%)}
+ #view:not(.clean) #still:is([data-id=foundation],[data-id=vow],[data-id=bridge],[data-id=mobility]){height:52%;top:9%}
+ #view:not(.clean) #still[data-id=melanina]{height:61%;top:8%}
+ #view:not(.clean) #veil{background:linear-gradient(#030508e6,transparent 19%,transparent 34%,#030508ac 58%,#040508 74%)}
 }
-.source-study .source-print{max-width:1672px}
-#archive-link{color:var(--brass);display:inline-block;border-bottom:1px solid var(--rule);padding:.3em 0;margin-left:1.4em;font-size:max(.84em,14px)}
-#archive{border-top:1px solid var(--rule)}
-#archive .source-study{border-top:none}
-#archive .source-study:nth-child(even){background:#111516}
-#archive .source-study .source-head{align-items:center}
-#archive .source-study a{display:inline-block;margin-top:1.4rem;font:500 clamp(14px,1.1vw,20px)/1.45 system-ui,sans-serif;color:var(--brass)}
-#top{display:block;margin:2rem auto;min-height:44px;color:var(--brass);font-size:max(.8em,15px)}
-@media(max-width:520px){#archive-link{margin:.3em 1em .3em 0}#visit{margin-right:1.35em}}
+@media(max-height:550px) and (orientation:landscape){
+ #view{min-height:100svh}
+ #view header,#view footer{padding-block:2px}
+ #story{padding-bottom:5px;max-width:74vw}
+ #copy{font-size:13px;max-width:55ch}
+ h2{font-size:clamp(27px,5vw,42px);margin:.12em 0}
+ #story .actions a{min-height:30px}
+}
 </style>
 </head>
 <body>
-<div id="stage">
-<img id="back" alt="">
-<header><a href="https://heruahmose.github.io/trai-portfolio/">The Living Blueprint</a><span class="kicker">HeruAhmose Studios &nbsp; / &nbsp; Design studies</span></header>
-<main>
-<article aria-live="polite" aria-atomic="true"><div class="kicker" id="label"></div><h1></h1><h2></h2><p></p><a id="visit"></a><button id="archive-link">More scenes ↓</button></article>
-<figure><button id="open" aria-label="Enlarge the concept artwork" aria-haspopup="dialog"><img id="art" width="1672" height="941" alt=""></button><figcaption><span>AI concept art &nbsp; / &nbsp; 1672 × 941</span><button id="expand" aria-haspopup="dialog">Enlarge ↗</button></figcaption></figure>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="seal" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="1.4" fill="none"><path d="M24 4L46 42H2Z M24 14L36 35H12Z M4 29H44"/><circle r="5" cx="24" cy="29"/></g></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M2 2H10V10H2ZM14 2H22V10H14ZM2 14H10V22H2ZM14 14H22V22H14Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M2 9V2H9M15 2H22V9M2 15V22H9M15 22H22V15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="arrow" viewBox="0 0 40 20"><path d="M0 10H38M29 1L38 10L29 19" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></defs></svg>
+<main id="cover"><nav id="worlds" aria-label="Enter a world"></nav><div id="signature"><div id="light"></div><h1>The Living Blueprint</h1><p>HeruAhmose Studios</p><b class="micro">First Light</b><button class="micro" id="all"><svg aria-hidden="true"><use href="#grid"/></svg>All scenes</button></div></main>
+<main id="view" hidden>
+<img id="still" alt=""><div id="veil"></div>
+<header><a class="brand" href="#cover"><svg class="emblem" aria-hidden="true"><use href="#seal"/></svg>The Living Blueprint</a><div id="tools">
+<button class="micro" id="fit" aria-label="Show the full frame" aria-pressed="false"><svg aria-hidden="true"><use href="#full"/></svg><span>Full frame</span></button>
+<button class="micro" id="index" aria-label="All scenes"><svg aria-hidden="true"><use href="#grid"/></svg><span>All scenes</span></button>
+</div></header>
+<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2></h2><p id="copy"></p><div class="actions"><a id="visit"></a></div></article>
+<footer><div id="meter"></div><div id="info"><span class="note">AI concept art &nbsp; / &nbsp; </span><a id="download" download>4K upscale ↓</a></div>
+<div class="transport"><button id="prev" aria-label="Previous scene"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count" class="micro"></span><button id="next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></footer>
 </main>
-<nav aria-label="Select a study"></nav>
-<footer><div class="line"><a id="photo">4K photo essay</a><a id="credit">Background credit</a></div><div class="controls"><button id="prev">← Previous</button><span class="count"></span><button id="next">Next →</button></div></footer>
-</div>
-<div id="archive" tabindex="-1" role="region" aria-label="Cinematic sequences"></div>
-<button id="top">Back to the study ↑</button>
-<dialog aria-label="Enlarged artwork"><img id="full" alt=""><div class="line"><span id="desc"></span><a id="uhd" download>4K upscale ↓</a><button id="close">Close ×</button></div></dialog>
-<noscript>Enable JavaScript to view the eight design studies.</noscript>
+<dialog id="tray" aria-label="All scenes"><header><a class="brand" href="#cover"><svg class="emblem" aria-hidden="true"><use href="#seal"/></svg>First Light</a><div class="traytools"><a class="micro" id="studies">Design studies ↗</a><button class="micro" id="close" aria-label="Close scene index"><span>Close</span> ×</button></div></header><nav id="frames" aria-label="Scene index"></nav></dialog>
+<noscript>Enable JavaScript to open First Light.</noscript>
 <script>
-const scenes=[
+const book=[
+  {
+    "id": "califia",
+    "name": "crown",
+    "world": "Queen Califia",
+    "tag": "The Sovereign Twelve",
+    "title": "The eclipse",
+    "text": "For one breath the valley falls silent. When the light returns, Califia sees the river written in gold across her mantle.",
+    "focus": 59,
+    "alt": "A ray of light crosses Califia’s face beneath a gold crown at the end of an eclipse.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+    "cta": "Enter the demo"
+  },
+  {
+    "id": "ridge",
+    "name": "ridge",
+    "world": "Queen Califia",
+    "tag": "",
+    "title": "The watch",
+    "text": "Below her, a narrow band of fog lifts from the trees. A cry carries up the slope.",
+    "focus": 75,
+    "alt": "Califia watches over a forested mountain valley at sunrise.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+    "cta": "Enter the demo"
+  },
+  {
+    "id": "motion",
+    "name": "motion",
+    "world": "Queen Califia",
+    "tag": "",
+    "title": "The crossing",
+    "text": "The timber rings under her feet. By the time she reaches the bridge, the rain has swallowed the sound.",
+    "focus": 64,
+    "alt": "Califia runs across a bridge in the rain.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+    "cta": "Enter the demo"
+  },
+  {
+    "id": "vow",
+    "name": "vow",
+    "world": "Queen Califia",
+    "tag": "",
+    "title": "The encounter",
+    "text": "The dragon lowers its head. A tear catches between two scales. She waits for it to come closer.",
+    "focus": 48,
+    "alt": "Queen Califia and a blue dragon face one another in the mountain mist.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+    "cta": "Enter the demo"
+  },
+  {
+    "id": "mirror",
+    "name": "califia",
+    "world": "Queen Califia",
+    "tag": "",
+    "title": "Before the command",
+    "text": "Another face appears in the glass. In the command demo, the person at the keyboard decides what happens next.",
+    "focus": 57,
+    "alt": "Queen Califia in a blue and gold diadem, reflected in the glass of a server cabinet.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+    "cta": "Enter the demo"
+  },
+  {
+    "id": "aether",
+    "name": "aether",
+    "world": "Project Aether",
+    "tag": "Resonance",
+    "title": "Where the light holds still",
+    "text": "Two ribbons seem to breathe around a fixed point. This artistic interpretation of resonance introduces a question for Project Aether. Where does motion give way to stillness?",
+    "focus": 50,
+    "alt": "Symmetric blue and gold waves converge at a luminous center.",
+    "url": "https://heruahmose.github.io/trai-portfolio/research/",
+    "cta": "Visit the research lab"
+  },
+  {
+    "id": "filament",
+    "name": "filament",
+    "world": "Tamerian Materials",
+    "tag": "Hemp and carbon",
+    "title": "A strand of light",
+    "text": "One raw fiber catches the sun before it disappears into the dark weave. Follow that thread from the field to the bench.",
+    "focus": 50,
+    "alt": "Clear beads gather between strands of flaxen fiber and a dark twill weave.",
+    "url": "https://tamerian-materials.com/",
+    "cta": "Explore the material"
+  },
   {
     "id": "tamerian",
-    "num": "01",
-    "title": "Tamerian Materials",
-    "label": "Matter",
-    "cap": "The cut edge",
-    "body": "Under the lens, the torn edge exposes a stack of thin layers. The Tamerian proposal begins with hemp-derived carbon and asks whether a crystal layer could help the material sense strain.",
+    "name": "tamerian",
+    "world": "Tamerian Materials",
+    "tag": "",
+    "title": "The cut edge",
+    "text": "At the torn edge of a sample, the layers become visible. Could a crystal layer help a hemp-derived composite sense strain?",
+    "focus": 58,
     "alt": "A dark layered sample held on a brass microscope stage, its torn edge lit from the side.",
-    "photo": "optic",
-    "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#optic",
-    "photoAlt": "Microscope objective lenses",
     "url": "https://tamerian-materials.com/",
-    "link": "Explore the material"
+    "cta": "Explore the material"
+  },
+  {
+    "id": "engine",
+    "name": "engine",
+    "world": "Tamerian Engine",
+    "tag": "",
+    "title": "The last lens",
+    "text": "A hand steadies the ring. Light falls through a lattice of copper. This imagined model explores the proposed Engine’s form. Its performance remains unverified.",
+    "focus": 59,
+    "alt": "A hand steadies a ring of clear lenses on a circular model.",
+    "url": "https://heruahmose.github.io/trai-portfolio/research/",
+    "cta": "Visit the research lab"
   },
   {
     "id": "helm",
-    "num": "02",
-    "title": "Tamerian Helm",
-    "label": "Interface",
-    "cap": "A crown at rest",
-    "body": "The green points rise from a narrow band of brass. On the bench, the Helm asks a design question. How might a person wear a proposed neural interface and still feel in command?",
+    "name": "helm",
+    "world": "Tamerian Helm",
+    "tag": "",
+    "title": "The crown at rest",
+    "text": "The shape of the crown returns on the workbench. What would it mean to wear an interface and remain in command?",
+    "focus": 54,
     "alt": "The imagined Helm with green crystal points and a V-shaped brass rim on a workbench.",
-    "photo": "quartz",
-    "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#quartz",
-    "photoAlt": "Close view of quartz crystals",
     "url": "https://heruahmose.github.io/trai-portfolio/research/",
-    "link": "Visit the research lab"
-  },
-  {
-    "id": "califia",
-    "num": "03",
-    "title": "Queen Califia",
-    "label": "Authority",
-    "cap": "Before the command",
-    "body": "A face appears in the glass between two rows of servers. Queen Califia gives the software a human presence. In the command demo, a person still decides what happens next.",
-    "alt": "Queen Califia in a blue and gold diadem, reflected in the glass of a server cabinet.",
-    "photo": "servers",
-    "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#servers",
-    "photoAlt": "Cables inside server racks",
-    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
-    "link": "Enter the demo"
-  },
-  {
-    "id": "bridge",
-    "num": "04",
-    "title": "TechBridge",
-    "label": "Access",
-    "cap": "Her hands on the keys",
-    "body": "At the library, a navigator pulls up a chair. The laptop stays in her hands. That small distance between them is the point of the proposed help desk. She leaves knowing how to do it herself.",
-    "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
-    "photo": "access",
-    "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#access",
-    "photoAlt": "Hands at a laptop keyboard",
-    "url": "https://techbridge-collective.org/get-help",
-    "link": "Explore local support"
-  },
-  {
-    "id": "melange",
-    "num": "05",
-    "title": "True Mélange Φ",
-    "label": "Ritual",
-    "cap": "The first pour",
-    "body": "A few saffron threads catch the last light on the counter. Across the glass, the color returns in the brushed gold of a proposed Blue-Gold Daily can.",
-    "alt": "Blue and gold packaging concept beside an amber drink and saffron threads in window light.",
-    "photo": "saffron",
-    "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#saffron",
-    "photoAlt": "Saffron threads in a wooden spoon",
-    "url": "https://heruahmose.github.io/blue-gold-daily/product.html",
-    "link": "See the product proposal"
+    "cta": "Visit the research lab"
   },
   {
     "id": "melanina",
-    "num": "06",
-    "title": "MeLaNiNa",
-    "label": "Cloth",
-    "cap": "Three ways to hold a line",
-    "body": "A clay wrap catches the air. An ivory column holds its shape. A charcoal mantle falls from one shoulder. The proposed hemp collection starts with how a fabric moves against the body.",
-    "alt": "Three models in a folded clay wrap, an ivory column and a charcoal mantle in a sunlit stone gallery.",
-    "photo": "loom",
-    "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#loom",
-    "photoAlt": "A hand at a loom",
+    "name": "couture",
+    "world": "MeLaNiNa",
+    "tag": "Pyramid No Scheme",
+    "title": "The turn",
+    "text": "A pyramid opens into a single sweeping curve. For one instant the copper pleats hold the shape of her turn.",
+    "focus": 61,
+    "alt": "A woman turns in a sculptural gown of pleated copper cloth.",
     "url": "https://heruahmose.github.io/trai-portfolio/melanina/",
-    "link": "Explore the silhouettes"
+    "cta": "Explore the silhouettes"
+  },
+  {
+    "id": "fashion",
+    "name": "fashion",
+    "world": "MeLaNiNa",
+    "tag": "",
+    "title": "The mill jacket",
+    "text": "An ivory dress stands in the window. Its folds reappear across the back of a black jacket, cut into facets of copper and indigo.",
+    "focus": 65,
+    "alt": "A model looks over the shoulder of a geometric jacket in a textile mill.",
+    "url": "https://heruahmose.github.io/trai-portfolio/melanina/",
+    "cta": "Explore the silhouettes"
+  },
+  {
+    "id": "silhouette",
+    "name": "melanina",
+    "world": "MeLaNiNa",
+    "tag": "",
+    "title": "Three silhouettes",
+    "text": "A clay wrap catches the air. An ivory column holds its shape. A charcoal mantle falls from one shoulder.",
+    "focus": 55,
+    "alt": "Three models in a folded clay wrap, an ivory column and a charcoal mantle in a sunlit stone gallery.",
+    "url": "https://heruahmose.github.io/trai-portfolio/melanina/",
+    "cta": "Explore the silhouettes"
+  },
+  {
+    "id": "melange",
+    "name": "melange",
+    "world": "True Mélange Φ",
+    "tag": "Blue-Gold Daily",
+    "title": "The first pour",
+    "text": "A few threads of saffron catch the last light on the counter. The same gold runs along the edge of the proposed Blue-Gold Daily can.",
+    "focus": 57,
+    "alt": "Blue and gold packaging concept beside an amber drink and saffron threads in window light.",
+    "url": "https://heruahmose.github.io/blue-gold-daily/product.html",
+    "cta": "See the product proposal"
+  },
+  {
+    "id": "bridge",
+    "name": "bridge",
+    "world": "TechBridge",
+    "tag": "The Collective",
+    "title": "Her hands on the keys",
+    "text": "A navigator pulls up a chair. The computer stays in her hands. That small distance between them is the point of the proposed help desk.",
+    "focus": 55,
+    "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
+    "url": "https://techbridge-collective.org/get-help",
+    "cta": "Explore local support"
   },
   {
     "id": "mobility",
-    "num": "07",
-    "title": "Mela Nation",
-    "label": "Exchange",
-    "cap": "The handoff",
-    "body": "On a wet Carolina evening a shopkeeper passes a parcel across her threshold. The proposed delivery pilot begins here, with two people agreeing on who has it and where it goes.",
+    "name": "mobility",
+    "world": "Mela Nation",
+    "tag": "",
+    "title": "The handoff",
+    "text": "On a wet Carolina evening, a shopkeeper passes a parcel across her threshold. The proposed local delivery pilot begins with that exchange.",
+    "focus": 53,
     "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
-    "photo": "mobility",
-    "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#mobility",
-    "photoAlt": "Traffic at night in a long exposure",
     "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/",
-    "link": "Trace the proposed route"
+    "cta": "Trace the proposed route"
+  },
+  {
+    "id": "foundation",
+    "name": "harvest",
+    "world": "The Peoples Foundation",
+    "tag": "Community",
+    "title": "The first tomato",
+    "text": "At the end of the row, two generations compare the first fruit of the season. An imagined community garden gives the foundation’s proposal a human scale.",
+    "focus": 52,
+    "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
+    "url": "https://heruahmose.github.io/trai-portfolio/peoples-foundation/",
+    "cta": "Explore the foundation"
   },
   {
     "id": "nutameri",
-    "num": "08",
-    "title": "Nu Ta Meri",
-    "label": "Habitat",
-    "cap": "The walk home",
-    "body": "The last mile becomes a footbridge. In this unbuilt vision for the North Carolina mountains, a resident can follow the water from a working street to a garden at the door.",
-    "alt": "A pedestrian bridge follows the river past timber terraces and planted balconies in an imagined mountain city at dusk.",
-    "photo": "ridge",
-    "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#ridge",
-    "photoAlt": "Mountain ridges at dusk",
+    "name": "meridian",
+    "world": "Nu Ta Meri",
+    "tag": "The living city",
+    "title": "The water gardens",
+    "text": "A train crosses the falls. On the terrace below, people take the long way around the pool. This is Nu Ta Meri, an imagined city in the North Carolina mountains.",
+    "focus": 51,
+    "alt": "A train crosses a garden city of waterfalls and curved terraces beneath a glass pyramid.",
     "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
-    "link": "Explore the city proposal"
-  }
-];
-const media=null;
-const collections={
-  "califia": {
-    "tag": "Queen Califia  /  AI concept art",
-    "title": "A breath between them",
-    "text": "From the ridge, Califia hears a cry beneath the thunder. She runs the length of the bridge. When the dragon lowers its head, she sees a tear caught between two scales. She waits.",
-    "items": [
-      {
-        "file": "ridge.webp",
-        "uhd": "ridge-uhd.webp",
-        "title": "The watch",
-        "alt": "Queen Califia watches the morning fog lift over the Blue Ridge.",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "file": "motion.webp",
-        "uhd": "motion-uhd.webp",
-        "title": "The crossing",
-        "alt": "Rain catches the light as Califia runs between the posts of a timber bridge.",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "file": "vow.webp",
-        "uhd": "vow-uhd.webp",
-        "title": "The encounter",
-        "alt": "Califia meets a blue dragon eye to eye above the valley. A single tear runs down its cheek.",
-        "width": 1672,
-        "height": 941
-      }
-    ]
+    "cta": "Explore the city proposal"
   },
-  "melanina": {
-    "tag": "MeLaNiNa  /  Pyramid No Scheme  /  AI concept art",
-    "title": "Cut on the turn",
-    "text": "A turn of the shoulder breaks the pyramid into copper, indigo and linen. Seen from behind, the jacket carries the pleats of the ivory dress across the room. This new interpretation of Collection 001 imagines the print sewn in pieces.",
-    "items": [
-      {
-        "file": "fashion.webp",
-        "uhd": "fashion-uhd.webp",
-        "title": "The mill jacket",
-        "alt": "A model turns in a sunlit mill, revealing a split copper pyramid pieced into the back of a black jacket.",
-        "width": 1672,
-        "height": 941
-      }
-    ]
-  },
-  "nutameri": {
-    "tag": "Nu Ta Meri  /  AI concept art",
+  {
+    "id": "city",
+    "name": "city",
+    "world": "Nu Ta Meri",
+    "tag": "",
     "title": "The first boat out",
-    "text": "Before the path reaches the water, the oars are already moving. Across the inlet, the morning sun catches a garden two stories above the shore. A new view of the proposed mountain city imagines the walk to the landing.",
-    "items": [
-      {
-        "file": "city.webp",
-        "uhd": "city-uhd.webp",
-        "title": "Morning at the landing",
-        "alt": "A woman walks down stone steps toward a river, planted timber terraces and a domed conservatory.",
-        "width": 1672,
-        "height": 941
-      }
-    ]
+    "text": "Before the path reaches the water, the oars are moving. Across the inlet, morning reaches the treetops above the landing.",
+    "focus": 50,
+    "alt": "A visitor descends to a lake with forested timber terraces and a conservatory.",
+    "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
+    "cta": "Explore the city proposal"
   },
-  "tamerian": {
-    "tag": "Tamerian Engine  /  AI concept art",
-    "title": "The last lens",
-    "text": "A hand steadies the upper ring. Daylight passes through the clear points and catches the copper lattice below. This imagined scale model explores the geometry of the proposed Engine. Its performance remains unverified.",
-    "items": [
-      {
-        "file": "engine.webp",
-        "uhd": "engine-uhd.webp",
-        "title": "At the workbench",
-        "alt": "A hand rests on a circular design model with two rings of clear lenses around a woven copper core.",
-        "width": 1672,
-        "height": 941
-      }
-    ]
+  {
+    "id": "walk",
+    "name": "nutameri",
+    "world": "Nu Ta Meri",
+    "tag": "",
+    "title": "The walk home",
+    "text": "At dusk the last mile becomes a footbridge. The river that brought you into the city leads you home.",
+    "focus": 57,
+    "alt": "A pedestrian bridge follows the river past timber terraces and planted balconies in an imagined mountain city at dusk.",
+    "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
+    "cta": "Explore the city proposal"
+  },
+  {
+    "id": "horizon",
+    "name": "horizon",
+    "world": "Nu Ta Meri",
+    "tag": "",
+    "title": "After the rain",
+    "text": "The train makes its last crossing. One by one the garden lights come on, tracing the river back toward the ridge where Califia stood.",
+    "focus": 74,
+    "alt": "A terraced tower overlooks a river of city lights between blue ridges at dusk.",
+    "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
+    "cta": "Explore the city proposal"
   }
-};
-const originals=null;
-const el=q=>document.querySelector(q);
-let current=0;
-const menu=scenes.map(s=>{
- const a=document.createElement('a'),n=document.createElement('span');
- a.href='#'+s.id;n.textContent=s.num;a.append(n,s.label);a.setAttribute('aria-label',s.num+' '+s.title);
- el('nav').append(a);return a;
+],media=null;
+const el=q=>document.querySelector(q),tray=el('#tray'),view=el('#view'),still=el('#still');
+const src=(s,hi=false)=>media?media[s.name]:s.name+(hi?'-uhd':'')+'.webp';
+const pad=i=>String(i).padStart(2,'0'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const pieces=[
+ ['califia',0,0,534,810,0,534,350,0],
+ ['aether',470.4,0,333.6,280,63.6,333.6,270,0],
+ ['filament',740.4,0,318.6,280,63.6,318.6,255,0],
+ ['melanina',995.4,0,337.6,280,63.6,337.6,274,0],
+ ['melange',1269.4,0,330.6,280,63.6,330.6,330.6,0],
+ ['nutameri',350,280,902,530,120.4,902,781.6,0],
+ ['bridge',1191.8,280,408.2,265,60.2,408.2,408.2,0],
+ ['foundation',1131.6,545,468.4,265,60.2,468.4,468.4,0]
+];
+const grid=el('#worlds');
+function pic(s,lazy=false){
+ const img=new Image();img.alt='';img.width=1672;img.height=941;
+ if(lazy)img.loading='lazy';
+ img.src=src(s,!lazy && innerHeight*devicePixelRatio>1150);return img;
+}
+for(const [id,x,y,w,h,t,u,v,b] of pieces){
+ const s=book.find(s=>s.id===id),a=document.createElement('a');
+ a.href='#'+id;a.dataset.id=id;a.className='tile'+(h>300?' main':'');
+ a.style.cssText='left:'+x/16+'%;top:'+y/8.1+'%;width:'+w/16+'%;height:'+h/8.1+'%;--focus:'+s.focus+'%;clip-path:polygon('+[t/w*100+'% 0',u/w*100+'% 0',v/w*100+'% 100%',b/w*100+'% 100%'].join(',')+')';
+ a.append(pic(s));
+ const label=document.createElement('span');label.className='caption';
+ const title=document.createElement('strong');title.textContent=s.id==='bridge'?'TechBridge Collective':s.world;label.append(title);
+ if(s.tag){const tag=document.createElement('small');tag.textContent=s.id==='bridge'?'Digital access':s.tag;label.append(tag)}
+ a.append(label);grid.append(a)
+}
+grid.insertAdjacentHTML('beforeend','<svg id="join" aria-hidden="true" viewBox="0 0 1600 810" preserveAspectRatio="none"><defs><linearGradient id="edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ef9a3c" stop-opacity=".5"/><stop offset=".33" stop-color="#fff3b7"/><stop offset=".72" stop-color="#fdb455"/><stop offset="1" stop-color="#aa5a19" stop-opacity=".2"/></linearGradient><filter id="halo"><feGaussianBlur stdDeviation="3.5"/></filter><path id="seams" d="M534 0L350 810M804 0L740.4 280M1059 0L995.4 280M1333 0L1269.4 280M470.4 280H1600M1252 280L1131.6 810M1191.8 545H1600"/></defs><g fill="none"><use href="#seams" stroke="#ff9807" opacity=".65" stroke-width="4" filter="url(#halo)"/><use href="#seams" stroke="url(#edge)" stroke-width="1.5"/></g></svg>');
+let cursor=-1,token=0;
+const tiles=book.map((s,i)=>{
+ const a=document.createElement('a');a.href='#'+s.id;
+ const n=document.createElement('span');n.className='micro';n.textContent=pad(i+1)+'   /   '+s.world;
+ const t=document.createElement('strong');t.textContent=s.title;
+ a.append(pic(s,true),n,t);el('#frames').append(a);
+ return a;
 });
-const modal=el('dialog');
-function openImage(name,alt){
- const src=originals?originals[name]:name;
- el('#full').src=src;el('#full').alt=alt;
- el('#uhd').href=src;el('#uhd').download=name;
+el('#studies').href=media?'https://heruahmose.github.io/trai-portfolio/studio/studies.html':'studies.html';
+el('#all').onclick=el('#index').onclick=()=>{tray.showModal();tray.scrollTop=0};
+el('#close').onclick=()=>tray.close();
+tray.addEventListener('click',e=>{if(e.target.closest('a'))tray.close()});
+function fit(active){
+ view.classList.toggle('clean',active);
+ el('#story').inert=active;el('#view footer').inert=active;
+ el('#fit').setAttribute('aria-pressed',String(active));
+ const label=active?'Show titles':'Full frame';
+ el('#fit span').textContent=label;el('#fit').setAttribute('aria-label',label);
 }
-function make(tag,cls,text){
- const n=document.createElement(tag);
- if(cls)n.className=cls;
- if(text)n.textContent=text;
- return n;
-}
-const chapters=Object.entries(collections).map(([id,data])=>{
- const section=make('section','source-study'),head=make('div','source-head');
- section.dataset.collection=id;
- const title=make('div'),h=make('h2',null,data.title);
- h.id='archive-'+id;
- section.setAttribute('aria-labelledby',h.id);
- title.append(make('span',null,data.tag),h);
- const detail=make('div'),link=make('a',null,'View the design study ↑');
- link.href='#'+id;
- link.onclick=e=>{
-  if(location.hash==='#'+id){e.preventDefault();backToStudy()}
- };
- detail.append(make('p',null,data.text),link);
- head.append(title,detail);
- const strip=make('div','source-frames');
- strip.style.setProperty('--count',data.items.length);
- data.items.forEach((item,i)=>{
-  const button=make('button','source-print'),img=make('img');
-  button.setAttribute('aria-haspopup','dialog');
-  img.width=item.width;img.height=item.height;img.loading='lazy';img.alt=item.alt;
-  img.src=originals?originals[item.file]:item.file;
-  button.append(img,make('span','source-index','0'+(i+1)+'　↗'),item.title);
-  button.onclick=()=>{
-   openImage(item.uhd,item.alt);
-   el('#desc').textContent=item.title+' · AI concept art';
-   modal.showModal();
-  };
-  strip.append(button);
- });
- section.append(head,strip);
- return section;
-});
-function backToStudy(){
- scrollTo(0,0);
- el('#archive-link').focus({preventScroll:true});
-}
-el('#top').onclick=backToStudy;
-el('#archive-link').onclick=()=>{
- el('#archive').focus({preventScroll:true});el('#archive').scrollIntoView();
-};
-function render(){
- modal.close();
- current=Math.max(0,scenes.findIndex(s=>s.id===location.hash.slice(1)));
- const s=scenes[current],bg='../photography/'+s.photo+'-',art=el('#art');
- document.title=s.title+' · The Living Blueprint';
- el('#label').textContent=s.num+'   /   '+s.label;
- el('h1').textContent=s.title;el('h2').textContent=s.cap;el('p').textContent=s.body;
- el('#visit').href=s.url;el('#visit').textContent=s.link+'  ↗';
- el('#photo').href='https://heruahmose.github.io/trai-portfolio/photography/story.html#'+s.photo;
- el('#credit').href=s.credit;el('#credit').title=s.photoAlt;
- art.alt=s.alt;art.src=media?media[s.id][0]:s.id+'.webp';
- if(!media){el('#back').sizes='100vw';el('#back').srcset=[960,1920,3840].map(w=>bg+w+'.webp '+w+'w').join(', ')}
- el('#back').src=media?media[s.id][1]:bg+'1920.webp';
- menu.forEach((a,i)=>i===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- el('.count').textContent=s.num+' / 08';
- const id=s.id==='helm'?'tamerian':s.id;
- el('#archive-link').textContent=id==='califia'?'Califia and the dragon ↓':id==='nutameri'?'The waterfront ↓':id==='melanina'?'Pyramid No Scheme ↓':id==='tamerian'?'See the Engine ↓':'More scenes ↓';
- el('#archive').replaceChildren(...chapters.slice().sort((a,b)=>Number(b.dataset.collection===id)-Number(a.dataset.collection===id)));
-}
-function move(step){location.hash=scenes[(current+scenes.length+step)%scenes.length].id}
-el('#next').onclick=()=>move(1);el('#prev').onclick=()=>move(-1);
-el('#open').onclick=el('#expand').onclick=()=>{
- openImage(scenes[current].id+'-uhd.webp',el('#art').alt);
- el('#desc').textContent=scenes[current].title+' · AI concept art';
- modal.showModal()
-};
-el('#close').onclick=()=>modal.close();
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+el('#fit').onclick=()=>fit(!view.classList.contains('clean'));
+function move(step){location.hash=book[(cursor+step+book.length)%book.length].id}
+el('#prev').onclick=()=>move(-1);el('#next').onclick=()=>move(1);
+let start;
+view.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+view.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(t.clientY-start.clientY))move(dx>0?-1:1);start=null},{passive:true});
 addEventListener('keydown',e=>{
- if(modal.open||e.target.closest?.('#archive')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(tray.open||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='Escape'){if(view.classList.contains('clean'))fit(false);else location.hash='cover'}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
 });
+async function render(){
+ const run=++token;
+ if(tray.open)tray.close();
+ cursor=book.findIndex(s=>s.id===location.hash.slice(1));
+ const s=book[cursor];
+ tiles.forEach((a,i)=>i===cursor?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ el('#cover').hidden=!!s;view.hidden=!s;scrollTo(0,0);
+ if(!s){fit(false);document.title='The Living Blueprint · HeruAhmose Studios';return}
+ document.title=s.world+' · '+s.title;
+ el('#scene').textContent=s.title;
+ el('h2').textContent=s.world;
+ el('#copy').textContent=s.text;
+ el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
+ el('#download').href=src(s,true);el('#download').download='HeruAhmose-'+s.name+'-UHD.webp';
+ el('#count').textContent=pad(cursor+1)+' / '+book.length;
+ el('#meter').style.width=(cursor+1)*100/book.length+'%';
+ const img=new Image();img.src=src(s,innerWidth*devicePixelRatio>1672||innerHeight*devicePixelRatio>941);
+ try{await img.decode()}catch{img.src=src(s)}
+ if(run!==token)return;
+ still.src=img.src;still.alt=s.alt;still.dataset.id=s.id;still.style.setProperty('--focus',s.focus+'%');
+ if(!reduce.matches){still.animate([{opacity:.35},{opacity:1}],{duration:520,easing:'ease-out'})}
+}
+addEventListener('hashchange',render);
 render();
 </script>
 </body>

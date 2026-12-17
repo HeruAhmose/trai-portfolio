@@ -29,6 +29,8 @@ export default function ResearchLab() {
           </p>
         </motion.div>
       <Photo name="optic" study="tamerian" /></section>
+      <SourceStudies collection="aether" />
+
 
       <section className="photo-split container mx-auto border-t border-border px-4 py-16" id="helm">
         <StudioPlate id="helm" lazy />

@@ -371,7 +371,7 @@ export default function HomeSovereign() {
         <p>HeruAhmose Studios &nbsp; / &nbsp; The Living Blueprint</p>
         <div>
           <h2 id="study-title">From a crown to a city</h2>
-          <a href="https://heruahmose.github.io/trai-portfolio/studio/index.html#tamerian">All eight design studies ↗</a>
+          <a href="https://heruahmose.github.io/trai-portfolio/studio/index.html#cover">Enter First Light · 21 scenes ↗</a>
         </div>
         <div className="studio-triptych">
           <StudioPlate id="califia" lazy />
