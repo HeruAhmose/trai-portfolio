@@ -1,3 +1,4 @@
+import { SourceStudies } from "@/components/SourceStudies";
 import { Photo } from "@/components/Photo";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -103,7 +104,7 @@ export default function NuTaMeri() {
     <div className="min-h-screen bg-[#020b13] text-[#f4f0e6]">
       <section className="relative min-h-[94vh] overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(216,170,67,.13),transparent_25%),radial-gradient(circle_at_16%_70%,rgba(45,139,177,.17),transparent_28%),linear-gradient(135deg,#02080e,#061a2a_62%,#02070c)]" />
-        <div className="relative z-10 mx-auto grid min-h-[94vh] max-w-[1560px] items-center gap-16 px-6 py-28 lg:grid-cols-[.86fr_1.14fr] lg:px-14">
+        <div className="studio-opening relative z-10 mx-auto grid min-h-[94vh] max-w-[1560px] items-center gap-16 px-6 py-28 lg:grid-cols-[.86fr_1.14fr] lg:px-14">
           <div>
             <p className="mb-8 text-[10px] uppercase tracking-[.34em] text-[#d8aa43]">
               Civilization layer /// proposed city system
@@ -113,16 +114,9 @@ export default function NuTaMeri() {
               style={{ fontFamily: '"Cormorant Garamond",serif' }}
             >
               Nu Ta Meri
-              <br />
-              <span className="text-[#7cc7ff]">as proposition.</span>
             </h1>
             <p className="max-w-[700px] border-l border-[#d8aa43]/35 pl-6 text-[clamp(1.15rem,2vw,1.65rem)] leading-[1.5] text-white/64">
-              The supplied government proposal describes a carbon-negative,
-              energy-independent smart-city concept in North Carolina that
-              combines ecological integration, advanced infrastructure, future
-              mobility, and Queen Califia management concepts. This page
-              presents that proposal architecture without treating unbuilt
-              systems as deployed fact.
+              Follow the river from a shaded walkway to a garden above the street. Nu Ta Meri imagines a North Carolina mountain city where water, energy and travel share one plan. The city and its proposed Queen Califia systems remain unbuilt.
             </p>
             <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.19em] text-white/38">
               <span className="border border-white/10 px-4 py-2">
@@ -136,9 +130,11 @@ export default function NuTaMeri() {
               </span>
             </div>
           </div>
-          <div className="min-w-0"><Photo name="charlotte" /><details className="concept-study"><summary>Explore the concept illustration</summary><CityField active={active} /></details></div>
+          <div className="min-w-0"><Photo name="charlotte" study="nutameri" /><details className="concept-study"><summary>Explore the concept illustration</summary><CityField active={active} /></details></div>
         </div>
       </section>
+      <SourceStudies collection="nutameri" />
+
 
       <section className="border-b border-white/10 py-28">
         <div className="mx-auto max-w-[1560px] px-6 lg:px-14">
@@ -306,10 +302,7 @@ export default function NuTaMeri() {
               infrastructure.
             </p>
             <p>
-              The visual boards are used for artistic direction—scale, color,
-              landscape integration, ceremonial architecture, elevated transit,
-              and water-rich composition. They are not treated as photographic
-              evidence of a built city.
+              The drawings explore water, public space and transit without treating unbuilt systems as deployed fact.
             </p>
           </div>
         </div>

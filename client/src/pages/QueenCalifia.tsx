@@ -1,4 +1,5 @@
-import { Photo } from "@/components/Photo";
+import { SourceStudies } from "@/components/SourceStudies";
+import { Photo, StudioPlate } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -94,7 +95,7 @@ export default function QueenCalifia() {
   return (
     <div className="min-h-screen bg-[#050709] text-[#f4f0e6] overflow-x-hidden">
       {/* ── HERO ── */}
-      <section className="photo-hero relative min-h-[80vh] flex items-center overflow-hidden">
+      <section className="studio-row photo-hero relative min-h-[80vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 pointer-events-none z-0">
           <SovereignNebulaGL variant="cyber" />
         </div>
@@ -184,7 +185,10 @@ export default function QueenCalifia() {
             ))}
           </motion.div>
         </div>
+        <StudioPlate id="califia" />
       </section>
+      <SourceStudies collection="califia" />
+
 
       {/* ── TRIPLE-CORE ARCHITECTURE ── */}
       <section className="py-32 bg-[#070b0f]">

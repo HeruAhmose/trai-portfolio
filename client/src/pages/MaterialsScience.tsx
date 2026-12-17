@@ -43,7 +43,7 @@ export default function MaterialsScience() {
               Integrated performance remains unvalidated.
             </p>
           </motion.div>
-        <Photo name="quartz" /></section>
+        <Photo name="quartz" study="tamerian" /></section>
 
         {/* Tab Navigation */}
         <section className="container mx-auto px-4 py-8">

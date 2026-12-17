@@ -86,7 +86,7 @@ export default function MelaNation() {
     <div className="min-h-screen bg-[#04080d] text-[#f4f0e6]">
       <section className="relative min-h-[90vh] overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(31,102,173,.24),transparent_31%),radial-gradient(circle_at_18%_82%,rgba(216,170,67,.08),transparent_22%),linear-gradient(135deg,#03070b,#07111d_62%,#020508)]" />
-        <div className="relative z-10 mx-auto grid min-h-[90vh] max-w-[1500px] items-center gap-14 px-6 py-28 lg:grid-cols-[.9fr_1.1fr] lg:px-14">
+        <div className="studio-opening relative z-10 mx-auto grid min-h-[90vh] max-w-[1500px] items-center gap-14 px-6 py-28 lg:grid-cols-[.9fr_1.1fr] lg:px-14">
           <div>
             <p className="mb-7 text-[10px] uppercase tracking-[0.32em] text-[#7bc4ff]/75">
               04 · Vessels · Mobility Sovereignty
@@ -100,10 +100,7 @@ export default function MelaNation() {
               <span className="text-[#7bc4ff]">Nation.</span>
             </h1>
             <p className="max-w-[650px] text-[clamp(1.15rem,2vw,1.65rem)] leading-[1.5] text-white/62">
-              An early-development North Carolina logistics concept built around
-              last-mile and regional delivery, flexible service for underserved
-              small businesses, route discipline, and a gradual lower-emission
-              fleet strategy. No current operations are represented.
+              A shop closes at six. Its last order still needs to cross town. Mela Nation is an early-development North Carolina logistics concept for small businesses, starting with local routes and a gradual shift to lower-emission vehicles. No current operations are represented.
             </p>
             <div className="mt-10 grid max-w-[650px] grid-cols-2 gap-px bg-white/10 text-[9px] uppercase tracking-[.18em] md:grid-cols-4">
               <div className="bg-[#06111d] p-4">
@@ -120,7 +117,7 @@ export default function MelaNation() {
               </div>
             </div>
           </div>
-          <div className="min-w-0"><Photo name="mobility" /><details className="concept-study"><summary>Explore the concept illustration</summary><MobilityField active={active} /></details></div>
+          <div className="min-w-0"><Photo name="mobility" study="mobility" /><details className="concept-study"><summary>Explore the concept illustration</summary><MobilityField active={active} /></details></div>
         </div>
       </section>
 

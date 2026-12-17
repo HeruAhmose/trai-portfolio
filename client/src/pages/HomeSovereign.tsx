@@ -1,4 +1,4 @@
-import { Photo } from "@/components/Photo";
+import { Photo, StudioPlate } from "@/components/Photo";
 import React, { useState, useEffect } from "react";
 import {
   motion,
@@ -366,6 +366,18 @@ export default function HomeSovereign() {
             }}
           />
         </motion.div>
+      </section>
+      <section className="studio-index" aria-labelledby="study-title">
+        <p>HeruAhmose Studios &nbsp; / &nbsp; The Living Blueprint</p>
+        <div>
+          <h2 id="study-title">From a crown to a city</h2>
+          <a href="https://heruahmose.github.io/trai-portfolio/studio/index.html#tamerian">All eight design studies ↗</a>
+        </div>
+        <div className="studio-triptych">
+          <StudioPlate id="califia" lazy />
+          <StudioPlate id="melanina" lazy />
+          <StudioPlate id="nutameri" lazy />
+        </div>
       </section>
 
       {/* DOCTRINE */}
