@@ -147,8 +147,36 @@ export default function MeLaNiNa() {
         aria-labelledby="split-apex-study"
         className="mx-auto grid w-[88%] max-w-[92rem] items-center gap-10 border-y border-[#d6b66a]/25 py-12 md:grid-cols-[1.15fr_1fr] md:py-24"
       >
-        <figure className="bg-[#11151a]">
-          <svg viewBox="0 0 480 340" role="img" aria-label="Concept sketch: two offset diagonal seams meet a stepped back vent on a relaxed jacket." className="h-auto w-full">
+        <figure className="overflow-hidden bg-[#11151a]">
+          <img
+            data-interrupted-seam
+            src={import.meta.env.BASE_URL + "media/melanina/interrupted-seam-1440.webp"}
+            srcSet={[768, 1440, 3840].map(width => `${import.meta.env.BASE_URL}media/melanina/interrupted-seam-${width}.webp ${width}w`).join(", ")}
+            sizes="(min-width: 1680px) 774px, (min-width: 768px) 47vw, 88vw"
+            width={3840}
+            height={2160}
+            loading="lazy"
+            decoding="async"
+            alt="Macro render of a copper-toned panel between dark teal seams, with visible topstitching and an interrupted triangular brass pull."
+            className="block h-auto w-full"
+          />
+          <figcaption className="px-5 py-4 text-xs leading-relaxed text-[#ddd2c0]">
+            Interrupted Seam · Blender render from a native 3840 × 2160 master, not a photograph or a production sample.
+            <a className="ml-2 inline-flex min-h-11 items-center text-[#efc398] underline underline-offset-4" href={import.meta.env.BASE_URL + "media/melanina/interrupted-seam-3840.webp"}>View full 4K render</a>
+          </figcaption>
+        </figure>
+        <div>
+          <p className="text-xs font-mono uppercase tracking-widest text-[#e9bd9b]">Collection 001 / Construction study</p>
+          <h2 id="split-apex-study" className="mt-3 font-serif text-[clamp(2.4rem,5vw,5.2rem)] leading-[.95]">The split-apex jacket.</h2>
+          <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-[#e4d9ca]">
+            The archive’s broken-pyramid prints and bold back panels become two offset seams, a stepped back vent and one teal stitch at the hinge. The close-up shows how a copper panel, teal seam edge and open brass triangle can carry that geometry without putting a graphic on the front.
+          </p>
+          <a className="mt-5 inline-flex min-h-12 items-center text-[#efc398] underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/index.html#nutameri"}>
+            Match cut: from the stepped vent to Nu Ta Meri’s terraces ↗
+          </a>
+          <details className="mt-4 border-t border-white/15 pt-2">
+            <summary className="min-h-11 cursor-pointer py-3 text-sm text-[#efc398] underline underline-offset-4">View the back construction drawing</summary>
+          <svg viewBox="0 0 480 340" role="img" aria-label="Concept sketch: two offset diagonal seams meet a stepped back vent on a relaxed jacket." className="mt-4 h-auto w-full max-w-md">
             <rect width="480" height="340" fill="#11151a" />
             <path d="M22 287H458M22 52H458M240 32V309" stroke="#334049" strokeDasharray="3 7" />
             <path d="M204 58Q240 72 276 58L326 83L389 233L355 250L322 182L324 292H155L157 182L124 250L90 233L153 83Z" fill="#282a29" stroke="#ded4bb" strokeWidth="2" />
@@ -159,17 +187,7 @@ export default function MeLaNiNa() {
             <circle cx="264" cy="206" r="3" fill="#8ed6cd" />
             <circle cx="285" cy="132" r="3" fill="#dfb78e" />
           </svg>
-          <figcaption className="px-5 pb-5 text-xs text-[#ddd2c0]">Back construction study · Design drawing, not a production sample</figcaption>
-        </figure>
-        <div>
-          <p className="text-xs font-mono uppercase tracking-widest text-[#e9bd9b]">Collection 001 / Construction study</p>
-          <h2 id="split-apex-study" className="mt-3 font-serif text-[clamp(2.4rem,5vw,5.2rem)] leading-[.95]">The split-apex jacket.</h2>
-          <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-[#e4d9ca]">
-            The archive’s broken-pyramid prints and bold back panels become two offset seams, a stepped back vent and one teal stitch at the hinge. Keep the shoulders relaxed, the hardware quiet and the front plain enough to wear every day.
-          </p>
-          <a className="mt-5 inline-flex min-h-12 items-center text-[#efc398] underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/index.html#nutameri"}>
-            Match cut: from the stepped vent to Nu Ta Meri’s terraces ↗
-          </a>
+          </details>
         </div>
       </section>
 
