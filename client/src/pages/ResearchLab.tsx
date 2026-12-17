@@ -1,34 +1,19 @@
+import { BlueprintChapter } from "@/components/BlueprintChapter";
 import { SourceStudies } from "@/components/SourceStudies";
-import { Photo, StudioPlate } from "@/components/Photo";
+import { StudioPlate } from "@/components/Photo";
 import { motion } from "framer-motion";
 
 export default function ResearchLab() {
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="photo-split container mx-auto px-4 py-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="space-y-6"
-        >
-          <h1 className="text-5xl md:text-6xl font-bold text-foreground">
-            <span className="text-primary neon-text">RESEARCH LAB</span>
-          </h1>
-          <p className="text-2xl text-cyan mb-2">
-            Architected Multi-Modal Coupling (AMC)
-          </p>
-          <p className="text-xl text-foreground/80 max-w-2xl">
-            2026 preprint, not peer reviewed: a testable hypothesis for
-            multi-modal transduction through coupled piezoelectric,
-            pyroelectric, ferrimagnetic, and optically active constituents in
-            hemp-derived carbon composites. Its 51 peer-reviewed references
-            support constituent mechanisms; they do not establish integrated
-            performance.
-          </p>
-        </motion.div>
-      <Photo name="optic" study="tamerian" /></section>
+      <BlueprintChapter
+        index="01 / Resonance" title="RESEARCH LAB"
+        line="Where the light holds still." frame="aether" tone="matter"
+        alt="An artist’s study showing blue and gold waves converging at a luminous center."
+        description="2026 preprint, not peer reviewed: Architected Multi-Modal Coupling proposes that arranging constituents inside a hemp-derived carbon composite could produce measurable coupled responses. Its 51 peer-reviewed references support individual mechanisms, not integrated performance."
+        scene={{ id: "aether", label: "Where the light holds still" }}
+        next={{ id: "tamerian", label: "The cut edge" }}
+      />
       <SourceStudies collection="aether" />
 
 

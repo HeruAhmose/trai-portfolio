@@ -1,5 +1,5 @@
 import { SourceStudies } from "@/components/SourceStudies";
-import { Photo } from "@/components/Photo";
+import { BlueprintChapter } from "@/components/BlueprintChapter";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "wouter";
@@ -179,38 +179,42 @@ export default function MeLaNiNa() {
   const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
-      <section className="relative min-h-[92vh] overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_34%,rgba(217,135,88,.15),transparent_31%),radial-gradient(circle_at_18%_90%,rgba(214,182,106,.08),transparent_27%),linear-gradient(135deg,#050505_0%,#0b0908_55%,#050505_100%)]" />
-        <div className="studio-opening relative z-10 mx-auto grid min-h-[92vh] max-w-[1500px] items-center gap-16 px-6 py-28 lg:grid-cols-[.84fr_1.16fr] lg:px-14">
-          <div>
-            <p
-              className="mb-8 text-[10px] uppercase tracking-[.34em]"
-              style={{ color: SKIN }}
-            >
-              05 · Skin · Identity Sovereignty
-            </p>
-            <h1
-              className="mb-8 text-[clamp(4.5rem,10vw,9rem)] font-semibold leading-[.78] tracking-[-.055em]"
-              style={{ fontFamily: '"Cormorant Garamond",serif' }}
-            >
-              MeLa<span style={{ color: SKIN }}>Ni</span>Na
-            </h1>
-            <p className="max-w-[690px] border-l border-[#d98758]/35 pl-6 text-[clamp(1.2rem,2vw,1.7rem)] leading-[1.48] text-white/68">
-              An ivory column, a charcoal mantle and a clay wrap. MeLaNiNa explores how hemp can hold a sharp line, move with the wearer and frame melanated skin in changing light.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.18em] text-white/35">
-              <span className="border border-white/10 px-4 py-2">
-                hemp-led textile direction
-              </span>
-              <span className="border border-white/10 px-4 py-2">
-                ebony · ivory · bronze
-              </span>
-              <span className="border border-white/10 px-4 py-2">
-                private-house restraint
-              </span>
-            </div>
-          </div>
-          <div className="min-w-0"><Photo name="loom" study="melanina" /><details className="concept-study"><summary>Explore the concept illustration</summary><FashionStudy geometry={LOOKS[active].geometry} active /></details></div>
+      <BlueprintChapter
+        index="05 · Skin · Identity Sovereignty" title="MeLaNiNa"
+        line="Pyramid No Scheme." frame="fashion" tone="identity" focus="65% center"
+        alt="A model looks over their shoulder in a dark, geometrically seamed jacket inside a textile mill."
+        description="Collection 001 takes the pyramid off the print and puts it into the cut. The film’s mill jacket uses facets of copper and indigo across the back; the everyday direction pairs that geometry with a relaxed workwear silhouette. Concept only. The collection remains in development."
+        scene={{ id: "fashion", label: "The mill jacket" }}
+        next={{ id: "mobility", label: "The Mela Nation pickup" }}
+      />
+
+      <section
+        aria-labelledby="split-apex-study"
+        className="mx-auto grid w-[88%] max-w-[92rem] items-center gap-10 border-y border-[#d6b66a]/25 py-12 md:grid-cols-[1.15fr_1fr] md:py-24"
+      >
+        <figure className="bg-[#11151a]">
+          <svg viewBox="0 0 480 340" role="img" aria-label="Concept sketch: two offset diagonal seams meet a stepped back vent on a relaxed jacket." className="h-auto w-full">
+            <rect width="480" height="340" fill="#11151a" />
+            <path d="M22 287H458M22 52H458M240 32V309" stroke="#334049" strokeDasharray="3 7" />
+            <path d="M204 58Q240 72 276 58L326 83L389 233L355 250L322 182L324 292H155L157 182L124 250L90 233L153 83Z" fill="#282a29" stroke="#ded4bb" strokeWidth="2" />
+            <path d="M155 102L229 167L324 103L325 143L229 200L156 142Z" fill="#70513e" stroke="#dfb78e" />
+            <path d="M229 167L262 190L262 207L247 207L247 232L229 232V292" fill="none" stroke="#8ed6cd" strokeWidth="3" />
+            <path d="M124 250L137 244M355 250L342 244M204 59Q240 87 276 59" fill="none" stroke="#c8bcaa" strokeWidth="2" />
+            <path d="M264 206H410M285 132L353 70H442" fill="none" stroke="#c4b39a" strokeWidth="1" />
+            <circle cx="264" cy="206" r="3" fill="#8ed6cd" />
+            <circle cx="285" cy="132" r="3" fill="#dfb78e" />
+          </svg>
+          <figcaption className="px-5 pb-5 text-xs text-[#ddd2c0]">Back construction study · Design drawing, not a production sample</figcaption>
+        </figure>
+        <div>
+          <p className="text-xs font-mono uppercase tracking-widest text-[#e9bd9b]">Collection 001 / Construction study</p>
+          <h2 id="split-apex-study" className="mt-3 font-serif text-[clamp(2.4rem,5vw,5.2rem)] leading-[.95]">The split-apex jacket.</h2>
+          <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-[#e4d9ca]">
+            The archive’s broken-pyramid prints and bold back panels become two offset seams, a stepped back vent and one teal stitch at the hinge. Keep the shoulders relaxed, the hardware quiet and the front plain enough to wear every day.
+          </p>
+          <a className="mt-5 inline-flex min-h-12 items-center text-[#efc398] underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/index.html#nutameri"}>
+            Match cut: from the stepped vent to Nu Ta Meri’s terraces ↗
+          </a>
         </div>
       </section>
 

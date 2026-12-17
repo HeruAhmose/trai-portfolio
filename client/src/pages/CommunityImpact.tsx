@@ -1,100 +1,45 @@
-import { Photo } from "@/components/Photo";
+import { BlueprintChapter } from "@/components/BlueprintChapter";
 import { motion } from "framer-motion";
 import TechMinutesDashboard from "@/components/TechMinutesDashboard";
-import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 
 const pillars = [
   {
     title: "Proposed Help Desks",
-    color: "border-cyan text-cyan",
     copy: "The pilot model proposes recurring in-person digital navigation with paid Navigators. No active hub or partner commitment is represented here.",
   },
   {
     title: "Deterministic H.K. Triage",
-    color: "border-gold text-gold",
     copy: "The TechBridge runtime uses bounded in-browser decision logic for step-by-step routing. It does not request credentials or replace a human Navigator.",
   },
   {
     title: "Proposed TechMinutes® Reporting",
-    color: "border-lime-500 text-lime-500",
     copy: "The measurement design records minutes, issue category, and resolution status without personal information. No live outcome dataset is represented.",
   },
 ];
 
 const hubPlan = [
-  {
-    name: "Durham-area host target",
-    stage: "PROPOSED YEAR 1",
-    hours: "4–8 hrs/wk target",
-  },
-  {
-    name: "Raleigh-area host target",
-    stage: "PROPOSED YEAR 1",
-    hours: "4–8 hrs/wk target",
-  },
-  {
-    name: "Third host target",
-    stage: "PROPOSED YEAR 2",
-    hours: "Site not selected",
-  },
-  {
-    name: "Fourth host target",
-    stage: "PROPOSED YEAR 2",
-    hours: "Site not selected",
-  },
+  { name: "Concord flagship", stage: "Proposed first pilot", detail: "One host to be selected. No commitment or scheduled hours." },
+  { name: "Wider Cabarrus County", stage: "After pilot validation", detail: "Expansion depends on outcomes, funding and partner readiness." },
 ];
 
 export default function CommunityImpact() {
   return (
-    <div className="relative min-h-screen" style={{ background: "#050709" }}>
-      <div className="pointer-events-none fixed inset-0 z-0 opacity-20">
-        <SovereignNebulaGL variant="emerald" />
-      </div>
-
-      <div className="relative z-[1]">
-        <section className="photo-split container mx-auto px-4 py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.28em] text-primary">
-              Hands organ · designed pilot model
-            </p>
-            <h1 className="text-5xl font-bold text-foreground md:text-6xl">
-              <span className="neon-text text-primary">
-                TECHBRIDGE COLLECTIVE
-              </span>
-            </h1>
-            <p className="text-2xl text-cyan">
-              Building Bridges of Digital Access
-            </p>
-            <p className="max-w-3xl text-xl text-foreground/80">
-              A planned, community-based digital-navigation model for North
-              Carolina. The source record cites 1.2 million residents lacking
-              adequate digital access and proposes a staged Triangle-area pilot.
-            </p>
-            <div className="grid max-w-3xl gap-3 sm:grid-cols-3">
-              {[
-                ["Current state", "Designed · not operating"],
-                ["Achieved outcomes", "0 represented"],
-                ["Host commitments", "None represented"],
-              ].map(([label, value]) => (
-                <div
-                  key={label}
-                  className="rounded-lg border border-primary/25 bg-black/30 p-4"
-                >
-                  <p className="text-xs uppercase tracking-wider text-foreground/50">
-                    {label}
-                  </p>
-                  <p className="mt-2 font-semibold text-primary">{value}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        <Photo name="study" study="bridge" /></section>
-
+    <div className="min-h-screen" style={{ background: "#081016" }}>
+      <BlueprintChapter
+        index="06 / Access" title="TECHBRIDGE COLLECTIVE"
+        line="Her hands stay on the keys." frame="bridge" tone="access" focus="58% center"
+        alt="A fictional Digital Navigator points to a laptop while the resident works at the keyboard."
+        description="In the film, a Navigator pulls up a chair rather than taking over. TechBridge proposes its first Digital Navigator pilot in Concord, serving Cabarrus County. No hub is open and no host is confirmed."
+        scene={{ id: "bridge", label: "Her hands on the keys" }}
+        next={{ id: "foundation", label: "The first tomato" }}
+      >
+        <dl className="blueprint-facts">
+          <div><dt>Current state</dt><dd>Designed · not operating</dd></div>
+          <div><dt>Achieved outcomes</dt><dd>None reported</dd></div>
+          <div><dt>Host commitments</dt><dd>None confirmed</dd></div>
+        </dl>
+      </BlueprintChapter>
+      <div>
         <section className="container mx-auto border-t border-border px-4 py-12">
           <motion.div
             initial={{ opacity: 0 }}
@@ -108,23 +53,14 @@ export default function CommunityImpact() {
               Every element below is a design commitment or validation target
               until an operating pilot produces verifiable records.
             </p>
-            <div className="grid gap-6 md:grid-cols-3">
+            <ol className="blueprint-ledger max-w-4xl">
               {pillars.map(pillar => (
-                <article
-                  key={pillar.title}
-                  className={`rounded-lg border p-6 ${pillar.color.split(" ")[0]}`}
-                >
-                  <h3
-                    className={`mb-3 text-lg font-bold ${pillar.color.split(" ")[1]}`}
-                  >
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-foreground/80">
-                    {pillar.copy}
-                  </p>
-                </article>
+                <li key={pillar.title}>
+                  <h3 className="text-lg font-semibold text-foreground">{pillar.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-foreground/80">{pillar.copy}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </motion.div>
         </section>
 
@@ -158,24 +94,14 @@ export default function CommunityImpact() {
               Geographic targets do not name or imply committed host
               organizations.
             </p>
-            <div className="grid gap-6 md:grid-cols-2">
+            <ol className="blueprint-ledger max-w-4xl">
               {hubPlan.map(hub => (
-                <article
-                  key={hub.name}
-                  className="rounded border border-border bg-card p-6 hover:border-primary"
-                >
-                  <h3 className="mb-2 font-bold text-foreground">{hub.name}</h3>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs text-primary">
-                      {hub.stage}
-                    </span>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {hub.hours}
-                    </span>
-                  </div>
-                </article>
+                <li key={hub.name}>
+                  <h3 className="text-lg font-semibold text-foreground">{hub.name}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-foreground/80">{hub.stage}. {hub.detail}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </motion.div>
         </section>
 

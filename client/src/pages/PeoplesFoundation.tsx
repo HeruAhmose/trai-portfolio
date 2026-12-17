@@ -1,6 +1,5 @@
+import { BlueprintChapter } from "@/components/BlueprintChapter";
 import { SourceStudies } from "@/components/SourceStudies";
-import { Photo } from "@/components/Photo";
-import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import React from "react";
 import { motion } from "framer-motion";
 
@@ -37,60 +36,14 @@ const PRINCIPLES = [
 export default function PeoplesFoundation() {
   return (
     <div className="min-h-screen" style={{ background: C.dark }}>
-      {/* Hero */}
-      <section className="photo-hero relative min-h-[60vh] flex items-end overflow-hidden">
-        <SovereignNebulaGL />
-        <Photo name="stacks" mode="backdrop" />
-<div className="relative z-10 mx-auto max-w-[1200px] px-4 py-32 sm:px-6 lg:px-12">
-          <motion.p
-            className="ceremonial-label mb-6"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            Organ 07 — The Lymphatic System
-          </motion.p>
-          <div className="overflow-hidden mb-2">
-            <motion.h1
-              className="display-heading break-words text-[clamp(2.625rem,12vw,6rem)]"
-              initial={{ y: "110%" }}
-              animate={{ y: 0 }}
-              transition={{
-                duration: 1.1,
-                delay: 0.3,
-                ease: [0.23, 1, 0.32, 1],
-              }}
-            >
-              The Peoples
-            </motion.h1>
-          </div>
-          <div className="overflow-hidden mb-10">
-            <motion.h1
-              className="display-heading break-words text-[clamp(2.625rem,12vw,6rem)]"
-              style={{ color: C.gold, WebkitTextFillColor: C.gold }}
-              initial={{ y: "110%" }}
-              animate={{ y: 0 }}
-              transition={{
-                duration: 1.1,
-                delay: 0.5,
-                ease: [0.23, 1, 0.32, 1],
-              }}
-            >
-              Foundation.
-            </motion.h1>
-          </div>
-          <motion.p
-            className="text-xl text-[#f4f0e6]/55 font-sans max-w-[520px] leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-          >
-            The Peoples Foundation is a separate regenerative-beneficiary
-            affiliate and the Sovereignty Stack's intended regenerative-return
-            organ. EIN obtained; tax-exempt status pending counsel confirmation.
-          </motion.p>
-        </div>
-      </section>
+      <BlueprintChapter
+        index="07 / Return" title="The Peoples Foundation"
+        line="Who keeps the seed?" frame="harvest" tone="return" focus="52% center"
+        alt="Two women sharing a ripe tomato in a fictional community garden."
+        description="The film imagines two generations handing down the knowledge behind a first harvest. The Peoples Foundation is a separate affiliate intended to support community return. EIN obtained; tax-exempt status pending counsel confirmation. The scene is not evidence of a funded program."
+        scene={{ id: "foundation", label: "The first tomato" }}
+        next={{ id: "bridge", label: "Her hands on the keys" }}
+      />
       <SourceStudies collection="foundation" />
 
 

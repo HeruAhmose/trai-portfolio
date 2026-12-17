@@ -1008,10 +1008,10 @@ export default function HomeSovereign() {
                 The hands that build bridges.
               </h2>
               <p className="text-xl text-[#f4f0e6]/55 font-sans leading-relaxed mb-8">
-                TechBridge Collective — a planned Digital Navigator hub model
-                for Raleigh-Durham. The two-year service figures are targets,
-                not recorded outcomes. H.K. is deterministic triage named for
-                Horace King.
+                TechBridge Collective proposes its first Digital Navigator pilot
+                in Concord, serving Cabarrus County. No hub is open. The
+                two-year service figures are targets, not recorded outcomes.
+                H.K. is deterministic triage named for Horace King.
               </p>
               <div className="flex gap-4 flex-wrap">
                 <button

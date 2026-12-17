@@ -120,8 +120,14 @@
      resolving outward from the core. It is the cultivation geometry drawing
      itself, and it doubles as the brand mark's own construction. */
   function intro(done) {
-    if (sessionStorage.getItem(SKIPKEY)) { done(); return; }
-    try { sessionStorage.setItem(SKIPKEY, '1'); } catch (e) {}
+    // A chapter deep link opens on its scene, not the house introduction.
+    var basePath = script ? new URL('.', script.src).pathname.replace(/\/+$/, '') : '';
+    var pagePath = window.location.pathname.replace(/\/+$/, '');
+    if (REDUCE || pagePath !== basePath) { done(); return; }
+    try {
+      if (sessionStorage.getItem(SKIPKEY)) { done(); return; }
+      sessionStorage.setItem(SKIPKEY, '1');
+    } catch (e) {}
 
     var wrap = el('div', '', document.body);
     wrap.id = 'trai-intro';
