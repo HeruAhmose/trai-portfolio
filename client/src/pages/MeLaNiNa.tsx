@@ -267,6 +267,11 @@ export default function MeLaNiNa() {
         </div>
 
       <SourceStudies collection="melanina" />
+      <a className="atelier-route" href={import.meta.env.BASE_URL+"mela-nation/"}>
+        <img src={import.meta.env.BASE_URL+"studio/road.webp"} srcSet={import.meta.env.BASE_URL+"studio/road.webp 1672w, "+import.meta.env.BASE_URL+"studio/road-uhd.webp 3840w"} sizes="100vw" alt="" loading="lazy" />
+        <span>From the atelier &nbsp; / &nbsp; Mela Nation</span>
+        <strong>Follow the jacket ↗</strong>
+      </a>
         <div className="relative mx-auto mt-20 max-w-[1500px] px-6 lg:px-14">
           <div className="grid border-y border-white/10 md:grid-cols-4">
             {PYRAMID_LANGUAGE.map(([label, title, copy], i) => (

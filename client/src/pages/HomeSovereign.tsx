@@ -77,7 +77,7 @@ const ORGANS = [
     num: "06",
     role: "Hands",
     name: "TechBridge",
-    desc: "Community reach — a planned Digital Navigator hub model for Raleigh-Durham with Deterministic H.K. triage.",
+    desc: "Community reach — a proposed North Carolina help desk where residents work alongside a Digital Navigator. Deterministic H.K. triage offers step-by-step guidance between visits.",
     route: "/community",
     external: "https://techbridge-collective.org/",
   },
@@ -225,10 +225,10 @@ export default function HomeSovereign() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35, ease: [0.23, 1, 0.32, 1] }}
               >
-                One regenerative
+                The Living
                 <br />
                 <span style={{ color: C.gold, WebkitTextFillColor: C.gold }}>
-                  organism.
+                  Blueprint.
                 </span>
               </motion.h1>
               <motion.p
@@ -238,8 +238,7 @@ export default function HomeSovereign() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                A sovereign system is stronger than any single venture. Seven
-                organs. One flywheel. One community mission.
+                Seven parts of a proposed system, seen through one Carolina delivery. Start with the people, then follow the work.
               </motion.p>
               <motion.div
                 className="flex flex-wrap gap-4"
@@ -258,20 +257,20 @@ export default function HomeSovereign() {
                   style={{ background: C.gold, color: C.dark }}
                   onMouseEnter={() => sound.hover()}
                 >
-                  Enter the Organism
+                  Explore seven organs
                 </button>
                 <button
                   onClick={() => {
                     sound.click();
                     document
-                      .getElementById("remembered-world")
+                      .getElementById("study-title")
                       ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
                   }}
                   className="px-8 py-3.5 font-sans text-sm tracking-[0.12em] uppercase border transition-colors hover:border-[#d8aa43]/60"
                   style={{ borderColor: `${C.gold}30`, color: `${C.cream}d9` }}
                   onMouseEnter={() => sound.hover()}
                 >
-                  See the remembered world →
+                  Follow Mela Nation →
                 </button>
               </motion.div>
             </div>
@@ -370,13 +369,14 @@ export default function HomeSovereign() {
       <section className="studio-index" aria-labelledby="study-title">
         <p>HeruAhmose Studios &nbsp; / &nbsp; The Living Blueprint</p>
         <div>
-          <h2 id="study-title">From a crown to a city</h2>
-          <a href="https://heruahmose.github.io/trai-portfolio/studio/index.html#cover">Enter First Light · 21 scenes ↗</a>
+          <h2 id="study-title">The last order</h2>
+          <a href={import.meta.env.BASE_URL+"studio/index.html#cover"}>Enter First Light · 23 scenes ↗</a>
         </div>
+        <p className="dispatch-intro">A pattern leaves the mill. A courier signs for it. At dispatch, a warning puts Queen Califia’s rules to the test. Follow the jacket across town.</p>
         <div className="studio-triptych">
-          <StudioPlate id="califia" lazy />
           <StudioPlate id="melanina" lazy />
-          <StudioPlate id="nutameri" lazy />
+          <StudioPlate id="mobility" lazy />
+          <StudioPlate id="califia" lazy />
         </div>
       </section>
 

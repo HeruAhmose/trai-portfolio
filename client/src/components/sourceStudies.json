@@ -1,30 +1,30 @@
 {
   "califia": {
-    "tag": "Queen Califia  /  AI concept art",
-    "title": "A breath between them",
-    "text": "From the ridge, Califia hears a cry beneath the thunder. She runs the length of the bridge. When the dragon lowers its head, she sees a tear caught between two scales. She waits.",
+    "tag": "Queen Califia  /  Synthetic dispatch exercise",
+    "title": "Before the command",
+    "text": "The cybersecurity AI can propose a response. Its policy checks authority and confidence. Four recorded decisions let you follow the review and see what happens when a score changes.",
     "items": [
       {
         "file": "ridge.webp",
         "uhd": "ridge-uhd.webp",
-        "title": "The watch",
-        "alt": "Queen Califia watches the morning fog lift over the Blue Ridge.",
+        "title": "Who can ask?",
+        "alt": "A role check denies the request because the viewer lacks analyst privileges.",
         "width": 1672,
         "height": 941
       },
       {
         "file": "motion.webp",
         "uhd": "motion-uhd.webp",
-        "title": "The crossing",
-        "alt": "Rain catches the light as Califia runs between the posts of a timber bridge.",
+        "title": "One hundredth short",
+        "alt": "A circular scale places 0.91 below the 0.92 confidence floor.",
         "width": 1672,
         "height": 941
       },
       {
         "file": "vow.webp",
         "uhd": "vow-uhd.webp",
-        "title": "The encounter",
-        "alt": "Califia meets a blue dragon eye to eye above the valley. A single tear runs down its cheek.",
+        "title": "A change in the record",
+        "alt": "Four verified records form a linked golden orbit.",
         "width": 1672,
         "height": 941
       }
@@ -117,6 +117,37 @@
         "alt": "Clear beads gather between strands of flaxen fiber and a dark twill weave.",
         "width": 1672,
         "height": 941
+      }
+    ]
+  },
+  "mobility": {
+    "tag": "Mela Nation  /  Concord, North Carolina",
+    "title": "One last order",
+    "text": "A MeLaNiNa jacket leaves the shop at dusk. Follow the proposed delivery from the first exchange to the moment the box opens.",
+    "items": [
+      {
+        "file": "mobility.webp",
+        "uhd": "mobility-uhd.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
+        "title": "Five minutes to six"
+      },
+      {
+        "file": "road.webp",
+        "uhd": "road-uhd.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A navy Mela Nation box truck reflected in the rain on a North Carolina street at dusk.",
+        "title": "The last turn"
+      },
+      {
+        "file": "arrival.webp",
+        "uhd": "arrival-uhd.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "At a kitchen window, a woman lifts a black jacket with a bronze triangle from a parcel.",
+        "title": "The other side of town"
       }
     ]
   }

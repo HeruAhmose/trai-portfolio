@@ -32,7 +32,7 @@ const studies = {
   califia: [
     "03",
     "Queen Califia",
-    "Queen Califia in a blue and gold diadem, reflected in the glass of a server cabinet.",
+    "An operator reviews Queen Califia on a monitor.",
   ],
   bridge: [
     "04",
@@ -62,7 +62,7 @@ const studies = {
 } as const;
 type Study = keyof typeof studies;
 const openingArt: Partial<Record<Study, [string, string]>> = {
-  califia: ["crown", "Queen Califia in the returning sunlight beneath an eclipse."],
+  califia: ["crown", "Queen Califia personified in gold against the glass of a server cabinet."],
   nutameri: ["meridian", "Waterfalls and a train viaduct below the glass pyramid in an imagined garden city."],
   melanina: ["couture", "A turning model opens the pleats of a copper gown."],
 };
@@ -87,6 +87,8 @@ export function StudioPlate({
       <img
         src={import.meta.env.BASE_URL + "studio/" + file + ".webp"}
         data-studio={id}
+        srcSet={`${import.meta.env.BASE_URL}studio/${file}.webp 1672w, ${import.meta.env.BASE_URL}studio/${file}-uhd.webp 3840w`}
+        sizes="(min-width: 1024px) 55vw, 100vw"
         width={1672}
         height={941}
         loading={lazy ? "lazy" : "eager"}

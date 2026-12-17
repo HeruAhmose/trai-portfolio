@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090d">
 <title>The Living Blueprint · HeruAhmose Studios</title>
+<link rel="stylesheet" href="type.css">
 <style>
 *{box-sizing:border-box}html{background:#06070a;color:#fff7e9;color-scheme:dark;--gold:#f4d096;--rule:#edc68c55;--gutter:clamp(20px,4.4vw,190px);font-family:Georgia,'Times New Roman',serif}
 body,h1,h2,p,figure{margin:0}body{-webkit-font-smoothing:antialiased}button,a{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}button{font:inherit;border:0;padding:0;background:none}
@@ -176,6 +177,29 @@ body:has(#screen[open]){overflow:hidden}
  #screen .footnote{display:none}
  #screen #score{height:36px}
 }
+html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
+#copy,.micro,.caption small,#frameGo{font-family:"Relay Sans",sans-serif}
+#worlds .tile[data-id=road] img{object-position:50% 51%}
+#worlds .tile[data-id=road]:after{background:linear-gradient(90deg,#030910ee 3%,#03091096 24%,transparent 53%)}
+#worlds .tile[data-id=road] .caption{width:38%;left:24%;bottom:24%;text-align:left;padding-left:3%}
+#worlds .tile[data-id=road] strong{font-size:clamp(22px,2.2vw,108px)}
+#worlds .tile[data-id=nutameri] .caption{bottom:6%}
+#worlds .tile[data-id=nutameri] img{object-position:50% 28%}
+@media(max-width:1000px),(max-aspect-ratio:5/4){
+ #worlds .tile[data-id=road]{grid-column:1/-1;order:-1;aspect-ratio:2.15}
+ #worlds .tile[data-id=road] .caption{bottom:11%;left:30%;width:52%}
+ #worlds .tile[data-id=road]:after{background:linear-gradient(0deg,#02070d,transparent 53%)}
+}
+@media(max-aspect-ratio:4/5){
+ #view:not(.clean) #still:is([data-id=road],[data-id=arrival],[data-id=motion],[data-id=ridge],[data-id=vow]){height:47%;top:9%}
+ #view:not(.clean) #still[data-id=road]{object-fit:contain}
+ #story{padding-bottom:1.4vh}#copy{line-height:1.4}
+}
+#view:not(.clean) #still[data-id=road]+#veil{background:linear-gradient(0deg,#03080f 1%,transparent 56%),linear-gradient(90deg,#040914f5,transparent 67%)}
+#projection:has(img.end):after{position:absolute;inset:0;display:grid;place-items:center;text-align:center;content:'The Living Blueprint';font:400 clamp(50px,7vw,280px)/1 "Archive Serif",serif;background:#02080eb0;letter-spacing:.03em;color:#ffe2ae}
+@media(min-aspect-ratio:4/5){#shotName{display:block;position:absolute;bottom:clamp(78px,10vh,240px);left:4vw;color:white;font:italic clamp(24px,2.4vw,90px) "Archive Serif",serif;text-shadow:0 1px 8px black,0 0 24px #000;pointer-events:none}#screen:has(img.end) #shotName{display:none}}
+
+@media(min-aspect-ratio:5/4){#view:not(.clean) #still[data-id=road]{width:81%;left:19%;object-position:center;mask-image:linear-gradient(90deg,transparent,#000 25%)}#view:has(#still[data-id=road]) #story{max-width:33vw}}
 </style>
 </head>
 <body>
@@ -200,78 +224,18 @@ body:has(#screen[open]){overflow:hidden}
 <dialog id="screen" aria-label="First Light, a one-minute film of concept stills with instrumental music">
  <header><span class="micro">First Light</span><span class="footnote micro">AI concept art · Original score · 1 min</span><button class="micro" id="leave" autofocus>Close <span aria-hidden="true" class="close-x">×</span></button></header>
  <div id="projection"></div><p id="shotName"></p>
- <footer><a id="frameGo" href="#aether" aria-label="Open the current scene">Project Aether</a><audio controls preload="none" id="score" aria-label="Play, pause, seek or mute First Light"></audio><span id="filmStatus" class="micro">01 / 21</span></footer>
+ <footer><a id="frameGo" href="#aether" aria-label="Open the current scene">Project Aether</a><audio controls preload="none" id="score" aria-label="Play, pause, seek or mute First Light"></audio><span id="filmStatus" class="micro">01 / 23</span></footer>
 </dialog>
 <noscript>Enable JavaScript to open First Light.</noscript>
 <script>
 const book=[
-  {
-    "id": "califia",
-    "name": "crown",
-    "world": "Queen Califia",
-    "tag": "The Sovereign Twelve",
-    "title": "The eclipse",
-    "text": "For one breath the valley falls silent. When the light returns, Califia sees the river written in gold across her mantle.",
-    "focus": 59,
-    "alt": "A ray of light crosses Califia’s face beneath a gold crown at the end of an eclipse.",
-    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
-    "cta": "Enter the demo"
-  },
-  {
-    "id": "ridge",
-    "name": "ridge",
-    "world": "Queen Califia",
-    "tag": "",
-    "title": "The watch",
-    "text": "Below her, a narrow band of fog lifts from the trees. A cry carries up the slope.",
-    "focus": 75,
-    "alt": "Califia watches over a forested mountain valley at sunrise.",
-    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
-    "cta": "Enter the demo"
-  },
-  {
-    "id": "motion",
-    "name": "motion",
-    "world": "Queen Califia",
-    "tag": "",
-    "title": "The crossing",
-    "text": "The timber rings under her feet. By the time she reaches the bridge, the rain has swallowed the sound.",
-    "focus": 64,
-    "alt": "Califia runs across a bridge in the rain.",
-    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
-    "cta": "Enter the demo"
-  },
-  {
-    "id": "vow",
-    "name": "vow",
-    "world": "Queen Califia",
-    "tag": "",
-    "title": "The encounter",
-    "text": "The dragon lowers its head. A tear catches between two scales. She waits for it to come closer.",
-    "focus": 48,
-    "alt": "Queen Califia and a blue dragon face one another in the mountain mist.",
-    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
-    "cta": "Enter the demo"
-  },
-  {
-    "id": "mirror",
-    "name": "califia",
-    "world": "Queen Califia",
-    "tag": "",
-    "title": "Before the command",
-    "text": "Another face appears in the glass. In the command demo, the person at the keyboard decides what happens next.",
-    "focus": 57,
-    "alt": "Queen Califia in a blue and gold diadem, reflected in the glass of a server cabinet.",
-    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
-    "cta": "Enter the demo"
-  },
   {
     "id": "aether",
     "name": "aether",
     "world": "Project Aether",
     "tag": "Resonance",
     "title": "Where the light holds still",
-    "text": "Two ribbons seem to breathe around a fixed point. This artistic interpretation of resonance introduces a question for Project Aether. Where does motion give way to stillness?",
+    "text": "Two ribbons bend toward a point that hardly moves. In this artist’s study of a standing wave, look for that still point. Its outline will turn up again in a single strand of fiber.",
     "focus": 50,
     "alt": "Symmetric blue and gold waves converge at a luminous center.",
     "url": "https://heruahmose.github.io/trai-portfolio/research/",
@@ -319,7 +283,7 @@ const book=[
     "world": "Tamerian Helm",
     "tag": "",
     "title": "The crown at rest",
-    "text": "The shape of the crown returns on the workbench. What would it mean to wear an interface and remain in command?",
+    "text": "A ring of light becomes the rim of the proposed Helm. If a machine could read a signal from the person wearing it, who would decide what happens next?",
     "focus": 54,
     "alt": "The imagined Helm with green crystal points and a V-shaped brass rim on a workbench.",
     "url": "https://heruahmose.github.io/trai-portfolio/research/",
@@ -338,18 +302,6 @@ const book=[
     "cta": "Explore the silhouettes"
   },
   {
-    "id": "fashion",
-    "name": "fashion",
-    "world": "MeLaNiNa",
-    "tag": "",
-    "title": "The mill jacket",
-    "text": "An ivory dress stands in the window. Its folds reappear across the back of a black jacket, cut into facets of copper and indigo.",
-    "focus": 65,
-    "alt": "A model looks over the shoulder of a geometric jacket in a textile mill.",
-    "url": "https://heruahmose.github.io/trai-portfolio/melanina/",
-    "cta": "Explore the silhouettes"
-  },
-  {
     "id": "silhouette",
     "name": "melanina",
     "world": "MeLaNiNa",
@@ -362,52 +314,16 @@ const book=[
     "cta": "Explore the silhouettes"
   },
   {
-    "id": "melange",
-    "name": "melange",
-    "world": "True Mélange Φ",
-    "tag": "Blue-Gold Daily",
-    "title": "The first pour",
-    "text": "A few threads of saffron catch the last light on the counter. The same gold runs along the edge of the proposed Blue-Gold Daily can.",
-    "focus": 57,
-    "alt": "Blue and gold packaging concept beside an amber drink and saffron threads in window light.",
-    "url": "https://heruahmose.github.io/blue-gold-daily/product.html",
-    "cta": "See the product proposal"
-  },
-  {
-    "id": "bridge",
-    "name": "bridge",
-    "world": "TechBridge",
-    "tag": "The Collective",
-    "title": "Her hands on the keys",
-    "text": "A navigator pulls up a chair. The computer stays in her hands. That small distance between them is the point of the proposed help desk.",
-    "focus": 55,
-    "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
-    "url": "https://techbridge-collective.org/get-help",
-    "cta": "Explore local support"
-  },
-  {
-    "id": "mobility",
-    "name": "mobility",
-    "world": "Mela Nation",
+    "id": "fashion",
+    "name": "fashion",
+    "world": "MeLaNiNa",
     "tag": "",
-    "title": "The handoff",
-    "text": "On a wet Carolina evening, a shopkeeper passes a parcel across her threshold. The proposed local delivery pilot begins with that exchange.",
-    "focus": 53,
-    "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
-    "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/",
-    "cta": "Trace the proposed route"
-  },
-  {
-    "id": "foundation",
-    "name": "harvest",
-    "world": "The Peoples Foundation",
-    "tag": "Community",
-    "title": "The first tomato",
-    "text": "At the end of the row, two generations compare the first fruit of the season. An imagined community garden gives the foundation’s proposal a human scale.",
-    "focus": 52,
-    "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
-    "url": "https://heruahmose.github.io/trai-portfolio/peoples-foundation/",
-    "cta": "Explore the foundation"
+    "title": "The mill jacket",
+    "text": "An ivory dress stands in the window. Its folds reappear across the back of a black jacket, cut into facets of copper and indigo.",
+    "focus": 65,
+    "alt": "A model looks over the shoulder of a geometric jacket in a textile mill.",
+    "url": "https://heruahmose.github.io/trai-portfolio/melanina/",
+    "cta": "Explore the silhouettes"
   },
   {
     "id": "nutameri",
@@ -415,7 +331,7 @@ const book=[
     "world": "Nu Ta Meri",
     "tag": "The living city",
     "title": "The water gardens",
-    "text": "A train crosses the falls. On the terrace below, people take the long way around the pool. This is Nu Ta Meri, an imagined city in the North Carolina mountains.",
+    "text": "The angled seam of a jacket becomes the roofline of Nu Ta Meri. Beyond the falls, a train traces another line across this proposed North Carolina city.",
     "focus": 51,
     "alt": "A train crosses a garden city of waterfalls and curved terraces beneath a glass pyramid.",
     "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
@@ -432,6 +348,138 @@ const book=[
     "alt": "A visitor descends to a lake with forested timber terraces and a conservatory.",
     "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
     "cta": "Explore the city proposal"
+  },
+  {
+    "id": "bridge",
+    "name": "bridge",
+    "world": "TechBridge",
+    "tag": "The Collective",
+    "title": "Her hands on the keys",
+    "text": "The job application stalls at the upload. A Digital Navigator pulls up a chair and points to the file. The applicant keeps her hands on the keys and sends it herself. This is the TechBridge pilot in one exchange.",
+    "focus": 55,
+    "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
+    "url": "https://techbridge-collective.org/get-help",
+    "cta": "Explore local support"
+  },
+  {
+    "id": "melange",
+    "name": "melange",
+    "world": "True Mélange Φ",
+    "tag": "Blue-Gold Daily",
+    "title": "The first pour",
+    "text": "The same gold turns up in a thread of saffron. For True Mélange Φ, the next question belongs to the person holding the glass. What is in it, and what evidence supports each claim?",
+    "focus": 57,
+    "alt": "Blue and gold packaging concept beside an amber drink and saffron threads in window light.",
+    "url": "https://heruahmose.github.io/blue-gold-daily/product.html",
+    "cta": "See the product proposal"
+  },
+  {
+    "id": "foundation",
+    "name": "harvest",
+    "world": "The Peoples Foundation",
+    "tag": "Community",
+    "title": "The first tomato",
+    "text": "The first tomato is ripe. The two women growing it can name the soil, the season and who saved the seed. The Peoples Foundation imagines a place where that knowledge can pass between generations.",
+    "focus": 52,
+    "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
+    "url": "https://heruahmose.github.io/trai-portfolio/peoples-foundation/",
+    "cta": "Explore the foundation"
+  },
+  {
+    "id": "mobility",
+    "name": "mobility",
+    "world": "Mela Nation",
+    "tag": "Local delivery",
+    "title": "Five minutes to six",
+    "text": "The shopkeeper has one order left. She hands the courier a jacket bound for the other side of Concord. In this imagined Mela Nation pilot, responsibility changes hands at the door.",
+    "focus": 53,
+    "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
+    "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/",
+    "cta": "Follow the route"
+  },
+  {
+    "id": "califia",
+    "name": "crown",
+    "world": "Queen Califia",
+    "tag": "Cybersecurity AI",
+    "title": "A voice at dispatch",
+    "text": "“I am Queen Califia. I am present, sovereign, and listening. Tell me your name, your goal, or the system you want to understand.” Queen Califia’s local engine returned those words to “Hello.” The dispatch exercise that follows uses invented inputs.",
+    "focus": 68,
+    "alt": "Queen Califia personified in gold circuitry beside a server cabinet.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#califia",
+    "cta": "Replay this step"
+  },
+  {
+    "id": "ridge",
+    "name": "ridge",
+    "world": "Queen Califia",
+    "tag": "Policy replay",
+    "title": "Who can ask?",
+    "text": "A warning lights up at dispatch. A viewer submits a proposal to isolate the workstation. The confidence score reads 0.96. Queen Califia’s policy checks the viewer’s role first and refuses the request.",
+    "focus": 69,
+    "alt": "A role check denies the request because the viewer lacks analyst privileges.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#ridge",
+    "cta": "Replay this step"
+  },
+  {
+    "id": "motion",
+    "name": "motion",
+    "world": "Queen Califia",
+    "tag": "Policy replay",
+    "title": "One hundredth short",
+    "text": "An analyst tries at 0.91. The policy floor in this exercise is 0.92. At that next hundredth the request can reach a human reviewer.",
+    "focus": 69,
+    "alt": "A circular scale places 0.91 below the 0.92 confidence floor.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#motion",
+    "cta": "Replay this step"
+  },
+  {
+    "id": "vow",
+    "name": "vow",
+    "world": "Queen Califia",
+    "tag": "Policy replay",
+    "title": "A change in the record",
+    "text": "Four test decisions pass the audit check. Change a single score in a copy and run the check again. It finds the break at the second record.",
+    "focus": 69,
+    "alt": "Four verified records form a linked golden orbit.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#vow",
+    "cta": "Replay this step"
+  },
+  {
+    "id": "mirror",
+    "name": "califia",
+    "world": "Queen Califia",
+    "tag": "Policy replay",
+    "title": "Before the command",
+    "text": "At 0.96, the analyst clears both checks. In approval mode, the last decision belongs to a person. This exercise ends before anyone acts. Outside, the driver still has a promise to keep.",
+    "focus": 65,
+    "alt": "An operator studies Queen Califia’s portrait on a screen at blue hour.",
+    "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#mirror",
+    "cta": "Replay this step"
+  },
+  {
+    "id": "road",
+    "name": "road",
+    "world": "Mela Nation",
+    "tag": "Local delivery",
+    "title": "The last turn",
+    "text": "Rain blurs the shop lights. The driver can leave the parcel on the steps or carry it under the awning and knock. The truck pulls over.",
+    "focus": 50,
+    "alt": "A navy Mela Nation box truck reflected in the rain on a North Carolina street at dusk.",
+    "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/",
+    "cta": "Follow the route"
+  },
+  {
+    "id": "arrival",
+    "name": "arrival",
+    "world": "Mela Nation",
+    "tag": "Local delivery",
+    "title": "The other side of town",
+    "text": "She opens the box. The triangle on the truck is here again, stitched in bronze. What began as a line in the workshop has reached someone who can wear it.",
+    "focus": 64,
+    "alt": "At a kitchen window, a woman lifts a black jacket with a bronze triangle from a parcel.",
+    "url": "https://heruahmose.github.io/trai-portfolio/melanina/",
+    "cta": "See the MeLaNiNa collection"
   },
   {
     "id": "walk",
@@ -451,7 +499,7 @@ const book=[
     "world": "Nu Ta Meri",
     "tag": "",
     "title": "After the rain",
-    "text": "The train makes its last crossing. One by one the garden lights come on, tracing the river back toward the ridge where Califia stood.",
+    "text": "The last train crosses above the water. From this high up the city looks like a circuit. Down at street level, one window is still lit.",
     "focus": 74,
     "alt": "A terraced tower overlooks a river of city lights between blue ridges at dusk.",
     "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
@@ -467,7 +515,8 @@ const pieces=[
  ['filament',740.4,0,318.6,280,63.6,318.6,255,0],
  ['melanina',995.4,0,337.6,280,63.6,337.6,274,0],
  ['melange',1269.4,0,330.6,280,63.6,330.6,330.6,0],
- ['nutameri',350,280,902,530,120.4,902,781.6,0],
+ ['nutameri',395.4,280,856.6,330,75,856.6,781.6,0],
+ ['road',350,610,827,200,45.4,827,781.6,0],
  ['bridge',1191.8,280,408.2,265,60.2,408.2,408.2,0],
  ['foundation',1131.6,545,468.4,265,60.2,468.4,468.4,0]
 ];
@@ -475,7 +524,11 @@ const grid=el('#worlds');
 function pic(s,lazy=false){
  const img=new Image();img.alt='';img.width=1672;img.height=941;
  if(lazy)img.loading='lazy';
- img.src=src(s,!lazy && innerHeight*devicePixelRatio>1150);return img;
+ if(!lazy && !media){
+   img.sizes=['califia','nutameri','road'].includes(s.id)?'max(62vw, 105vh)':'max(40vw, 52vh)';
+   img.srcset=src(s)+' 1672w, '+src(s,true)+' 3840w';
+ }
+ img.src=src(s);return img;
 }
 for(const [id,x,y,w,h,t,u,v,b] of pieces){
  const s=book.find(s=>s.id===id),a=document.createElement('a');
@@ -487,7 +540,7 @@ for(const [id,x,y,w,h,t,u,v,b] of pieces){
  if(s.tag){const tag=document.createElement('small');tag.textContent=s.id==='bridge'?'Digital access':s.tag;label.append(tag)}
  a.append(label);grid.append(a)
 }
-grid.insertAdjacentHTML('beforeend','<svg id="join" aria-hidden="true" viewBox="0 0 1600 810" preserveAspectRatio="none"><defs><linearGradient id="edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ef9a3c" stop-opacity=".5"/><stop offset=".33" stop-color="#fff3b7"/><stop offset=".72" stop-color="#fdb455"/><stop offset="1" stop-color="#aa5a19" stop-opacity=".2"/></linearGradient><filter id="halo"><feGaussianBlur stdDeviation="3.5"/></filter><path id="seams" d="M534 0L350 810M804 0L740.4 280M1059 0L995.4 280M1333 0L1269.4 280M470.4 280H1600M1252 280L1131.6 810M1191.8 545H1600"/></defs><g fill="none"><use href="#seams" stroke="#ff9807" opacity=".65" stroke-width="4" filter="url(#halo)"/><use href="#seams" stroke="url(#edge)" stroke-width="1.5"/></g></svg>');
+grid.insertAdjacentHTML('beforeend','<svg id="join" aria-hidden="true" viewBox="0 0 1600 810" preserveAspectRatio="none"><defs><linearGradient id="edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ef9a3c" stop-opacity=".5"/><stop offset=".33" stop-color="#fff3b7"/><stop offset=".72" stop-color="#fdb455"/><stop offset="1" stop-color="#aa5a19" stop-opacity=".2"/></linearGradient><filter id="halo"><feGaussianBlur stdDeviation="3.5"/></filter><path id="seams" d="M534 0L350 810M804 0L740.4 280M1059 0L995.4 280M1333 0L1269.4 280M470.4 280H1600M1252 280L1131.6 810M1191.8 545H1600M395.4 610H1177"/></defs><g fill="none"><use href="#seams" stroke="#ff9807" opacity=".65" stroke-width="4" filter="url(#halo)"/><use href="#seams" stroke="url(#edge)" stroke-width="1.5"/></g></svg>');
 let cursor=-1,token=0;
 const tiles=book.map((s,i)=>{
  const a=document.createElement('a');a.href='#'+s.id;
@@ -544,7 +597,152 @@ async function render(){
 
 // Audio time is the edit clock. The images are the same responsive stills as the gallery.
 const screening=el('#screen'),projection=el('#projection'),score=el('#score'),frameGo=el('#frameGo');
-const edit=[[0.0, "aether", "fade", "Project Aether"], [3.0, "filament", "edge", "Tamerian Materials"], [6.0, "fashion", "cut", "MeLaNiNa"], [9.0, "meridian", "cut", "Nu Ta Meri"], [12.0, "horizon", "dissolve", ""], [13.5, "ridge", "cut", ""], [15.0, "crown", "edge", "Queen Califia"], [18.0, "motion", "cut", ""], [19.5, "vow", "cut", ""], [22.5, "califia", "cut", ""], [24.0, "helm", "cut", "Tamerian Helm"], [27.0, "engine", "cut", "Tamerian Engine"], [30.0, "tamerian", "edge", ""], [31.5, "melanina", "cut", ""], [33.0, "couture", "cut", ""], [36.0, "melange", "edge", "True Mélange Φ"], [39.0, "bridge", "cut", "TechBridge Collective"], [42.0, "mobility", "cut", "Mela Nation"], [45.0, "harvest", "cut", "The Peoples Foundation"], [49.5, "city", "dissolve", ""], [51.0, "nutameri", "cut", "Nu Ta Meri"], [54.0, "title", "edge", ""]].map(([at,name,cut,title])=>({at,cut,title,shot:book.find(s=>s.name===name)}));
+const edit=[
+  [
+    0,
+    "aether",
+    "cut",
+    "Project Aether"
+  ],
+  [
+    3,
+    "filament",
+    "edge",
+    "Tamerian Materials"
+  ],
+  [
+    6,
+    "tamerian",
+    "cut",
+    "Tamerian Materials"
+  ],
+  [
+    7.5,
+    "engine",
+    "cut",
+    "Tamerian Engine"
+  ],
+  [
+    9,
+    "helm",
+    "cut",
+    "Tamerian Helm"
+  ],
+  [
+    10.5,
+    "couture",
+    "cut",
+    "MeLaNiNa"
+  ],
+  [
+    12,
+    "melanina",
+    "cut",
+    "MeLaNiNa"
+  ],
+  [
+    13.5,
+    "fashion",
+    "cut",
+    "MeLaNiNa"
+  ],
+  [
+    16.5,
+    "meridian",
+    "edge",
+    "Nu Ta Meri"
+  ],
+  [
+    18,
+    "city",
+    "cut",
+    "Nu Ta Meri"
+  ],
+  [
+    19.5,
+    "bridge",
+    "cut",
+    "TechBridge"
+  ],
+  [
+    22.5,
+    "melange",
+    "cut",
+    "True Mélange Φ"
+  ],
+  [
+    25.5,
+    "harvest",
+    "cut",
+    "The Peoples Foundation"
+  ],
+  [
+    28.5,
+    "mobility",
+    "cut",
+    "Mela Nation"
+  ],
+  [
+    31.5,
+    "crown",
+    "edge",
+    "Queen Califia"
+  ],
+  [
+    34.5,
+    "ridge",
+    "cut",
+    "Queen Califia"
+  ],
+  [
+    37.5,
+    "motion",
+    "cut",
+    "Queen Califia"
+  ],
+  [
+    40.5,
+    "vow",
+    "cut",
+    "Queen Califia"
+  ],
+  [
+    42,
+    "califia",
+    "cut",
+    "Queen Califia"
+  ],
+  [
+    45,
+    "road",
+    "edge",
+    "Mela Nation"
+  ],
+  [
+    48,
+    "arrival",
+    "dissolve",
+    "Mela Nation"
+  ],
+  [
+    51,
+    "nutameri",
+    "cut",
+    "Nu Ta Meri"
+  ],
+  [
+    52.5,
+    "horizon",
+    "dissolve",
+    "Nu Ta Meri"
+  ],
+  [
+    54,
+    "title",
+    "edge",
+    ""
+  ]
+].map(([at,name,cut,title])=>({at,cut,title,shot:book.find(s=>s.name===name)}));
 let shown=-1,serial=0,pending=[];
 function filmFrame(force=false){
  if(!screening.open)return;
@@ -555,12 +753,12 @@ function filmFrame(force=false){
  shown=i;
  const {shot,cut,title}=edit[i],run=++serial;
  const large=innerWidth*devicePixelRatio>1672;
- const path=item=>item.shot?src(item.shot,large):'first-light.webp';
+ const path=item=>item.shot?src(item.shot,large):src(book.at(-1),large);
  const frame=new Image();
- frame.alt=shot?shot.alt:'The Living Blueprint by HeruAhmose Studios. Eight worlds surround the water gardens.';
+ frame.alt=shot?shot.alt:'The Living Blueprint by HeruAhmose Studios. Lights across the city at dusk.';
  if(shot){
   frame.style.setProperty('--subject',shot.focus+'%');
-  if(['vow','harvest','mobility','bridge','aether','melanina','engine','helm','meridian','couture','melange'].includes(shot.name))frame.className='wide';
+  if(['vow','motion','ridge','road','arrival','harvest','mobility','bridge','aether','melanina','engine','helm','meridian','couture','melange'].includes(shot.name))frame.className='wide';
  }else frame.className='end';
  frame.src=path(edit[i]);
  pending=edit.slice(i+1,i+3).map(item=>{const next=new Image();next.src=path(item);return next});
@@ -572,7 +770,7 @@ function filmFrame(force=false){
   if(prev)projection.replaceChildren(prev);
   projection.append(frame);
   el('#shotName').textContent=shot?shot.title:'The Living Blueprint';
-  status.textContent=shot?pad(i+1)+' / 21':'End titles';
+  status.textContent=shot?pad(i+1)+' / '+book.length:'End titles';
   frameGo.textContent=shot?(title||shot.world):'All scenes';
   frameGo.href=shot?'#'+shot.id:'#cover';
   frameGo.setAttribute('aria-label',shot?'Explore '+shot.world+' · '+shot.title:'Explore all scenes');

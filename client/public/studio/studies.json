@@ -58,19 +58,19 @@
       "title": "Queen Califia",
       "label": "Authority",
       "cap": "Before the command",
-      "body": "A face appears in the glass between two rows of servers. Queen Califia gives the software a human presence. In the command demo, a person still decides what happens next.",
-      "alt": "Queen Califia in a blue and gold diadem, reflected in the glass of a server cabinet.",
+      "body": "At 0.96, the analyst clears both checks. In approval mode, the last decision belongs to a person. This exercise ends before anyone acts. Outside, the driver still has a promise to keep.",
+      "alt": "An operator studies Queen Califia’s portrait on a screen at blue hour.",
       "photo": "servers",
       "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#servers",
       "photoAlt": "Cables inside server racks",
-      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#mirror",
       "link": "Enter the demo",
       "sourceSize": [
         1672,
         941
       ],
-      "sourceSHA256": "3c812f197dbc1b6a2a3314f9ef99a5aeb346bf7bb5342b358fbf65e4e4d7e7b8",
-      "webSHA256": "bca6c9052743c860bbf3ab2df3b3e89d1a426eea06158b8a580aaa2398fb62d0",
+      "sourceSHA256": "3f475c2d665201d2d842bbcfae3b9634e4e53092bb8f98c2895a7da16ce82827",
+      "webSHA256": "e1388c9b5905444951e468fbbdf87323215f2ad325fc708ad25aaee744e38c63",
       "backdropSize": [
         3840,
         2160
@@ -157,8 +157,8 @@
       "num": "07",
       "title": "Mela Nation",
       "label": "Exchange",
-      "cap": "The handoff",
-      "body": "On a wet Carolina evening a shopkeeper passes a parcel across her threshold. The proposed delivery pilot begins here, with two people agreeing on who has it and where it goes.",
+      "cap": "Five minutes to six",
+      "body": "The shopkeeper has one order left. She hands the courier a jacket bound for the other side of Concord. In this imagined Mela Nation pilot, responsibility changes hands at the door.",
       "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
       "photo": "mobility",
       "credit": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#mobility",
@@ -205,31 +205,31 @@
   ],
   "sequences": {
     "califia": {
-      "tag": "Queen Califia  /  AI concept art",
-      "title": "A breath between them",
-      "text": "From the ridge, Califia hears a cry beneath the thunder. She runs the length of the bridge. When the dragon lowers its head, she sees a tear caught between two scales. She waits.",
+      "tag": "Queen Califia  /  Synthetic dispatch exercise",
+      "title": "Before the command",
+      "text": "The cybersecurity AI can propose a response. Its policy checks authority and confidence. Four recorded decisions let you follow the review and see what happens when a score changes.",
       "items": [
         {
           "file": "ridge.webp",
           "uhd": "ridge-uhd.webp",
-          "title": "The watch",
-          "alt": "Queen Califia watches the morning fog lift over the Blue Ridge.",
+          "title": "Who can ask?",
+          "alt": "A role check denies the request because the viewer lacks analyst privileges.",
           "width": 1672,
           "height": 941
         },
         {
           "file": "motion.webp",
           "uhd": "motion-uhd.webp",
-          "title": "The crossing",
-          "alt": "Rain catches the light as Califia runs between the posts of a timber bridge.",
+          "title": "One hundredth short",
+          "alt": "A circular scale places 0.91 below the 0.92 confidence floor.",
           "width": 1672,
           "height": 941
         },
         {
           "file": "vow.webp",
           "uhd": "vow-uhd.webp",
-          "title": "The encounter",
-          "alt": "Califia meets a blue dragon eye to eye above the valley. A single tear runs down its cheek.",
+          "title": "A change in the record",
+          "alt": "Four verified records form a linked golden orbit.",
           "width": 1672,
           "height": 941
         }
@@ -279,24 +279,100 @@
           "height": 941
         }
       ]
+    },
+    "aether": {
+      "tag": "Project Aether  /  AI concept art",
+      "title": "Where the light holds still",
+      "text": "Two ribbons seem to breathe around a fixed point. This artistic interpretation of resonance introduces a question for Project Aether. Where does motion give way to stillness?",
+      "items": [
+        {
+          "file": "aether.webp",
+          "uhd": "aether-uhd.webp",
+          "title": "Resonance",
+          "alt": "Symmetric blue and gold waves converge at a luminous center.",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    "foundation": {
+      "tag": "The Peoples Foundation  /  AI concept art",
+      "title": "The first tomato",
+      "text": "At the end of the row, two generations compare the first fruit of the season. An imagined community garden gives the foundation’s proposal a human scale.",
+      "items": [
+        {
+          "file": "harvest.webp",
+          "uhd": "harvest-uhd.webp",
+          "title": "Community",
+          "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    "filament": {
+      "tag": "Tamerian Materials  /  AI concept art",
+      "title": "A strand of light",
+      "text": "One raw fiber catches the sun before it disappears into the dark weave. Follow that thread from the field to the bench.",
+      "items": [
+        {
+          "file": "filament.webp",
+          "uhd": "filament-uhd.webp",
+          "title": "Fiber studies",
+          "alt": "Clear beads gather between strands of flaxen fiber and a dark twill weave.",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    "mobility": {
+      "tag": "Mela Nation  /  Concord, North Carolina",
+      "title": "One last order",
+      "text": "A MeLaNiNa jacket leaves the shop at dusk. Follow the proposed delivery from the first exchange to the moment the box opens.",
+      "items": [
+        {
+          "file": "mobility.webp",
+          "uhd": "mobility-uhd.webp",
+          "width": 1672,
+          "height": 941,
+          "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
+          "title": "Five minutes to six"
+        },
+        {
+          "file": "road.webp",
+          "uhd": "road-uhd.webp",
+          "width": 1672,
+          "height": 941,
+          "alt": "A navy Mela Nation box truck reflected in the rain on a North Carolina street at dusk.",
+          "title": "The last turn"
+        },
+        {
+          "file": "arrival.webp",
+          "uhd": "arrival-uhd.webp",
+          "width": 1672,
+          "height": 941,
+          "alt": "At a kitchen window, a woman lifts a black jacket with a bronze triangle from a parcel.",
+          "title": "The other side of town"
+        }
+      ]
     }
   },
   "assets": {
     "califia": {
-      "sourceSHA256": "3c812f197dbc1b6a2a3314f9ef99a5aeb346bf7bb5342b358fbf65e4e4d7e7b8",
-      "webSHA256": "bca6c9052743c860bbf3ab2df3b3e89d1a426eea06158b8a580aaa2398fb62d0",
-      "uhdSHA256": "07dfa4ff817e3c8389a108c5258c6798123046c10db29f1d98adb592bfc346c0",
       "webFile": "califia.webp",
       "uhdFile": "califia-uhd.webp",
-      "sourcePixels": [
-        1672,
-        941
-      ],
+      "webSHA256": "e1388c9b5905444951e468fbbdf87323215f2ad325fc708ad25aaee744e38c63",
+      "uhdSHA256": "a206c59384bf9ff965e0f023e2560dd2980878ce7f5d9dfff05e51f9cf4882ee",
       "deliveryPixels": [
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export",
+      "sourceSHA256": "3f475c2d665201d2d842bbcfae3b9634e4e53092bb8f98c2895a7da16ce82827",
+      "sourcePixels": [
+        1672,
+        941
+      ]
     },
     "nutameri": {
       "sourceSHA256": "829d3918dc651e7ff44efb69b790481fa1e1fcb3a753e98437e4bda458c4daa6",
@@ -411,52 +487,37 @@
       "process": "Upscaled UHD export • Lanczos"
     },
     "ridge": {
-      "sourceSHA256": "c6aae530e87d71e8c756c76e943f83fb9ffaebc0d5b591cf5dda64d59fda3013",
-      "webSHA256": "00dd6457562bbd78a9d6960a097f13946e33de3f628ccab29fb2f3d4f79f169f",
-      "uhdSHA256": "59c9955df7d038f05773335c646ccf82587d24784f2d2c9109af5bab9d42522a",
       "webFile": "ridge.webp",
       "uhdFile": "ridge-uhd.webp",
-      "sourcePixels": [
-        1672,
-        941
-      ],
+      "webSHA256": "ad8bf69bfac8866ae5fb6adf8189f85c76ed790c2cab595481a635298d540c19",
+      "uhdSHA256": "cf2da08d56a815dd4d16d6a2260532b46975d518b7a060ea1c1e6adbe99e975d",
       "deliveryPixels": [
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Policy illustration from QueenCalifia-CyberAI e32edfb"
     },
     "motion": {
-      "sourceSHA256": "05ae17b841cee8014aa05f0a478b29a8bea770d453350c35978b924740c7bf90",
-      "webSHA256": "2ce83e220a6d29730b9759bc31bcdf8980a42824bcac242fbbd52db32747bf4a",
-      "uhdSHA256": "72c89d650e943985b21a4667ac696ce9a63defef9f0ca1eab4442ee05ad54ffc",
       "webFile": "motion.webp",
       "uhdFile": "motion-uhd.webp",
-      "sourcePixels": [
-        1672,
-        941
-      ],
+      "webSHA256": "81a47f3a3eec7353f9c579cc0550ce26151e642522e29168ca889fc79512d142",
+      "uhdSHA256": "646be81a2639fcad84d5115b050156c60653e0b02782bb705ecbc099a817ea4a",
       "deliveryPixels": [
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Policy illustration from QueenCalifia-CyberAI e32edfb"
     },
     "vow": {
-      "sourceSHA256": "3e0df6b94e8af4f66fd3f1550234455ef2df6d0dac5788a6a3fb60227257f35a",
-      "webSHA256": "63a9f4b03a5a696b9a77171e8956da92a6467b995091e27a7d4dcbe61e67fdea",
-      "uhdSHA256": "1f9738e896a9a5b851e03006920022bbe58c7bffa2426a1556a0c3532586b3ec",
       "webFile": "vow.webp",
       "uhdFile": "vow-uhd.webp",
-      "sourcePixels": [
-        1672,
-        941
-      ],
+      "webSHA256": "b9fec73660d58a53d134cdddea7c69f7a705f89cc6caf752f3f8858a1e10b8d5",
+      "uhdSHA256": "af3b2aeae58eaff4067f7007b0195110b066a7b9d8164b13cb7df00c342f2f77",
       "deliveryPixels": [
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Policy illustration from QueenCalifia-CyberAI e32edfb"
     },
     "fashion": {
       "sourceSHA256": "c61e511e7f565c354c849d55977cac77d8feb10f085ade2a2eef1bf47a720c30",
@@ -505,6 +566,54 @@
         2160
       ],
       "process": "Upscaled UHD export • Lanczos"
+    },
+    "crown": {
+      "webFile": "crown.webp",
+      "uhdFile": "crown-uhd.webp",
+      "webSHA256": "03e5c477b57a593497afe1b58fba6da7a799b3c43eb3b1a2f2b85b69cb3252f5",
+      "uhdSHA256": "aa3a58b31bb8d6250926d729f686a9d85dc19d6ade1a7d56aac55057bc4478f4",
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export",
+      "sourceSHA256": "284fe66ba19cb48f769ba94801838726ecb761130106098bad76723c864ef7f7",
+      "sourcePixels": [
+        1672,
+        941
+      ]
+    },
+    "road": {
+      "webFile": "road.webp",
+      "uhdFile": "road-uhd.webp",
+      "webSHA256": "13f4afdcd2ab7bd8214428110b18a519c3422a961d6e912c996ddda041a2d320",
+      "uhdSHA256": "bdb835281cb703f4707e5457a80fe2e25f0a45424c394ef4abc6401645087a7e",
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export",
+      "sourceSHA256": "cee52ecdbe580d18f5c0cfca5763caebcb93d86e1f25cc6062da6dae5cc20a0b",
+      "sourcePixels": [
+        1672,
+        941
+      ]
+    },
+    "arrival": {
+      "webFile": "arrival.webp",
+      "uhdFile": "arrival-uhd.webp",
+      "webSHA256": "4686a98e8c5ab805377f9427d408a4b36f3747f737ec32e3bef8b697dda9ea1b",
+      "uhdSHA256": "e1a8a494fda7e306f1cee3ea378a664d4c4976acfce43b2c863fc7986960c32f",
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export",
+      "sourceSHA256": "a2d4c0e474ccad41e3ee4d5f391d69cbccadee340b138d244a9ec3e2320858b4",
+      "sourcePixels": [
+        1672,
+        941
+      ]
     }
   }
 }
