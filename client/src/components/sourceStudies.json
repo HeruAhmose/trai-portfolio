@@ -74,5 +74,50 @@
         "height": 941
       }
     ]
+  },
+  "aether": {
+    "tag": "Project Aether  /  AI concept art",
+    "title": "Where the light holds still",
+    "text": "Two ribbons seem to breathe around a fixed point. This artistic interpretation of resonance introduces a question for Project Aether. Where does motion give way to stillness?",
+    "items": [
+      {
+        "file": "aether.webp",
+        "uhd": "aether-uhd.webp",
+        "title": "Resonance",
+        "alt": "Symmetric blue and gold waves converge at a luminous center.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "foundation": {
+    "tag": "The Peoples Foundation  /  AI concept art",
+    "title": "The first tomato",
+    "text": "At the end of the row, two generations compare the first fruit of the season. An imagined community garden gives the foundation’s proposal a human scale.",
+    "items": [
+      {
+        "file": "harvest.webp",
+        "uhd": "harvest-uhd.webp",
+        "title": "Community",
+        "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "filament": {
+    "tag": "Tamerian Materials  /  AI concept art",
+    "title": "A strand of light",
+    "text": "One raw fiber catches the sun before it disappears into the dark weave. Follow that thread from the field to the bench.",
+    "items": [
+      {
+        "file": "filament.webp",
+        "uhd": "filament-uhd.webp",
+        "title": "Fiber studies",
+        "alt": "Clear beads gather between strands of flaxen fiber and a dark twill weave.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
   }
 }

@@ -1,3 +1,4 @@
+import { SourceStudies } from "@/components/SourceStudies";
 import { Photo } from "@/components/Photo";
 import { useState } from "react";
 import { asset } from "@/lib/media";
@@ -44,6 +45,8 @@ export default function MaterialsScience() {
             </p>
           </motion.div>
         <Photo name="quartz" study="tamerian" /></section>
+      <SourceStudies collection="filament" />
+
 
         {/* Tab Navigation */}
         <section className="container mx-auto px-4 py-8">

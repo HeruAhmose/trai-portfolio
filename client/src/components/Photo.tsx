@@ -61,6 +61,11 @@ const studies = {
   ],
 } as const;
 type Study = keyof typeof studies;
+const openingArt: Partial<Record<Study, [string, string]>> = {
+  califia: ["crown", "Queen Califia in the returning sunlight beneath an eclipse."],
+  nutameri: ["meridian", "Waterfalls and a train viaduct below the glass pyramid in an imagined garden city."],
+  melanina: ["couture", "A turning model opens the pleats of a copper gown."],
+};
 const edition =
   "https://heruahmose.github.io/trai-portfolio/studio/index.html#";
 export function StudioPlate({
@@ -70,7 +75,8 @@ export function StudioPlate({
   id: Study;
   lazy?: boolean;
 }) {
-  const [number, title, alt] = studies[id];
+  const [number, title, description] = studies[id];
+  const [file, alt] = openingArt[id] ?? [id, description];
   return (
     <a
       className="studio-plate"
@@ -79,7 +85,7 @@ export function StudioPlate({
       rel="noopener noreferrer"
     >
       <img
-        src={import.meta.env.BASE_URL + "studio/" + id + ".webp"}
+        src={import.meta.env.BASE_URL + "studio/" + file + ".webp"}
         data-studio={id}
         width={1672}
         height={941}
@@ -91,7 +97,7 @@ export function StudioPlate({
         <span>
           {number} / {title} · AI concept
         </span>
-        <b>View study ↗</b>
+        <b>View story ↗</b>
       </span>
     </a>
   );
