@@ -1,0 +1,172 @@
+.seam-study {
+  --seam-copper: #efc398;
+  --seam-paper: #f3e6d4;
+  padding-block: clamp(1.2rem, 4.4vw, 6.5rem);
+  border-block: 1px solid #d6b66a40;
+  background: radial-gradient(
+    ellipse at 75% 42%,
+    #221715 0,
+    #111010 52%,
+    #080909 100%
+  );
+}
+
+.seam-study__spread {
+  display: grid;
+  align-items: center;
+  width: min(100%, 128rem);
+  margin-inline: auto;
+  gap: clamp(1.7rem, 3.1vw, 5rem);
+}
+
+.seam-study__plate {
+  margin: 0;
+  min-width: 0;
+  background: #141718;
+}
+
+.seam-study__plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.seam-study__plate figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.55rem clamp(1.25rem, 3vw, 1.75rem);
+  border-bottom: 1px solid #efc39826;
+  color: #ded0c3;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.seam-study__plate a,
+.seam-study__notes summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--seam-copper);
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+
+.seam-study__notes {
+  min-width: 0;
+  padding-inline: clamp(1.3rem, 5.5vw, 2.4rem);
+}
+
+.seam-study__kicker {
+  font: 500 0.69rem/1.4 var(--font-mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #f0c5a2;
+}
+
+.seam-study__notes h2#split-apex-study {
+  margin-top: 0.45em;
+  font:
+    400 clamp(2.6rem, 4.6vw, 6.4rem) / 0.95 var(--story-face, Georgia),
+    serif !important;
+  letter-spacing: -0.03em;
+  color: var(--seam-paper) !important;
+  -webkit-text-fill-color: var(--seam-paper);
+}
+
+.seam-study__archive {
+  max-width: 48ch;
+  margin-block: 1.1rem 1.45rem;
+  color: #e4d9ca;
+  font-size: clamp(0.95rem, 1.15vw, 1.16rem);
+  line-height: 1.5;
+}
+
+.seam-study__match {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: clamp(10rem, 14vw, 16.5rem);
+  margin-top: 1.2rem;
+  max-width: 41rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid #efc39870;
+  background: #101415;
+  color: var(--seam-paper);
+}
+
+.seam-study__match img,
+.seam-study__match::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seam-study__match img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 52% 45%;
+}
+
+.seam-study__match::after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(0deg, #0a1112f5, #1114196b 46%, transparent 79%);
+}
+
+.seam-study__match-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.seam-study__match strong {
+  color: var(--seam-paper);
+  font:
+    400 clamp(1.65rem, 2.3vw, 3.2rem) / 1 var(--story-face, Georgia),
+    serif;
+}
+
+.seam-study__arrow {
+  align-self: flex-end;
+  color: #f6cf9c;
+  font-size: 1.45rem;
+}
+
+.seam-study__match:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.seam-study a:focus-visible,
+.seam-study summary:focus-visible {
+  outline: 2px solid #efc398;
+  outline-offset: 4px;
+}
+
+.seam-study__notes details {
+  margin-top: 1rem;
+}
+
+.seam-study__notes summary {
+  display: list-item;
+  padding-block: 0.7rem;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .seam-study__spread {
+    width: min(92%, 128rem);
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  }
+
+  .seam-study__notes {
+    padding-inline: 0;
+  }
+}
