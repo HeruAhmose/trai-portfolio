@@ -23,14 +23,38 @@
   var reducedMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var protocolSearch = new URL(window.location.href).searchParams;
-  var pendingArrival =
-    (protocolSearch.get("trai_v") === "5" ||
-      protocolSearch.get("trai_v") === "5.2") &&
-    protocolSearch.get("trai_to") === SELF;
+  var protocolKeys = ["trai_v", "trai_from", "trai_to", "trai_tx"];
+  var worldIds = ["peoples", "trai", "tamerian", "bluegold", "califia",
+    "mela", "melanina", "techbridge", "foundation"];
+  var arrivalPaths = {
+    "/trai-portfolio": "trai",
+    "/trai-portfolio/mela-nation": "mela",
+    "/trai-portfolio/melanina": "melanina",
+    "/trai-portfolio/peoples-foundation": "foundation",
+  };
+
+  // Receiver identity is route-local. Do not change the site-wide portal SELF.
+  // Handoff data controls presentation only; it does not authenticate a sender.
+  function incomingHandoff(url) {
+    if (SELF !== "trai" || url.origin !== "https://heruahmose.github.io") return null;
+    var receiver = arrivalPaths[url.pathname.replace(/\/$/, "")];
+    var search = url.searchParams;
+    if (!receiver || !protocolKeys.every(function (key) {
+      return search.getAll(key).length === 1;
+    })) return null;
+    var version = search.get("trai_v");
+    var from = search.get("trai_from");
+    if ((version !== "5" && version !== "5.2") ||
+        search.get("trai_to") !== receiver || from === receiver ||
+        !worldIds.includes(from) || !/^[a-z0-9]{1,20}$/.test(search.get("trai_tx"))) return null;
+    return { receiver: receiver, from: from };
+  }
+
+  var arrivalUrl = new URL(window.location.href);
+  var pendingArrival = incomingHandoff(arrivalUrl);
   var pendingArrivalStyle = null;
 
-  if (pendingArrival) {
+  if (pendingArrival && !reducedMotion) {
     document.documentElement.classList.add("trai-v5-pending-arrival");
     pendingArrivalStyle = document.createElement("style");
     pendingArrivalStyle.id = "trai-v5-pending-arrival-style";
@@ -1844,54 +1868,45 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
   }
 
   function cleanProtocolUrl(url) {
-    ["trai_v", "trai_from", "trai_to", "trai_tx"].forEach(function (key) {
-      url.searchParams.delete(key);
-    });
-    var clean =
-      url.pathname +
-      (url.searchParams.toString() ? "?" + url.searchParams.toString() : "") +
-      url.hash;
-    window.history.replaceState(window.history.state, "", clean);
+    // Retain authored parameter order, duplicates and encoding exactly.
+    var query = url.search.slice(1).split("&").filter(function (field) {
+      var param = new URLSearchParams(field);
+      return !protocolKeys.some(function (key) { return param.has(key); });
+    }).join("&");
+    window.history.replaceState(window.history.state, "",
+      url.pathname + (query ? "?" + query : "") + url.hash);
+  }
+
+  function clearPendingArrival() {
+    document.documentElement.classList.remove("trai-v5-pending-arrival");
+    if (pendingArrivalStyle) {
+      pendingArrivalStyle.remove();
+      pendingArrivalStyle = null;
+    }
   }
 
   async function maybeArrival() {
-    var url = new URL(window.location.href);
-    var protocolVersion = url.searchParams.get("trai_v");
-    if (protocolVersion !== "5" && protocolVersion !== "5.2") {
-      document.documentElement.classList.remove("trai-v5-pending-arrival");
-      if (pendingArrivalStyle) {
-        pendingArrivalStyle.remove();
-        pendingArrivalStyle = null;
-      }
+    if (!pendingArrival || arrivalUrl.href !== window.location.href) {
+      clearPendingArrival();
       return;
     }
-    if (url.searchParams.get("trai_to") !== SELF) return;
-
-    var fromId = url.searchParams.get("trai_from");
-    var fromWorld = state.worlds.get(fromId) || null;
-    cleanProtocolUrl(url);
-
-    if (reducedMotion || !state.current) {
-      document.documentElement.classList.remove("trai-v5-pending-arrival");
-      if (pendingArrivalStyle) {
-        pendingArrivalStyle.remove();
-        pendingArrivalStyle = null;
-      }
+    var receiver = state.worlds.get(pendingArrival.receiver);
+    var fromWorld = state.worlds.get(pendingArrival.from);
+    if (!receiver || !fromWorld) {
+      clearPendingArrival();
       return;
     }
 
-    var overlay = transitionNode(state.current, "arrival", fromWorld, null);
+    cleanProtocolUrl(arrivalUrl);
+    if (reducedMotion) return;
+    var overlay = transitionNode(receiver, "arrival", fromWorld, null);
 
     try {
       await playArrival(overlay);
     } finally {
       if (overlay === state.transitionNode) state.transitionNode = null;
       overlay.remove();
-      document.documentElement.classList.remove("trai-v5-pending-arrival");
-      if (pendingArrivalStyle) {
-        pendingArrivalStyle.remove();
-        pendingArrivalStyle = null;
-      }
+      clearPendingArrival();
     }
   }
 
@@ -2248,6 +2263,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
 
   function start() {
     boot().catch(function (error) {
+      clearPendingArrival();
       console.error("[TRAI Organism v5.3]", error);
     });
   }
