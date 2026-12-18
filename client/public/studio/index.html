@@ -216,7 +216,7 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <button class="micro" id="fit" aria-label="Show the full frame" aria-pressed="false"><svg aria-hidden="true"><use href="#full"/></svg><span>Full frame</span></button>
 <button class="micro" id="index" aria-label="All scenes"><svg aria-hidden="true"><use href="#grid"/></svg><span>All scenes</span></button>
 </div></header>
-<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2></h2><p id="copy"></p><div class="actions"><a id="visit"></a></div></article>
+<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><div class="actions"><a id="visit"></a></div></article>
 <footer><div id="meter"></div><div id="info"><span class="note">AI concept art &nbsp; / &nbsp; </span><a id="download" download>4K upscale ↓</a></div>
 <div class="transport"><button id="prev" aria-label="Previous scene"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count" class="micro"></span><button id="next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></footer>
 </main>
@@ -542,7 +542,7 @@ for(const [id,x,y,w,h,t,u,v,b] of pieces){
  a.append(label);grid.append(a)
 }
 grid.insertAdjacentHTML('beforeend','<svg id="join" aria-hidden="true" viewBox="0 0 1600 810" preserveAspectRatio="none"><defs><linearGradient id="edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ef9a3c" stop-opacity=".5"/><stop offset=".33" stop-color="#fff3b7"/><stop offset=".72" stop-color="#fdb455"/><stop offset="1" stop-color="#aa5a19" stop-opacity=".2"/></linearGradient><filter id="halo"><feGaussianBlur stdDeviation="3.5"/></filter><path id="seams" d="M534 0L350 810M804 0L740.4 280M1059 0L995.4 280M1333 0L1269.4 280M470.4 280H1600M1252 280L1131.6 810M1191.8 545H1600M395.4 610H1177"/></defs><g fill="none"><use href="#seams" stroke="#ff9807" opacity=".65" stroke-width="4" filter="url(#halo)"/><use href="#seams" stroke="url(#edge)" stroke-width="1.5"/></g></svg>');
-let cursor=-1,token=0;
+let cursor=-1,token=0,scenePick=null;
 const tiles=book.map((s,i)=>{
  const a=document.createElement('a');a.href='#'+s.id;
  const n=document.createElement('span');n.className='micro';n.textContent=pad(i+1)+'   /   '+s.world;
@@ -553,7 +553,27 @@ const tiles=book.map((s,i)=>{
 el('#studies').href=media?'https://heruahmose.github.io/trai-portfolio/studio/studies.html':'studies.html';
 el('#all').onclick=el('#index').onclick=()=>{tray.showModal();tray.scrollTop=0};
 el('#close').onclick=()=>tray.close();
-tray.addEventListener('click',e=>{if(e.target.closest('a'))tray.close()});
+function focusSceneTitle() {
+  fit(false);
+  el("#scene-title").focus({ preventScroll: true });
+}
+tray.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  if (link.closest("#frames")) {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        link.target === "_blank") return;
+    if (link.hash === location.hash) {
+      event.preventDefault();
+      tray.close();
+      focusSceneTitle();
+      return;
+    }
+    scenePick = link.hash;
+  }
+  tray.close();
+});
 function fit(active){
  view.classList.toggle('clean',active);
  el('#story').inert=active;el('#view footer').inert=active;
@@ -578,17 +598,20 @@ async function render(){
  if(screening.open)screening.close();
  cursor=book.findIndex(s=>s.id===location.hash.slice(1));
  const s=book[cursor];
+ const focusPickedScene=scenePick===location.hash;
+ scenePick=null;
  tiles.forEach((a,i)=>i===cursor?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  el('#cover').hidden=!!s;view.hidden=!s;scrollTo(0,0);
  if(!s){fit(false);document.title='The Living Blueprint · HeruAhmose Studios';return}
  document.title=s.world+' · '+s.title;
  el('#scene').textContent=s.title;
- el('h2').textContent=s.world;
+ el('#scene-title').textContent=s.world;
  el('#copy').textContent=s.text;
  el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
  el('#download').href=src(s,true);el('#download').download='HeruAhmose-'+s.name+'-UHD.webp';
  el('#count').textContent=pad(cursor+1)+' / '+book.length;
  el('#meter').style.width=(cursor+1)*100/book.length+'%';
+ if(focusPickedScene)focusSceneTitle();
  const img=new Image();img.src=src(s,innerWidth*devicePixelRatio>1672||innerHeight*devicePixelRatio>941);
  try{await img.decode()}catch{img.src=src(s)}
  if(run!==token)return;
