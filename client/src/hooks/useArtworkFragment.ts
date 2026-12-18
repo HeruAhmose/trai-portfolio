@@ -1,7 +1,7 @@
 import { useLayoutEffect } from "react";
 
 // A direct fragment can arrive before Vite's lazy route mounts its heading.
-export function useArtworkFragment(id: string) {
+export function useArtworkFragment(id: string, scrollId = id) {
   useLayoutEffect(() => {
     if (window.location.hash !== `#${id}`) return;
 
@@ -9,9 +9,11 @@ export function useArtworkFragment(id: string) {
       if (window.location.hash !== `#${id}`) return;
       const heading = document.getElementById(id);
       heading?.focus({ preventScroll: true });
-      heading?.scrollIntoView({ behavior: "instant", block: "start" });
+      document
+        .getElementById(scrollId)
+        ?.scrollIntoView({ behavior: "instant", block: "start" });
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [id]);
+  }, [id, scrollId]);
 }
