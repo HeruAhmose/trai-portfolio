@@ -1,198 +1,75 @@
-import { Photo } from "@/components/Photo";
-import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { InteractiveBlochSphere } from "@/components/InteractiveBlochSphere";
-import {
-  HolographicPanel,
-  FloatingHologram,
-  GlitchText,
-  HolographicGrid,
-  HolographicBorder,
-  RadarScan,
-} from "@/components/HolographicUI";
+
+const base = import.meta.env.BASE_URL;
+const phase = base + "media/quantum/phase-";
+
 export default function QuantumResearchEnhanced() {
-  const [showIntro, setShowIntro] = useState(true);
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-[#0f1921] to-slate-950">
-      {/* Main content */}
-      <section className="relative z-10 container mx-auto px-4 py-12">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-12 space-y-6"
-        >
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 mb-2">
-                Quantum-Sensing Hypothesis
-              </h1>
-              <GlitchText intensity={1.5}>
-                <p className="text-xl text-cyan-300">
-                  Room-temperature research targets · not measured
-                </p>
-              </GlitchText>
-            </div>
+    <article className="bg-[#0b1019] text-[#e4eaf1]" aria-labelledby="quantum-title">
+      <header className="mx-auto w-[91%] max-w-[95rem] border-b border-[#e9b879]/30 pt-14 pb-10 md:pt-24">
+        <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#efbd83]">02 / The Living Blueprint / Research</p>
+        <h1 id="quantum-title" className="mt-5 max-w-[16ch] font-serif text-[clamp(2.55rem,6.5vw,6.4rem)] leading-[.98] text-[#fff2db]">
+          Quantum-Sensing Hypothesis
+        </h1>
+        <p className="mt-5 max-w-[66ch] text-base leading-relaxed md:text-lg">
+          Phase can change a qubit’s readout probabilities. The research question is different: can the proposed quartz-based composite preserve enough coherence to support sensing at room temperature?
+        </p>
+        <p className="mt-5 text-sm font-semibold text-[#efbd83]">The room-temperature targets are unconfirmed for the integrated composite. No measured coherence data is shown.</p>
+      </header>
+      <figure className="mx-auto mt-7 w-[91%] max-w-[95rem]" aria-labelledby="phase-caption">
+        <img
+          src={phase + "1920.webp"}
+          srcSet={`${phase}960.webp 960w, ${phase}1920.webp 1920w, ${phase}3840.webp 3840w`}
+          sizes="(min-width: 1670px) 1520px, 91vw"
+          width={3840}
+          height={2160}
+          alt="Two probability curves compare ideal and reduced-contrast single-qubit interference: the ideal curve falls to zero at phase pi, while the lower-contrast curve falls only to 0.225."
+          fetchPriority="high"
+          className="block h-auto w-full"
+        />
+        <figcaption id="phase-caption" className="border-y border-[#78cbc8]/30 py-4 text-sm leading-relaxed text-[#cfdae7]">
+          Native UHD diagram · calculated one-qubit phase model, not a photograph, measurement, or Tamerian Circuit benchmark.
+          <a className="ml-3 inline-flex min-h-11 items-center text-[#b6f0e7] underline underline-offset-4" href={phase + "3840.webp"}>View full 4K diagram</a>
+        </figcaption>
+      </figure>
+
+      <div className="mx-auto w-[91%] max-w-[95rem]">
+        <section aria-labelledby="phase-reading" className="grid gap-8 border-b border-[#78cbc8]/25 py-12 md:grid-cols-[1fr_1fr] md:py-20">
+          <div>
+            <p className="font-mono text-xs tracking-[.2em] text-[#efbd83]">01 / Read the plate</p>
+            <h2 id="phase-reading" className="mt-4 font-serif text-4xl text-[#fff2db]">Phase changes the odds.</h2>
           </div>
+          <div className="max-w-[65ch] space-y-4 leading-relaxed">
+            <p>A Hadamard gate prepares the state, a relative phase φ shifts it, and a second Hadamard gate turns that phase difference into a change in readout probabilities.</p>
+            <p><span className="font-mono text-[#b6f0e7]">P(0) = [1 + V cos(φ)] / 2.</span> With ideal visibility (V = 1), P(0) at φ = π is zero. With V = 0.55, it is 0.225. These curves describe the teaching model, not device performance.</p>
+            <a className="inline-flex min-h-11 items-center text-[#b6f0e7] underline underline-offset-4" href="https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure">Background: IBM Quantum Learning’s phase-estimation lesson</a>
+          </div>
+        </section>
 
-          <Photo name="servers" />
-{/* Intro text */}
-          {showIntro && (
-            <HolographicPanel intensity={0.8}>
-              <p className="text-cyan-200 leading-relaxed">
-                This page visualizes a hypothesis from U.S. Provisional
-                Application 63/934,269, filed December 11, 2025. It does not
-                contain measured coherence data. The application target is T₂
-                &gt;500 ns at 300 K, with a goal of 1–10 μs; both remain
-                unconfirmed for the integrated composite.
-              </p>
-              <button
-                onClick={() => setShowIntro(false)}
-                className="mt-4 px-4 py-2 bg-cyan-500/20 border border-cyan-400 rounded text-cyan-300 hover:bg-cyan-500/40 transition text-sm"
-              >
-                Dismiss
-              </button>
-            </HolographicPanel>
-          )}
-        </motion.div>
+        <section aria-labelledby="proposal-record" className="grid gap-8 border-b border-[#78cbc8]/25 py-12 md:grid-cols-[1fr_1fr] md:py-20">
+          <div className="space-y-4">
+            <p className="font-mono text-xs tracking-[.2em] text-[#efbd83]">02 / Proposal record</p>
+            <h2 id="proposal-record" className="font-serif text-4xl text-[#fff2db]">What would have to be measured?</h2>
+            <p className="max-w-[55ch] leading-relaxed">U.S. Provisional Application 63/934,269, filed December 11, 2025, describes a proposed sensing architecture. A provisional filing is not a grant or measured evidence.</p>
+          </div>
+          <dl className="divide-y divide-[#78cbc8]/25 border-y border-[#78cbc8]/25 leading-relaxed">
+            <div className="py-4"><dt className="font-semibold text-[#efbd83]">Coherence target</dt><dd>T₂ &gt; 500 ns at 300 K, with a goal of 1–10 μs; not demonstrated for the integrated composite.</dd></div>
+            <div className="py-4"><dt className="font-semibold text-[#efbd83]">Host and dopants (Claim 7)</dt><dd>Proposed quartz (SiO₂) host with Eu³⁺, Nd³⁺, Er³⁺, Yb³⁺, and Ce³⁺ at 0.1–5 atomic %.</dd></div>
+            <div className="py-4"><dt className="font-semibold text-[#efbd83]">Readout and integration</dt><dd>Proposed optical pumping and spin readout for magnetic field, temperature, and strain. The integrated design proposes a power source based on composite energy harvesting. Synthesis, optical characterization, and device-level tests remain open.</dd></div>
+          </dl>
+        </section>
 
-        {/* Main visualization area */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2 }}
-          className="mb-12"
-        >
-          <HolographicPanel intensity={1} scanlines={true}>
-            <InteractiveBlochSphere />
-          </HolographicPanel>
-        </motion.div>
-
-        {/* Data insights */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12"
-        >
-          {/* Application record */}
-          <HolographicBorder>
-            <h3 className="text-xl font-bold text-cyan-300 mb-4">
-              Application Record
-            </h3>
-            <ul className="space-y-3 text-cyan-200/80 text-sm">
-              <li className="flex items-start gap-3">
-                <span className="text-cyan-400 font-bold">→</span>
-                <span>
-                  Eu³⁺, Nd³⁺, Er³⁺, Yb³⁺, Ce³⁺ — five rare-earth dopants in
-                  quartz host at 0.1–5 atomic % (Claim 7)
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-cyan-400 font-bold">→</span>
-                <span>
-                  Target: T₂ &gt; 500 ns at 300K · Goal: 1–10 μs · Self-powered
-                  by composite energy harvesting
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-cyan-400 font-bold">→</span>
-                <span>
-                  Proposed sensing modalities: magnetic field, temperature, and
-                  strain from one integrated architecture
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-cyan-400 font-bold">→</span>
-                <span>
-                  Proposed mechanism: rare-earth substitution in a quartz host,
-                  pending synthesis and optical characterization
-                </span>
-              </li>
-            </ul>
-          </HolographicBorder>
-
-          {/* Technical specs */}
-          <HolographicBorder>
-            <h3 className="text-xl font-bold text-cyan-300 mb-4">
-              Proposed Parameters (Claim 7)
-            </h3>
-            <div className="space-y-3 text-sm">
-              <div>
-                <div className="text-cyan-400 font-mono text-xs">
-                  TEMPERATURE
-                </div>
-                <div className="text-cyan-200">300 K target</div>
-              </div>
-              <div>
-                <div className="text-cyan-400 font-mono text-xs">METHOD</div>
-                <div className="text-cyan-200">
-                  Proposed optical pumping + spin readout
-                </div>
-              </div>
-              <div>
-                <div className="text-cyan-400 font-mono text-xs">
-                  HOST MATERIAL
-                </div>
-                <div className="text-cyan-200">Quartz (SiO₂) Crystal</div>
-              </div>
-              <div>
-                <div className="text-cyan-400 font-mono text-xs">DOPANTS</div>
-                <div className="text-cyan-200">
-                  Eu³⁺, Nd³⁺, Er³⁺, Yb³⁺, Ce³⁺
-                </div>
-              </div>
-            </div>
-          </HolographicBorder>
-        </motion.div>
-
-        {/* Floating holograms with additional info */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
-          <FloatingHologram delay={0}>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-cyan-300 mb-2">
-                T₂ &gt; 500 ns
-              </div>
-              <div className="text-xs text-cyan-200/60">
-                Target · Goal: 1–10 μs (Claim 7)
-              </div>
-            </div>
-          </FloatingHologram>
-
-          <FloatingHologram delay={0.2}>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-purple-300 mb-2">
-                300 K
-              </div>
-              <div className="text-xs text-cyan-200/60">
-                Target temperature · unconfirmed
-              </div>
-            </div>
-          </FloatingHologram>
-
-          <FloatingHologram delay={0.4}>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-cyan-300 mb-2">5</div>
-              <div className="text-xs text-cyan-200/60">Rare-Earth Dopants</div>
-            </div>
-          </FloatingHologram>
-        </motion.div>
-
-        {/* Radar scan indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="flex justify-center mt-12"
-        >
-          <RadarScan className="opacity-50" />
-        </motion.div>
-      </section>
-    </div>
+        <section aria-labelledby="qubit-study" className="py-12 md:py-20">
+          <p className="font-mono text-xs tracking-[.2em] text-[#efbd83]">03 / Interactive teaching model</p>
+          <h2 id="qubit-study" className="mt-4 font-serif text-4xl text-[#fff2db]">Explore a single qubit</h2>
+          <p className="mt-4 mb-8 max-w-[65ch] leading-relaxed">The Bloch sphere shows how an idealized qubit’s state changes. It does not model the proposed composite or measure a time constant.</p>
+          <InteractiveBlochSphere />
+        </section>
+        <nav aria-label="Continue through The Living Blueprint" className="flex flex-wrap gap-x-9 gap-y-2 border-t border-[#78cbc8]/25 py-8">
+          <a className="inline-flex min-h-11 items-center text-[#b6f0e7] underline underline-offset-4" href={base + "research/"}>Back to the research lab</a>
+          <a className="inline-flex min-h-11 items-center text-[#b6f0e7] underline underline-offset-4" href={base + "studio/index.html#aether"}>See how the film introduces resonance</a>
+        </nav>
+      </div>
+    </article>
   );
 }
