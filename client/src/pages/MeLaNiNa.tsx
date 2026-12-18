@@ -1,7 +1,7 @@
 import { SourceStudies } from "@/components/SourceStudies";
 import { BlueprintChapter } from "@/components/BlueprintChapter";
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { IdentityTextileVisual } from "@/components/OrganVisuals";
 import { PROVENANCE_LABEL, VIDEO } from "@/lib/media";
@@ -14,21 +14,27 @@ const LOOKS = [
     id: "01",
     name: "The Column",
     note: "Architectural tailoring",
-    geometry: "linear",
+    position: "51% 50%",
+    alt: "Ivory tailored silhouette with a raised collar, sharply shaped waist and long vertical seams.",
+    detail: "A narrow shoulder and a long seam make the waist the point of tension.",
     copy: "Long, controlled lines translate hemp into a formal silhouette: restrained shoulders, sculpted waist, deliberate negative space, and surface detail used as structure rather than ornament.",
   },
   {
     id: "02",
     name: "The Mantle",
     note: "Protective volume",
-    geometry: "arc",
+    position: "88% 50%",
+    alt: "Charcoal mantle with a wide, folded shoulder and dense textured cloth falling in deep layers.",
+    detail: "Broad shoulders carry the weight. The rest of the garment drops away.",
     copy: "A ceremonial outer layer treats clothing as interface and shelter. Volume concentrates at the shoulder and back while texture and restrained cultural geometry carry presence without visual noise.",
   },
   {
     id: "03",
     name: "The Fold",
     note: "Soft structure",
-    geometry: "fold",
+    position: "10% 50%",
+    alt: "Earth-toned wrap with stepped pleats crossing one shoulder and opening into a soft drape.",
+    detail: "Pleats fan out from the shoulder, then release into the skirt.",
     copy: "Pleat, wrap, and engineered drape soften the architecture without abandoning discipline. The material language stays tactile, adult, and formal rather than costume-like.",
   },
 ] as const;
@@ -79,56 +85,6 @@ const PYRAMID_LANGUAGE = [
   ],
 ] as const;
 
-function FashionStudy({
-  geometry,
-  active,
-}: {
-  geometry: string;
-  active: boolean;
-}) {
-  const clip =
-    geometry === "arc"
-      ? "polygon(15% 0,85% 0,100% 24%,76% 100%,24% 100%,0 24%)"
-      : geometry === "fold"
-        ? "polygon(8% 0,92% 0,72% 49%,90% 100%,18% 100%,30% 50%)"
-        : "polygon(18% 0,82% 0,75% 100%,25% 100%)";
-  return (
-    <div className="relative aspect-[3/4] overflow-hidden border border-white/10 bg-[#090909]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_22%,rgba(217,135,88,.12),transparent_38%),linear-gradient(180deg,rgba(183,122,73,.07),transparent_55%)]" />
-      <div className="absolute left-1/2 top-[12%] h-[12%] w-[18%] -translate-x-1/2 rounded-[50%] border border-[#d98758]/50 bg-[#120f0c]" />
-      <motion.div
-        className="absolute left-1/2 top-[23%] h-[57%] -translate-x-1/2 border border-[#d98758]/60 bg-[linear-gradient(145deg,rgba(217,135,88,.16),rgba(8,8,8,.96)_42%,rgba(214,182,106,.08))]"
-        animate={{
-          width:
-            geometry === "arc" ? "62%" : geometry === "fold" ? "52%" : "44%",
-          clipPath: clip,
-          boxShadow: active
-            ? "0 0 45px rgba(217,135,88,.12)"
-            : "0 0 0 rgba(0,0,0,0)",
-        }}
-        transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-      >
-        {Array.from({ length: 9 }).map((_, i) => (
-          <motion.span
-            key={i}
-            className="absolute left-[12%] right-[12%] h-px bg-[#d6b66a]/20"
-            style={{ top: `${12 + i * 9}%` }}
-            animate={{
-              scaleX: active ? [0.65, 1, 0.72] : 0.6,
-              opacity: active ? [0.18, 0.5, 0.22] : 0.16,
-            }}
-            transition={{
-              duration: 5 + i * 0.2,
-              repeat: Infinity,
-              delay: i * 0.08,
-            }}
-          />
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
 function PyramidMark() {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[520px]">
@@ -176,7 +132,6 @@ function PyramidMark() {
 }
 
 export default function MeLaNiNa() {
-  const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
       <BlueprintChapter
@@ -192,8 +147,36 @@ export default function MeLaNiNa() {
         aria-labelledby="split-apex-study"
         className="mx-auto grid w-[88%] max-w-[92rem] items-center gap-10 border-y border-[#d6b66a]/25 py-12 md:grid-cols-[1.15fr_1fr] md:py-24"
       >
-        <figure className="bg-[#11151a]">
-          <svg viewBox="0 0 480 340" role="img" aria-label="Concept sketch: two offset diagonal seams meet a stepped back vent on a relaxed jacket." className="h-auto w-full">
+        <figure className="overflow-hidden bg-[#11151a]">
+          <img
+            data-interrupted-seam
+            src={import.meta.env.BASE_URL + "media/melanina/interrupted-seam-1440.webp"}
+            srcSet={[768, 1440, 3840].map(width => `${import.meta.env.BASE_URL}media/melanina/interrupted-seam-${width}.webp ${width}w`).join(", ")}
+            sizes="(min-width: 1680px) 774px, (min-width: 768px) 47vw, 88vw"
+            width={3840}
+            height={2160}
+            loading="lazy"
+            decoding="async"
+            alt="Macro render of a copper-toned panel between dark teal seams, with visible topstitching and an interrupted triangular brass pull."
+            className="block h-auto w-full"
+          />
+          <figcaption className="px-5 py-4 text-xs leading-relaxed text-[#ddd2c0]">
+            Interrupted Seam · Blender render from a native 3840 × 2160 master, not a photograph or a production sample.
+            <a className="ml-2 inline-flex min-h-11 items-center text-[#efc398] underline underline-offset-4" href={import.meta.env.BASE_URL + "media/melanina/interrupted-seam-3840.webp"}>View full 4K render</a>
+          </figcaption>
+        </figure>
+        <div>
+          <p className="text-xs font-mono uppercase tracking-widest text-[#e9bd9b]">Collection 001 / Construction study</p>
+          <h2 id="split-apex-study" className="mt-3 font-serif text-[clamp(2.4rem,5vw,5.2rem)] leading-[.95]">The split-apex jacket.</h2>
+          <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-[#e4d9ca]">
+            The archive’s broken-pyramid prints and bold back panels become two offset seams, a stepped back vent and one teal stitch at the hinge. The close-up shows how a copper panel, teal seam edge and open brass triangle can carry that geometry without putting a graphic on the front.
+          </p>
+          <a className="mt-5 inline-flex min-h-12 items-center text-[#efc398] underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/index.html#nutameri"}>
+            Match cut: from the stepped vent to Nu Ta Meri’s terraces ↗
+          </a>
+          <details className="mt-4 border-t border-white/15 pt-2">
+            <summary className="min-h-11 cursor-pointer py-3 text-sm text-[#efc398] underline underline-offset-4">View the back construction drawing</summary>
+          <svg viewBox="0 0 480 340" role="img" aria-label="Concept sketch: two offset diagonal seams meet a stepped back vent on a relaxed jacket." className="mt-4 h-auto w-full max-w-md">
             <rect width="480" height="340" fill="#11151a" />
             <path d="M22 287H458M22 52H458M240 32V309" stroke="#334049" strokeDasharray="3 7" />
             <path d="M204 58Q240 72 276 58L326 83L389 233L355 250L322 182L324 292H155L157 182L124 250L90 233L153 83Z" fill="#282a29" stroke="#ded4bb" strokeWidth="2" />
@@ -204,17 +187,7 @@ export default function MeLaNiNa() {
             <circle cx="264" cy="206" r="3" fill="#8ed6cd" />
             <circle cx="285" cy="132" r="3" fill="#dfb78e" />
           </svg>
-          <figcaption className="px-5 pb-5 text-xs text-[#ddd2c0]">Back construction study · Design drawing, not a production sample</figcaption>
-        </figure>
-        <div>
-          <p className="text-xs font-mono uppercase tracking-widest text-[#e9bd9b]">Collection 001 / Construction study</p>
-          <h2 id="split-apex-study" className="mt-3 font-serif text-[clamp(2.4rem,5vw,5.2rem)] leading-[.95]">The split-apex jacket.</h2>
-          <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-[#e4d9ca]">
-            The archive’s broken-pyramid prints and bold back panels become two offset seams, a stepped back vent and one teal stitch at the hinge. Keep the shoulders relaxed, the hardware quiet and the front plain enough to wear every day.
-          </p>
-          <a className="mt-5 inline-flex min-h-12 items-center text-[#efc398] underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/index.html#nutameri"}>
-            Match cut: from the stepped vent to Nu Ta Meri’s terraces ↗
-          </a>
+          </details>
         </div>
       </section>
 
@@ -333,62 +306,45 @@ export default function MeLaNiNa() {
               study rather than a merchandise grid.
             </p>
           </div>
-          <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
-            <div className="grid gap-3 md:grid-cols-3">
-              {LOOKS.map((look, i) => (
-                <button
-                  key={look.id}
-                  onClick={() => setActive(i)}
-                  className="text-left"
-                >
-                  <FashionStudy
-                    geometry={look.geometry}
-                    active={active === i}
-                  />
-                  <div
-                    className={`border-x border-b p-4 ${active === i ? "border-[#d98758]/45 bg-[#d98758]/[.06]" : "border-white/10"}`}
-                  >
-                    <div className="mb-2 flex justify-between text-[9px] uppercase tracking-[.18em] text-white/30">
-                      <span>{look.id}</span>
-                      <span>{look.note}</span>
-                    </div>
-                    <div
-                      className="text-xl"
-                      style={{ fontFamily: '"Cormorant Garamond",serif' }}
-                    >
-                      {look.name}
-                    </div>
+          <div id="atelier-studies" className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-4 lg:gap-6">
+            {LOOKS.map(look => (
+              <article key={look.id} aria-labelledby={`atelier-look-${look.id}`} data-atelier-look={look.id}>
+                <figure className="m-0">
+                  <div className="aspect-[3/4] overflow-hidden bg-[#211810] sm:aspect-[3/5]">
+                    <img
+                      src={import.meta.env.BASE_URL + "studio/melanina.webp"}
+                      srcSet={import.meta.env.BASE_URL + "studio/melanina.webp 1672w, " + import.meta.env.BASE_URL + "studio/melanina-uhd.webp 3840w"}
+                      sizes="(min-width: 1536px) 1250px, 100vw"
+                      width={1672}
+                      height={941}
+                      style={{ objectPosition: look.position }}
+                      alt={look.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-full w-full object-cover"
+                    />
                   </div>
-                </button>
-              ))}
-            </div>
-            <div className="flex min-h-[420px] items-end border border-[#d98758]/20 bg-black/30 p-8 md:p-12">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                >
-                  <p
-                    className="mb-4 text-[10px] uppercase tracking-[.25em]"
-                    style={{ color: SKIN }}
-                  >
-                    {LOOKS[active].note}
-                  </p>
-                  <h3
-                    className="mb-6 text-[clamp(3rem,6vw,6rem)] leading-[.9]"
-                    style={{ fontFamily: '"Cormorant Garamond",serif' }}
-                  >
-                    {LOOKS[active].name}
-                  </h3>
-                  <p className="text-lg leading-8 text-white/54">
-                    {LOOKS[active].copy}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                  <figcaption className="mt-4 border-t border-[#d98758]/40 pt-4">
+                    <p className="mb-2 text-xs uppercase tracking-[.17em] text-[#edb69e]">
+                      {look.id} / {look.note}
+                    </p>
+                    <h3 id={`atelier-look-${look.id}`} className="text-[clamp(2rem,4vw,4rem)] leading-none" style={{ fontFamily: '"Cormorant Garamond",serif' }}>
+                      {look.name}
+                    </h3>
+                    <p className="mt-3 text-base leading-relaxed text-[#dfd3c7]">{look.detail}</p>
+                    <details className="mt-4 text-sm leading-relaxed text-[#dfd3c7]">
+                      <summary className="w-fit cursor-pointer underline decoration-[#d98758]/60 underline-offset-4">Construction notes</summary>
+                      <p className="mt-2">{look.copy}</p>
+                    </details>
+                  </figcaption>
+                </figure>
+              </article>
+            ))}
           </div>
+          <p className="mt-8 text-sm text-[#dfd3c7]">
+            Three crops from the original AI-assisted gallery concept. The cloth, lighting and silhouettes are design references, not photographs of produced garments. The UHD source is upscaled.
+            <a href={import.meta.env.BASE_URL + "studio/index.html#silhouette"} className="ml-2 inline-block text-[#edb69e] underline underline-offset-4">Open the full gallery scene ↗</a>
+          </p>
         </div>
       </section>
 

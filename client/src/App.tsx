@@ -11,6 +11,7 @@ import { Route, Switch, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "./components/ErrorBoundary";
+import HKAssistant from "./components/HKAssistant";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { CeremonialIntro } from "./components/CeremonialIntro";
 import { PremiumNavigation } from "./components/PremiumNavigation";
@@ -58,7 +59,6 @@ const TraiCoinPage = lazy(() => import("./pages/TraiCoin"));
 const FounderPage = lazy(() => import("./pages/FounderPage"));
 const PeoplesFoundation = lazy(() => import("./pages/PeoplesFoundation"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
-const HKAssistant = lazy(() => import("./components/HKAssistant"));
 const CommandPalette = lazy(() =>
   import("./components/CommandPalette").then(module => ({
     default: module.CommandPalette,

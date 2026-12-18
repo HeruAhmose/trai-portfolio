@@ -1,10 +1,30 @@
-import { useState, useRef, useEffect, useLayoutEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, X, Brain, Loader2, RefreshCw } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useSessionId } from "@/hooks/useSessionId";
 import { STATIC_MODE } from "@/lib/staticLink";
-import { Streamdown } from "streamdown";
+// Keep the dialogue shell independent of the markdown engine. Static Pages
+// only uses built-in guide text; the hosted renderer remains demand-loaded.
+const HostedMarkdown = lazy(() =>
+  import("streamdown").then(module => ({ default: module.Streamdown }))
+);
+
+function GuideText({ content }: { content: string }) {
+  return (
+    <span className="whitespace-pre-wrap">
+      {content.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, index) =>
+        part.startsWith("**") && part.endsWith("**") ? (
+          <strong key={index}>{part.slice(2, -2)}</strong>
+        ) : part.startsWith("*") && part.endsWith("*") ? (
+          <em key={index}>{part.slice(1, -1)}</em>
+        ) : (
+          part
+        )
+      )}
+    </span>
+  );
+}
 
 interface Message {
   id: string;
@@ -279,7 +299,13 @@ export default function HKAssistant({ isOpen, onClose }: HKAssistantProps) {
                   >
                     {message.role === "assistant" ? (
                       <div className="prose prose-sm prose-invert max-w-none">
-                        <Streamdown>{message.content}</Streamdown>
+                        {STATIC_MODE ? (
+                          <GuideText content={message.content} />
+                        ) : (
+                          <Suspense fallback={<GuideText content={message.content} />}>
+                            <HostedMarkdown>{message.content}</HostedMarkdown>
+                          </Suspense>
+                        )}
                       </div>
                     ) : (
                       message.content
