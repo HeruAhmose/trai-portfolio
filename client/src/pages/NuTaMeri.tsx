@@ -116,7 +116,7 @@ export default function NuTaMeri() {
               Nu Ta Meri
             </h1>
             <p className="max-w-[700px] border-l border-[#d8aa43]/35 pl-6 text-[clamp(1.15rem,2vw,1.65rem)] leading-[1.5] text-white/64">
-              Follow the river from a shaded walkway to a garden above the street. Nu Ta Meri imagines a North Carolina mountain city where water, energy and travel share one plan. The city and its proposed Queen Califia systems remain unbuilt.
+              Nu Ta Meri imagines a North Carolina mountain city where water, energy and travel share one plan. The city and its proposed Queen Califia systems remain unbuilt.
             </p>
             <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.19em] text-white/38">
               <span className="border border-white/10 px-4 py-2">
@@ -151,11 +151,7 @@ export default function NuTaMeri() {
               </h2>
             </div>
             <p className="max-w-[700px] text-lg leading-8 text-white/48 lg:justify-self-end">
-              The supplied visual boards establish the artistic
-              scale—monumental, green, water-rich, elevated, blue-gold, and
-              ceremonial. The government proposal supplies the documented
-              systems language underneath that imagery. The site keeps those two
-              source layers distinct.
+              Illustrations show the design vision. The proposal documents planned systems.
             </p>
           </div>
           <div className="grid gap-8 lg:grid-cols-[.82fr_1.18fr]">

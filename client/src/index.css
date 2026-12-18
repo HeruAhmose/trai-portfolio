@@ -1199,7 +1199,6 @@ main .photo-hero > div.relative p {color:#e8e1d6}
 .route-register button>div:first-child{color:#b1cdd3}
 .route-field>div:first-child{aspect-ratio:2.8;border:none!important;margin-bottom:2rem}
 .studio-index #study-title,.source-head h2{font-size:clamp(44px,4.6vw,175px)!important}
-.studio-index .dispatch-intro{font:400 clamp(16px,1.3vw,36px)/1.55 var(--story-body);letter-spacing:0;text-transform:none;max-width:54ch;color:#e8e2db;margin-bottom:2em}
 .atelier-route{position:relative;isolation:isolate;display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-end;min-height:clamp(330px,42vw,1480px);padding:6vw}
 .atelier-route strong{font:italic clamp(38px,5vw,180px)/1 var(--story-face)}
 .atlas-opening [aria-label="Explore the seven organs"] button{border-width:1px 0 0;padding-inline:0}
