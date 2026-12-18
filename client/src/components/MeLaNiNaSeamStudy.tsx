@@ -1,10 +1,12 @@
 import "./MeLaNiNaSeamStudy.css";
+import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 
 const assetBase = import.meta.env.BASE_URL;
 const media = assetBase + "media/melanina/";
 const widths = [480, 768, 1152, 1440, 3840];
 
 export function MeLaNiNaSeamStudy() {
+  useArtworkFragment("split-apex-study");
   return (
     <section className="seam-study" aria-labelledby="split-apex-study">
       <div className="seam-study__spread">
@@ -37,11 +39,13 @@ export function MeLaNiNaSeamStudy() {
           <p className="seam-study__kicker">
             Collection 001 / Construction study
           </p>
-          <h2 id="split-apex-study">The split-apex jacket.</h2>
+          <h2 id="split-apex-study" tabIndex={-1} className="scroll-mt-24">
+            The split-apex jacket.
+          </h2>
 
           <a
             className="seam-study__match"
-            href={assetBase + "studio/index.html#nutameri"}
+            href={assetBase + "nu-ta-meri/#meridian-arrival"}
             aria-label="Match cut: from the stepped vent to Nu Ta Meri’s terraces"
           >
             <img

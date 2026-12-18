@@ -1,5 +1,6 @@
 import { SourceStudies } from "@/components/SourceStudies";
 import { Photo } from "@/components/Photo";
+import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "wouter";
@@ -98,43 +99,93 @@ function CityField({ active }: { active: number }) {
   );
 }
 
+const assetBase = import.meta.env.BASE_URL;
+
 export default function NuTaMeri() {
+  useArtworkFragment("meridian-arrival");
   const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-[#020b13] text-[#f4f0e6]">
-      <section className="relative min-h-[94vh] overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(216,170,67,.13),transparent_25%),radial-gradient(circle_at_16%_70%,rgba(45,139,177,.17),transparent_28%),linear-gradient(135deg,#02080e,#061a2a_62%,#02070c)]" />
-        <div className="studio-opening relative z-10 mx-auto grid min-h-[94vh] max-w-[1560px] items-center gap-16 px-6 py-28 lg:grid-cols-[.86fr_1.14fr] lg:px-14">
-          <div>
-            <p className="mb-8 text-[10px] uppercase tracking-[.34em] text-[#d8aa43]">
-              Civilization layer /// proposed city system
-            </p>
-            <h1
-              className="mb-8 text-[clamp(4.2rem,9vw,9rem)] leading-[.78] tracking-[-.05em]"
-              style={{ fontFamily: '"Cormorant Garamond",serif' }}
-            >
-              Nu Ta Meri
-            </h1>
-            <p className="max-w-[700px] border-l border-[#d8aa43]/35 pl-6 text-[clamp(1.15rem,2vw,1.65rem)] leading-[1.5] text-white/64">
-              Nu Ta Meri imagines a North Carolina mountain city where water, energy and travel share one plan. The city and its proposed Queen Califia systems remain unbuilt.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3 text-[9px] uppercase tracking-[.19em] text-white/38">
-              <span className="border border-white/10 px-4 py-2">
-                proposed Pisgah site
-              </span>
-              <span className="border border-white/10 px-4 py-2">
-                carbon-negative objective
-              </span>
-              <span className="border border-white/10 px-4 py-2">
-                conceptual infrastructure
-              </span>
+      <section
+        aria-labelledby="meridian-arrival"
+        className="border-b border-white/10 bg-[#041421] pt-24"
+      >
+        <div className="mx-auto max-w-[1920px] px-6 pb-6 md:px-14">
+          <p className="mb-3 text-xs uppercase tracking-[.24em] text-[#d8aa43]">
+            Meridian · City proposal
+          </p>
+          <h1
+            id="meridian-arrival"
+            tabIndex={-1}
+            className="scroll-mt-28 text-[clamp(3.5rem,8vw,8rem)] leading-[.9] tracking-[-.04em]"
+            style={{ fontFamily: '"Cormorant Garamond",serif' }}
+          >
+            Nu Ta Meri
+          </h1>
+        </div>
+        <figure className="mx-auto max-w-[1920px]">
+          <img
+            data-meridian-arrival
+            src={assetBase + "studio/meridian.webp"}
+            srcSet={[
+              assetBase + "media/melanina/meridian-match-480.webp 480w",
+              assetBase + "media/melanina/meridian-match-800.webp 800w",
+              assetBase + "studio/meridian.webp 1672w",
+            ].join(", ")}
+            sizes="(min-width: 1920px) 1920px, 100vw"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+            decoding="async"
+            className="block h-auto w-full"
+            alt="The glass pyramid rises behind terrace waterfalls and a curving rail viaduct in an imagined mountain city."
+          />
+          <figcaption className="flex flex-wrap items-center justify-between gap-x-6 border-b border-white/10 px-6 py-3 text-sm text-white/75 md:px-14">
+            <span>Meridian · AI concept art, not a built city.</span>
+            <div className="flex flex-wrap gap-x-6">
+              <a
+                className="inline-flex min-h-11 items-center text-[#e6c478] underline underline-offset-4 focus-visible:outline"
+                href={assetBase + "studio/index.html#nutameri"}
+              >
+                First Light scene
+              </a>
+              <a
+                className="inline-flex min-h-11 items-center text-[#e6c478] underline underline-offset-4 focus-visible:outline"
+                href={assetBase + "studio/meridian-uhd.webp"}
+              >
+                View upscaled 4K artwork
+              </a>
             </div>
+          </figcaption>
+        </figure>
+        <div className="mx-auto max-w-[1560px] px-6 py-10 lg:px-14">
+          <p className="max-w-[700px] border-l border-[#d8aa43]/35 pl-6 text-lg leading-relaxed text-white/75">
+            Nu Ta Meri imagines a North Carolina mountain city where water,
+            energy and travel share one plan. The city and its proposed Queen
+            Califia systems remain unbuilt.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3 text-xs uppercase tracking-[.12em] text-white/65">
+            <span className="border border-white/15 px-3 py-2">
+              proposed Pisgah site
+            </span>
+            <span className="border border-white/15 px-3 py-2">
+              carbon-negative objective
+            </span>
+            <span className="border border-white/15 px-3 py-2">
+              conceptual infrastructure
+            </span>
           </div>
-          <div className="min-w-0"><Photo name="charlotte" study="nutameri" /><details className="concept-study"><summary>Explore the concept illustration</summary><CityField active={active} /></details></div>
+          <details className="concept-study">
+            <summary>City field diagram</summary>
+            <CityField active={active} />
+          </details>
+          <details className="concept-study">
+            <summary>Charlotte reference photo</summary>
+            <Photo name="charlotte" lazy />
+          </details>
         </div>
       </section>
       <SourceStudies collection="nutameri" />
-
 
       <section className="border-b border-white/10 py-28">
         <div className="mx-auto max-w-[1560px] px-6 lg:px-14">
@@ -151,7 +202,8 @@ export default function NuTaMeri() {
               </h2>
             </div>
             <p className="max-w-[700px] text-lg leading-8 text-white/48 lg:justify-self-end">
-              Illustrations show the design vision. The proposal documents planned systems.
+              Illustrations show the design vision. The proposal documents
+              planned systems.
             </p>
           </div>
           <div className="grid gap-8 lg:grid-cols-[.82fr_1.18fr]">
@@ -298,7 +350,8 @@ export default function NuTaMeri() {
               infrastructure.
             </p>
             <p>
-              The drawings explore water, public space and transit without treating unbuilt systems as deployed fact.
+              The drawings explore water, public space and transit without
+              treating unbuilt systems as deployed fact.
             </p>
           </div>
         </div>
