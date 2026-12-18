@@ -1,9 +1,12 @@
 import { BlueprintChapter } from "@/components/BlueprintChapter";
 import { SourceStudies } from "@/components/SourceStudies";
 import { StudioPlate } from "@/components/Photo";
+import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 import { motion } from "framer-motion";
 
 export default function ResearchLab() {
+  useArtworkFragment("helm");
+  useArtworkFragment("engine");
   return (
     <div className="min-h-screen">
       <BlueprintChapter
@@ -17,14 +20,22 @@ export default function ResearchLab() {
       <SourceStudies collection="aether" />
 
 
-      <section className="photo-split container mx-auto border-t border-border px-4 py-16" id="helm">
+      <section className="photo-split container mx-auto border-t border-border px-4 py-16 scroll-mt-24" id="helm" tabIndex={-1} aria-labelledby="helm-title">
         <StudioPlate id="helm" lazy />
         <div>
           <p className="text-xs uppercase tracking-widest text-[#dbbe8e]">Design study 02 / Interface</p>
-          <h2 className="my-5 font-serif text-4xl">The Tamerian Helm</h2>
+          <h2 id="helm-title" className="my-5 font-serif text-4xl">The Tamerian Helm</h2>
           <p className="max-w-xl text-lg leading-relaxed text-foreground/80">
             How could a wearable interface leave the person in control? Proposed device; neural performance has yet to be demonstrated.
           </p>
+        </div>
+      </section>
+      <section className="photo-split container mx-auto border-t border-border px-4 py-16 scroll-mt-24" id="engine" tabIndex={-1} aria-labelledby="engine-title">
+        <StudioPlate id="engine" lazy />
+        <div>
+          <p className="text-xs uppercase tracking-widest text-[#dbbe8e]">Design study 03 / Form</p>
+          <h2 id="engine-title" className="my-5 font-serif text-4xl">The Tamerian Engine</h2>
+          <p className="max-w-xl text-lg leading-relaxed text-foreground/80">Proposed form study. Performance remains unverified.</p>
         </div>
       </section>
       <SourceStudies collection="tamerian" />

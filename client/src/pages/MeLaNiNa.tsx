@@ -1,5 +1,6 @@
 import { SourceStudies } from "@/components/SourceStudies";
 import { MeLaNiNaSeamStudy } from "@/components/MeLaNiNaSeamStudy";
+import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 import { BlueprintChapter } from "@/components/BlueprintChapter";
 import React from "react";
 import { motion } from "framer-motion";
@@ -133,6 +134,7 @@ function PyramidMark() {
 }
 
 export default function MeLaNiNa() {
+  useArtworkFragment("atelier-studies");
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
       <BlueprintChapter
@@ -244,14 +246,15 @@ export default function MeLaNiNa() {
                 Atelier studies /// silhouette as memory
               </p>
               <h2
-                className="text-[clamp(2.6rem,5vw,5rem)] leading-[.94]"
+                id="atelier-studies" tabIndex={-1}
+                className="scroll-mt-24 text-[clamp(2.6rem,5vw,5rem)] leading-[.94]"
                 style={{ fontFamily: '"Cormorant Garamond",serif' }}
               >
                 Prestige begins with proportion, not decoration.
               </h2>
             </div>
           </div>
-          <div id="atelier-studies" className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-4 lg:gap-6">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-4 lg:gap-6">
             {LOOKS.map(look => (
               <article key={look.id} aria-labelledby={`atelier-look-${look.id}`} data-atelier-look={look.id}>
                 <figure className="m-0">
@@ -288,7 +291,8 @@ export default function MeLaNiNa() {
           </div>
           <p className="mt-8 text-sm text-[#dfd3c7]">
             Three crops from the original AI-assisted gallery concept. The cloth, lighting and silhouettes are design references, not photographs of produced garments. The UHD source is upscaled.
-            <a href={import.meta.env.BASE_URL + "studio/index.html#silhouette"} className="ml-2 inline-block text-[#edb69e] underline underline-offset-4">Open the full gallery scene ↗</a>
+            <a href={import.meta.env.BASE_URL + "studio/index.html#silhouette"} className="ml-2 inline-block text-[#edb69e] underline underline-offset-4">Living Blueprint: the silhouettes ↗</a>
+            <a href={import.meta.env.BASE_URL + "studio/index.html#melanina"} className="ml-2 inline-block text-[#edb69e] underline underline-offset-4">Living Blueprint: the turn ↗</a>
           </p>
         </div>
       </section>

@@ -17,9 +17,34 @@ for (let i=1;i<edit.length;i++) assert(edit[i][0]>edit[i-1][0]);
 const worlds = new Set(film.scenes.map(s=>s.world));
 assert.equal(film.scenes.filter(s=>s.world==="Mela Nation").length,3);
 assert.equal(film.scenes.filter(s=>s.world==="Queen Califia").length,5);
-for (const id of ["califia","ridge","motion","vow","mirror"]) {
-  assert.equal(new URL(scenes.get(id).url).hash,"#"+id);
+// Route contracts intentionally distinguish an owning venture from a related venture.
+const trai = new URL("https://heruahmose.github.io/trai-portfolio/");
+const qc = "https://heruahmose.github.io/QueenCalifia-CyberAI/#";
+const materials = "https://tamerian-materials.com/";
+const melange = "https://heruahmose.github.io/blue-gold-daily/product.html";
+const bridge = "https://techbridge-collective.org/about#crossing-title";
+const expected = {
+  aether: "research/", filament: materials, tamerian: materials,
+  engine: "research/#engine", helm: "research/#helm",
+  melanina: "melanina/", silhouette: "melanina/#atelier-studies", fashion: "melanina/",
+  nutameri: "nu-ta-meri/#meridian-arrival", city: "nu-ta-meri/#meridian-arrival",
+  walk: "nu-ta-meri/#meridian-arrival", horizon: "nu-ta-meri/#meridian-arrival",
+  bridge, melange, foundation: "peoples-foundation/",
+  mobility: "mela-nation/#mobility", road: "mela-nation/#road", arrival: "mela-nation/#arrival",
+  califia: qc+"califia", ridge: qc+"ridge", motion: qc+"motion", vow: qc+"vow", mirror: qc+"mirror",
+};
+const studyExpected = {
+  tamerian: materials, helm: expected.helm, califia: qc+"mirror", bridge, melange,
+  melanina: expected.silhouette, mobility: expected.mobility, nutameri: expected.nutameri,
+};
+function assertRoutes(rows, routes, label) {
+  assert.deepEqual(rows.map(x => x.id).sort(), Object.keys(routes).sort(), label);
+  for (const row of rows) {
+    assert.equal(row.url, new URL(routes[row.id], trai).href, label+" / "+row.id);
+  }
 }
+assertRoutes(film.scenes, expected, "First Light");
+assert.match(page, /el\('#visit'\)\.href=s\.url;el\('#visit'\)\.textContent=s\.cta/);
 for (const s of scenes.values()) {
   assert.equal(new URL(s.url).protocol,"https:");
   const data = read(s.name+"-uhd.webp");
@@ -31,6 +56,16 @@ for (const s of scenes.values()) {
   assert(read(s.name+".webp").length>0);
 }
 const studies=JSON.parse(read("studies.json"));
+const studiesPage = read("studies.html").toString();
+const inlineStudies = JSON.parse(studiesPage.split("const scenes=")[1].split(";\nconst media=null;")[0]);
+// The manifest has additional provenance fields; compare every browser-visible field.
+assert.deepEqual(inlineStudies, studies.scenes.map(({
+  sourceSize, sourceSHA256, webSHA256, backdropSize, backdropSHA256, ...visible
+}) => visible));
+assertRoutes(studies.scenes, studyExpected, "Studies");
+assert.match(studiesPage, /el\('#visit'\)\.href=s\.url;el\('#visit'\)\.textContent=s\.link/);
+console.log("Venture route contracts passed for", film.scenes.length, "First Light and", studies.scenes.length, "Studies scenes");
+
 assert.deepEqual(studies.sequences,JSON.parse(readFileSync("client/src/components/sourceStudies.json")));
 for (const a of Object.values(studies.assets)) {
   for (const size of ["web","uhd"]) {

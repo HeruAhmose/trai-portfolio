@@ -47,8 +47,8 @@
       "text": "Proposed Engine form study; performance remains unverified.",
       "focus": 59,
       "alt": "A hand steadies a ring of clear lenses on a circular model.",
-      "url": "https://heruahmose.github.io/trai-portfolio/research/",
-      "cta": "Visit the research lab"
+      "url": "https://heruahmose.github.io/trai-portfolio/research/#engine",
+      "cta": "View the Engine study"
     },
     {
       "id": "helm",
@@ -59,8 +59,8 @@
       "text": "Proposed neural interface. Who decides what happens after it reads a signal?",
       "focus": 54,
       "alt": "The imagined Helm with green crystal points and a V-shaped brass rim on a workbench.",
-      "url": "https://heruahmose.github.io/trai-portfolio/research/",
-      "cta": "Visit the research lab"
+      "url": "https://heruahmose.github.io/trai-portfolio/research/#helm",
+      "cta": "View the Helm study"
     },
     {
       "id": "melanina",
@@ -83,8 +83,8 @@
       "text": "",
       "focus": 55,
       "alt": "Three models in a folded clay wrap, an ivory column and a charcoal mantle in a sunlit stone gallery.",
-      "url": "https://heruahmose.github.io/trai-portfolio/melanina/",
-      "cta": "Explore the silhouettes"
+      "url": "https://heruahmose.github.io/trai-portfolio/melanina/#atelier-studies",
+      "cta": "Explore the atelier studies"
     },
     {
       "id": "fashion",
@@ -107,8 +107,8 @@
       "text": "Nu Ta Meri is a proposed North Carolina city.",
       "focus": 51,
       "alt": "A train crosses a garden city of waterfalls and curved terraces beneath a glass pyramid.",
-      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
-      "cta": "Explore the city proposal"
+      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
+      "cta": "Explore the Meridian arrival"
     },
     {
       "id": "city",
@@ -119,8 +119,8 @@
       "text": "Unbuilt city concept.",
       "focus": 50,
       "alt": "A visitor descends to a lake with forested timber terraces and a conservatory.",
-      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
-      "cta": "Explore the city proposal"
+      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
+      "cta": "Explore the Meridian arrival"
     },
     {
       "id": "bridge",
@@ -131,8 +131,8 @@
       "text": "Imagined scene for a proposed TechBridge pilot.",
       "focus": 55,
       "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
-      "url": "https://techbridge-collective.org/get-help",
-      "cta": "Explore local support"
+      "url": "https://techbridge-collective.org/about#crossing-title",
+      "cta": "Visit the proposed Concord pilot"
     },
     {
       "id": "melange",
@@ -167,8 +167,8 @@
       "text": "Imagined Mela Nation pilot.",
       "focus": 53,
       "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
-      "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/",
-      "cta": "Follow the route"
+      "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/#mobility",
+      "cta": "Follow the pickup"
     },
     {
       "id": "califia",
@@ -239,8 +239,8 @@
       "text": "Rain blurs the shop lights. The driver can leave the parcel on the steps or carry it under the awning and knock. The truck pulls over.",
       "focus": 50,
       "alt": "A navy Mela Nation box truck reflected in the rain on a North Carolina street at dusk.",
-      "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/",
-      "cta": "Follow the route"
+      "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/#road",
+      "cta": "Follow the delivery"
     },
     {
       "id": "arrival",
@@ -251,8 +251,8 @@
       "text": "",
       "focus": 64,
       "alt": "At a kitchen window, a woman lifts a black jacket with a bronze triangle from a parcel.",
-      "url": "https://heruahmose.github.io/trai-portfolio/melanina/",
-      "cta": "See the MeLaNiNa collection"
+      "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/#arrival",
+      "cta": "See the unboxing"
     },
     {
       "id": "walk",
@@ -263,8 +263,8 @@
       "text": "",
       "focus": 57,
       "alt": "A pedestrian bridge follows the river past timber terraces and planted balconies in an imagined mountain city at dusk.",
-      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
-      "cta": "Explore the city proposal"
+      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
+      "cta": "Explore the Meridian arrival"
     },
     {
       "id": "horizon",
@@ -275,8 +275,8 @@
       "text": "",
       "focus": 74,
       "alt": "A terraced tower overlooks a river of city lights between blue ridges at dusk.",
-      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/",
-      "cta": "Explore the city proposal"
+      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
+      "cta": "Explore the Meridian arrival"
     }
   ],
   "assets": {
