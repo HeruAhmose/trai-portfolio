@@ -14,7 +14,7 @@ export default function QuantumResearchEnhanced() {
         <p className="mt-5 max-w-[66ch] text-base leading-relaxed md:text-lg">
           Phase can change a qubit’s readout probabilities. The research question is different: can the proposed quartz-based composite preserve enough coherence to support sensing at room temperature?
         </p>
-        <p className="mt-5 text-sm font-semibold text-[#efbd83]">The room-temperature targets are unconfirmed for the integrated composite. No measured coherence data is shown.</p>
+        <p className="mt-5 text-sm font-semibold text-[#efbd83]">The room-temperature targets are unconfirmed for the integrated composite. No measured coherence data is shown. The phase curves are calculated, not measured.</p>
       </header>
       <figure className="mx-auto mt-7 w-[91%] max-w-[95rem]" aria-labelledby="phase-caption">
         <img
