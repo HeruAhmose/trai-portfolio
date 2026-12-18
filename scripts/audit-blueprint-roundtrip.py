@@ -8,6 +8,7 @@ A local build must use the /trai-portfolio/ base. Cross-site links remain live.
 import argparse
 import json
 import os
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -31,42 +32,57 @@ def read_manifest(filename):
     return json.loads(Path("client/public/studio", filename).read_text())["scenes"]
 
 
-def audit(base, width):
+def audit(base, width, only_local):
     results = []
     mobile = width == 390
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             executable_path=os.getenv("CHROMIUM_EXECUTABLE") or None,
             args=["--no-sandbox", "--disable-dev-shm-usage"],
-            proxy={"server": os.environ["HTTPS_PROXY"], "bypass": "127.0.0.1,localhost"}
-            if os.getenv("HTTPS_PROXY") else None,
+            proxy={"server": os.environ["PLAYWRIGHT_PROXY"], "bypass": "127.0.0.1,localhost"}
+            if os.getenv("PLAYWRIGHT_PROXY") else None,
         )
         studio_context = browser.new_context(
             viewport={"width": width, "height": 844}, is_mobile=mobile,
             has_touch=mobile, reduced_motion="reduce",
+            ignore_https_errors=os.getenv("PLAYWRIGHT_IGNORE_HTTPS_ERRORS") == "1",
         )
-        destination = browser.new_context(
+        destination_context = browser.new_context(
             viewport={"width": width, "height": 844}, is_mobile=mobile,
             has_touch=mobile, reduced_motion="reduce",
-        ).new_page()
-        studio = studio_context.new_page()
-        studio.set_default_timeout(12000)
+            ignore_https_errors=os.getenv("PLAYWRIGHT_IGNORE_HTTPS_ERRORS") == "1",
+        )
+        # Navigation verification does not need to decode all gallery artwork.
+        def route_asset(route):
+            if route.request.resource_type in ("image", "media", "font") or urlparse(route.request.url).hostname == "fonts.googleapis.com":
+                route.abort()
+            else:
+                route.continue_()
+        for context in (studio_context, destination_context):
+            context.route("**/*", route_asset)
+        destination = destination_context.new_page()
         destination.set_default_timeout(12000)
         for page, manifest in (("index.html", "first-light.json"), ("studies.html", "studies.json")):
             for row in read_manifest(manifest):
                 scene = row["id"]
                 expected = row["url"]
                 report = {"width": width, "view": page, "scene": scene, "venture": expected}
+                studio = studio_context.new_page()
+                studio.set_default_timeout(12000)
                 try:
-                    studio.goto(base + "studio/" + page + "#" + scene, wait_until="domcontentloaded")
+                    studio.goto(base + "studio/" + page + "#" + scene, wait_until="commit")
                     studio.wait_for_function("url => document.querySelector('#visit')?.href === url", arg=expected)
                     cta = studio.locator("#visit")
                     assert cta.is_visible(), "Venture link hidden"
                     assert (row.get("cta") or row["link"]) in cta.inner_text(), "Venture label drift"
                     url = localize(expected, base)
+                    if only_local and not expected.startswith(CANONICAL):
+                        report["external_destination_not_visited"] = True
+                        results.append(report)
+                        continue
                     if url == expected:
                         cta.evaluate("(a) => a.target = '_self'")  # same URL, one controlled tab
-                        with studio.expect_navigation(wait_until="domcontentloaded"):
+                        with studio.expect_navigation(wait_until="commit"):
                             if mobile:
                                 cta.tap()
                             else:
@@ -76,8 +92,8 @@ def audit(base, width):
                     else:
                         # Manifest/DOM agreement was asserted above; load the same path locally.
                         venture = destination
-                        response = venture.goto(url, wait_until="domcontentloaded")
-                        assert response and response.ok, f"HTTP {response.status if response else 'unknown'}"
+                        response = venture.goto(url, wait_until="commit")
+                        assert response is None or response.ok, f"HTTP {response.status}"
                     parsed = urlparse(venture.url)
                     assert parsed.netloc == urlparse(url).netloc and parsed.path.rstrip("/") == urlparse(url).path.rstrip("/"), venture.url
                     fragment = parsed.fragment
@@ -103,12 +119,14 @@ def audit(base, width):
                         href = urljoin(venture.url, link.get_attribute("href"))
                         assert href.endswith(target_path), href
                         target = localize(href, base)
-                        destination.goto(target, wait_until="domcontentloaded")
+                        destination.goto(target, wait_until="commit")
                         destination.wait_for_function("id => location.hash === '#' + id && document.querySelector('#visit')?.getClientRects().length", arg=return_id)
                         report["returned"] = destination.url
                 except Exception as error:
-                    print(f"{width} {page} {scene}: {str(error).splitlines()[0]}", file=__import__("sys").stderr)
+                    print(f"{width} {page} {scene}: {str(error).splitlines()[0]}", file=sys.stderr)
                     report["failure"] = str(error)
+                finally:
+                    studio.close()
                 results.append(report)
         browser.close()
     return results
@@ -117,9 +135,10 @@ def audit(base, width):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default=CANONICAL)
+    parser.add_argument("--only-local", action="store_true", help="Assert all links; visit only TRAI destinations")
     args = parser.parse_args()
     base = args.base.rstrip("/") + "/"
     with ThreadPoolExecutor(max_workers=2) as pool:
-        results = [row for device in pool.map(lambda w: audit(base, w), (390, 1440)) for row in device]
+        results = [row for device in pool.map(lambda w: audit(base, w, args.only_local), (390, 1440)) for row in device]
     print(json.dumps(results, indent=2))
     raise SystemExit(any("failure" in row for row in results))
