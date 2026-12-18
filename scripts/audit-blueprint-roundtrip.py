@@ -18,9 +18,6 @@ CANONICAL = "https://heruahmose.github.io/trai-portfolio/"
 DELIVERY = {"mobility", "road", "arrival"}
 # Where a study uses another First Light identifier for the same artwork/step.
 STUDY_RETURN = {"califia": "mirror", "melanina": "silhouette"}
-KNOWN_GAPS = {
-    "filament": "Tamerian Materials homepage returns to the cut-edge scene (tamerian), not filament."
-}
 
 
 def localize(url, base):
@@ -105,29 +102,32 @@ def audit(base, width, only_local):
                     if scene in DELIVERY:
                         venture.locator(f'.dispatch[data-scene="{scene}"] button[aria-pressed=true]').wait_for()
                         venture.wait_for_function("id => document.activeElement.id === id", arg=fragment)
-                    returns = f'/trai-portfolio/studio/index.html#{scene}'
-                    if scene in KNOWN_GAPS:
-                        venture.locator('a[href$="/trai-portfolio/studio/index.html#tamerian"]').first.wait_for(state="attached")
-                    if scene in KNOWN_GAPS and not venture.locator(f'a[href$="{returns}"]').count():
-                        report["return_gap"] = KNOWN_GAPS[scene]
-                    else:
-                        return_id = STUDY_RETURN.get(scene, scene) if page == "studies.html" else scene
-                        target_path = f"/trai-portfolio/studio/index.html#{return_id}"
-                        link = venture.locator(f'a[href$="{target_path}"]').first
-                        if not link.count():
-                            # Local base can comfortably use a root-relative URL.
-                            link.wait_for(state="attached", timeout=10000)
-                        if not link.is_visible():
-                            ancestor = link.locator("xpath=ancestor::details[1]/summary")
-                            if ancestor.count():
-                                ancestor.click()
-                        assert link.is_visible(), "Return link hidden"
-                        href = urljoin(venture.url, link.get_attribute("href"))
-                        assert href.endswith(target_path), href
-                        target = localize(href, base)
-                        destination.goto(target, wait_until="commit")
-                        destination.wait_for_function("id => location.hash === '#' + id && document.querySelector('#visit')?.getClientRects().length", arg=return_id)
-                        report["returned"] = destination.url
+                    if scene == "filament":
+                        venture.wait_for_function(
+                            "() => document.activeElement.id === 'lens-title' && "
+                            "document.getElementById('filament-study').getBoundingClientRect().top >= 0 && "
+                            "document.activeElement.getBoundingClientRect().bottom < innerHeight"
+                        )
+                    return_id = STUDY_RETURN.get(scene, scene) if page == "studies.html" else scene
+                    target_path = f"/trai-portfolio/studio/index.html#{return_id}"
+                    selector = f'a[href$="{target_path}"]'
+                    if scene == "filament":
+                        selector = "#filament-study " + selector
+                    link = venture.locator(selector).first
+                    if not link.count():
+                        # Local base can comfortably use a root-relative URL.
+                        link.wait_for(state="attached", timeout=10000)
+                    if not link.is_visible():
+                        ancestor = link.locator("xpath=ancestor::details[1]/summary")
+                        if ancestor.count():
+                            ancestor.click()
+                    assert link.is_visible(), "Return link hidden"
+                    href = urljoin(venture.url, link.get_attribute("href"))
+                    assert href.endswith(target_path), href
+                    target = localize(href, base)
+                    destination.goto(target, wait_until="commit")
+                    destination.wait_for_function("id => location.hash === '#' + id && document.querySelector('#visit')?.getClientRects().length", arg=return_id)
+                    report["returned"] = destination.url
                 except Exception as error:
                     print(f"{width} {page} {scene}: {str(error).splitlines()[0]}", file=sys.stderr)
                     report["failure"] = str(error)

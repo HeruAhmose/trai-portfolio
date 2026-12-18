@@ -24,7 +24,7 @@ const materials = "https://tamerian-materials.com/";
 const melange = "https://heruahmose.github.io/blue-gold-daily/product.html";
 const bridge = "https://techbridge-collective.org/about#crossing-title";
 const expected = {
-  aether: "research/", filament: materials, tamerian: materials,
+  aether: "research/", filament: materials + "#filament-study", tamerian: materials,
   engine: "research/#engine", helm: "research/#helm",
   melanina: "melanina/", silhouette: "melanina/#atelier-studies", fashion: "melanina/",
   nutameri: "nu-ta-meri/#meridian-arrival", city: "nu-ta-meri/#meridian-arrival",
@@ -44,6 +44,7 @@ function assertRoutes(rows, routes, label) {
   }
 }
 assertRoutes(film.scenes, expected, "First Light");
+assert.equal(scenes.get("filament").cta, "Compare weave and cross-section");
 assert.match(page, /el\('#visit'\)\.href=s\.url;el\('#visit'\)\.textContent=s\.cta/);
 for (const s of scenes.values()) {
   assert.equal(new URL(s.url).protocol,"https:");
