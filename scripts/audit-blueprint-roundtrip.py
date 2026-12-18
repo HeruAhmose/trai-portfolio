@@ -9,7 +9,6 @@ import argparse
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -97,12 +96,19 @@ def audit(base, width, only_local):
                     parsed = urlparse(venture.url)
                     assert parsed.netloc == urlparse(url).netloc and parsed.path.rstrip("/") == urlparse(url).path.rstrip("/"), venture.url
                     fragment = parsed.fragment
-                    if fragment:
+                    if fragment != urlparse(url).fragment:
+                        raise AssertionError(f"Expected fragment {urlparse(url).fragment!r}, saw {fragment!r}")
+                    if fragment and parsed.path != "/QueenCalifia-CyberAI/":
+                        # Queen Califia uses the fragment as a replay state, not
+                        # an element ID. Its matching .replay-link below proves the selected step.
                         venture.wait_for_function("id => !!document.getElementById(id)", arg=fragment, timeout=10000)
                     if scene in DELIVERY:
                         venture.locator(f'.dispatch[data-scene="{scene}"] button[aria-pressed=true]').wait_for()
                         venture.wait_for_function("id => document.activeElement.id === id", arg=fragment)
+                    returns = f'/trai-portfolio/studio/index.html#{scene}'
                     if scene in KNOWN_GAPS:
+                        venture.locator('a[href$="/trai-portfolio/studio/index.html#tamerian"]').first.wait_for(state="attached")
+                    if scene in KNOWN_GAPS and not venture.locator(f'a[href$="{returns}"]').count():
                         report["return_gap"] = KNOWN_GAPS[scene]
                     else:
                         return_id = STUDY_RETURN.get(scene, scene) if page == "studies.html" else scene
@@ -138,7 +144,6 @@ if __name__ == "__main__":
     parser.add_argument("--only-local", action="store_true", help="Assert all links; visit only TRAI destinations")
     args = parser.parse_args()
     base = args.base.rstrip("/") + "/"
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        results = [row for device in pool.map(lambda w: audit(base, w, args.only_local), (390, 1440)) for row in device]
+    results = [row for width in (390, 1440) for row in audit(base, width, args.only_local)]
     print(json.dumps(results, indent=2))
     raise SystemExit(any("failure" in row for row in results))
