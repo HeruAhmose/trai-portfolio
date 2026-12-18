@@ -6,9 +6,13 @@ const media = assetBase + "media/melanina/";
 const widths = [480, 768, 1152, 1440, 3840];
 
 export function MeLaNiNaSeamStudy() {
-  useArtworkFragment("split-apex-study");
+  useArtworkFragment("split-apex-study", "interrupted-seam-study");
   return (
-    <section className="seam-study" aria-labelledby="split-apex-study">
+    <section
+      id="interrupted-seam-study"
+      className="seam-study scroll-mt-20"
+      aria-labelledby="split-apex-study"
+    >
       <div className="seam-study__spread">
         <figure className="seam-study__plate">
           <img
