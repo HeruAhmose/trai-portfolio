@@ -29,7 +29,7 @@ export default function CommunityImpact() {
         index="06 / Access" title="TECHBRIDGE COLLECTIVE"
         line="Her hands stay on the keys." frame="bridge" tone="access" focus="58% center"
         alt="A fictional Digital Navigator points to a laptop while the resident works at the keyboard."
-        description="In the film, a Navigator pulls up a chair rather than taking over. TechBridge proposes its first Digital Navigator pilot in Concord, serving Cabarrus County. No hub is open and no host is confirmed."
+        description="TechBridge proposes its first Digital Navigator pilot in Concord, serving Cabarrus County. No hub is open and no host is confirmed."
         scene={{ id: "bridge", label: "Her hands on the keys" }}
         next={{ id: "foundation", label: "The first tomato" }}
       >
@@ -143,10 +143,6 @@ export default function CommunityImpact() {
           <h2 className="mb-5 text-3xl font-bold text-foreground">
             Review the TechBridge public experience
           </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-foreground/70">
-            The dedicated site carries the current pilot design, H.K. runtime,
-            and participation paths.
-          </p>
           <a
             href="https://techbridge-collective.org/"
             target="_blank"

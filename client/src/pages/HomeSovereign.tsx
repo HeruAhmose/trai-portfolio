@@ -372,7 +372,6 @@ export default function HomeSovereign() {
           <h2 id="study-title">The last order</h2>
           <a href={import.meta.env.BASE_URL+"studio/index.html#cover"}>Enter First Light · 23 scenes ↗</a>
         </div>
-        <p className="dispatch-intro">A pattern leaves the mill. A courier signs for it. At dispatch, a warning puts Queen Califia’s rules to the test. Follow the jacket across town.</p>
         <div className="studio-triptych">
           <StudioPlate id="melanina" lazy />
           <StudioPlate id="mobility" lazy />
@@ -490,9 +489,6 @@ export default function HomeSovereign() {
             >
               Value in circulation.
             </h2>
-            <p className="text-lg font-sans" style={{ color: `${C.cream}50` }}>
-              Click each stage to understand how the organism circulates value.
-            </p>
           </motion.div>
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div className="space-y-1">

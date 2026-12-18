@@ -138,7 +138,7 @@ export default function MeLaNiNa() {
         index="05 · Skin · Identity Sovereignty" title="MeLaNiNa"
         line="Pyramid No Scheme." frame="fashion" tone="identity" focus="65% center"
         alt="A model looks over their shoulder in a dark, geometrically seamed jacket inside a textile mill."
-        description="Collection 001 takes the pyramid off the print and puts it into the cut. The film’s mill jacket uses facets of copper and indigo across the back; the everyday direction pairs that geometry with a relaxed workwear silhouette. Concept only. The collection remains in development."
+        description="Collection 001 moves the pyramid from print to pattern. Concept only; the collection remains in development."
         scene={{ id: "fashion", label: "The mill jacket" }}
         next={{ id: "mobility", label: "The Mela Nation pickup" }}
       />
@@ -169,7 +169,7 @@ export default function MeLaNiNa() {
           <p className="text-xs font-mono uppercase tracking-widest text-[#e9bd9b]">Collection 001 / Construction study</p>
           <h2 id="split-apex-study" className="mt-3 font-serif text-[clamp(2.4rem,5vw,5.2rem)] leading-[.95]">The split-apex jacket.</h2>
           <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-[#e4d9ca]">
-            The archive’s broken-pyramid prints and bold back panels become two offset seams, a stepped back vent and one teal stitch at the hinge. The close-up shows how a copper panel, teal seam edge and open brass triangle can carry that geometry without putting a graphic on the front.
+            The archive’s broken-pyramid prints and bold back panels become two offset seams, a stepped back vent and one teal stitch at the hinge.
           </p>
           <a className="mt-5 inline-flex min-h-12 items-center text-[#efc398] underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/index.html#nutameri"}>
             Match cut: from the stepped vent to Nu Ta Meri’s terraces ↗
@@ -210,12 +210,8 @@ export default function MeLaNiNa() {
               <span className="text-white/35">No Scheme.</span>
             </h2>
             <p className="mt-8 max-w-[610px] text-lg leading-8 text-white/52">
-              How much of a pyramid can you take away before its shape disappears? On black cloth, broken lines of gold, clay and teal carry the shape across a moving body. The archive shows the design process. The collection remains in development.
+              How much of a pyramid can you take away before its shape disappears? The collection remains in development.
             </p>
-            <div className="mt-9 border-l border-[#d6b66a]/30 pl-5 text-[10px] uppercase leading-6 tracking-[.2em] text-white/35">
-              black ground · warm metal · clay · blush · teal · spectral
-              interruption
-            </div>
           </div>
           <figure
             data-melanina-collection-archive="true"
@@ -299,12 +295,6 @@ export default function MeLaNiNa() {
                 Prestige begins with proportion, not decoration.
               </h2>
             </div>
-            <p className="max-w-[680px] text-lg leading-8 text-white/48 lg:justify-self-end">
-              Monumental rooms, museum light, tactile hemp, controlled geometry,
-              and silhouettes that read before embellishment establish the house
-              direction. The experience behaves like a private fashion-house
-              study rather than a merchandise grid.
-            </p>
           </div>
           <div id="atelier-studies" className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-4 lg:gap-6">
             {LOOKS.map(look => (
@@ -360,9 +350,6 @@ export default function MeLaNiNa() {
             >
               Fiber. Form. Identity. Return.
             </h2>
-            <p className="text-base leading-7 text-white/44">
-              A fashion system, not a merch layer.
-            </p>
           </div>
           <div className="divide-y divide-white/10 border-y border-white/10">
             {HOUSE.map(([label, title, copy], i) => (

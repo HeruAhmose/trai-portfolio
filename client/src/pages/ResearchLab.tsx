@@ -23,9 +23,7 @@ export default function ResearchLab() {
           <p className="text-xs uppercase tracking-widest text-[#dbbe8e]">Design study 02 / Interface</p>
           <h2 className="my-5 font-serif text-4xl">The Tamerian Helm</h2>
           <p className="max-w-xl text-lg leading-relaxed text-foreground/80">
-            How could a wearable interface leave the person in control? The crown
-            explores the shape of a proposed device. Its crystal points are a design
-            idea. Neural performance has yet to be demonstrated.
+            How could a wearable interface leave the person in control? Proposed device; neural performance has yet to be demonstrated.
           </p>
         </div>
       </section>
