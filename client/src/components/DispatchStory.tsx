@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 
 const chapters = {
   delivery: [
@@ -31,26 +32,43 @@ const chapters = {
   ],
 };
 
+function deliveryIndex() {
+  const match = chapters.delivery.findIndex(scene => location.hash === "#" + scene.id);
+  return match < 0 ? 1 : match;
+}
+
 const base = import.meta.env.BASE_URL;
 export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
   const delivery = kind === "delivery";
-  const [index, select] = useState(delivery ? 1 : 0);
+  const [index, select] = useState(() => delivery ? deliveryIndex() : 0);
   const scenes = chapters[kind];
   const s = scenes[index];
+  useArtworkFragment(delivery ? s.id : "", "mela-delivery");
+  useEffect(() => {
+    if (!delivery) return;
+    const followFragment = () => select(deliveryIndex());
+    window.addEventListener("hashchange", followFragment);
+    return () => window.removeEventListener("hashchange", followFragment);
+  }, [delivery]);
   const src = base+"studio/"+s.file;
   const next = delivery ? ["melanina/","queen-califia/","studio/index.html#arrival"][index] : "";
-  return <section className="dispatch" data-scene={s.id} aria-label={delivery?"Follow a parcel":"Replay a policy decision"}>
+  return <section id={delivery ? "mela-delivery" : undefined} className="dispatch" data-scene={s.id} aria-label={delivery?"Follow a parcel":"Replay a policy decision"}>
     <img key={s.id} src={src+".webp"} srcSet={src+".webp 1672w, "+src+"-uhd.webp 3840w"}
       sizes="100vw" alt={s.alt} fetchPriority="high" />
     <div className="dispatch-copy" aria-live="polite" aria-atomic="true">
       <p className="dispatch-label">{delivery ? "Mela Nation   /   Delivery concept" : "Queen Califia   /   Cybersecurity AI"}</p>
-      <h1>{index === (delivery ? 1 : 0)
+      <h1 id={delivery ? s.id : undefined} tabIndex={delivery ? -1 : undefined}>{index === (delivery ? 1 : 0)
         ? (delivery?<>Mela <em>Nation</em></>:<>Queen <em>Califia</em></>)
         : s.title}</h1>
       <p>{s.body}</p>
+      <div className={delivery ? "dispatch-links" : undefined}>
       <a href={delivery ? base+next : "https://heruahmose.github.io/QueenCalifia-CyberAI/#"+s.id}>
-        {delivery ? ["Visit the atelier","Follow the warning","See the unboxing"][index] : "Enter the Queen Califia demo"} ↗
+        {delivery ? ["Visit the atelier","Follow the warning","Living Blueprint: unboxing"][index] : "Enter the Queen Califia demo"} ↗
       </a>
+      {delivery && index !== 2 && (
+        <a href={base+"studio/index.html#"+s.id}>Living Blueprint: {s.name.toLowerCase()} ↗</a>
+      )}
+      </div>
     </div>
     <nav aria-label={delivery?"Delivery stops":"Decision stages"}>
       <div><span>{delivery ? "Concord, NC  /  Fictional route" : "Recorded demo  /  Synthetic case"}</span><span>{s.time}</span></div>

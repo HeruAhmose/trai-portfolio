@@ -1186,6 +1186,8 @@ main .photo-hero > div.relative p {color:#e8e1d6}
 .dispatch h1 em{display:block;color:#f8ce87}
 .dispatch-copy a,.atelier-route strong{display:inline-block;border-bottom:1px solid #f7c778;padding:.38em 0;font-size:.94em;color:#ffda95}
 .dispatch-copy a:is(:hover,:focus-visible){color:white}
+.dispatch-links{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+.dispatch-links a{display:inline-flex;align-items:center;min-height:44px}
 .dispatch nav{position:relative;display:grid;gap:1.1em;inset:auto;width:auto;height:auto;z-index:1;margin:1em 7vw 0 0;background:none}
 .dispatch nav>div{display:flex;justify-content:space-between;gap:.8em}
 .dispatch nav>div:first-child{color:#e3e9eb}

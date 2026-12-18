@@ -19,6 +19,11 @@ const subjects = {
   servers: "Cables inside server racks",
 } as const;
 const studies = {
+  engine: [
+    "03",
+    "Tamerian Engine",
+    "A hand steadies a ring of clear lenses on a circular model.",
+  ],
   tamerian: [
     "01",
     "Tamerian Materials",

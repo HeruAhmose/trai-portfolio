@@ -147,7 +147,7 @@ export default function NuTaMeri() {
                 className="inline-flex min-h-11 items-center text-[#e6c478] underline underline-offset-4 focus-visible:outline"
                 href={assetBase + "studio/index.html#nutameri"}
               >
-                First Light scene
+                Living Blueprint: Meridian arrival
               </a>
               <a
                 className="inline-flex min-h-11 items-center text-[#e6c478] underline underline-offset-4 focus-visible:outline"
@@ -158,6 +158,18 @@ export default function NuTaMeri() {
             </div>
           </figcaption>
         </figure>
+        <details className="mx-6 my-5 text-sm text-white/75 md:mx-14">
+          <summary className="w-fit cursor-pointer py-3 text-[#e6c478]">More Nu Ta Meri scenes in the Living Blueprint</summary>
+          <div className="flex flex-wrap gap-x-6">
+            {[
+              ["city", "The first boat out"],
+              ["walk", "The walk home"],
+              ["horizon", "After the rain"],
+            ].map(([scene, label]) => (
+              <a key={scene} className="inline-flex min-h-11 items-center text-[#e6c478] underline underline-offset-4" href={assetBase + "studio/index.html#" + scene}>{label}</a>
+            ))}
+          </div>
+        </details>
         <div className="mx-auto max-w-[1560px] px-6 py-10 lg:px-14">
           <p className="max-w-[700px] border-l border-[#d8aa43]/35 pl-6 text-lg leading-relaxed text-white/75">
             Nu Ta Meri imagines a North Carolina mountain city where water,

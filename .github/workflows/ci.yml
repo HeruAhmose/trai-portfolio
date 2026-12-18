@@ -54,7 +54,9 @@ jobs:
         run: npm run check:facts
 
       - name: Organism visual contract
-        run: node scripts/check-organism-visuals.mjs
+        run: |
+          node scripts/check-organism-visuals.mjs
+          node scripts/check-first-light.mjs
 
       - name: Typecheck
         run: npm exec -- tsc --noEmit
