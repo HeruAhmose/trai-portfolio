@@ -1,5 +1,6 @@
 """Run after a /trai-portfolio/ Pages build: python scripts/audit-nested-arrival.py CHROME."""
 import sys
+from time import sleep
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
@@ -70,6 +71,29 @@ with sync_playwright() as p:
             assert page.url==invalid,page.url
             assert page.evaluate("window.arrivals")==[]
             assert not page.locator("#trai-v5-pending-arrival-style").count()
+        # A restored page clears a running cover immediately, not on the timer.
+        if not reduced:
+            page.goto(handoff(), wait_until="domcontentloaded")
+            page.locator(PORTAL).wait_for(state="attached")
+            page.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}))")
+            assert not page.locator(PORTAL).count()
+        # A slow but valid manifest still cleans the address without a late cover.
+        def delayed_manifest(route):
+            sleep(1.35)
+            artifact(route)
+        page.route("**/trai-organism-v5.json", delayed_manifest)
+        page.goto(handoff(), wait_until="domcontentloaded")
+        page.wait_for_function("Boolean(window.TRAIOrganismV5)")
+        assert page.url == ORIGIN+BASE+"peoples-foundation/?ref=A%20B&ref=two#chapter"
+        assert page.evaluate("window.arrivals")==[]
+        page.unroute("**/trai-organism-v5.json", delayed_manifest)
+        # A failed manifest must never hide the document or initiate a cover.
+        page.route("**/trai-organism-v5.json",
+                   lambda route: route.fulfill(status=503, body="fixture unavailable"))
+        page.goto(handoff(), wait_until="domcontentloaded")
+        page.locator("#root").wait_for(state="visible")
+        assert not page.locator(PORTAL).count()
+        assert not page.locator("#trai-v5-pending-arrival-style").count()
         print(f"{width}px {'reduced motion' if reduced else 'animated'}: nested routes, native activation, clean URL, spoof rejection PASS")
         context.close()
     browser.close()
