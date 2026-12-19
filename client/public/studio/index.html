@@ -218,6 +218,18 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 #screen #frameVisit{color:#f4d096;border-bottom:1px solid var(--rule);font:inherit}
 @media(max-width:1000px),(max-aspect-ratio:5/4){#signature #visit-ventures{margin-bottom:.1em}}
 @media(max-width:600px){#ventures ul{grid-template-columns:minmax(0,1fr)}#screen .frame-links{justify-content:center;text-align:center}#screen #frameVisit{font:500 12px/1.35 system-ui,sans-serif}}
+
+#opening-edit{position:relative;z-index:2;margin:1rem auto 0;padding:1rem max(5vw,20px) 3rem;max-width:80rem;color:#fff3df;background:#120f10;border-top:1px solid #b3894960}
+#opening-edit summary,#opening-edit button,#opening-edit .opening-go{min-height:44px;padding:.62rem;cursor:pointer}
+#opening-edit summary{font-size:1.35rem;color:#ffda95}
+#opening-edit button{border:1px solid #cba9747a;color:inherit}
+#opening-edit button[aria-pressed=true]{background:#edc37f30;border-color:#edc37f}
+#opening-edit :focus-visible{outline:2px solid #fff2d0;outline-offset:3px}
+.opening-objects{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+.opening-stage{position:relative;max-width:64rem}
+.opening-stage:has(img:not([hidden])){aspect-ratio:16/9}
+.opening-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.opening-go:not([hidden]){display:inline-flex;text-decoration:underline;color:#ffda95}
 </style>
 </head>
 <body>
@@ -226,7 +238,13 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <symbol id="grid" viewBox="0 0 24 24"><path d="M2 2H10V10H2ZM14 2H22V10H14ZM2 14H10V22H2ZM14 14H22V22H14Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 <symbol id="full" viewBox="0 0 24 24"><path d="M2 9V2H9M15 2H22V9M2 15V22H9M15 22H22V15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
 <symbol id="arrow" viewBox="0 0 40 20"><path d="M0 10H38M29 1L38 10L29 19" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></defs></svg>
-<main id="cover"><nav id="worlds" aria-label="Choose a scene"></nav><div id="signature"><div id="light"></div><h1>The Living Blueprint</h1><p>HeruAhmose Studios</p><a class="micro" id="visit-ventures" href="#ventures">Visit the ventures</a><div class="cover-actions"><button class="micro" id="play" aria-label="Watch First Light, a one-minute visual study with music"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2L22 12L4 22Z" fill="currentColor"/></svg>Watch First Light</button><button class="micro" id="all"><svg aria-hidden="true"><use href="#grid"/></svg>All scenes</button></div></div></main>
+<main id="cover"><nav id="worlds" aria-label="Choose a scene"></nav><div id="signature"><div id="light"></div><h1>The Living Blueprint</h1><p>HeruAhmose Studios</p><a class="micro" id="visit-ventures" href="#ventures">Visit the ventures</a><div class="cover-actions"><button class="micro" id="play" aria-label="Watch First Light, a one-minute visual study with music"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2L22 12L4 22Z" fill="currentColor"/></svg>Watch First Light</button><button class="micro" id="all"><svg aria-hidden="true"><use href="#grid"/></svg>All scenes</button></div></div><details id="opening-edit">
+ <summary>Begin with an object</summary>
+ <div class="opening-objects" role="group" aria-label="Opening object"><button type="button" data-opening="fashion">The jacket</button><button type="button" data-opening="mobility">The parcel</button><button type="button" data-opening="aether">The standing wave</button></div>
+ <div class="opening-stage"><img alt="" hidden></div>
+ <p class="opening-status" role="status">Choose a frame to reveal its connection.</p>
+ <a class="opening-go" hidden></a>
+</details></main>
 <main id="ventures" hidden aria-labelledby="ventures-title">
   <header><a class="micro" id="venture-back" href="#cover">← Back to the blueprint</a><a class="micro" id="venture-studies" href="studies.html">Design studies ↗</a></header>
   <h2 id="ventures-title" tabindex="-1">Visit the ventures</h2>
@@ -558,6 +576,30 @@ const pieces=[
  ['bridge',1191.8,280,408.2,265,60.2,408.2,408.2,0],
  ['foundation',1131.6,545,468.4,265,60.2,468.4,468.4,0]
 ];
+const openingEdit=el('#opening-edit');
+const openingLabel={fashion:'From jacket to parcel',mobility:'From parcel to route',aether:'From pattern to evidence'};
+let openingTicket=0;
+openingEdit.addEventListener('click',async event=>{
+ const button=event.target.closest('button[data-opening]');
+ if(!button)return;
+ const ticket=++openingTicket, scene=book.find(item=>item.id===button.dataset.opening);
+ const status=openingEdit.querySelector('.opening-status');
+ status.textContent='Preparing the frame…';
+ const img=new Image(); img.src=src(scene);
+ try{await img.decode()}catch{if(ticket===openingTicket)status.textContent='That frame is unavailable. Choose another object.';return}
+ if(ticket!==openingTicket)return;
+ img.alt=scene.alt;
+ const stage=openingEdit.querySelector('.opening-stage'), previous=stage.querySelector('img');
+ stage.append(img);
+ if(previous&&!previous.hidden&&!reduce.matches&&img.animate){
+   previous.alt='';previous.setAttribute('aria-hidden','true');
+   previous.animate([{opacity:1},{opacity:0}],{duration:420,fill:'both'}).finished.finally(()=>previous.remove());
+   stage.prepend(img);
+ }else previous?.remove();
+ for(const control of openingEdit.querySelectorAll('button[data-opening]'))control.setAttribute('aria-pressed',String(control===button));
+ status.textContent=openingLabel[scene.id];
+ const go=openingEdit.querySelector('.opening-go');go.href='#'+scene.id;go.textContent='Open the scene ↗';go.hidden=false;
+});
 const grid=el('#worlds');
 function pic(s,lazy=false){
  const img=new Image();img.alt='';img.width=1672;img.height=941;

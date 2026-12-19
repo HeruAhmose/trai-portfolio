@@ -1273,3 +1273,26 @@ main .photo-hero > div.relative p {color:#e8e1d6}
  [data-audio-opt-in-prompt=true]{display:none}
 }
 @media(min-width:901px){.dispatch[data-scene=road] .dispatch-copy>p:nth-of-type(2){max-width:29ch}}
+
+/* Visitor-paced venture openings. No global overlays or auto-play. */
+.venture-opening{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1rem,5vw,5rem);align-items:center;padding:clamp(2rem,5vw,6rem) 6vw;color:#f8eddd;background:#101b24}
+.venture-opening .opening-kicker{color:#ebc990;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.venture-opening h2{font:400 clamp(2.4rem,5vw,5rem)/.98 var(--story-face);margin:.3em 0 .5em}
+.venture-opening [role=group]{display:flex;flex-wrap:wrap;gap:.55rem}
+.venture-opening button{padding:.55rem .85rem;min-height:44px;border:1px solid #e8bd8060;color:#fff2dc;text-align:left}
+.venture-opening button[aria-pressed=true]{background:#efd7b824;border-color:#efc389}
+.venture-opening button:focus-visible{outline:2px solid #fdf1cf;outline-offset:3px}
+.venture-opening p[aria-live]{max-width:40ch;min-height:3em;margin-top:1rem;line-height:1.55}
+.opening-frame{margin:0;aspect-ratio:16/9;position:relative;overflow:hidden;background:#060b10}
+.opening-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.opening-frame .opening-outgoing{animation:opening-reveal 420ms ease-out both;pointer-events:none}
+@keyframes opening-reveal{to{opacity:0}}
+.opening-atelier{background:#211410}.opening-atelier .opening-frame{aspect-ratio:4/3}
+.opening-city{background:#091923;border-bottom:1px solid #d9b16c42}
+.opening-aether{background:#0c1927}
+.opening-instrument svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:760px){.venture-opening{grid-template-columns:1fr}.venture-opening p[aria-live]{min-height:auto}}
+@media(prefers-reduced-motion:reduce){.opening-frame .opening-outgoing{animation:none;display:none}}
+.dispatch>img.dispatch-decoded{animation:dispatch-frame-in 420ms ease-out both}
+@keyframes dispatch-frame-in{from{opacity:.68}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dispatch>img.dispatch-decoded{animation:none}}

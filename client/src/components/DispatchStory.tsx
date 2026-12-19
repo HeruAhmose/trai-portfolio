@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 
 const chapters = {
@@ -42,18 +42,35 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
   const delivery = kind === "delivery";
   const [index, select] = useState(() => delivery ? deliveryIndex() : 0);
   const scenes = chapters[kind];
+  const request = useRef(0);
+  const [notice,setNotice] = useState("");
+  async function openStop(i:number) {
+    if (!delivery) { select(i); return; }
+    const serial = ++request.current;
+    if (i === index) { setNotice(""); return; }
+    setNotice("Preparing the next stop…");
+    const image = new Image();
+    image.srcset = base+"studio/"+scenes[i].file+".webp 1672w, "+base+"studio/"+scenes[i].file+"-uhd.webp 3840w";
+    image.sizes = "100vw";
+    image.src = base+"studio/"+scenes[i].file+".webp";
+    try { await image.decode(); }
+    catch { if (serial === request.current) setNotice("That stop is unavailable. The current stop remains."); return; }
+    if (serial !== request.current) return;
+    setNotice("");
+    select(i);
+  }
   const s = scenes[index];
   useArtworkFragment(delivery ? s.id : "", "mela-delivery");
   useEffect(() => {
     if (!delivery) return;
-    const followFragment = () => select(deliveryIndex());
+    const followFragment = () => { request.current++; setNotice(""); select(deliveryIndex()); };
     window.addEventListener("hashchange", followFragment);
     return () => window.removeEventListener("hashchange", followFragment);
   }, [delivery]);
   const src = base+"studio/"+s.file;
   const next = delivery ? ["melanina/","queen-califia/","studio/index.html#arrival"][index] : "";
   return <section id={delivery ? "mela-delivery" : undefined} className="dispatch" data-scene={s.id} aria-label={delivery?"Follow a parcel":"Replay a policy decision"}>
-    <img key={s.id} src={src+".webp"} srcSet={src+".webp 1672w, "+src+"-uhd.webp 3840w"}
+    <img className={delivery ? "dispatch-decoded" : undefined} key={s.id} src={src+".webp"} srcSet={src+".webp 1672w, "+src+"-uhd.webp 3840w"}
       sizes="100vw" alt={s.alt} fetchPriority="high" />
     <div className="dispatch-copy" aria-live="polite" aria-atomic="true">
       <p className="dispatch-label">{delivery ? "Mela Nation   /   Delivery concept" : "Queen Califia   /   Cybersecurity AI"}</p>
@@ -73,9 +90,10 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
     <nav aria-label={delivery?"Delivery stops":"Decision stages"}>
       <div><span>{delivery ? "Concord, NC  /  Fictional route" : "Recorded demo  /  Synthetic case"}</span><span>{s.time}</span></div>
       <div>{scenes.map((item,i)=>
-        <button key={item.id} type="button" aria-pressed={index===i} onClick={()=>select(i)}>
+        <button key={item.id} type="button" aria-pressed={index===i} onClick={()=>void openStop(i)}>
           <b>0{i+1}</b> {item.name}
         </button>)}</div>
+      {delivery&&<p role="status" className="text-sm normal-case tracking-normal">{notice}</p>}
     </nav>
   </section>
 }

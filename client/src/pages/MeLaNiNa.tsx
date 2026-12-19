@@ -1,3 +1,4 @@
+import { AtelierOpening } from "@/components/VentureOpenings";
 import { SourceStudies } from "@/components/SourceStudies";
 import { MeLaNiNaSeamStudy } from "@/components/MeLaNiNaSeamStudy";
 import { useArtworkFragment } from "@/hooks/useArtworkFragment";
@@ -146,7 +147,8 @@ export default function MeLaNiNa() {
         next={{ id: "mobility", label: "The Mela Nation pickup" }}
       />
 
-      <MeLaNiNaSeamStudy />
+      <AtelierOpening />
+        <MeLaNiNaSeamStudy />
 
       <section className="relative overflow-hidden border-b border-white/10 bg-[#080706] py-28">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_42%,rgba(214,182,106,.10),transparent_28%),radial-gradient(circle_at_22%_60%,rgba(217,135,88,.09),transparent_24%)]" />

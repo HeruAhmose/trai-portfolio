@@ -1,3 +1,4 @@
+import { MeridianOpening } from "@/components/VentureOpenings";
 import { SourceStudies } from "@/components/SourceStudies";
 import { Photo } from "@/components/Photo";
 import { useArtworkFragment } from "@/hooks/useArtworkFragment";
@@ -158,6 +159,7 @@ export default function NuTaMeri() {
             </div>
           </figcaption>
         </figure>
+        <MeridianOpening />
         <details className="mx-6 my-5 text-sm text-white/75 md:mx-14">
           <summary className="w-fit cursor-pointer py-3 text-[#e6c478]">More Nu Ta Meri scenes in the Living Blueprint</summary>
           <div className="flex flex-wrap gap-x-6">
