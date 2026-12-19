@@ -7,24 +7,25 @@ type Props = {
   frame: string; alt: string; focus?: string;
   tone: "matter" | "access" | "return" | "identity"; scene: Scene; next: Scene;
   children?: ReactNode;
+  artwork?: { src: string; srcSet: string; sizes: string; caption: string };
 };
 
 export function BlueprintChapter({
   index, title, line, description, frame, alt, focus = "center",
-  tone, scene, next, children,
+  tone, scene, next, children, artwork,
 }: Props) {
   const studio = import.meta.env.BASE_URL + "studio/";
   const chapter = "blueprint-" + scene.id;
   return (
     <section className="blueprint-chapter" data-tone={tone} aria-labelledby={chapter}>
-      <div className="blueprint-canvas">
+      <div className="blueprint-canvas" data-artwork={artwork ? "override" : undefined}>
         <figure className="blueprint-frame">
           <picture>
-            <source media="(min-width: 1680px)" srcSet={studio + frame + "-uhd.webp"} />
-            <img src={studio + frame + ".webp"} width={1672} height={941}
+            {!artwork && <source media="(min-width: 1680px)" srcSet={studio + frame + "-uhd.webp"} />}
+            <img src={artwork?.src ?? studio + frame + ".webp"} srcSet={artwork?.srcSet} sizes={artwork?.sizes} width={artwork ? 3840 : 1672} height={artwork ? 2160 : 941}
               alt={alt} fetchPriority="high" decoding="async" style={{ objectPosition: focus }} />
           </picture>
-          <figcaption>Fictional concept frame · UHD derivative is upscaled</figcaption>
+          <figcaption>{artwork?.caption ?? "Fictional concept frame · UHD derivative is upscaled"}</figcaption>
         </figure>
         <div className="blueprint-title">
           <p>{index} / The Living Blueprint</p>

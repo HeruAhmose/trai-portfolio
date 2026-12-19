@@ -96,7 +96,9 @@ export default function QueenCalifia() {
     <div className="min-h-screen bg-[#050709] text-[#f4f0e6] overflow-x-hidden">
       {/* ── HERO ── */}
       <DispatchStory kind="decision" />
-      <SourceStudies collection="califia" />
+      <div id="califia-chapter-content" tabIndex={-1} className="scroll-mt-24" role="region" aria-label="Queen Califia source studies">
+        <SourceStudies collection="califia" />
+      </div>
 
 
       {/* ── TRIPLE-CORE ARCHITECTURE ── */}

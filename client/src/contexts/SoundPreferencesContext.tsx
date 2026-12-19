@@ -39,11 +39,12 @@ export const SoundPreferencesProvider: React.FC<{ children: React.ReactNode }> =
   // Merge persisted preferences into the current schema. This prevents an old
   // localStorage payload from silently omitting newer safety/experience fields.
   useEffect(() => {
-    const saved = localStorage.getItem('soundPreferences');
+    let saved: string | null = null;
+    try { saved = localStorage.getItem("soundPreferences"); } catch { /* storage is optional */ }
     if (saved) {
       try {
         const parsed = JSON.parse(saved) as Partial<SoundPreferences>;
-        setPreferences({ ...defaultPreferences, ...parsed, enabled: parsed.enabled === true });
+        setPreferences({ ...defaultPreferences, ...parsed, enabled: false });
       } catch (error) {
         console.error('Failed to load sound preferences:', error);
       }
@@ -53,7 +54,7 @@ export const SoundPreferencesProvider: React.FC<{ children: React.ReactNode }> =
 
   useEffect(() => {
     if (isLoaded) {
-      localStorage.setItem('soundPreferences', JSON.stringify(preferences));
+      try { localStorage.setItem('soundPreferences', JSON.stringify({ ...preferences, enabled: false })); } catch { /* storage is optional */ }
     }
   }, [preferences, isLoaded]);
 

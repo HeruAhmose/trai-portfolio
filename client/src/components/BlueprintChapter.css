@@ -29,3 +29,11 @@
 .blueprint-ledger>li::before{content:counter(entry,decimal-leading-zero);grid-row:span 2;color:#c7dbcd}
 .blueprint-ledger>li>p{grid-column:2}
 @media(max-width:680px){.blueprint-canvas{min-height:31rem;min-height:clamp(28rem,68svh,38rem)}.blueprint-title{padding-bottom:5rem}.blueprint-reading{grid-template-columns:1fr}.blueprint-facts{grid-template-columns:1fr}.blueprint-frame figcaption{bottom:.5rem;max-width:90%;font-size:.58rem}}
+
+.blueprint-canvas[data-artwork=override] .blueprint-frame img{object-fit:cover}
+@media(max-width:680px){
+ .blueprint-canvas[data-artwork=override]{min-height:0;display:block}
+ .blueprint-canvas[data-artwork=override] .blueprint-frame{position:relative;isolation:isolate;z-index:0;aspect-ratio:16/9}
+ .blueprint-canvas[data-artwork=override] .blueprint-frame::after{background:linear-gradient(0deg,#0a141b44,transparent 37%)}
+ .blueprint-canvas[data-artwork=override] .blueprint-title{padding-block:1rem 2rem}
+}
