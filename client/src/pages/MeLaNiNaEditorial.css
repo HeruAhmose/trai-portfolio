@@ -28,3 +28,5 @@
   .melanina-inspection[open] img{animation:melanina-inspection-settle .25s ease-out both}
   @keyframes melanina-inspection-settle{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 }
+.melanina-inspection [role="group"]{margin:.15rem 0 .55rem}
+.melanina-inspection button[aria-pressed="true"]{background:#f5d5a4;color:#211811;border-color:#f5d5a4}
