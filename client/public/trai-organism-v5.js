@@ -1552,8 +1552,8 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     };
     if (id === "trai") return {
       stem: new URL("media/cinematic/atlas-", base).href, widths: [768, 1440, 3840],
-      caption: "Sovereign Atlas · native vector-derived artwork",
-      focus: "50% 50%", credit: new URL("media/cinematic/atlas-view.html", base).href,
+      caption: "Sovereignty Atlas · native 4K Blender concept render, not a measured system",
+      focus: "50% 50%", credit: "https://heruahmose.github.io/trai-portfolio/#atlas-render",
       creditLabel: "Atlas source",
     };
     return null;
