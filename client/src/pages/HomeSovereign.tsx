@@ -792,11 +792,7 @@ export default function HomeSovereign() {
       <section className="py-40 section-deep relative overflow-hidden">
         <div className="max-w-[1380px] mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-24 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <p className="ceremonial-label mb-6">
                 02 — Biological Sovereignty
               </p>
@@ -815,7 +811,7 @@ export default function HomeSovereign() {
               >
                 Enter True Mélange Φ →
               </button>
-            </motion.div>
+            </div>
             <motion.div
               className="h-[520px] relative"
               initial={{ opacity: 0, scale: 0.95 }}
@@ -887,11 +883,7 @@ export default function HomeSovereign() {
       <section className="py-40 sovereign-bg relative overflow-hidden">
         <div className="max-w-[1380px] mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-24 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <p className="ceremonial-label mb-6">04 — Material Sovereignty</p>
               <h2 className="display-heading text-[clamp(2.4rem,5vw,4rem)] mb-8">
                 Quantum sensing.
@@ -921,7 +913,7 @@ export default function HomeSovereign() {
               >
                 Explore Tamerian Materials →
               </button>
-            </motion.div>
+            </div>
             <motion.div
               className="h-[520px] relative"
               initial={{ opacity: 0, scale: 0.95 }}
@@ -997,11 +989,7 @@ export default function HomeSovereign() {
       <section className="py-40 relative overflow-hidden">
         <div className="max-w-[1380px] mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-24 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <p className="ceremonial-label mb-6">06 — Community Reach</p>
               <h2 className="display-heading text-[clamp(2.4rem,5vw,4rem)] mb-8">
                 The hands that build bridges.
@@ -1030,7 +1018,7 @@ export default function HomeSovereign() {
                   Live site ↗
                 </a>
               </div>
-            </motion.div>
+            </div>
             <motion.div
               className="h-[520px] relative"
               initial={{ opacity: 0, scale: 0.95 }}

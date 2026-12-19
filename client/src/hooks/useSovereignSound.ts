@@ -5,14 +5,19 @@
  * obeys the master opt-in, master volume and its per-effect preference. No
  * external audio assets or microphone access are required.
  */
-import { useCallback } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 import { useSoundPreferences } from '@/contexts/SoundPreferencesContext';
 
 let sharedCtx: AudioContext | null = null;
+let cueBus: GainNode | null = null;
 
 function getCtx(): AudioContext | null {
   try {
-    if (!sharedCtx) sharedCtx = new AudioContext();
+    if (!sharedCtx) {
+      sharedCtx = new AudioContext();
+      cueBus = sharedCtx.createGain();
+      cueBus.connect(sharedCtx.destination);
+    }
     if (sharedCtx.state === 'suspended') void sharedCtx.resume();
     return sharedCtx;
   } catch {
@@ -31,7 +36,7 @@ function playTone(
   filterFreq?: number
 ) {
   const ctx = getCtx();
-  if (!ctx) return false;
+  if (!ctx || !cueBus) return false;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = type;
@@ -43,9 +48,9 @@ function playTone(
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(filterFreq, ctx.currentTime);
     gain.connect(filter);
-    filter.connect(ctx.destination);
+    filter.connect(cueBus);
   } else {
-    gain.connect(ctx.destination);
+    gain.connect(cueBus);
   }
 
   osc.connect(gain);
@@ -65,6 +70,12 @@ function announce(type: string) {
 
 export function useSovereignSound() {
   const { preferences } = useSoundPreferences();
+  const consent = useRef(preferences.enabled);
+  useLayoutEffect(() => {
+    consent.current = preferences.enabled;
+    if (cueBus && sharedCtx) cueBus.gain.setValueAtTime(preferences.enabled ? 1 : 0, sharedCtx.currentTime);
+    return () => { consent.current = false; };
+  }, [preferences.enabled]);
   const volume = Math.max(0, Math.min(1, preferences.masterVolume));
 
   // Compatibility no-op for older callers. Generic gestures no longer enable
@@ -88,7 +99,7 @@ export function useSovereignSound() {
     if (!preferences.enabled || !preferences.transitionEnabled || volume <= 0) return;
     [293.66, 369.99, 440].forEach((freq, i) => {
       window.setTimeout(
-        () => playTone(freq, 'sine', 0.01, 0.05, 0.35, (0.07 - i * 0.01) * volume),
+        () => { if (consent.current) playTone(freq, 'sine', 0.01, 0.05, 0.35, (0.07 - i * 0.01) * volume); },
         i * 60
       );
     });
