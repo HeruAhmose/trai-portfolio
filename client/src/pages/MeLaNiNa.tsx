@@ -84,73 +84,45 @@ const PYRAMID_LANGUAGE = [
   [
     "NO SCHEME",
     "The declaration",
-    "The phrase interrupts the pyramid as a graphic refusal: a first-collection statement carried through surface, placement, and scale.",
+    "Keep the pyramid legible. Refuse the hidden scheme.",
   ],
 ] as const;
 
-function PyramidMark() {
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-[520px]">
-      <div className="absolute inset-[7%] rotate-45 border border-[#d6b66a]/20" />
-      {[0, 1, 2, 3].map(i => (
-        <motion.div
-          key={i}
-          className="absolute left-1/2 border border-[#d6b66a]/60 bg-black/70"
-          style={{
-            width: `${72 - i * 13}%`,
-            height: `${24 - i * 2}%`,
-            bottom: `${12 + i * 17}%`,
-            clipPath: "polygon(50% 0,100% 100%,0 100%)",
-            x: "-50%",
-          }}
-          animate={{ opacity: [0.38, 0.9, 0.38], y: [0, -3, 0] }}
-          transition={{
-            duration: 5 + i * 0.7,
-            repeat: Infinity,
-            delay: i * 0.25,
-          }}
-        />
-      ))}
-      {Array.from({ length: 18 }).map((_, i) => (
-        <motion.span
-          key={i}
-          className="absolute h-1.5 w-1.5 rounded-full bg-[#d6b66a]"
-          style={{
-            left: `${14 + ((i * 17) % 72)}%`,
-            top: `${18 + ((i * 23) % 65)}%`,
-          }}
-          animate={{ opacity: [0.2, 0.9, 0.2], scale: [0.7, 1.25, 0.7] }}
-          transition={{
-            duration: 3 + i * 0.08,
-            repeat: Infinity,
-            delay: i * 0.11,
-          }}
-        />
-      ))}
-      <div className="absolute inset-x-0 bottom-[3%] text-center text-[10px] uppercase tracking-[.42em] text-[#d6b66a]/60">
-        Pyramid · molecule · prism
-      </div>
-    </div>
-  );
-}
+const fashionMedia = import.meta.env.BASE_URL + "media/melanina/";
+
+const URBAN_ARCHIVE = [
+  ["archive-root-back", "Root & Seam / Back", "Dark crewneck with a branching tree and double helix across the back."],
+  ["archive-white-crew", "Angular crewneck", "White crewneck with a block of rust, gold and brown geometry on the chest."],
+  ["archive-hoodie-print", "No Scheme / Surface study", "Coral and black pyramids repeat across the pattern between fragments of lettering."],
+  ["archive-lowtops", "Prism / Low", "Low-top sneakers with cream laces, teal toes and multicolor panels."],
+  ["archive-hightops", "Spectrum / High", "Black high-tops with bands of yellow, red and teal over geometric fragments."],
+] as const;
 
 export default function MeLaNiNa() {
   useArtworkFragment("atelier-studies");
+  useArtworkFragment("pyramid-no-scheme");
+  useArtworkFragment("root-and-seam");
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
+      <nav aria-label="Explore the collection" className="relative z-10 mx-auto flex w-[92%] max-w-[1500px] flex-wrap gap-x-5 gap-y-1 border-b border-[#d6b66a]/35 py-2 text-sm text-[#f3d7ac]">
+        <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#pyramid-no-scheme">Pyramid No Scheme</a>
+        <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#root-and-seam">Root &amp; Seam</a>
+        <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#atelier-studies">Three silhouettes</a>
+        <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/index.html#fashion"}>Watch the Mill Jacket ↗</a>
+      </nav>
       <BlueprintChapter
         index="05 · Skin · Identity Sovereignty" title="MeLaNiNa"
         line="Pyramid No Scheme." frame="fashion" tone="identity" focus="65% center"
         alt="A model looks over their shoulder in a dark, geometrically seamed jacket inside a textile mill."
-        description="Collection 001 moves the pyramid from print to pattern. Concept only; the collection remains in development."
+        description="Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust: keep the structure visible and turn the scrutiny back on any hidden scheme. Collection 001 is a design study in development."
         scene={{ id: "fashion", label: "The mill jacket" }}
         next={{ id: "mobility", label: "The Mela Nation pickup" }}
       />
 
       <AtelierOpening />
-        <MeLaNiNaSeamStudy />
+      <MeLaNiNaSeamStudy />
 
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#080706] py-28">
+      <section id="pyramid-no-scheme" tabIndex={-1} className="relative scroll-mt-24 overflow-hidden border-b border-white/10 bg-[#080706] py-16 md:py-24">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_42%,rgba(214,182,106,.10),transparent_28%),radial-gradient(circle_at_22%_60%,rgba(217,135,88,.09),transparent_24%)]" />
         <div className="relative mx-auto grid max-w-[1500px] gap-16 px-6 lg:grid-cols-[.82fr_1.18fr] lg:items-center lg:px-14">
           <div>
@@ -169,35 +141,47 @@ export default function MeLaNiNa() {
               <span className="text-white/35">No Scheme.</span>
             </h2>
             <p className="mt-8 max-w-[610px] text-lg leading-8 text-white/52">
-              How much of a pyramid can you take away before its shape disappears? The collection remains in development.
+              The pyramid is a shape, not a sales pitch. The name inverts the Foundational Black American Mandate of Mistrust: keep the scrutiny, show the structure, and remove the scheme.
             </p>
           </div>
-          <figure
-            data-melanina-collection-archive="true"
-            className="relative overflow-hidden border border-[#d6b66a]/25 bg-black shadow-[0_28px_90px_rgba(0,0,0,.45)]"
-          >
-            <div className="relative aspect-[5/4] overflow-hidden bg-[#080706]">
-              <img
-                src={VIDEO.melanina.poster}
-                alt="MeLaNiNa Collection 001 — Pyramid No Scheme source rendering"
-                className="absolute inset-0 h-full w-full object-cover"
-                loading="eager"
-                decoding="async"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_52%,rgba(5,5,5,.82)_100%),radial-gradient(circle_at_50%_40%,transparent_0%,rgba(5,5,5,.14)_72%)]" />
-              <div className="pointer-events-none absolute inset-0 opacity-[.22] mix-blend-screen">
-                <PyramidMark />
-              </div>
-            </div>
-            <figcaption className="flex flex-col gap-2 border-t border-white/10 px-5 py-4 text-[9px] uppercase tracking-[.18em] text-white/42 sm:flex-row sm:items-center sm:justify-between">
-              <span>{VIDEO.melanina.caption} · Collection source visual</span>
-              <span className="text-[#d6b66a]/70">
-                {PROVENANCE_LABEL[VIDEO.melanina.provenance]}
-              </span>
+          <figure id="root-and-seam" tabIndex={-1} className="m-0 scroll-mt-24 overflow-hidden border border-[#d6b66a]/30 bg-[#13110d]">
+            <img
+              src={fashionMedia + "root-and-seam-768.webp"}
+              srcSet={[768, 1440, 3840].map(w => fashionMedia + "root-and-seam-" + w + ".webp " + w + "w").join(", ")}
+              sizes="(min-width: 1536px) 760px, (min-width: 1024px) 52vw, 92vw"
+              width={3840}
+              height={2160}
+              className="block h-auto w-full"
+              alt="A charcoal crewneck laid flat on wood, with a tree rooted around a double helix and terracotta marks down the sleeves."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="flex flex-wrap items-center justify-between gap-x-5 px-5 py-3 text-sm text-[#eee1cc]">
+              <span><strong>Root &amp; Seam</strong> · Native 4K design render, not a manufactured sample.</span>
+              <a className="inline-flex min-h-11 items-center text-[#f3d7ac] underline underline-offset-4" href={fashionMedia + "root-and-seam-3840.webp"}>View full 4K render ↗</a>
             </figcaption>
           </figure>
         </div>
 
+      <section aria-labelledby="melanina-urban-archive" className="mx-auto my-12 w-[92%] max-w-[1500px]">
+        <h3 id="melanina-urban-archive" className="mb-5 font-serif text-3xl">Streetwear from the archive</h3>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {URBAN_ARCHIVE.map(([key, label, alt]) => (
+            <figure key={key} className="m-0 min-w-0 border border-[#d6b66a]/20">
+              <img src={fashionMedia + key + "-640.webp"} loading="lazy" decoding="async" alt={alt} className="block aspect-square w-full bg-[#ece6db] object-contain" />
+              <figcaption className="px-3 py-3 text-sm text-[#eee1cc]">{label}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-[#d7c8b4]">Original archive design artwork and mockups, not product listings.</p>
+        <details className="mt-5 border-y border-[#d6b66a]/20 py-3" data-melanina-collection-archive="true">
+          <summary className="cursor-pointer text-[#f3d7ac]">Open the earlier collection visual</summary>
+          <figure className="my-4 max-w-2xl">
+            <img src={VIDEO.melanina.poster} alt="Earlier Pyramid No Scheme collection artwork." loading="lazy" className="block h-auto w-full" />
+            <figcaption className="mt-2 text-sm text-[#d7c8b4]">{VIDEO.melanina.caption} · Collection source visual · {PROVENANCE_LABEL[VIDEO.melanina.provenance]}</figcaption>
+          </figure>
+        </details>
+      </section>
       <SourceStudies collection="melanina" />
       <a className="atelier-route" href={import.meta.env.BASE_URL+"mela-nation/"}>
         <img src={import.meta.env.BASE_URL+"studio/road.webp"} srcSet={import.meta.env.BASE_URL+"studio/road.webp 1672w, "+import.meta.env.BASE_URL+"studio/road-uhd.webp 3840w"} sizes="100vw" alt="" loading="lazy" />
