@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#08090d">
 <title>The Living Blueprint · HeruAhmose Studios</title>
 <link rel="stylesheet" href="type.css">
+<script src="../trai-estate-arrivals.js" defer></script>
 <style>
 *{box-sizing:border-box}html{background:#06070a;color:#fff7e9;color-scheme:dark;--gold:#f4d096;--rule:#edc68c55;--gutter:clamp(20px,4.4vw,190px);font-family:Georgia,'Times New Roman',serif}
 body,h1,h2,p,figure{margin:0}body{-webkit-font-smoothing:antialiased}button,a{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}button{font:inherit;border:0;padding:0;background:none}
@@ -707,7 +708,20 @@ async function render(){
  directory.hidden=!seeVentures;view.hidden=!s;scrollTo(0,0);
  if(seeVentures){
   fit(false);document.title='Visit the ventures · The Living Blueprint';
-  el('#ventures-title').focus({preventScroll:true});return;
+  const directoryTitle=el('#ventures-title');
+  directoryTitle.focus({preventScroll:true});
+  // Native fragment handling can supersede the first focus on document load.
+  // Restore it only if the user has not moved focus, and do not move the view.
+  function restoreDirectoryFocus(){
+   requestAnimationFrame(()=>{
+    if(location.hash==='#ventures' &&
+      [document.body,document.documentElement,directory].includes(document.activeElement))
+     directoryTitle.focus({preventScroll:true});
+   });
+  }
+  if(document.readyState==='complete')restoreDirectoryFocus();
+  else addEventListener('load',restoreDirectoryFocus,{once:true});
+  return;
  }
  if(!s){
   fit(false);document.title='The Living Blueprint · HeruAhmose Studios';

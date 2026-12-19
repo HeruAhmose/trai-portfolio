@@ -756,25 +756,17 @@
     linear-gradient(145deg, #020407, #080d15 52%, #010203);
   will-change: opacity, clip-path, filter, transform;
 }
+.trai-v5-transition::before { animation: none; }
 .trai-v5-transition__veil {
   position: absolute;
-  inset: -15%;
+  inset: 0;
   z-index: 0;
-  opacity: .78;
-  background:
-    repeating-radial-gradient(circle at 50% 50%,
-      transparent 0 22px,
-      color-mix(in srgb, var(--accent) 6%, transparent) 23px 24px,
-      transparent 25px 46px),
-    conic-gradient(from 0deg at 50% 50%,
-      transparent 0 11%,
-      color-mix(in srgb, var(--secondary) 8%, transparent) 12% 13%,
-      transparent 14% 37%,
-      color-mix(in srgb, var(--accent) 7%, transparent) 38% 39%,
-      transparent 40% 100%);
-  filter: blur(.2px);
-  transform: scale(1.08) rotate(-2deg);
-  mix-blend-mode: screen;
+  background: radial-gradient(ellipse at center,
+    transparent 0 29%,
+    color-mix(in srgb, var(--accent) 26%, transparent) 29.2% 29.5%,
+    transparent 29.7% 43%,
+    color-mix(in srgb, var(--secondary) 20%, transparent) 43.2% 43.5%,
+    transparent 43.7% 100%);
   pointer-events: none;
 }
 .trai-v5-transition__axis {
@@ -783,7 +775,7 @@
   left: 50%;
   top: 50%;
   width: min(78vw, 62rem);
-  height: 1px;
+  height: 2px;
   transform: translate(-50%, -50%);
   background:
     linear-gradient(90deg,
@@ -807,7 +799,7 @@
   height: .42rem;
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 72%, white);
-  box-shadow: 0 0 22px var(--accent);
+  box-shadow: 0 0 9px var(--accent);
   transform: translateY(-50%);
 }
 .trai-v5-transition__axis::before { left: 0; }
@@ -816,9 +808,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  transform-origin:
-    var(--trai-v5-origin-x, 50%)
-    var(--trai-v5-origin-y, 50%);
+  transform-origin: center;
   will-change: opacity, transform, filter;
 }
 .trai-v5-transition__field--source {
@@ -828,6 +818,9 @@
   opacity: 0;
   transform: scale(1.024);
 }
+.trai-v5-transition .trai-v5-transition__field *,
+.trai-v5-transition .trai-v5-transition__field *::before,
+.trai-v5-transition .trai-v5-transition__field *::after { animation: none; }
 .trai-v5-transition__copy {
   will-change: opacity, transform, filter;
 }
@@ -1591,10 +1584,15 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       creditLabel: "Photo credit",
     };
     if (id === "melanina") return {
-      stem: new URL("media/melanina/root-and-seam-", base).href, widths: [768, 1440, 3840],
-      caption: "Root & Seam · native 4K design render, not a manufactured sample",
-      focus: "64% 48%", credit: new URL("melanina/#root-and-seam", base).href,
-      creditLabel: "Design source",
+      stem: new URL("studio/mill-jacket-observatory-", base).href,
+      widths: [480, 960, 1672],
+      original: new URL("studio/fashion.webp", base).href,
+      caption: "Mill Jacket · collection concept",
+      focus: "50% 50%",
+      alt: "Concept artwork of a model in a dark geometric jacket beside a mill window.",
+      sizes: "(max-width: 760px) 92vw, min(92vw, 96dvh, 1120px)",
+      credit: "https://heruahmose.github.io/trai-portfolio/melanina/#blueprint-fashion",
+      creditLabel: "Original design archive",
     };
     if (id === "trai") return {
       stem: new URL("media/cinematic/atlas-", base).href, widths: [768, 1440, 3840],
@@ -1613,7 +1611,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     if (!plate || viewport.querySelector(".trai-v5-environment")) return;
     var image = document.createElement("img");
     image.className = "trai-v5-environment";
-    image.alt = "";
+    image.alt = plate.alt || "";
     image.loading = "lazy";
     image.decoding = "async";
     image.referrerPolicy = "no-referrer";
@@ -1630,8 +1628,12 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
         // The engraved, source-independent SVG remains the full view.
       });
     }, { once: true });
-    image.sizes = "(max-width: 760px) 100vw, (min-width: 1700px) calc(100vw - 22rem), 80vw";
-    image.srcset = plate.widths.map(function (w) { return plate.stem + w + ".webp " + w + "w"; }).join(", ");
+    image.sizes = plate.sizes || "(max-width: 760px) 100vw, (min-width: 1700px) calc(100vw - 22rem), 80vw";
+    image.srcset = plate.widths.map(function (w) {
+      var asset = plate.original && w === plate.widths[plate.widths.length - 1]
+        ? plate.original : plate.stem + w + ".webp";
+      return asset + " " + w + "w";
+    }).join(", ");
     image.src = plate.stem + plate.widths[0] + ".webp";
     viewport.prepend(image);
   }
@@ -1688,10 +1690,21 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     ].forEach(function (item) {
       var row = document.createElement("li");
       var link = document.createElement("a");
-      link.href = new URL(item[1], script.src).href;
+      var destination = new URL(item[1], script.src);
+      link.href = destination.href;
       link.textContent = item[0];
-      // Ordinary links preserve exact chapter URLs and normal new-tab behavior.
+      // Keep the true link for browser commands, reduced motion, and no JS.
       link.dataset.traiEstateStop = "true";
+      link.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey ||
+            link.hasAttribute("target") || link.hasAttribute("download") ||
+            destination.pathname === window.location.pathname ||
+            !canPlayPortalBeat() || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            !window.TRAIEstateArrival || state.busy) return;
+        event.preventDefault();
+        void transitionToCompanion(destination.href, link);
+      });
       row.appendChild(link);
       list.appendChild(row);
     });
@@ -2079,8 +2092,8 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
   }
 
   function playPortalBeat(overlay, arrival) {
-    var duration = arrival ? 880 : 540;
-    var ease = "cubic-bezier(.22,.7,.2,1)";
+    var duration = arrival ? 780 : 670;
+    var ease = "cubic-bezier(.20,.72,.26,1)";
     var source = overlay.querySelector(".trai-v5-transition__field--source");
     var destination = overlay.querySelector(".trai-v5-transition__field--destination");
     var axis = overlay.querySelector(".trai-v5-transition__axis");
@@ -2090,36 +2103,33 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       return animateFinite(node, frames, { duration: duration, easing: ease, fill: "both" });
     }
 
-    // The destination mark is the match point on both sides of the link.
-    // Keep the page visible: no near-black shutter followed by a second flash.
-    var fullField = "circle(150% at 50% 50%)";
+    // Hold the same destination geometry across the cut, then let the page resolve.
+    var match = { opacity: 0.66, clipPath: "circle(150% at 50% 50%)" };
+    var axisMatch = { opacity: 0.68, transform: "translate(-50%,-50%) scaleX(1)" };
+    var destinationMatch = { opacity: 1, transform: "scale(1)" };
+    var veilMatch = { opacity: 0.56, transform: "scale(1)" };
     var cover = arrival
-      ? [
-          { opacity: 0.30, clipPath: fullField },
-          { opacity: 0.17, clipPath: fullField, offset: 0.44 },
-          { opacity: 0, clipPath: fullField },
-        ]
-      : [
-          { opacity: 0, clipPath: "circle(0% at " + point + ")" },
-          { opacity: 0.40, clipPath: "circle(80% at " + point + ")", offset: 0.55 },
-          { opacity: 0.30, clipPath: fullField },
-        ];
-    var axisMatch = { opacity: 0.28, transform: "translate(-50%,-50%) scaleX(1)" };
-    var destinationMatch = { opacity: 0.72, transform: "scale(1)" };
-
+      ? [match, { opacity: 0.45, clipPath: match.clipPath, offset: 0.30 },
+        { opacity: 0, clipPath: match.clipPath }]
+      : [{ opacity: 0, clipPath: "circle(1% at " + point + ")" },
+        { opacity: 0.62, clipPath: "circle(90% at 50% 50%)", offset: 0.54 }, match];
     var tracks = [
       track(overlay, cover),
-      track(source, [
-        { opacity: arrival ? 0 : 0.48, transform: "scale(1)" },
-        { opacity: 0, transform: "scale(0.98)" },
-      ]),
+      track(source, arrival
+        ? [{ opacity: 0, transform: "scale(0.92)" }, { opacity: 0, transform: "scale(0.92)" }]
+        : [{ opacity: 0.48, transform: "scale(1.10)" },
+          { opacity: 0, transform: "scale(0.92)", offset: 0.68 },
+          { opacity: 0, transform: "scale(0.92)" }]),
       track(destination, arrival
-        ? [destinationMatch, { opacity: 0, transform: "scale(1.018)" }]
-        : [{ opacity: 0, transform: "scale(1.024)" }, destinationMatch]),
-      track(veil, [{ opacity: 0.08 }, { opacity: 0.16, offset: 0.35 }, { opacity: 0.08 }]),
+        ? [destinationMatch, { opacity: 0, transform: "scale(1.035)" }]
+        : [{ opacity: 0, transform: "scale(0.70)" },
+          { opacity: 0.82, transform: "scale(0.94)", offset: 0.59 }, destinationMatch]),
+      track(veil, arrival
+        ? [veilMatch, { opacity: 0, transform: "scale(1.045)" }]
+        : [{ opacity: 0, transform: "scale(0.82)" }, veilMatch]),
       track(axis, arrival
-        ? [axisMatch, { opacity: 0, transform: "translate(-50%,-50%) scaleX(1.025)" }]
-        : [{ opacity: 0, transform: "translate(-50%,-50%) scaleX(0.82)" }, axisMatch]),
+        ? [axisMatch, { opacity: 0, transform: "translate(-50%,-50%) scaleX(1.03)" }]
+        : [{ opacity: 0, transform: "translate(-50%,-50%) scaleX(0.28)" }, axisMatch]),
     ];
     var deadline;
     return Promise.race([
@@ -2149,8 +2159,20 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
   }
 
   async function transitionToWorld(world, source) {
-    var fromId = currentWorldId();
-    if (!world || !world.url || world.id === fromId || state.busy) return;
+    var current = currentWorldId();
+    if (!world || !world.url || world.id === current || state.busy) return;
+    var companionSource = !current && SELF === "trai" &&
+      location.origin === "https://heruahmose.github.io" &&
+      ["/trai-portfolio/research", "/trai-portfolio/nu-ta-meri", "/trai-portfolio/trai-coin"]
+        .includes(normalizedPath(location.pathname));
+    if (companionSource && world.id === "trai") {
+      // A return within the estate cannot authenticate a different world.
+      // Leave through the Portal and let TRAI's own opening handle arrival.
+      if (canPlayPortalBeat()) await transitionToCompanion(world.url, source);
+      else window.location.assign(world.url);
+      return;
+    }
+    var fromId = current || (companionSource ? "trai" : null);
     state.busy = true;
     closePortal();
     if (!fromId) {
@@ -2171,6 +2193,33 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       // Choreography is optional. A broken effect must not break navigation.
     }
     if (state.transitionNode === overlay) window.location.assign(href);
+  }
+
+  async function transitionToCompanion(href, link) {
+    var world = state.worlds.get("trai");
+    if (!world) {
+      window.location.assign(href);
+      return;
+    }
+    state.busy = true;
+    var overlay;
+    try {
+      // Measure the initiating link while the Observatory is still open.
+      overlay = transitionNode(world, "departure", state.current, link);
+      overlay.dataset.traiEstateDeparture = "true";
+    } catch {
+      // Match the common Portal guarantee: motion never blocks navigation.
+    }
+    closePortal();
+    if (overlay) {
+      try { await playPortalBeat(overlay, false); } catch { /* Navigate normally. */ }
+      if (state.transitionNode !== overlay) return;
+      overlay.remove();
+    }
+    state.transitionNode = null;
+    state.busy = false;
+    window.TRAIEstateArrival?.arm(href);
+    window.location.assign(href);
   }
 
   function cleanProtocolUrl(url) {
@@ -2667,3 +2716,4 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     );
   }
 })();
+
