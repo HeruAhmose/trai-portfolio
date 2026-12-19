@@ -818,9 +818,9 @@
   opacity: 0;
   transform: scale(1.024);
 }
-.trai-v5-transition__field *,
-.trai-v5-transition__field *::before,
-.trai-v5-transition__field *::after { animation: none; }
+.trai-v5-transition .trai-v5-transition__field *,
+.trai-v5-transition .trai-v5-transition__field *::before,
+.trai-v5-transition .trai-v5-transition__field *::after { animation: none; }
 .trai-v5-transition__copy {
   will-change: opacity, transform, filter;
 }
