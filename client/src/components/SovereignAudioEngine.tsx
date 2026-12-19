@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 /**
  * SovereignAudioEngine — local Web Audio ambient soundscape.
@@ -18,7 +18,6 @@ export const SovereignAudioEngine: React.FC<{
   const masterGainRef = useRef<GainNode | null>(null);
   const [initialized, setInitialized] = useState(false);
   const [contextState, setContextState] = useState<AudioContextState | 'uninitialized'>('uninitialized');
-  const [showPrompt, setShowPrompt] = useState(true);
 
   const initAudio = useCallback(() => {
     if (ctxRef.current) return ctxRef.current;
@@ -114,8 +113,7 @@ export const SovereignAudioEngine: React.FC<{
         gain.gain.setValueAtTime(gain.gain.value, now);
         gain.gain.linearRampToValueAtTime(oscillatorLevels[i] || 0.04, now + 1.8 + i * 0.18);
       });
-      setShowPrompt(false);
-      window.dispatchEvent(new CustomEvent('trai:audio-enabled', { detail: { volume: boundedVolume } }));
+        window.dispatchEvent(new CustomEvent('trai:audio-enabled', { detail: { volume: boundedVolume } }));
     } else {
       master.gain.cancelScheduledValues(now);
       master.gain.setValueAtTime(0, now);
@@ -153,7 +151,6 @@ export const SovereignAudioEngine: React.FC<{
 
   const handleToggle = () => {
     if (!initialized) initAudio();
-    setShowPrompt(false);
     onToggle();
   };
 
@@ -197,24 +194,6 @@ export const SovereignAudioEngine: React.FC<{
         <span>{enabled ? 'Sound On' : 'Sound Off'}</span>
       </motion.button>
 
-      <AnimatePresence>
-        {showPrompt && !enabled && (
-          <motion.div
-            data-audio-opt-in-prompt="true"
-            className="fixed bottom-32 right-4 z-40 max-w-[210px] border border-[#d8aa43]/20 p-3 text-xs font-sans leading-relaxed text-[#f4f0e6]/60"
-            style={{ background: 'rgba(5,7,9,0.92)', backdropFilter: 'blur(10px)' }}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ delay: 1.2 }}
-          >
-            Sound is off by default. Enable the local ceremonial soundscape when you want it.
-            <button onClick={() => setShowPrompt(false)} className="mt-2 block text-[#d8aa43]/70 transition-colors hover:text-[#d8aa43]">
-              Dismiss
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 };
