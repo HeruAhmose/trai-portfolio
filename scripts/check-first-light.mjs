@@ -12,7 +12,10 @@ assert(args.every(arg => arg === "--decode" || arg === supplied), "Unknown optio
 const publicDir = supplied ? supplied.slice("--public=".length) : "client/public";
 assert(publicDir, "Missing --public directory");
 const decode = args.includes("--decode");
-const read = name => readFileSync(join(publicDir, "studio", name));
+const read = name => {
+  assert(typeof name === "string" && /^[a-z0-9-]+\.(?:html|json|webp)$/.test(name), "Invalid Studio asset filename");
+  return readFileSync(join(publicDir, "studio", name));
+};
 const film = JSON.parse(read("first-light.json"));
 const page = read("index.html").toString();
 const embedded = (start, end) => JSON.parse(page.split(start)[1].split(end)[0]);
@@ -115,7 +118,8 @@ function verifyDecode(data, pixels, label) {
   ], { input: data, encoding: "utf8", timeout: 15000 });
   assert.ifError(child.error);
   assert.equal(child.status, 0, `${label}: ${child.stderr}`);
-  assert.match(child.stdout, new RegExp(`^#dimensions 0: ${pixels.join("x")}$`, "m"), label);
+  const outputLines = child.stdout.split(/\r?\n/);
+  assert(outputLines.includes(`#dimensions 0: ${pixels[0]}x${pixels[1]}`), label);
   assert.equal(child.stdout.split("\n").filter(line => /^0,/.test(line)).length, 1, label);
 }
 for (const name of assetNames) {
