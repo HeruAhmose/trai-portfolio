@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trai.example/sitemap.xml
+Sitemap: https://heruahmose.github.io/trai-portfolio/sitemap.xml
