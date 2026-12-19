@@ -229,6 +229,25 @@
         max-width: 48ch;
         text-wrap: pretty;
       }
+      .story-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 1.5rem;
+      }
+      #venture-directory {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: #f8d79f;
+        font-size: clamp(13px, 1vw, 21px);
+        text-decoration: underline;
+        text-underline-offset: 0.23em;
+      }
+      #venture-directory:focus-visible {
+        outline: 2px solid #f8d79f;
+        outline-offset: 4px;
+      }
       #link {
         display: inline-flex;
         gap: 1.2em;
@@ -657,11 +676,14 @@
         <p id="act"></p>
         <h1 id="title">The Living Blueprint</h1>
         <p id="copy"></p>
-        <a id="link"
-          ><span></span
-          ><svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M5 19 19 5M6 5h13v13" /></svg
-        ></a>
+        <nav class="story-links" aria-label="Visit the connected sites">
+          <a id="link"
+            ><span></span
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+          <a id="venture-directory" href="../studio/index.html#ventures">Explore all ventures</a>
+        </nav>
       </article>
       <footer>
         <div id="track" role="group" aria-label="Jump to a photograph"></div>
@@ -766,8 +788,8 @@
           chapter: 2,
           title: "Leave the keys in their hands",
           copy: "Proposed navigation practice: the applicant keeps the keyboard.",
-          cta: "Find technology help",
-          url: "https://techbridge-collective.org/get-help",
+          cta: "See the proposed TechBridge pilot",
+          url: "https://techbridge-collective.org/about#crossing-title",
           alt: "Hands at a laptop keyboard",
           author: "Pexels · 37771535 · Pexels",
           base: "https://heruahmose.github.io/trai-portfolio/photography/",
@@ -910,8 +932,8 @@
           chapter: 6,
           title: "Under tension",
           copy: "",
-          cta: "Trace the seven ventures",
-          url: "https://heruahmose.github.io/trai-portfolio/",
+          cta: "See where the material leads",
+          url: "../studio/index.html#ventures",
           alt: "Threads on a loom",
           author: "Pexels · 32655889 · Pexels",
           base: "https://heruahmose.github.io/blue-gold-daily/assets/photography/",

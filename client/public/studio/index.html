@@ -201,6 +201,23 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 @media(min-aspect-ratio:4/5){#shotName{display:block;position:absolute;bottom:clamp(78px,10vh,240px);left:4vw;color:white;font:italic clamp(24px,2.4vw,90px) "Archive Serif",serif;text-shadow:0 1px 8px black,0 0 24px #000;pointer-events:none}#screen:has(img.end) #shotName{display:none}}
 
 @media(min-aspect-ratio:5/4){#view:not(.clean) #still[data-id=road]{width:81%;left:19%;object-position:center;mask-image:linear-gradient(90deg,transparent,#000 25%)}#view:has(#still[data-id=road]) #story{max-width:33vw}}
+/* Separate the living venture destinations from the film's scene index. */
+#visit-ventures{display:inline-flex;align-items:center;min-height:44px;padding:.55em 1.25em;background:#281b11;border:1px solid #e0b67d96;color:#ffe4b9;text-align:center}
+#visit-ventures:is(:hover,:focus-visible){background:#3b2717;color:#fff4dc}
+#ventures{min-height:100svh;background:radial-gradient(ellipse at top right,#302112,transparent 55%),#080b10;padding:clamp(28px,6vw,112px) var(--gutter)}
+#ventures header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.1rem 1rem;margin-bottom:clamp(32px,5vw,92px)}
+#ventures header a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold)}
+#ventures-title{font-size:clamp(42px,7vw,128px);margin:0 0 .3em}
+#ventures ul{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,6vw,126px)}
+#ventures li{min-width:0;border-top:1px solid var(--rule)}
+#ventures li a{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.8em .25em;font-size:clamp(19px,2.1vw,40px);line-height:1.14}
+#ventures li a:after{content:"↗";color:var(--gold);font-size:.7em}
+#ventures li a:is(:hover,:focus-visible){color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
+#ventures h3{margin:2.5em 0 .7em;color:var(--gold)}
+#screen .frame-links{display:flex;align-items:center;gap:.2em 1rem;flex-wrap:wrap}
+#screen #frameVisit{color:#f4d096;border-bottom:1px solid var(--rule);font:inherit}
+@media(max-width:1000px),(max-aspect-ratio:5/4){#signature #visit-ventures{margin-bottom:.1em}}
+@media(max-width:600px){#ventures ul{grid-template-columns:minmax(0,1fr)}#screen .frame-links{justify-content:center;text-align:center}#screen #frameVisit{font:500 12px/1.35 system-ui,sans-serif}}
 </style>
 </head>
 <body>
@@ -209,7 +226,27 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <symbol id="grid" viewBox="0 0 24 24"><path d="M2 2H10V10H2ZM14 2H22V10H14ZM2 14H10V22H2ZM14 14H22V22H14Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 <symbol id="full" viewBox="0 0 24 24"><path d="M2 9V2H9M15 2H22V9M2 15V22H9M15 22H22V15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
 <symbol id="arrow" viewBox="0 0 40 20"><path d="M0 10H38M29 1L38 10L29 19" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></defs></svg>
-<main id="cover"><nav id="worlds" aria-label="Enter a world"></nav><div id="signature"><div id="light"></div><h1>The Living Blueprint</h1><p>HeruAhmose Studios</p><div class="cover-actions"><button class="micro" id="play" aria-label="Play First Light, a one-minute film with music"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2L22 12L4 22Z" fill="currentColor"/></svg>Play film</button><button class="micro" id="all"><svg aria-hidden="true"><use href="#grid"/></svg>All scenes</button></div></div></main>
+<main id="cover"><nav id="worlds" aria-label="Choose a scene"></nav><div id="signature"><div id="light"></div><h1>The Living Blueprint</h1><p>HeruAhmose Studios</p><a class="micro" id="visit-ventures" href="#ventures">Visit the ventures</a><div class="cover-actions"><button class="micro" id="play" aria-label="Watch First Light, a one-minute visual study with music"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2L22 12L4 22Z" fill="currentColor"/></svg>Watch First Light</button><button class="micro" id="all"><svg aria-hidden="true"><use href="#grid"/></svg>All scenes</button></div></div></main>
+<main id="ventures" hidden aria-labelledby="ventures-title">
+  <header><a class="micro" id="venture-back" href="#cover">← Back to the blueprint</a><a class="micro" id="venture-studies" href="studies.html">Design studies ↗</a></header>
+  <h2 id="ventures-title" tabindex="-1">Visit the ventures</h2>
+  <ul aria-label="Venture destinations">
+    <li><a data-venture="trai" href="https://heruahmose.github.io/trai-portfolio/">TRAI</a></li>
+    <li><a data-venture="peoples" href="https://heruahmose.github.io/peoples-portfolio/">Peoples Portfolio</a></li>
+    <li><a data-venture="califia" href="https://heruahmose.github.io/QueenCalifia-CyberAI/#califia">Queen Califia</a></li>
+    <li><a data-venture="tamerian" href="https://tamerian-materials.com/#filament-study">Tamerian Materials</a></li>
+    <li><a data-venture="techbridge" href="https://techbridge-collective.org/about#crossing-title">TechBridge Collective</a></li>
+    <li><a data-venture="bluegold" href="https://heruahmose.github.io/blue-gold-daily/product.html">True Mélange Φ · Blue-Gold Daily</a></li>
+    <li><a data-venture="melanina" href="https://heruahmose.github.io/trai-portfolio/melanina/#atelier-studies">MeLaNiNa · Atelier studies</a></li>
+    <li><a data-venture="mela" href="https://heruahmose.github.io/trai-portfolio/mela-nation/#mobility">Mela Nation</a></li>
+    <li><a data-venture="foundation" href="https://heruahmose.github.io/trai-portfolio/peoples-foundation/">The Peoples Foundation</a></li>
+  </ul>
+  <h3 class="micro" id="related-title">Related projects</h3>
+  <ul aria-labelledby="related-title">
+    <li><a data-venture="aether" href="https://heruahmose.github.io/trai-portfolio/research/">Project Aether · Research</a></li>
+    <li><a data-venture="nutameri" href="https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival">Nu Ta Meri · Meridian arrival</a></li>
+  </ul>
+</main>
 <main id="view" hidden>
 <img id="still" alt=""><div id="veil"></div>
 <header><a class="brand" href="#cover"><svg class="emblem" aria-hidden="true"><use href="#seal"/></svg>The Living Blueprint</a><div id="tools">
@@ -222,10 +259,10 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 </main>
 <dialog id="tray" aria-label="All scenes"><header><a class="brand" href="#cover"><svg class="emblem" aria-hidden="true"><use href="#seal"/></svg>First Light</a><div class="traytools"><a class="micro" id="studies">Design studies ↗</a><button class="micro" id="close" aria-label="Close scene index"><span>Close</span> ×</button></div></header><nav id="frames" aria-label="Scene index"></nav></dialog>
 
-<dialog id="screen" aria-label="First Light, a one-minute film of concept stills with instrumental music">
+<dialog id="screen" aria-label="First Light, a visual study of concept stills with instrumental music">
  <header><span class="micro">First Light</span><span class="footnote micro">AI concept art · Original score · 1 min</span><button class="micro" id="leave" autofocus>Close <span aria-hidden="true" class="close-x">×</span></button></header>
  <div id="projection"></div><p id="shotName"></p>
- <footer><a id="frameGo" href="#aether" aria-label="Open the current scene">Project Aether</a><audio controls preload="none" id="score" aria-label="Play, pause, seek or mute First Light"></audio><span id="filmStatus" class="micro">01 / 23</span></footer>
+ <footer><div class="frame-links"><a id="frameGo" href="#aether" aria-label="Open scene: Project Aether">Open scene</a><a id="frameVisit" href="https://heruahmose.github.io/trai-portfolio/research/">Visit Project Aether</a></div><audio controls preload="none" id="score" aria-label="Play, pause, seek or mute First Light"></audio><span id="filmStatus" class="micro">01 / 23</span></footer>
 </dialog>
 <noscript>Enable JavaScript to open First Light.</noscript>
 <script>
@@ -551,6 +588,7 @@ const tiles=book.map((s,i)=>{
  return a;
 });
 el('#studies').href=media?'https://heruahmose.github.io/trai-portfolio/studio/studies.html':'studies.html';
+el('#venture-studies').href=el('#studies').href;
 el('#all').onclick=el('#index').onclick=()=>{tray.showModal();tray.scrollTop=0};
 el('#close').onclick=()=>tray.close();
 function focusSceneTitle() {
@@ -588,7 +626,7 @@ let start;
 view.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
 view.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(t.clientY-start.clientY))move(dx>0?-1:1);start=null},{passive:true});
 addEventListener('keydown',e=>{
- if(screening.open||tray.open||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(view.hidden||screening.open||tray.open||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape'){if(view.classList.contains('clean'))fit(false);else location.hash='cover'}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
 });
@@ -601,8 +639,19 @@ async function render(){
  const focusPickedScene=scenePick===location.hash;
  scenePick=null;
  tiles.forEach((a,i)=>i===cursor?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- el('#cover').hidden=!!s;view.hidden=!s;scrollTo(0,0);
- if(!s){fit(false);document.title='The Living Blueprint · HeruAhmose Studios';return}
+ const seeVentures=location.hash==='#ventures',directory=el('#ventures');
+ const returningFromVentures=!directory.hidden&&location.hash==='#cover';
+ el('#cover').hidden=Boolean(s)||seeVentures;
+ directory.hidden=!seeVentures;view.hidden=!s;scrollTo(0,0);
+ if(seeVentures){
+  fit(false);document.title='Visit the ventures · The Living Blueprint';
+  el('#ventures-title').focus({preventScroll:true});return;
+ }
+ if(!s){
+  fit(false);document.title='The Living Blueprint · HeruAhmose Studios';
+  if(returningFromVentures)el('#visit-ventures').focus({preventScroll:true});
+  return;
+ }
  document.title=s.world+' · '+s.title;
  el('#scene').textContent=s.title;
  el('#scene-title').textContent=s.world;
@@ -620,7 +669,7 @@ async function render(){
 }
 
 // Audio time is the edit clock. The images are the same responsive stills as the gallery.
-const screening=el('#screen'),projection=el('#projection'),score=el('#score'),frameGo=el('#frameGo');
+const screening=el('#screen'),projection=el('#projection'),score=el('#score'),frameGo=el('#frameGo'),frameVisit=el('#frameVisit');
 const edit=[
   [
     0,
@@ -768,6 +817,13 @@ const edit=[
   ]
 ].map(([at,name,cut,title])=>({at,cut,title,shot:book.find(s=>s.name===name)}));
 let shown=-1,serial=0,pending=[];
+function filmLinks(shot){
+ frameGo.textContent=shot?'Open scene':'All scenes';
+ frameGo.href=shot?'#'+shot.id:'#cover';
+ frameGo.setAttribute('aria-label',shot?'Open scene: '+shot.world+' · '+shot.title:'Open all scenes');
+ frameVisit.href=shot?shot.url:'#ventures';
+ frameVisit.textContent=shot?'Visit '+shot.world:'Visit the ventures';
+}
 function filmFrame(force=false){
  if(!screening.open)return;
  let i=0;
@@ -795,9 +851,7 @@ function filmFrame(force=false){
   projection.append(frame);
   el('#shotName').textContent=shot?shot.title:'The Living Blueprint';
   status.textContent=shot?pad(i+1)+' / '+book.length:'End titles';
-  frameGo.textContent=shot?(title||shot.world):'All scenes';
-  frameGo.href=shot?'#'+shot.id:'#cover';
-  frameGo.setAttribute('aria-label',shot?'Explore '+shot.world+' · '+shot.title:'Explore all scenes');
+  filmLinks(shot);
   if(!reduce.matches&&!score.paused&&prev&&consecutive&&(cut==='edge'||cut==='dissolve')){
    const keys=cut==='edge'?[{clipPath:'polygon(0 0,0 0,0 100%,0 100%)'},{clipPath:'polygon(0 0,63% 0,47% 100%,0 100%)'},{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}]:[{opacity:0},{opacity:1}];
    const a=frame.animate(keys,{duration:470,easing:'ease-in-out'});
@@ -814,6 +868,7 @@ el('#play').onclick=()=>{
  screening.showModal();
  if(!score.getAttribute('src'))score.src='first-light.mp3';
  score.currentTime=0;
+ filmLinks(edit[0].shot);
  filmFrame(true);
  score.play().catch(()=>{if(screening.open&&score.paused)score.focus()});
 };
@@ -835,6 +890,10 @@ frameGo.onclick=e=>{
  screening.close();
  if(frameGo.hash==='#cover'){e.preventDefault();el('#all').click()}
 };
+frameVisit.addEventListener('click',event=>{
+ const isNativePageLink=event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey;
+ if(isNativePageLink&&frameVisit.getAttribute('href')==='#ventures')screening.close();
+});
 addEventListener('hashchange',render);
 render();
 </script>
