@@ -152,7 +152,6 @@ export default function MeLaNiNa() {
           </div>
           <section id="root-and-seam" aria-labelledby="root-and-seam-title" tabIndex={-1} className="m-0 scroll-mt-24 border border-[#d6b66a]/30 bg-[#13110d] p-6 md:p-9">
             <h3 id="root-and-seam-title" className="mb-3 font-serif text-3xl">Root &amp; Seam</h3>
-            <p className="mb-3 text-sm text-[#eee1cc]">The root structure turns around a double helix; the terracotta markings carry the drawing down each sleeve. This is a design render, not a manufactured sample.</p>
             <a className="inline-flex min-h-11 items-center text-[#f3d7ac] underline underline-offset-4" href={fashionMedia + "root-and-seam-3840.webp"}>View full 4K render ↗</a>
           </section>
         </div>

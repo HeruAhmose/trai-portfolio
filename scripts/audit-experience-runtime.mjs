@@ -189,10 +189,12 @@ async function main() {
   await evaluate(`document.querySelector(${JSON.stringify(rootControl)}).scrollIntoView({ block: 'center', behavior: 'instant' })`);
   await trustedClick(rootControl);
   await waitFor("Root & Seam fragment", `location.hash === '#root-and-seam'`);
-  await waitFor("decoded Root & Seam artwork", `(() => {
-    const image = document.querySelector('#root-and-seam img');
+  await waitFor("decoded, unique Root & Seam opening and its linked detailed study", `(() => {
+    const image = document.querySelector('.blueprint-canvas[data-artwork=override] .blueprint-frame img');
     return image?.complete && image.naturalWidth > 0 &&
-      /root-and-seam-(768|1440|3840)[.]webp$/.test(image.currentSrc);
+      /root-and-seam-(768|1440|3840)[.]webp$/.test(image.currentSrc) &&
+      document.querySelectorAll('img[src*="root-and-seam-"]').length === 1 &&
+      document.getElementById('root-and-seam')?.getAttribute('aria-labelledby') === 'root-and-seam-title';
   })()`);
   const archiveSummary = '[data-melanina-collection-archive="true"] > summary';
   // Use the native summary's default click action, not a forced open attribute.
@@ -215,7 +217,7 @@ async function main() {
     cursor: Boolean(document.querySelector('[data-sovereign-cursor="true"]')),
     overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
     collectionImage: Boolean(document.querySelector('details[data-melanina-collection-archive="true"][open] img')?.naturalWidth),
-    nativeHero: Boolean(document.querySelector('#root-and-seam img')?.naturalWidth),
+    nativeHero: Boolean(document.querySelector('.blueprint-canvas[data-artwork=override] .blueprint-frame img')?.naturalWidth),
     fullHeroLink: /root-and-seam-3840[.]webp$/.test(document.querySelector('#root-and-seam a')?.href || ''),
     collectionAnchors: ['#pyramid-no-scheme', '#root-and-seam', '#atelier-studies'].every(hash =>
       document.querySelector('nav[aria-label="Explore the collection"] a[href="' + hash + '"]') &&
