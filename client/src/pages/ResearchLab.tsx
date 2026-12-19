@@ -1,3 +1,4 @@
+import { AetherOpening } from "@/components/VentureOpenings";
 import { BlueprintChapter } from "@/components/BlueprintChapter";
 import { SourceStudies } from "@/components/SourceStudies";
 import { StudioPlate } from "@/components/Photo";
@@ -17,7 +18,8 @@ export default function ResearchLab() {
         scene={{ id: "aether", label: "Where the light holds still" }}
         next={{ id: "tamerian", label: "The cut edge" }}
       />
-      <SourceStudies collection="aether" />
+      <AetherOpening />
+        <SourceStudies collection="aether" />
 
 
       <section className="photo-split container mx-auto border-t border-border px-4 py-16 scroll-mt-24" id="helm" tabIndex={-1} aria-labelledby="helm-title">
