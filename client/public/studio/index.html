@@ -230,6 +230,8 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 .opening-stage:has(img:not([hidden])){aspect-ratio:16/9}
 .opening-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .opening-go:not([hidden]){display:inline-flex;text-decoration:underline;color:#ffda95}
+#view:has(#native-seam-study:not([hidden])) .actions{flex-wrap:wrap;column-gap:1.25rem;row-gap:0}
+#native-seam-study{color:#ffe1af}
 </style>
 </head>
 <body>
@@ -238,13 +240,14 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <symbol id="grid" viewBox="0 0 24 24"><path d="M2 2H10V10H2ZM14 2H22V10H14ZM2 14H10V22H2ZM14 14H22V22H14Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 <symbol id="full" viewBox="0 0 24 24"><path d="M2 9V2H9M15 2H22V9M2 15V22H9M15 22H22V15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
 <symbol id="arrow" viewBox="0 0 40 20"><path d="M0 10H38M29 1L38 10L29 19" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></defs></svg>
-<main id="cover"><nav id="worlds" aria-label="Choose a scene"></nav><div id="signature"><div id="light"></div><h1>The Living Blueprint</h1><p>HeruAhmose Studios</p><a class="micro" id="visit-ventures" href="#ventures">Visit the ventures</a><div class="cover-actions"><button class="micro" id="play" aria-label="Watch First Light, a one-minute visual study with music"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2L22 12L4 22Z" fill="currentColor"/></svg>Watch First Light</button><button class="micro" id="all"><svg aria-hidden="true"><use href="#grid"/></svg>All scenes</button></div></div><details id="opening-edit">
+<main id="cover"><nav id="worlds" aria-label="Choose a scene"></nav><div id="signature"><div id="light"></div><h1>The Living Blueprint</h1><p>HeruAhmose Studios</p><a class="micro" id="visit-ventures" href="#ventures">Visit the ventures</a><div class="cover-actions"><button class="micro" id="play" aria-label="Watch First Light, a one-minute visual study with music"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2L22 12L4 22Z" fill="currentColor"/></svg>Watch First Light</button><button class="micro" id="all"><svg aria-hidden="true"><use href="#grid"/></svg>All scenes</button></div></div></main>
+<details id="opening-edit">
  <summary>Begin with an object</summary>
  <div class="opening-objects" role="group" aria-label="Opening object"><button type="button" data-opening="fashion">The jacket</button><button type="button" data-opening="mobility">The parcel</button><button type="button" data-opening="aether">The standing wave</button></div>
  <div class="opening-stage"><img alt="" hidden></div>
  <p class="opening-status" role="status">Choose a frame to reveal its connection.</p>
  <a class="opening-go" hidden></a>
-</details></main>
+</details>
 <main id="ventures" hidden aria-labelledby="ventures-title">
   <header><a class="micro" id="venture-back" href="#cover">← Back to the blueprint</a><a class="micro" id="venture-studies" href="studies.html">Design studies ↗</a></header>
   <h2 id="ventures-title" tabindex="-1">Visit the ventures</h2>
@@ -271,7 +274,7 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <button class="micro" id="fit" aria-label="Show the full frame" aria-pressed="false"><svg aria-hidden="true"><use href="#full"/></svg><span>Full frame</span></button>
 <button class="micro" id="index" aria-label="All scenes"><svg aria-hidden="true"><use href="#grid"/></svg><span>All scenes</span></button>
 </div></header>
-<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><div class="actions"><a id="visit"></a></div></article>
+<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><div class="actions"><a id="visit"></a><a id="native-seam-study" href="https://heruahmose.github.io/trai-portfolio/melanina/#interrupted-seam-study" hidden>Inspect the native 4K seam ↗</a></div></article>
 <footer><div id="meter"></div><div id="info"><span class="note">AI concept art &nbsp; / &nbsp; </span><a id="download" download>4K upscale ↓</a><a id="road-credit" href="../photography/credits.html#mobility" hidden>Illustrative photo credit ↗</a></div>
 <div class="transport"><button id="prev" aria-label="Previous scene"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count" class="micro"></span><button id="next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></footer>
 </main>
@@ -588,10 +591,17 @@ openingEdit.addEventListener('click',async event=>{
  const ticket=++openingTicket, scene=book.find(item=>item.id===button.dataset.opening);
  const status=openingEdit.querySelector('.opening-status');
  status.textContent='Preparing the frame…';
- const img=new Image(); img.src=src(scene);
+ const nativeJacket=scene.id==='fashion'&&!media;
+ const img=new Image();
+ if(nativeJacket){
+  const seam=width=>'../media/melanina/interrupted-seam-'+width+'.webp';
+  img.sizes='(min-width: 1138px) 1024px, 90vw';
+  img.srcset=[480,768,1152,1440,3840].map(width=>seam(width)+' '+width+'w').join(', ');
+  img.src=seam(768);
+ }else img.src=src(scene);
  try{await img.decode()}catch{if(ticket===openingTicket)status.textContent='That frame is unavailable. Choose another object.';return}
  if(ticket!==openingTicket)return;
- img.alt=scene.alt;
+ img.alt=nativeJacket?"Copper textile, dark teal seams and interrupted triangular brass pull. Original Blender construction study.":scene.alt;
  const stage=openingEdit.querySelector('.opening-stage'), previous=stage.querySelector('img');
  stage.append(img);
  if(previous&&!previous.hidden&&!reduce.matches&&img.animate){
@@ -600,7 +610,7 @@ openingEdit.addEventListener('click',async event=>{
    stage.prepend(img);
  }else previous?.remove();
  for(const control of openingEdit.querySelectorAll('button[data-opening]'))control.setAttribute('aria-pressed',String(control===button));
- status.textContent=openingLabel[scene.id];
+ status.textContent=nativeJacket?"Interrupted Seam · from a native 4K Blender source":openingLabel[scene.id];
  const go=openingEdit.querySelector('.opening-go');go.href='#'+scene.id;go.textContent='Open the scene ↗';go.hidden=false;
 });
 const grid=el('#worlds');
@@ -693,6 +703,7 @@ async function render(){
  const seeVentures=location.hash==='#ventures',directory=el('#ventures');
  const returningFromVentures=!directory.hidden&&location.hash==='#cover';
  el('#cover').hidden=Boolean(s)||seeVentures;
+ openingEdit.hidden=Boolean(s)||seeVentures;
  directory.hidden=!seeVentures;view.hidden=!s;scrollTo(0,0);
  if(seeVentures){
   fit(false);document.title='Visit the ventures · The Living Blueprint';
@@ -708,6 +719,7 @@ async function render(){
  el('#scene-title').textContent=s.world;
  el('#copy').textContent=s.id==='road'?'':s.text;
  el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
+ el('#native-seam-study').hidden=s.id!=='melanina';
  const isRoad=s.id==='road';
  el('#info .note').hidden=isRoad;el('#download').hidden=isRoad;el('#road-credit').hidden=!isRoad;
  el('#download').href=src(s,true);el('#download').download='HeruAhmose-'+s.name+'-UHD.webp';

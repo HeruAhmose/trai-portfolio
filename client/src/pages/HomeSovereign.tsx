@@ -376,7 +376,29 @@ export default function HomeSovereign() {
           </nav>
         </div>
         <div className="studio-triptych">
-          <StudioPlate id="melanina" lazy />
+          <a
+            className="studio-plate"
+            href={import.meta.env.BASE_URL + "studio/index.html#melanina"}
+            data-native-seam-card
+          >
+            <img
+              data-studio="melanina"
+              src={asset("/media/melanina/interrupted-seam-480.webp")}
+              srcSet={[480, 768, 1152, 1440, 3840]
+                .map(width => asset(`/media/melanina/interrupted-seam-${width}.webp`) + ` ${width}w`)
+                .join(", ")}
+              sizes="(min-width: 1024px) 30vw, 90vw"
+              width={3840}
+              height={2160}
+              loading="lazy"
+              decoding="async"
+              alt="Copper-toned textile between dark teal seams, with visible stitches and an interrupted triangular brass pull."
+            />
+            <span className="studio-meta">
+              <span>MeLaNiNa · Native 4K source</span>
+              <b>Interrupted Seam ↗</b>
+            </span>
+          </a>
           <StudioPlate id="mobility" lazy />
           <StudioPlate id="califia" lazy />
         </div>
