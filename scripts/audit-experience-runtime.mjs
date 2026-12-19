@@ -189,8 +189,26 @@ async function main() {
   await evaluate(`document.querySelector(${JSON.stringify(rootControl)}).scrollIntoView({ block: 'center', behavior: 'instant' })`);
   await trustedClick(rootControl);
   await waitFor("Root & Seam fragment", `location.hash === '#root-and-seam'`);
-  await waitFor("decoded, unique Root & Seam opening and its linked detailed study", `(() => {
-    const image = document.querySelector('.blueprint-canvas[data-artwork=override] .blueprint-frame img');
+  await waitFor("three decoded original MeLaNiNa archive studies", `(() => {
+    const artworks = Array.from(document.querySelectorAll('.melanina-edition__plates img'));
+    return artworks.length === 3 && ['jacket', 'dress', 'low'].every((key, index) => {
+      const image = artworks[index];
+      return image.complete && image.naturalWidth > 0 && image.currentSrc.includes('/edition-' + key + '-');
+    });
+  })()`);
+  await evaluate(`document.querySelector('.melanina-edition__plates button').click()`);
+  await waitFor("decoded reduced-motion artwork inspection and exact mobility handoff", `(() => {
+    const dialog = document.querySelector('#melanina-inspection[open]');
+    const image = dialog?.querySelector('img');
+    const handoff = dialog?.querySelector('.melanina-inspection__handoff')?.href || '';
+    return image?.complete && image.naturalWidth > 0 && getComputedStyle(image).animationName === 'none' &&
+      handoff.endsWith('/mela-nation/#road');
+  })()`);
+  await evaluate(`document.querySelector('#melanina-inspection button').click()`);
+  await waitFor("close original look inspection", `!document.querySelector('#melanina-inspection[open]')`);
+  await evaluate(`document.querySelector('#root-and-seam img').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  await waitFor("decoded, unique Root & Seam concept with its linked detailed study", `(() => {
+    const image = document.querySelector('#root-and-seam img');
     return image?.complete && image.naturalWidth > 0 &&
       /root-and-seam-(768|1440|3840)[.]webp$/.test(image.currentSrc) &&
       document.querySelectorAll('img[src*="root-and-seam-"]').length === 1 &&
@@ -217,7 +235,7 @@ async function main() {
     cursor: Boolean(document.querySelector('[data-sovereign-cursor="true"]')),
     overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
     collectionImage: Boolean(document.querySelector('details[data-melanina-collection-archive="true"][open] img')?.naturalWidth),
-    nativeHero: Boolean(document.querySelector('.blueprint-canvas[data-artwork=override] .blueprint-frame img')?.naturalWidth),
+    nativeStudy: Boolean(document.querySelector('#root-and-seam img')?.naturalWidth),
     fullHeroLink: /root-and-seam-3840[.]webp$/.test(document.querySelector('#root-and-seam a')?.href || ''),
     collectionAnchors: ['#pyramid-no-scheme', '#root-and-seam', '#atelier-studies'].every(hash =>
       document.querySelector('nav[aria-label="Explore the collection"] a[href="' + hash + '"]') &&
@@ -225,7 +243,7 @@ async function main() {
     ),
     millLink: (document.querySelector('nav[aria-label="Explore the collection"] a[href$="#fashion"]')?.href || '').endsWith('/studio/index.html#fashion')
   })`));
-  if (!reduced.media || reduced.marker !== "true" || reduced.cursor || reduced.overflow > 2 || !reduced.collectionImage || !reduced.nativeHero || !reduced.fullHeroLink || !reduced.collectionAnchors || !reduced.millLink) {
+  if (!reduced.media || reduced.marker !== "true" || reduced.cursor || reduced.overflow > 2 || !reduced.collectionImage || !reduced.nativeStudy || !reduced.fullHeroLink || !reduced.collectionAnchors || !reduced.millLink) {
     fail("reduced motion", "Reduced-motion experience contract failed", reduced);
   }
   report.checks.push({ check: "reduced-motion experience", status: report.failures.some(f => f.check === "reduced motion") ? "failed" : "passed", ...reduced });

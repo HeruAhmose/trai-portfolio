@@ -2,8 +2,8 @@ import { AtelierOpening } from "@/components/VentureOpenings";
 import { SourceStudies } from "@/components/SourceStudies";
 import { MeLaNiNaSeamStudy } from "@/components/MeLaNiNaSeamStudy";
 import { useArtworkFragment } from "@/hooks/useArtworkFragment";
-import { BlueprintChapter } from "@/components/BlueprintChapter";
-import React from "react";
+import "./MeLaNiNaEditorial.css";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { IdentityTextileVisual } from "@/components/OrganVisuals";
@@ -90,6 +90,12 @@ const PYRAMID_LANGUAGE = [
 
 const fashionMedia = import.meta.env.BASE_URL + "media/melanina/";
 
+const EDITION = [
+  ["edition-jacket", "01 / Geometry", "Geometric jacket", "Jacket design with copper and slate geometry across a cream ground."],
+  ["edition-dress", "02 / Drape", "One-shoulder dress", "One-shoulder dress design in earth tones with sculptural asymmetric draping."],
+  ["edition-low", "03 / Pattern", "Patterned low-top", "Cream low-top sneakers with a dark layered geometric pattern."],
+] as const;
+
 const URBAN_ARCHIVE = [
   ["archive-root-back", "Root & Seam / Back", "Dark crewneck with a branching tree and double helix across the back."],
   ["archive-white-crew", "Angular crewneck", "White crewneck with a block of rust, gold and brown geometry on the chest."],
@@ -97,6 +103,71 @@ const URBAN_ARCHIVE = [
   ["archive-lowtops", "Prism / Low", "Low-top sneakers with cream laces, teal toes and multicolor panels."],
   ["archive-hightops", "Spectrum / High", "Black high-tops with bands of yellow, red and teal over geometric fragments."],
 ] as const;
+
+function EditionInspection() {
+  const [active, setActive] = useState(0);
+  const frame = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const [key, number, title, alt] = EDITION[active];
+
+  function show(index: number, button: HTMLButtonElement) {
+    setActive(index);
+    trigger.current = button;
+    frame.current?.showModal();
+  }
+
+  function change(offset: number) {
+    setActive(index => (index + offset + EDITION.length) % EDITION.length);
+  }
+
+  return (
+    <>
+      <div className="melanina-edition__plates">
+        {EDITION.map(([key, number, title, alt], index) => (
+          <figure key={key}>
+            <button type="button" aria-haspopup="dialog" aria-controls="melanina-inspection"
+              aria-label={`Inspect ${title}`} onClick={event => show(index, event.currentTarget)}>
+              <img src={fashionMedia + key + "-768.webp"}
+                srcSet={[768, 1440].map(w => fashionMedia + key + "-" + w + ".webp " + w + "w").join(", ")}
+                sizes="(max-width: 679px) 88vw, (max-width: 1399px) 30vw, 490px"
+                width={768} height={768} alt={alt}
+                fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />
+              <span aria-hidden="true">Inspect</span>
+            </button>
+            <figcaption><span>{number}</span><strong>{title}</strong></figcaption>
+          </figure>
+        ))}
+      </div>
+      <dialog ref={frame} id="melanina-inspection" className="melanina-inspection"
+        aria-labelledby="melanina-inspection-title"
+        onClose={() => trigger.current?.focus({ preventScroll: true })}
+        onKeyDown={event => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            change(event.key === "ArrowLeft" ? -1 : 1);
+          }
+        }}>
+        <div className="melanina-inspection__header">
+          <div role="status"><p>{number} · Look {active + 1} of {EDITION.length}</p>
+            <h2 id="melanina-inspection-title">{title}</h2>
+          </div>
+          <button type="button" onClick={() => frame.current?.close()}>Close</button>
+        </div>
+        <img key={key} src={fashionMedia + key + "-1440.webp"} alt={alt}
+          width={1440} height={1440} loading="lazy" decoding="async" />
+        <div className="melanina-inspection__controls">
+          <button type="button" onClick={() => change(-1)}>Previous look</button>
+          <button type="button" onClick={() => change(1)}>Next look</button>
+          <a href={fashionMedia + key + "-2048.webp"} target="_blank" rel="noopener">Full source resolution</a>
+        </div>
+        <p>Archive design mockup · Not a manufactured sample</p>
+        <a className="melanina-inspection__handoff" href={import.meta.env.BASE_URL + "mela-nation/#road"}>
+          From garment to delivery: follow the Mela Nation road
+        </a>
+      </dialog>
+    </>
+  );
+}
 
 export default function MeLaNiNa() {
   useArtworkFragment("atelier-studies");
@@ -110,20 +181,15 @@ export default function MeLaNiNa() {
         <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#atelier-studies">Three silhouettes</a>
         <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/index.html#fashion"}>Watch the Mill Jacket ↗</a>
       </nav>
-      <BlueprintChapter
-        index="05 · Skin · Identity Sovereignty" title="MeLaNiNa"
-        line="Root & Seam." frame="fashion" tone="identity" focus="center"
-        artwork={{
-          src: fashionMedia + "root-and-seam-768.webp",
-          srcSet: [768, 1440, 3840].map(w => fashionMedia + "root-and-seam-" + w + ".webp " + w + "w").join(", "),
-          sizes: "100vw",
-          caption: "Root & Seam · Native 4K source render · Not a manufactured sample",
-        }}
-        alt="A charcoal crewneck laid flat on wood, with a tree rooted around a double helix and terracotta marks down the sleeves."
-        description="Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust: keep the structure visible and turn the scrutiny back on any hidden scheme. Collection 001 is a design study in development."
-        scene={{ id: "fashion", label: "The mill jacket" }}
-        next={{ id: "mobility", label: "The Mela Nation pickup" }}
-      />
+      <section className="melanina-edition" aria-labelledby="blueprint-fashion">
+        <header>
+          <p>05 · Skin · Identity Sovereignty · Collection 001</p>
+          <h1 id="blueprint-fashion">MeLaNiNa</h1>
+          <p>Pyramid No Scheme.</p>
+        </header>
+        <EditionInspection />
+        <p className="melanina-edition__disclosure">Original MeLaNiNa archive design mockups · Not manufactured samples</p>
+      </section>
 
       <AtelierOpening />
       <MeLaNiNaSeamStudy />
@@ -152,6 +218,14 @@ export default function MeLaNiNa() {
           </div>
           <section id="root-and-seam" aria-labelledby="root-and-seam-title" tabIndex={-1} className="m-0 scroll-mt-24 border border-[#d6b66a]/30 bg-[#13110d] p-6 md:p-9">
             <h3 id="root-and-seam-title" className="mb-3 font-serif text-3xl">Root &amp; Seam</h3>
+            <figure className="m-0">
+              <img src={fashionMedia + "root-and-seam-768.webp"}
+                srcSet={[768, 1440, 3840].map(w => fashionMedia + "root-and-seam-" + w + ".webp " + w + "w").join(", ")}
+                sizes="(min-width: 1024px) 52vw, 88vw" width={3840} height={2160} loading="lazy" decoding="async"
+                alt="Design render of a charcoal crewneck with a tree rooted around a double helix."
+                className="block h-auto w-full" />
+              <figcaption className="mt-3 text-sm text-[#d7c8b4]">Native 4K design render · Not a manufactured sample</figcaption>
+            </figure>
             <a className="inline-flex min-h-11 items-center text-[#f3d7ac] underline underline-offset-4" href={fashionMedia + "root-and-seam-3840.webp"}>View full 4K render ↗</a>
           </section>
         </div>
