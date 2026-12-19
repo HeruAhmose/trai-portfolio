@@ -3,12 +3,11 @@ import { SourceStudies } from "@/components/SourceStudies";
 import { useState } from "react";
 import { asset } from "@/lib/media";
 import { motion } from "framer-motion";
-import AMCVisualization from "@/components/AMCVisualization";
+import { MaterialsConstituentPlate } from "@/components/MaterialsConstituentPlate";
 import { EnhancedPatentExplorer } from "@/components/EnhancedPatentExplorer";
 import ManufacturingProcess from "@/components/ManufacturingProcess";
 import { InteractiveButton } from "@/components/InteractiveButton";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
-import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 
 export default function MaterialsScience() {
   const [activeTab, setActiveTab] = useState<
@@ -18,9 +17,7 @@ export default function MaterialsScience() {
 
   return (
     <div className="min-h-screen relative" style={{ background: "#050709" }}>
-      <div className="fixed inset-0 pointer-events-none z-0 opacity-20">
-        <SovereignNebulaGL variant="copper" />
-      </div>
+
       <div className="relative z-[1]">
         {/* Header */}
         <section className="photo-split container mx-auto px-4 py-16">
@@ -85,68 +82,7 @@ export default function MaterialsScience() {
               transition={{ duration: 0.6 }}
               className="space-y-8"
             >
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* Main Visualization */}
-                <div className="lg:col-span-2">
-                  <AMCVisualization isActive={activeTab === "visualization"} />
-                </div>
-
-                {/* Constituents Info */}
-                <motion.div
-                  className="space-y-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  <h3 className="font-bold text-foreground text-lg">
-                    CONSTITUENTS
-                  </h3>
-                  {[
-                    {
-                      name: "Hemp-Carbon Matrix",
-                      color: "#ffd700",
-                      role: "Pyrolysis 700–1400°C · Conductivity 10²–10⁶ S/m",
-                    },
-                    {
-                      name: "Quartz SiO₂",
-                      color: "#00d9ff",
-                      role: "Piezoelectric · 15–45% composition",
-                    },
-                    {
-                      name: "Tourmaline",
-                      color: "#ff00ff",
-                      role: "Dual piezo/pyro · 3–25% composition",
-                    },
-                    {
-                      name: "Magnetite Fe₃O₄",
-                      color: "#00ff88",
-                      role: "Ferrimagnetic · 2–20% composition",
-                    },
-                  ].map((constituent, idx) => (
-                    <motion.div
-                      key={idx}
-                      className="p-4 rounded border border-border bg-card hover:border-primary transition-colors"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.3 + idx * 0.1 }}
-                      whileHover={{ x: 4 }}
-                    >
-                      <div className="flex items-center gap-3 mb-2">
-                        <div
-                          className="w-4 h-4 rounded"
-                          style={{ backgroundColor: constituent.color }}
-                        />
-                        <h4 className="font-semibold text-foreground">
-                          {constituent.name}
-                        </h4>
-                      </div>
-                      <p className="text-xs text-muted-foreground">
-                        {constituent.role}
-                      </p>
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </div>
+              <MaterialsConstituentPlate />
 
               {/* Description */}
               <motion.div
