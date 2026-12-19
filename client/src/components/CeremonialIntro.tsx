@@ -184,7 +184,7 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
           aria-modal="true"
           aria-label="TRAI ceremonial introduction"
           data-ceremonial-sound={preferences.enabled ? "on" : "off"}
-          className="fixed inset-0 z-[2147483000] flex items-center justify-center overflow-hidden"
+          className="fixed inset-0 z-[2147483000] overflow-hidden"
           style={{ background: "#050709" }}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -196,7 +196,7 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
             aria-hidden="true"
           />
 
-          <div className="absolute right-4 top-4 z-20 flex items-center gap-2 sm:right-8 sm:top-8">
+          <div className="absolute inset-x-4 top-4 z-20 flex flex-wrap items-center justify-end gap-2 sm:inset-x-8 sm:top-8 [@media(max-height:660px)]:top-2">
             <button
               type="button"
               data-intro-sound-toggle="true"
@@ -215,7 +215,7 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
             </button>
           </div>
 
-          <div className="relative z-10 mx-auto flex min-h-full w-full max-w-4xl flex-col items-center justify-end px-5 pb-12 pt-[45vh] text-center sm:pb-16">
+          <div className="absolute inset-0 z-10 overflow-y-auto overscroll-contain"><div className="mx-auto flex min-h-full w-full max-w-4xl flex-col items-center justify-end px-5 pb-12 pt-[min(45svh,24rem)] text-center sm:pb-16 [@media(max-height:660px)]:pb-4 [@media(max-height:660px)]:pt-[clamp(4.5rem,24svh,9rem)]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={phase}
@@ -225,23 +225,23 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
                 transition={{ duration: reduceMotion ? 0 : 0.35 }}
                 className="max-w-3xl"
               >
-                <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#d8aa43] sm:text-xs">
+                <p className="mb-4 [@media(max-height:660px)]:mb-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#d8aa43] sm:text-xs">
                   {current.eyebrow}
                 </p>
                 <h1
-                  className="text-[clamp(2.3rem,7vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.03em] text-[#f4f0e6]"
+                  className="text-[clamp(2.3rem,7vw,5.4rem)] [@media(max-height:660px)]:text-[clamp(1.85rem,6.5vw,3rem)] font-bold leading-[0.95] tracking-[-0.03em] text-[#f4f0e6]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {current.title}
                 </h1>
-                <p className="mx-auto mt-5 max-w-2xl text-sm leading-6 text-[#f4f0e6]/70 sm:text-base">
+                <p className="mx-auto mt-5 [@media(max-height:660px)]:mt-3 max-w-2xl text-sm leading-6 text-[#f4f0e6]/70 sm:text-base">
                   {current.body}
                 </p>
               </motion.div>
             </AnimatePresence>
 
             <div
-              className="mt-8 flex items-center gap-2"
+              className="mt-8 [@media(max-height:660px)]:mt-4 flex items-center gap-2"
               aria-label={`Introduction step ${phase + 1} of 3`}
             >
               {[0, 1, 2].map(index => (
@@ -259,14 +259,14 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
               autoFocus
               onClick={advance}
               onMouseEnter={sound.hover}
-              className="mt-7 min-w-48 rounded-full bg-[#d8aa43] px-7 py-3 text-sm font-black uppercase tracking-[0.16em] text-[#050709] transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="mt-7 [@media(max-height:660px)]:mt-4 min-w-48 rounded-full bg-[#d8aa43] px-7 py-3 text-sm font-black uppercase tracking-[0.16em] text-[#050709] transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               {phase === 2 ? "Enter TRAI" : "Continue"}
             </button>
-            <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-white/45">
+            <p className="mt-4 [@media(max-height:660px)]:mt-2 text-[10px] uppercase tracking-[0.16em] text-white/45">
               User-paced · Enter or Space activates · Right Arrow continues · Escape skips
             </p>
-          </div>
+          </div></div>
         </motion.div>
       )}
     </AnimatePresence>
