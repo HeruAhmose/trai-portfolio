@@ -112,8 +112,14 @@ export default function MeLaNiNa() {
       </nav>
       <BlueprintChapter
         index="05 · Skin · Identity Sovereignty" title="MeLaNiNa"
-        line="Pyramid No Scheme." frame="fashion" tone="identity" focus="65% center"
-        alt="A model looks over their shoulder in a dark, geometrically seamed jacket inside a textile mill."
+        line="Root & Seam." frame="fashion" tone="identity" focus="center"
+        artwork={{
+          src: fashionMedia + "root-and-seam-768.webp",
+          srcSet: [768, 1440, 3840].map(w => fashionMedia + "root-and-seam-" + w + ".webp " + w + "w").join(", "),
+          sizes: "100vw",
+          caption: "Root & Seam · Native 4K source render · Not a manufactured sample",
+        }}
+        alt="A charcoal crewneck laid flat on wood, with a tree rooted around a double helix and terracotta marks down the sleeves."
         description="Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust: keep the structure visible and turn the scrutiny back on any hidden scheme. Collection 001 is a design study in development."
         scene={{ id: "fashion", label: "The mill jacket" }}
         next={{ id: "mobility", label: "The Mela Nation pickup" }}
@@ -144,23 +150,11 @@ export default function MeLaNiNa() {
               The pyramid is a shape, not a sales pitch. The name inverts the Foundational Black American Mandate of Mistrust: keep the scrutiny, show the structure, and remove the scheme.
             </p>
           </div>
-          <figure id="root-and-seam" tabIndex={-1} className="m-0 scroll-mt-24 overflow-hidden border border-[#d6b66a]/30 bg-[#13110d]">
-            <img
-              src={fashionMedia + "root-and-seam-768.webp"}
-              srcSet={[768, 1440, 3840].map(w => fashionMedia + "root-and-seam-" + w + ".webp " + w + "w").join(", ")}
-              sizes="(min-width: 1536px) 760px, (min-width: 1024px) 52vw, 92vw"
-              width={3840}
-              height={2160}
-              className="block h-auto w-full"
-              alt="A charcoal crewneck laid flat on wood, with a tree rooted around a double helix and terracotta marks down the sleeves."
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption className="flex flex-wrap items-center justify-between gap-x-5 px-5 py-3 text-sm text-[#eee1cc]">
-              <span><strong>Root &amp; Seam</strong> · Native 4K design render, not a manufactured sample.</span>
-              <a className="inline-flex min-h-11 items-center text-[#f3d7ac] underline underline-offset-4" href={fashionMedia + "root-and-seam-3840.webp"}>View full 4K render ↗</a>
-            </figcaption>
-          </figure>
+          <section id="root-and-seam" aria-labelledby="root-and-seam-title" tabIndex={-1} className="m-0 scroll-mt-24 border border-[#d6b66a]/30 bg-[#13110d] p-6 md:p-9">
+            <h3 id="root-and-seam-title" className="mb-3 font-serif text-3xl">Root &amp; Seam</h3>
+            <p className="mb-3 text-sm text-[#eee1cc]">The root structure turns around a double helix; the terracotta markings carry the drawing down each sleeve. This is a design render, not a manufactured sample.</p>
+            <a className="inline-flex min-h-11 items-center text-[#f3d7ac] underline underline-offset-4" href={fashionMedia + "root-and-seam-3840.webp"}>View full 4K render ↗</a>
+          </section>
         </div>
 
       <section aria-labelledby="melanina-urban-archive" className="mx-auto my-12 w-[92%] max-w-[1500px]">
@@ -183,11 +177,15 @@ export default function MeLaNiNa() {
         </details>
       </section>
       <SourceStudies collection="melanina" />
-      <a className="atelier-route" href={import.meta.env.BASE_URL+"mela-nation/"}>
-        <img src={import.meta.env.BASE_URL+"studio/road.webp"} srcSet={import.meta.env.BASE_URL+"studio/road.webp 1672w, "+import.meta.env.BASE_URL+"studio/road-uhd.webp 3840w"} sizes="100vw" alt="" loading="lazy" />
+      <a className="atelier-route" href={import.meta.env.BASE_URL+"mela-nation/#road"}>
+        <img src={import.meta.env.BASE_URL+"photography/mobility-960.webp"} srcSet={[960, 1920, 3840].map(width => import.meta.env.BASE_URL+"photography/mobility-"+width+".webp "+width+"w").join(", ")} sizes="100vw" alt="" loading="lazy" />
         <span>From the atelier &nbsp; / &nbsp; Mela Nation</span>
         <strong>Follow the jacket ↗</strong>
       </a>
+      <div className="mx-auto flex w-[92%] max-w-[1500px] justify-end">
+        <a className="inline-flex min-h-11 items-center text-xs text-[#e4d1ae] underline underline-offset-4 focus-visible:outline focus-visible:outline-2"
+          href={import.meta.env.BASE_URL+"photography/credits.html#mobility"}>Road photograph credit ↗</a>
+      </div>
         <div className="relative mx-auto mt-20 max-w-[1500px] px-6 lg:px-14">
           <div className="grid border-y border-white/10 md:grid-cols-4">
             {PYRAMID_LANGUAGE.map(([label, title, copy], i) => (
