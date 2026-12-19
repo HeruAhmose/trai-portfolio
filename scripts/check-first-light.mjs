@@ -46,6 +46,34 @@ function assertRoutes(rows, routes, label) {
 assertRoutes(film.scenes, expected, "First Light");
 assert.equal(scenes.get("filament").cta, "Compare weave and cross-section");
 assert.match(page, /el\('#visit'\)\.href=s\.url;el\('#visit'\)\.textContent=s\.cta/);
+
+// The venture directory is distinct from the local scene index and cannot drift
+// from already verified source routes.
+const registry = JSON.parse(readFileSync("client/public/trai-ecosystem.json"));
+const home = new Map(registry.properties.map(property => [property.id, property.url]));
+const catalog = Object.fromEntries(
+  [...page.matchAll(/<a data-venture="([^"]+)" href="([^"]+)"/g)]
+    .map(([, id, href]) => [id, href])
+);
+assert.equal([...page.matchAll(/<a data-venture=/g)].length, 11);
+assert.deepEqual(catalog, {
+  trai: home.get("trai"),
+  peoples: home.get("peoples"),
+  califia: scenes.get("califia").url,
+  tamerian: scenes.get("filament").url,
+  techbridge: scenes.get("bridge").url,
+  bluegold: scenes.get("melange").url,
+  melanina: scenes.get("silhouette").url,
+  mela: scenes.get("mobility").url,
+  foundation: scenes.get("foundation").url,
+  aether: scenes.get("aether").url,
+  nutameri: scenes.get("nutameri").url,
+});
+assert.match(page, /id="visit-ventures" href="#ventures">Visit the ventures/);
+assert.match(page, /id="worlds" aria-label="Choose a scene"/);
+assert.match(page, /frameGo\.href=shot\?'#'\+shot\.id:'#cover'/);
+assert.match(page, /frameVisit\.href=shot\?shot\.url:'#ventures'/);
+
 for (const s of scenes.values()) {
   assert.equal(new URL(s.url).protocol,"https:");
   const data = read(s.name+"-uhd.webp");

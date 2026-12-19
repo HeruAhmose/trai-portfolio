@@ -370,7 +370,10 @@ export default function HomeSovereign() {
         <p>HeruAhmose Studios &nbsp; / &nbsp; The Living Blueprint</p>
         <div>
           <h2 id="study-title">The last order</h2>
-          <a href={import.meta.env.BASE_URL+"studio/index.html#cover"}>Enter First Light · 23 scenes ↗</a>
+          <nav aria-label="Explore The Living Blueprint" className="flex flex-wrap gap-x-6 gap-y-2">
+            <a className="inline-flex min-h-11 items-center" href={import.meta.env.BASE_URL + "studio/index.html#ventures"}>Visit the venture sites ↗</a>
+            <a className="inline-flex min-h-11 items-center" href={import.meta.env.BASE_URL + "studio/index.html#cover"}>Enter First Light · 23 scenes ↗</a>
+          </nav>
         </div>
         <div className="studio-triptych">
           <StudioPlate id="melanina" lazy />
