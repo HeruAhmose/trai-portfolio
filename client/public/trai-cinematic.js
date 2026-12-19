@@ -123,7 +123,7 @@
     // A chapter deep link opens on its scene, not the house introduction.
     var basePath = script ? new URL('.', script.src).pathname.replace(/\/+$/, '') : '';
     var pagePath = window.location.pathname.replace(/\/+$/, '');
-    if (REDUCE || pagePath !== basePath) { done(); return; }
+    if (REDUCE || pagePath !== basePath || window.location.hash === "#atlas-render") { done(); return; }
     try {
       if (sessionStorage.getItem(SKIPKEY)) { done(); return; }
       sessionStorage.setItem(SKIPKEY, '1');

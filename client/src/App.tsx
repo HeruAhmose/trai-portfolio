@@ -119,7 +119,7 @@ function SovereignRuntime() {
     if (typeof window !== "undefined") {
       const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
       const rootPath = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
-      if (currentPath !== rootPath) return "done";
+      if (currentPath !== rootPath || window.location.hash === "#atlas-render") return "done";
     }
     return "sovereign";
   });

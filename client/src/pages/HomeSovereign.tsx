@@ -1,3 +1,4 @@
+import { AtlasRender } from "@/components/AtlasRender";
 import { Photo, StudioPlate } from "@/components/Photo";
 import React, { useState, useEffect } from "react";
 import {
@@ -272,6 +273,17 @@ export default function HomeSovereign() {
                 >
                   Follow Mela Nation →
                 </button>
+                <a href="#atlas-render" onClick={event => {
+                  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  if (window.location.hash !== "#atlas-render") return;
+                  const target = document.getElementById("atlas-render");
+                  const details = target?.closest("details");
+                  if (details) details.open = true;
+                  target?.focus({ preventScroll: true });
+                }}
+                  className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[#f2d4a0] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8aa43]">
+                  Inspect the 4K model ↓
+                </a>
               </motion.div>
             </div>
             <div className="min-w-0">
@@ -366,6 +378,7 @@ export default function HomeSovereign() {
           />
         </motion.div>
       </section>
+      <AtlasRender />
       <section className="studio-index" aria-labelledby="study-title">
         <p>HeruAhmose Studios &nbsp; / &nbsp; The Living Blueprint</p>
         <div>
