@@ -183,7 +183,7 @@ export default function MeLaNiNa() {
       </nav>
       <section className="melanina-edition" aria-labelledby="blueprint-fashion">
         <header>
-          <p>05 / Identity Sovereignty · Collection 001</p>
+          <p>05 · Skin · Identity Sovereignty · Collection 001</p>
           <h1 id="blueprint-fashion">MeLaNiNa</h1>
           <p>Pyramid No Scheme.</p>
         </header>

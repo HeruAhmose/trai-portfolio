@@ -40,16 +40,32 @@ function deliveryIndex() {
 const base = import.meta.env.BASE_URL;
 export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
   const delivery = kind === "delivery";
-  const [index, select] = useState(() => delivery ? deliveryIndex() : 0);
+  const [arrival, setArrival] = useState(() => delivery && document.documentElement.dataset.traiAuthoredEntry === "mela");
+  const [playing, setPlaying] = useState(arrival);
+  const [index, select] = useState(() => delivery && !arrival ? deliveryIndex() : 0);
   const scenes = chapters[kind];
   const request = useRef(0);
   const [notice,setNotice] = useState("");
   const [opening, setOpening] = useState(false);
-  async function openStop(i:number) {
+  function pauseArrival() { request.current++; setNotice(""); setPlaying(false); }
+  useEffect(() => {
+    if (arrival) delete document.documentElement.dataset.traiAuthoredEntry;
+  }, [arrival]);
+  useEffect(() => {
+    if (!playing) return;
+    if (index >= scenes.length - 1) { setPlaying(false); return; }
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) { pauseArrival(); return; }
+    const stop = () => { if (motion.matches) pauseArrival(); };
+    motion.addEventListener("change", stop);
+    const next = window.setTimeout(() => void openStop(index + 1, true), 3400);
+    return () => { window.clearTimeout(next); motion.removeEventListener("change", stop); };
+  }, [index, playing, scenes.length]);
+  async function openStop(i:number, automatic=false) {
     const serial = ++request.current;
     const hash = "#" + scenes[i].id;
     if (i === index) {
-      if (delivery && location.hash !== hash) history.pushState(history.state, "", hash);
+      if (delivery && !automatic && location.hash !== hash) history.pushState(history.state, "", hash);
       setNotice("");
       return;
     }
@@ -60,9 +76,9 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
     image.sizes = "100vw";
     image.src = stem + (delivery ? "-960.webp" : ".webp");
     try { await image.decode(); }
-    catch { if (serial === request.current) setNotice(delivery ? "That stop is unavailable. The current stop remains." : "That scene is unavailable. The current scene remains."); return; }
+    catch { if (serial === request.current) { if (automatic) setPlaying(false); setNotice(delivery ? "That stop is unavailable. The current stop remains." : "That scene is unavailable. The current scene remains."); } return; }
     if (serial !== request.current) return;
-    if (delivery) history.pushState(history.state, "", hash);
+    if (delivery && !automatic) history.pushState(history.state, "", hash);
     setNotice("");
     select(i);
   }
@@ -80,7 +96,7 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
   useArtworkFragment(delivery ? s.id : "", "mela-delivery");
   useEffect(() => {
     if (!delivery) return;
-    const followFragment = () => { request.current++; setNotice(""); select(deliveryIndex()); };
+    const followFragment = () => { pauseArrival(); select(deliveryIndex()); };
     window.addEventListener("hashchange", followFragment);
     window.addEventListener("popstate", followFragment);
     return () => {
@@ -98,6 +114,10 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
       <h1 id={delivery ? s.id : undefined} tabIndex={delivery ? -1 : undefined}>{index === (delivery ? 1 : 0)
         ? (delivery?<>Mela <em>Nation</em></>:<>Queen <em>Califia</em></>)
         : s.title}</h1>
+      {arrival && <div className="dispatch-opening-controls" role="group" aria-label="Delivery opening playback">
+        <button type="button" onClick={() => playing ? pauseArrival() : (index === scenes.length - 1 ? (select(0), setPlaying(true)) : setPlaying(true))}>{playing ? "Pause opening" : index === scenes.length - 1 ? "Replay opening" : "Resume opening"}</button>
+        <button type="button" onClick={() => { pauseArrival(); setArrival(false); }}>Skip opening</button>
+      </div>}
       {!delivery && (
         <div className="dispatch-opening-controls">
           <button type="button" aria-controls="califia-opening-caption" onClick={() => {
@@ -125,7 +145,7 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
     <nav aria-label={delivery?"Delivery stops":"Decision stages"}>
       <div><span>{delivery ? "Concord, NC  /  Fictional route" : "Recorded demo  /  Synthetic case"}</span><span>{s.time}</span></div>
       <div>{scenes.map((item,i)=>
-        <button key={item.id} type="button" aria-pressed={index===i} onClick={()=>void openStop(i)}>
+        <button key={item.id} type="button" aria-pressed={index===i} onClick={()=>{pauseArrival(); void openStop(i);}}>
           <b>0{i+1}</b> {item.name}
         </button>)}</div>
       <p role="status" className="text-sm normal-case tracking-normal">{notice}</p>

@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { chapters, type OpeningName } from "./chapters";
 import "./route-opening.css";
@@ -147,6 +147,9 @@ export function RouteOpening({ name }: { name: OpeningName }) {
   const chapter = chapters[name];
   const title = useId();
   const group = useId();
+  const [arrival, setArrival] = useState(() => name === "foundation" && document.documentElement.dataset.traiAuthoredEntry === "foundation");
+  const [playing, setPlaying] = useState(arrival);
+  const opening = useRef<HTMLElement>(null);
   const [requested, setRequested] = useState(0);
   const [visited, setVisited] = useState([0]);
   const [decoded, setDecoded] = useState<string[]>([]);
@@ -166,6 +169,28 @@ export function RouteOpening({ name }: { name: OpeningName }) {
       );
   }, [decoded, pending, requested]);
 
+  function choose(index: number) {
+    setVisited(prior => prior.includes(index) ? prior : [...prior, index]);
+    setRequested(index);
+  }
+  function pause() { setPlaying(false); setRequested(current); }
+  useEffect(() => {
+    if (!arrival) return;
+    delete document.documentElement.dataset.traiAuthoredEntry;
+    opening.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [arrival]);
+  useEffect(() => {
+    if (!playing) return;
+    if (unavailable || current === chapter.frames.length - 1) { setPlaying(false); return; }
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) { pause(); return; }
+    const stop = () => { if (motion.matches) pause(); };
+    motion.addEventListener("change", stop);
+    const timer = requested === current && decoded.includes(pending)
+      ? window.setTimeout(() => choose(current + 1), 3400) : undefined;
+    return () => { window.clearTimeout(timer); motion.removeEventListener("change", stop); };
+  }, [playing, current, requested, pending, decoded, unavailable, chapter.frames.length]);
+
   const assets = [
     ...new Map(
       visited.map(index => {
@@ -181,7 +206,8 @@ export function RouteOpening({ name }: { name: OpeningName }) {
 
   return (
     <section
-      className="trai-route-opening"
+      ref={opening}
+      className="trai-route-opening scroll-mt-24"
       data-route-opening={name}
       data-cell={current}
       aria-labelledby={title}
@@ -268,6 +294,15 @@ export function RouteOpening({ name }: { name: OpeningName }) {
             ? "The next frame could not load. The current view is retained."
             : frame.caption}
         </p>
+        {arrival && (
+          <div className="dispatch-opening-controls" role="group" aria-label="Foundation opening playback">
+            <button type="button" onClick={() => {
+              if (playing) pause();
+              else { if (current === chapter.frames.length - 1) choose(0); setPlaying(true); }
+            }}>{playing ? "Pause opening" : current === chapter.frames.length - 1 ? "Replay opening" : "Resume opening"}</button>
+            <button type="button" onClick={() => { pause(); setArrival(false); }}>Skip opening</button>
+          </div>
+        )}
         <fieldset>
           <legend className="sr-only">Select the next view</legend>
           {chapter.frames.map((item, i) => (
@@ -277,10 +312,8 @@ export function RouteOpening({ name }: { name: OpeningName }) {
                 type="radio"
                 checked={requested === i}
                 onChange={() => {
-                  setVisited(prior =>
-                    prior.includes(i) ? prior : [...prior, i]
-                  );
-                  setRequested(i);
+                  setPlaying(false);
+                  choose(i);
                 }}
               />
               <span>
