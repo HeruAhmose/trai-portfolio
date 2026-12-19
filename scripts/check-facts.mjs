@@ -17,6 +17,7 @@
 import { readFileSync } from "node:fs";
 import { readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
+import "./check-sitemap.mjs";
 
 const ROOTS = [
   "client/src",
