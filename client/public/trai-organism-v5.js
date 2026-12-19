@@ -33,6 +33,13 @@
     "/trai-portfolio/peoples-foundation": "foundation",
   };
 
+  // Registration is site-wide, but the current world and departure source are
+  // physical routes. Companion chapters are not new registered worlds.
+  function currentWorldId() {
+    if (SELF !== "trai" || location.origin !== "https://heruahmose.github.io") return SELF;
+    return arrivalPaths[normalizedPath(location.pathname)] || null;
+  }
+
   // Receiver identity is route-local. Do not change the site-wide portal SELF.
   // Handoff data controls presentation only; it does not authenticate a sender.
   function incomingHandoff(url) {
@@ -1227,6 +1234,11 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
 .trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-world:is(:hover,[data-selected="true"]) { flex:0 0 auto; width:auto; min-height:44px; border:1px solid #92784d52; padding:.25rem .52rem; gap:.3rem; text-align:start; }
 .trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-world__index { min-width:0; }
 .trai-v5-observatory .trai-v5-atlas-target { position:absolute; z-index:3; left:var(--mx); top:var(--my); transform:translate(-50%,-50%); width:max(44px,8.6%); aspect-ratio:1; border-radius:50%; border:1px solid #fff1c361; background:transparent; color:#fff4d6; cursor:pointer; touch-action:manipulation; }
+.trai-v5-companions { width:min(100%,70rem); padding:.55rem 0 0; border-top:1px solid #92784d58; text-align:center; }
+.trai-v5-companions p { margin:0 0 .25rem; text-transform:uppercase; letter-spacing:.14em; color:#e2c897; font:600 .64rem/1.3 system-ui,sans-serif; }
+.trai-v5-companions ul { display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem .55rem; padding:0; margin:0; list-style:none; }
+.trai-v5-companions a { display:inline-flex; align-items:center; min-height:44px; padding:.2rem .55rem; color:#f2deba; font:600 .8rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.24em; }
+.trai-v5-companions a:focus-visible { outline:2px solid #ffdfaa; outline-offset:2px; border-radius:2px; }
 .trai-v5-observatory .trai-v5-atlas-target::after { content:"+"; position:absolute; right:0; bottom:0; width:1.15rem; height:1.15rem; border:1px solid #d5b784; border-radius:50%; background:#081016; display:grid; place-items:center; font:700 .9rem/1 system-ui,sans-serif; }
 .trai-v5-observatory .trai-v5-atlas-target:is(:hover,:focus-visible) { outline:2px solid #fff0bd; outline-offset:2px; background:#fff0bd19; }
 @media(max-width:760px) {
@@ -1369,12 +1381,20 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     );
   }
 
+  function updateCurrentMark(button, index, world) {
+    var current = world.id === currentWorldId();
+    button.dataset.current = String(current);
+    if (current) button.setAttribute("aria-current", "location");
+    else button.removeAttribute("aria-current");
+    button.querySelector(".trai-v5-world__index").textContent =
+      (world.index || String(index + 1).padStart(2, "0")) + (current ? " · CURRENT" : "");
+  }
+
   function worldButton(world, index) {
     var button = document.createElement("button");
     button.type = "button";
     button.className = "trai-v5-world";
     button.dataset.worldId = world.id;
-    button.dataset.current = String(world.id === SELF);
     button.dataset.worldSkin = world.skin || "orbit";
     button.dataset.worldKind = world.kind || "organ";
     button.dataset.worldOrgan = world.organ || world.role || "orientation";
@@ -1382,11 +1402,6 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     button.style.setProperty("--world-secondary", world.secondary || "#7dd3fc");
     button.innerHTML =
       '<span class="trai-v5-world__index">' +
-      // Canonical organ number from the manifest. Falls back to position only
-      // for a world with no index, so numbering no longer shifts depending on
-      // which site the portal is opened from.
-      escapeHtml(world.index || String(index + 1).padStart(2, "0")) +
-      (world.id === SELF ? " · CURRENT" : "") +
       "</span>" +
       "<strong>" +
       escapeHtml(world.name) +
@@ -1395,6 +1410,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       escapeHtml(world.role || "") +
       "</span>";
 
+    updateCurrentMark(button, index, world);
     button.addEventListener("pointermove", function (event) {
       var rect = button.getBoundingClientRect();
       button.style.setProperty(
@@ -1640,7 +1656,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       button.title = world.name;
       button.addEventListener("click", function () {
         selectWorld(world.id);
-        var next = state.dialog.querySelector(world.id === SELF ? '[data-world-id="' + world.id + '"]' : ".trai-v5-enter");
+        var next = state.dialog.querySelector(world.id === currentWorldId() ? '[data-world-id="' + world.id + '"]' : ".trai-v5-enter");
         if (!next) next = state.dialog.querySelector('[data-world-id="trai"]');
         if (next) next.focus({ preventScroll: true });
       });
@@ -1655,6 +1671,31 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     if (!selected) return;
     list.scrollTo({ left: list.scrollLeft + selected.getBoundingClientRect().left -
       list.getBoundingClientRect().left - 3, behavior: "instant" });
+  }
+
+  function mountEstateCompanions(index) {
+    if (SELF !== "trai") return;
+    var nav = document.createElement("nav");
+    nav.className = "trai-v5-companions";
+    nav.setAttribute("aria-label", "Within the estate");
+    nav.innerHTML = "<p>Within the estate</p><ul></ul>";
+    var list = nav.querySelector("ul");
+    [
+      ["Nu Ta Meri · Meridian arrival", "nu-ta-meri/#meridian-arrival"],
+      ["TRAI Coin · Decision ledger", "trai-coin/#decision-ledger"],
+      ["Aether Genesis · Public resonance lab", "research/#aether-resonance-lab"],
+      ["The Living Blueprint · Venture directory", "studio/index.html#ventures"],
+    ].forEach(function (item) {
+      var row = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = new URL(item[1], script.src).href;
+      link.textContent = item[0];
+      // Ordinary links preserve exact chapter URLs and normal new-tab behavior.
+      link.dataset.traiEstateStop = "true";
+      row.appendChild(link);
+      list.appendChild(row);
+    });
+    index.insertAdjacentElement("afterend", nav);
   }
 
   function buildPortal() {
@@ -1683,6 +1724,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       "</div>";
 
     dialog.appendChild(shell);
+    mountEstateCompanions(shell.querySelector(".trai-v5-index"));
     mountPortalSound(shell);
     document.body.appendChild(dialog);
 
@@ -1722,9 +1764,9 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     });
     var enter = shell.querySelector(".trai-v5-enter");
     enter.addEventListener("click", function (event) {
-      if (!dialog.open || !state.selected || state.selected.id === SELF || state.busy) return;
+      if (!dialog.open || !state.selected || state.selected.id === currentWorldId() || state.busy) return;
       // Immediate reduced-motion navigation does not hold the page for a cue.
-      if (!reducedMotion && window.TRAIPortalSFX) window.TRAIPortalSFX.play(event, "departure");
+      if (currentWorldId() && !reducedMotion && window.TRAIPortalSFX) window.TRAIPortalSFX.play(event, "departure");
       transitionToWorld(state.selected, enter);
     });
     var firstOtherWorld = state.manifest.worlds.find(function (world) {
@@ -1776,7 +1818,8 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       );
     }
 
-    state.dialog.querySelectorAll(".trai-v5-world").forEach(function (button) {
+    state.dialog.querySelectorAll(".trai-v5-world").forEach(function (button, index) {
+      updateCurrentMark(button, index, state.worlds.get(button.dataset.worldId));
       button.dataset.selected = String(button.dataset.worldId === world.id);
       button.setAttribute("aria-pressed", button.dataset.selected);
     });
@@ -1791,7 +1834,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     var detail = state.dialog.querySelector(".trai-v5-detail");
     detail.style.setProperty("--detail-accent", world.accent || "#d6a33a");
 
-    var isCurrent = world.id === SELF;
+    var isCurrent = world.id === currentWorldId();
     var enter = state.dialog.querySelector(".trai-v5-enter");
     enter.hidden = isCurrent;
     enter.textContent = isCurrent ? "" : "Enter " + world.name;
@@ -2096,27 +2139,32 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     if (event.persisted) cancelPortalBeat();
   });
 
-  function protocolUrl(world) {
+  function protocolUrl(world, fromId) {
     var url = new URL(world.url);
     url.searchParams.set("trai_v", "5.2");
-    url.searchParams.set("trai_from", SELF);
+    url.searchParams.set("trai_from", fromId);
     url.searchParams.set("trai_to", world.id);
     url.searchParams.set("trai_tx", Date.now().toString(36));
     return url.href;
   }
 
   async function transitionToWorld(world, source) {
-    if (!world || !world.url || world.id === SELF || state.busy) return;
+    var fromId = currentWorldId();
+    if (!world || !world.url || world.id === fromId || state.busy) return;
     state.busy = true;
     closePortal();
-    var href = protocolUrl(world);
+    if (!fromId) {
+      window.location.assign(world.url);
+      return;
+    }
+    var href = protocolUrl(world, fromId);
 
     if (!canPlayPortalBeat()) {
       window.location.assign(href);
       return;
     }
 
-    var overlay = transitionNode(world, "departure", state.current, source);
+    var overlay = transitionNode(world, "departure", state.worlds.get(fromId), source);
     try {
       await playPortalBeat(overlay, false);
     } catch (error) {
@@ -2333,6 +2381,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       return;
     }
 
+    if (anchor.dataset.traiEstateStop === "true") return;
     updateAnchor(anchor);
 
     var raw = anchor.getAttribute("href");

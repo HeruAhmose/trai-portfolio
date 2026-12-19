@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { Link } from "wouter";
 import { Photo } from "@/components/Photo";
+import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 import "./ReturnLedger.css";
 
 const docket = [
@@ -10,6 +11,7 @@ const docket = [
 ] as const;
 
 export default function TraiCoin() {
+  useArtworkFragment("decision-ledger");
   const [step, setStep] = useState(-1);
   const id = useId();
   const frame = docket[step];
@@ -27,7 +29,7 @@ export default function TraiCoin() {
         </div>
         <div className="return-ledger-photo"><Photo name="network" /></div>
       </section>
-      <section className="return-ledger-case" id="decision-ledger" aria-labelledby="decision-title">
+      <section className="return-ledger-case scroll-mt-24" id="decision-ledger" tabIndex={-1} aria-labelledby="decision-title">
         <p className="ceremonial-label">Illustrated decision · No funds move</p>
         <h2 id="decision-title">Follow one proposal</h2>
         <div className="return-ledger-track" role="group" aria-label="Follow the proposal">
