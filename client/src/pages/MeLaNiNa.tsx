@@ -106,17 +106,23 @@ const URBAN_ARCHIVE = [
 
 function EditionInspection() {
   const [active, setActive] = useState(0);
+  const [overhead, setOverhead] = useState(false);
   const frame = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const [key, number, title, alt] = EDITION[active];
+  const hasAlternate = key === "edition-low";
+  const fromAbove = hasAlternate && overhead;
+  const viewKey = fromAbove ? "edition-low-overhead" : key;
 
   function show(index: number, button: HTMLButtonElement) {
+    setOverhead(false);
     setActive(index);
     trigger.current = button;
     frame.current?.showModal();
   }
 
   function change(offset: number) {
+    setOverhead(false);
     setActive(index => (index + offset + EDITION.length) % EDITION.length);
   }
 
@@ -153,12 +159,19 @@ function EditionInspection() {
           </div>
           <button type="button" onClick={() => frame.current?.close()}>Close</button>
         </div>
-        <img key={key} src={fashionMedia + key + "-1440.webp"} alt={alt}
+        {hasAlternate && (
+          <div className="melanina-inspection__controls" role="group" aria-label="Patterned low-top archive angle">
+            <button type="button" aria-pressed={!fromAbove} onClick={() => setOverhead(false)}>Three-quarter</button>
+            <button type="button" aria-pressed={fromAbove} onClick={() => setOverhead(true)}>Overhead</button>
+          </div>
+        )}
+        <img key={viewKey} src={fashionMedia + viewKey + "-1440.webp"}
+          alt={fromAbove ? "Overhead archive mockup of the same patterned low-tops, showing the triangular toe artwork and cream laces." : alt}
           width={1440} height={1440} loading="lazy" decoding="async" />
         <div className="melanina-inspection__controls">
           <button type="button" onClick={() => change(-1)}>Previous look</button>
           <button type="button" onClick={() => change(1)}>Next look</button>
-          <a href={fashionMedia + key + "-2048.webp"} target="_blank" rel="noopener">Full source resolution</a>
+          <a href={fashionMedia + viewKey + "-2048.webp"} target="_blank" rel="noopener">Full source resolution</a>
         </div>
         <p>Archive design mockup · Not a manufactured sample</p>
         <a className="melanina-inspection__handoff" href={import.meta.env.BASE_URL + "mela-nation/#road"}>
@@ -450,3 +463,4 @@ export default function MeLaNiNa() {
     </div>
   );
 }
+
