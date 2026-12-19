@@ -97,11 +97,11 @@ const EDITION = [
 ] as const;
 
 const URBAN_ARCHIVE = [
-  ["archive-root-back", "Root & Seam / Back", "Dark crewneck with a branching tree and double helix across the back."],
-  ["archive-white-crew", "Angular crewneck", "White crewneck with a block of rust, gold and brown geometry on the chest."],
-  ["archive-hoodie-print", "No Scheme / Surface study", "Coral and black pyramids repeat across the pattern between fragments of lettering."],
-  ["archive-lowtops", "Prism / Low", "Low-top sneakers with cream laces, teal toes and multicolor panels."],
-  ["archive-hightops", "Spectrum / High", "Black high-tops with bands of yellow, red and teal over geometric fragments."],
+  ["archive-root-back", "Root & Seam / Back", "Dark crewneck with a branching tree and double helix across the back.", 2048, 2048],
+  ["archive-white-crew", "Angular crewneck", "White crewneck with a block of rust, gold and brown geometry on the chest.", 2048, 2048],
+  ["archive-hoodie-print", "No Scheme / Surface study", "Coral and black pyramids repeat across the pattern between fragments of lettering.", 1312, 736],
+  ["archive-lowtops", "Prism / Low", "Low-top sneakers with cream laces, teal toes and multicolor panels.", 2048, 2048],
+  ["archive-hightops", "Spectrum / High", "Black high-tops with bands of yellow, red and teal over geometric fragments.", 2048, 2048],
 ] as const;
 
 function EditionInspection() {
@@ -195,7 +195,7 @@ export default function MeLaNiNa() {
       <MeLaNiNaSeamStudy />
 
       <section id="pyramid-no-scheme" tabIndex={-1} className="relative scroll-mt-24 overflow-hidden border-b border-white/10 bg-[#080706] py-16 md:py-24">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_42%,rgba(214,182,106,.10),transparent_28%),radial-gradient(circle_at_22%_60%,rgba(217,135,88,.09),transparent_24%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_42%,rgba(214,182,106,.10),transparent_28%),radial-gradient(circle_at_22%_60%,rgba(217,135,88,.09),transparent_24%)]" />
         <div className="relative mx-auto grid max-w-[1500px] gap-16 px-6 lg:grid-cols-[.82fr_1.18fr] lg:items-center lg:px-14">
           <div>
             <p
@@ -233,10 +233,17 @@ export default function MeLaNiNa() {
       <section aria-labelledby="melanina-urban-archive" className="mx-auto my-12 w-[92%] max-w-[1500px]">
         <h3 id="melanina-urban-archive" className="mb-5 font-serif text-3xl">Streetwear from the archive</h3>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {URBAN_ARCHIVE.map(([key, label, alt]) => (
+          {URBAN_ARCHIVE.map(([key, label, alt, sourceWidth, sourceHeight]) => (
             <figure key={key} className="m-0 min-w-0 border border-[#d6b66a]/20">
               <img src={fashionMedia + key + "-640.webp"} loading="lazy" decoding="async" alt={alt} className="block aspect-square w-full bg-[#ece6db] object-contain" />
-              <figcaption className="px-3 py-3 text-sm text-[#eee1cc]">{label}</figcaption>
+              <figcaption className="px-3 pt-3 text-sm text-[#eee1cc]">
+                <p>{label}</p>
+                <a className="inline-flex min-h-11 items-center text-xs text-[#f3d7ac] underline underline-offset-4 focus-visible:outline focus-visible:outline-2"
+                  href={fashionMedia + key + "-" + sourceWidth + ".webp"} target="_blank" rel="noopener noreferrer"
+                  aria-label={`View ${label} at ${sourceWidth} by ${sourceHeight} pixels (opens in a new tab)`}>
+                  View full detail <span aria-hidden="true">↗</span>
+                </a>
+              </figcaption>
             </figure>
           ))}
         </div>
