@@ -47,7 +47,12 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
   async function openStop(i:number) {
     if (!delivery) { select(i); return; }
     const serial = ++request.current;
-    if (i === index) { setNotice(""); return; }
+    const hash = "#" + scenes[i].id;
+    if (i === index) {
+      if (location.hash !== hash) history.pushState(history.state, "", hash);
+      setNotice("");
+      return;
+    }
     setNotice("Preparing the next stop…");
     const image = new Image();
     image.srcset = [960, 1920, 3840].map(w => base+"photography/"+scenes[i].file+"-"+w+".webp "+w+"w").join(", ");
@@ -56,6 +61,7 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
     try { await image.decode(); }
     catch { if (serial === request.current) setNotice("That stop is unavailable. The current stop remains."); return; }
     if (serial !== request.current) return;
+    history.pushState(history.state, "", hash);
     setNotice("");
     select(i);
   }
@@ -65,7 +71,11 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
     if (!delivery) return;
     const followFragment = () => { request.current++; setNotice(""); select(deliveryIndex()); };
     window.addEventListener("hashchange", followFragment);
-    return () => window.removeEventListener("hashchange", followFragment);
+    window.addEventListener("popstate", followFragment);
+    return () => {
+      window.removeEventListener("hashchange", followFragment);
+      window.removeEventListener("popstate", followFragment);
+    };
   }, [delivery]);
   const src = base+(delivery ? "photography/" : "studio/")+s.file;
   const next = delivery ? ["melanina/","queen-califia/","studio/index.html#arrival"][index] : "";
