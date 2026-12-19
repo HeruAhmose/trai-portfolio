@@ -1,0 +1,133 @@
+.aether-plate-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-inline-size: 77rem;
+  margin: 1.8rem 0 0;
+  overflow: hidden;
+  border: 1px solid #4e686b;
+  background: #0b151c;
+  color: #dfebe4;
+  box-shadow: 0 20px 65px #0007;
+}
+.aether-plate-workbench {
+  align-self: center;
+  min-inline-size: 0;
+}
+.aether-plate-diagram {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.aether-plate-lab[data-playing="true"] [data-inverse-phase] {
+  animation: aether-phase-inversion 3.2s ease-in-out infinite;
+}
+@keyframes aether-phase-inversion {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.aether-plate-bench {
+  min-inline-size: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-block-start: 1px solid #4e686b;
+  background: linear-gradient(148deg, #17282d, #142327 65%);
+}
+.aether-plate-kicker {
+  color: #a0e2dd;
+  font:
+    600 0.72rem/1.45 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.aether-plate-bench h3 {
+  margin: 0.45em 0 0.3em;
+  font:
+    400 clamp(2rem, 3vw, 3.15rem)/1 Georgia,
+    serif;
+  color: #f7ead7;
+}
+.aether-plate-bench p {
+  max-inline-size: 46ch;
+  line-height: 1.5;
+}
+.aether-plate-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.35rem;
+  margin-block: 1.15rem 0.85rem;
+}
+.aether-plate-bench fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+}
+.aether-plate-bench legend {
+  padding: 0 0 0.35rem;
+  color: #a0e2dd;
+  font-size: 0.78rem;
+}
+.aether-plate-bench button {
+  border: 1px solid #728c8a;
+  padding: 0.35em 0.75em;
+  min-block-size: 44px;
+  color: #eff5ed;
+  background: #1a2e34;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+.aether-plate-bench button[aria-pressed="true"] {
+  border-color: #9ce4df;
+  color: #091820;
+  background: #9ce4df;
+}
+.aether-plate-bench :is(button, summary):focus-visible {
+  outline: 2px solid #f4b976;
+  outline-offset: 2px;
+}
+.aether-plate-result {
+  font-size: 0.89rem;
+}
+.aether-plate-result b {
+  color: #f5b568;
+}
+.aether-plate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.85rem;
+}
+.aether-plate-bench details {
+  border-block-start: 1px solid #577073;
+  padding-block-start: 0.72rem;
+  color: #c9ded9;
+  font-size: 0.84rem;
+}
+.aether-plate-bench details summary {
+  cursor: pointer;
+}
+.aether-plate-bench details p {
+  margin-block-start: 0.58rem;
+}
+@media (min-width: 900px) {
+  .aether-plate-lab {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .aether-plate-bench {
+    border-block-start: 0;
+    border-inline-start: 1px solid #4e686b;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aether-plate-lab[data-playing="true"] [data-inverse-phase] {
+    animation: none;
+  }
+}
