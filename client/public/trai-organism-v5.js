@@ -1688,10 +1688,21 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     ].forEach(function (item) {
       var row = document.createElement("li");
       var link = document.createElement("a");
-      link.href = new URL(item[1], script.src).href;
+      var destination = new URL(item[1], script.src);
+      link.href = destination.href;
       link.textContent = item[0];
-      // Ordinary links preserve exact chapter URLs and normal new-tab behavior.
+      // Keep the true link for browser commands, reduced motion, and no JS.
       link.dataset.traiEstateStop = "true";
+      link.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey ||
+            link.hasAttribute("target") || link.hasAttribute("download") ||
+            destination.pathname === window.location.pathname ||
+            !canPlayPortalBeat() || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            !window.TRAIEstateArrival || state.busy) return;
+        event.preventDefault();
+        void transitionToCompanion(destination.href, link);
+      });
       row.appendChild(link);
       list.appendChild(row);
     });
@@ -2149,8 +2160,20 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
   }
 
   async function transitionToWorld(world, source) {
-    var fromId = currentWorldId();
-    if (!world || !world.url || world.id === fromId || state.busy) return;
+    var current = currentWorldId();
+    if (!world || !world.url || world.id === current || state.busy) return;
+    var companionSource = !current && SELF === "trai" &&
+      location.origin === "https://heruahmose.github.io" &&
+      ["/trai-portfolio/research", "/trai-portfolio/nu-ta-meri", "/trai-portfolio/trai-coin"]
+        .includes(normalizedPath(location.pathname));
+    if (companionSource && world.id === "trai") {
+      // A return within the estate cannot authenticate a different world.
+      // Leave through the Portal and let TRAI's own opening handle arrival.
+      if (canPlayPortalBeat()) await transitionToCompanion(world.url, source);
+      else window.location.assign(world.url);
+      return;
+    }
+    var fromId = current || (companionSource ? "trai" : null);
     state.busy = true;
     closePortal();
     if (!fromId) {
@@ -2171,6 +2194,33 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       // Choreography is optional. A broken effect must not break navigation.
     }
     if (state.transitionNode === overlay) window.location.assign(href);
+  }
+
+  async function transitionToCompanion(href, link) {
+    var world = state.worlds.get("trai");
+    if (!world) {
+      window.location.assign(href);
+      return;
+    }
+    state.busy = true;
+    var overlay;
+    try {
+      // Measure the initiating link while the Observatory is still open.
+      overlay = transitionNode(world, "departure", state.current, link);
+      overlay.dataset.traiEstateDeparture = "true";
+    } catch {
+      // Match the common Portal guarantee: motion never blocks navigation.
+    }
+    closePortal();
+    if (overlay) {
+      try { await playPortalBeat(overlay, false); } catch { /* Navigate normally. */ }
+      if (state.transitionNode !== overlay) return;
+      overlay.remove();
+    }
+    state.transitionNode = null;
+    state.busy = false;
+    window.TRAIEstateArrival?.arm(href);
+    window.location.assign(href);
   }
 
   function cleanProtocolUrl(url) {
