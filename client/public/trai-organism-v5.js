@@ -60,6 +60,27 @@
   var arrivalUrl = new URL(window.location.href);
   var pendingArrival = incomingHandoff(arrivalUrl);
   var arrivalStarted = performance.now();
+  var arrivalInterrupted = document.hidden;
+  var arrivalInputEvents = ["pointerdown", "keydown", "wheel", "touchstart"];
+  function observeArrivalInput(event) {
+    if (event.isTrusted) arrivalInterrupted = true;
+  }
+  function observeArrivalVisibility() {
+    if (document.hidden) arrivalInterrupted = true;
+  }
+  function releaseArrivalObservers() {
+    arrivalInputEvents.forEach(function (kind) {
+      window.removeEventListener(kind, observeArrivalInput, true);
+    });
+    document.removeEventListener("visibilitychange", observeArrivalVisibility);
+  }
+  if (pendingArrival) {
+    arrivalInputEvents.forEach(function (kind) {
+      window.addEventListener(kind, observeArrivalInput, { capture: true, passive: true });
+    });
+    document.addEventListener("visibilitychange", observeArrivalVisibility);
+    window.setTimeout(releaseArrivalObservers, 4300);
+  }
 
   var state = {
     manifest: null,
@@ -1914,7 +1935,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     alignWorldIndex();
 
     if (!isCurrent) {
-      detail.querySelector(".trai-v5-newtab").href = world.url;
+      bindPortalNewTab(detail.querySelector(".trai-v5-newtab"), world);
     }
   }
 
@@ -2158,13 +2179,29 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     return url.href;
   }
 
+  function isEstateCompanionSource() {
+    return SELF === "trai" && location.origin === "https://heruahmose.github.io" &&
+      ["/trai-portfolio/research", "/trai-portfolio/nu-ta-meri", "/trai-portfolio/trai-coin"]
+        .includes(normalizedPath(location.pathname));
+  }
+
+  function bindPortalNewTab(link, world) {
+    link.href = world.url;
+    function refreshHandoff(event) {
+      if (!event.isTrusted) return;
+      var fromId = currentWorldId() || (isEstateCompanionSource() ? "trai" : null);
+      // Native navigation owns this click; do not stage a cover or sound in the opener.
+      link.href = fromId && fromId !== world.id ? protocolUrl(world, fromId) : world.url;
+    }
+    ["click", "auxclick", "contextmenu"].forEach(function (kind) {
+      link.addEventListener(kind, refreshHandoff);
+    });
+  }
+
   async function transitionToWorld(world, source) {
     var current = currentWorldId();
     if (!world || !world.url || world.id === current || state.busy) return;
-    var companionSource = !current && SELF === "trai" &&
-      location.origin === "https://heruahmose.github.io" &&
-      ["/trai-portfolio/research", "/trai-portfolio/nu-ta-meri", "/trai-portfolio/trai-coin"]
-        .includes(normalizedPath(location.pathname));
+    var companionSource = !current && isEstateCompanionSource();
     if (companionSource && world.id === "trai") {
       // A return within the estate cannot authenticate a different world.
       // Leave through the Portal and let TRAI's own opening handle arrival.
@@ -2233,17 +2270,22 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
   }
 
   async function maybeArrival() {
+    releaseArrivalObservers();
     if (!pendingArrival || arrivalUrl.href !== window.location.href) {
       return;
     }
     var receiver = state.worlds.get(pendingArrival.receiver);
     var fromWorld = state.worlds.get(pendingArrival.from);
-    if (!receiver || !fromWorld) {
-      return;
-    }
+    if (!receiver || !receiver.url || !fromWorld) return;
+    var canonical = new URL(receiver.url);
+    var age = Date.now() - Number.parseInt(arrivalUrl.searchParams.get("trai_tx"), 36);
+    if (arrivalUrl.origin !== canonical.origin ||
+        normalizedPath(arrivalUrl.pathname) !== normalizedPath(canonical.pathname) ||
+        !Number.isFinite(age) || age < -5000 || age > 60000) return;
 
     cleanProtocolUrl(arrivalUrl);
-    if (!canPlayPortalBeat() || performance.now() - arrivalStarted > 1100) return;
+    if (!canPlayPortalBeat() || arrivalInterrupted || arrivalUrl.hash ||
+        performance.now() - arrivalStarted > 4200) return;
     var overlay = transitionNode(receiver, "arrival", fromWorld, null);
 
     try {

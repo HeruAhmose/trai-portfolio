@@ -1,6 +1,6 @@
 """Run after a /trai-portfolio/ Pages build: python scripts/audit-nested-arrival.py CHROME."""
 import sys
-from time import sleep
+from time import sleep, time
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
@@ -23,9 +23,19 @@ def artifact(route):
         return route.abort()
     return route.fulfill(path=str(path)) if path.is_file() else route.abort()
 
-def handoff(path="peoples-foundation/", target="foundation", sender_id="tamerian"):
+def token(timestamp=None):
+    value = int((time() if timestamp is None else timestamp) * 1000)
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+    result = ""
+    while value:
+        value, remainder = divmod(value, 36)
+        result = digits[remainder] + result
+    return result or "0"
+
+def handoff(path="peoples-foundation/", target="foundation", sender_id="tamerian",
+            transaction=None, fragment=""):
     return (ORIGIN + BASE + path + "?ref=A%20B&trai_v=5.2&trai_from=" + sender_id +
-            "&trai_to=" + target + "&trai_tx=mxt42&ref=two#chapter")
+            "&trai_to=" + target + "&trai_tx=" + (transaction or token()) + "&ref=two" + fragment)
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=sys.argv[1], args=["--no-sandbox"])
@@ -53,7 +63,7 @@ with sync_playwright() as p:
                 link.focus()
                 link.press("Enter")
             page.wait_for_function("Boolean(window.TRAIOrganismV5)")
-            assert page.url == ORIGIN+BASE+path+"?ref=A%20B&ref=two#chapter", page.url
+            assert page.url == ORIGIN+BASE+path+"?ref=A%20B&ref=two", page.url
             assert page.evaluate("window.TRAIOrganismV5.world") == "trai"
             manifest = page.evaluate("window.TRAIOrganismV5.manifest.worlds")
             worlds = {w["id"]: w for w in manifest}
@@ -62,7 +72,7 @@ with sync_playwright() as p:
             page.locator(PORTAL).wait_for(state="hidden")
             assert page.evaluate("window.arrivals")==([] if reduced else [[destination.get("skin","orbit"), worlds[source].get("skin","orbit"), destination["accent"]]])
         for invalid in (handoff(target="trai"), handoff(sender_id="bogus"),
-                         handoff().replace("&trai_tx=mxt42","&trai_tx=invalid%20id"),
+                         handoff(transaction="invalid%20id"), handoff(transaction=token(time()-90)),
                          handoff().replace("&trai_to=foundation","&trai_to=foundation&trai_to=mela"),
                          handoff(path="research/"), handoff(path="peoples-foundation//"),
                          handoff().replace(ORIGIN, "https://alternate.test")):
@@ -77,15 +87,17 @@ with sync_playwright() as p:
             page.locator(PORTAL).wait_for(state="attached")
             page.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}))")
             assert not page.locator(PORTAL).count()
-        # A slow but valid manifest still cleans the address without a late cover.
+        # The bounded wait accepts a healthy slow manifest, but deep links stay still.
         def delayed_manifest(route):
-            sleep(1.35)
+            sleep(2.1)
             artifact(route)
         page.route("**/trai-organism-v5.json", delayed_manifest)
-        page.goto(handoff(), wait_until="domcontentloaded")
-        page.wait_for_function("Boolean(window.TRAIOrganismV5)")
-        assert page.url == ORIGIN+BASE+"peoples-foundation/?ref=A%20B&ref=two#chapter"
-        assert page.evaluate("window.arrivals")==[]
+        for fragment in ("", "#chapter"):
+            page.goto(handoff(fragment=fragment), wait_until="domcontentloaded")
+            page.wait_for_function("Boolean(window.TRAIOrganismV5)")
+            assert page.url == ORIGIN+BASE+"peoples-foundation/?ref=A%20B&ref=two"+fragment
+            page.locator(PORTAL).wait_for(state="hidden")
+            assert len(page.evaluate("window.arrivals")) == (0 if reduced or fragment else 1)
         page.unroute("**/trai-organism-v5.json", delayed_manifest)
         # A failed manifest must never hide the document or initiate a cover.
         page.route("**/trai-organism-v5.json",
