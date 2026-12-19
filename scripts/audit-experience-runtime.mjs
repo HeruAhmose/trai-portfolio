@@ -184,15 +184,46 @@ async function main() {
   await send("Emulation.setEmulatedMedia", { media: "screen", features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await navigate(new URL("melanina/", baseUrl).href);
   await waitFor("reduced-motion route", `document.querySelector('[data-sovereign-route-motion]')?.dataset.motionReduced === 'true'`);
-  await sleep(250);
+  await waitFor("MeLaNiNa collection navigation", `Boolean(document.querySelector('nav[aria-label="Explore the collection"] a[href="#root-and-seam"]'))`);
+  const rootControl = 'nav[aria-label="Explore the collection"] a[href="#root-and-seam"]';
+  await evaluate(`document.querySelector(${JSON.stringify(rootControl)}).scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  await trustedClick(rootControl);
+  await waitFor("Root & Seam fragment", `location.hash === '#root-and-seam'`);
+  await waitFor("decoded Root & Seam artwork", `(() => {
+    const image = document.querySelector('#root-and-seam img');
+    return image?.complete && image.naturalWidth > 0 &&
+      /root-and-seam-(768|1440|3840)[.]webp$/.test(image.currentSrc);
+  })()`);
+  const archiveSummary = '[data-melanina-collection-archive="true"] > summary';
+  // Use the native summary's default click action, not a forced open attribute.
+  // This avoids a fixed portal control intercepting coordinate-based clicks.
+  await evaluate(`(() => {
+    const summary = document.querySelector(${JSON.stringify(archiveSummary)});
+    summary.scrollIntoView({ block: 'center', behavior: 'instant' });
+    summary.click();
+  })()`);
+  await waitFor("open original collection disclosure", `Boolean(document.querySelector('details[data-melanina-collection-archive="true"][open]'))`);
+  await evaluate(`document.querySelector('[data-melanina-collection-archive="true"] img').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  await waitFor("decoded original collection poster", `(() => {
+    const image = document.querySelector('details[data-melanina-collection-archive="true"][open] img');
+    return image?.complete && image.naturalWidth > 0 && image.getClientRects().length > 0 &&
+      image.currentSrc.endsWith("/media/video/melanina-poster.jpg");
+  })()`);
   const reduced = JSON.parse(await evaluate(`JSON.stringify({
     media: matchMedia('(prefers-reduced-motion: reduce)').matches,
     marker: document.querySelector('[data-sovereign-route-motion]')?.dataset.motionReduced,
     cursor: Boolean(document.querySelector('[data-sovereign-cursor="true"]')),
     overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
-    collectionImage: Boolean([...document.images].find(image => /MeLaNiNa Collection 001/.test(image.alt) && image.complete && image.naturalWidth > 0))
+    collectionImage: Boolean(document.querySelector('details[data-melanina-collection-archive="true"][open] img')?.naturalWidth),
+    nativeHero: Boolean(document.querySelector('#root-and-seam img')?.naturalWidth),
+    fullHeroLink: /root-and-seam-3840[.]webp$/.test(document.querySelector('#root-and-seam a')?.href || ''),
+    collectionAnchors: ['#pyramid-no-scheme', '#root-and-seam', '#atelier-studies'].every(hash =>
+      document.querySelector('nav[aria-label="Explore the collection"] a[href="' + hash + '"]') &&
+      document.getElementById(hash.slice(1))
+    ),
+    millLink: (document.querySelector('nav[aria-label="Explore the collection"] a[href$="#fashion"]')?.href || '').endsWith('/studio/index.html#fashion')
   })`));
-  if (!reduced.media || reduced.marker !== "true" || reduced.cursor || reduced.overflow > 2 || !reduced.collectionImage) {
+  if (!reduced.media || reduced.marker !== "true" || reduced.cursor || reduced.overflow > 2 || !reduced.collectionImage || !reduced.nativeHero || !reduced.fullHeroLink || !reduced.collectionAnchors || !reduced.millLink) {
     fail("reduced motion", "Reduced-motion experience contract failed", reduced);
   }
   report.checks.push({ check: "reduced-motion experience", status: report.failures.some(f => f.check === "reduced motion") ? "failed" : "passed", ...reduced });
