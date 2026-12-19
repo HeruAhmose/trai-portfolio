@@ -1,6 +1,6 @@
 {
   "edition": "First Light",
-  "description": "Concept imagery and illustrated policy replay. The 3840 × 2160 artwork is upscaled. The dialogue and policy outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
+  "description": "Concept imagery and illustrated policy replay. Known 1672 × 941 originals were upscaled. Original sizes of the replacement replay and additional delivery illustrations are unverified. The dialogue and policy outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
   "scenes": [
     {
       "id": "aether",
@@ -281,12 +281,13 @@
   ],
   "assets": {
     "califia": {
-      "sourceSHA256": "3c812f197dbc1b6a2a3314f9ef99a5aeb346bf7bb5342b358fbf65e4e4d7e7b8",
-      "webSHA256": "bca6c9052743c860bbf3ab2df3b3e89d1a426eea06158b8a580aaa2398fb62d0",
-      "uhdSHA256": "07dfa4ff817e3c8389a108c5258c6798123046c10db29f1d98adb592bfc346c0",
+      "sourceSHA256": null,
+      "webSHA256": "e1388c9b5905444951e468fbbdf87323215f2ad325fc708ad25aaee744e38c63",
+      "uhdSHA256": "a206c59384bf9ff965e0f023e2560dd2980878ce7f5d9dfff05e51f9cf4882ee",
       "webFile": "califia.webp",
       "uhdFile": "califia-uhd.webp",
-      "sourcePixels": [
+      "sourcePixels": null,
+      "webPixels": [
         1672,
         941
       ],
@@ -294,7 +295,13 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Responsive WebP exports; original source not independently verified",
+      "provenance": {
+        "status": "original-unverified",
+        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
+        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
+        "role": "replacement policy replay illustration"
+      }
     },
     "nutameri": {
       "sourceSHA256": "829d3918dc651e7ff44efb69b790481fa1e1fcb3a753e98437e4bda458c4daa6",
@@ -310,7 +317,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "tamerian": {
       "sourceSHA256": "b6998cf82faecefff62fcbefcf331a830188c3c557fd49dfb9779333d94018c2",
@@ -326,7 +337,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "melanina": {
       "sourceSHA256": "0896e7407da00c6e9c5cd0f07a96211e28ef6eb0e567044fc20427db059dca17",
@@ -342,7 +357,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "helm": {
       "sourceSHA256": "2dffa5fe43a8675948e96a1afe5c2abaacc71ff97d2344aeecf0cc09417520d9",
@@ -358,7 +377,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "bridge": {
       "sourceSHA256": "aaa0e62fa1ef3381348a822cf5e7998b8a7684f22553bc4c69689b56e0f41a94",
@@ -374,7 +397,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "melange": {
       "sourceSHA256": "6bdbda70451db7cfec8512f429b1fa710093d30871ca4b7b0ff17790d158bac6",
@@ -390,7 +417,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "mobility": {
       "sourceSHA256": "8ff93e736802a6b3cc955c13ffa464542a29ccac3c3b67fe645ced99026f81c8",
@@ -406,15 +437,20 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "ridge": {
-      "sourceSHA256": "c6aae530e87d71e8c756c76e943f83fb9ffaebc0d5b591cf5dda64d59fda3013",
-      "webSHA256": "00dd6457562bbd78a9d6960a097f13946e33de3f628ccab29fb2f3d4f79f169f",
-      "uhdSHA256": "59c9955df7d038f05773335c646ccf82587d24784f2d2c9109af5bab9d42522a",
+      "sourceSHA256": null,
+      "webSHA256": "ad8bf69bfac8866ae5fb6adf8189f85c76ed790c2cab595481a635298d540c19",
+      "uhdSHA256": "cf2da08d56a815dd4d16d6a2260532b46975d518b7a060ea1c1e6adbe99e975d",
       "webFile": "ridge.webp",
       "uhdFile": "ridge-uhd.webp",
-      "sourcePixels": [
+      "sourcePixels": null,
+      "webPixels": [
         1672,
         941
       ],
@@ -422,15 +458,22 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Responsive WebP exports; original source not independently verified",
+      "provenance": {
+        "status": "original-unverified",
+        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
+        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
+        "role": "replacement policy replay illustration"
+      }
     },
     "motion": {
-      "sourceSHA256": "05ae17b841cee8014aa05f0a478b29a8bea770d453350c35978b924740c7bf90",
-      "webSHA256": "2ce83e220a6d29730b9759bc31bcdf8980a42824bcac242fbbd52db32747bf4a",
-      "uhdSHA256": "72c89d650e943985b21a4667ac696ce9a63defef9f0ca1eab4442ee05ad54ffc",
+      "sourceSHA256": null,
+      "webSHA256": "81a47f3a3eec7353f9c579cc0550ce26151e642522e29168ca889fc79512d142",
+      "uhdSHA256": "646be81a2639fcad84d5115b050156c60653e0b02782bb705ecbc099a817ea4a",
       "webFile": "motion.webp",
       "uhdFile": "motion-uhd.webp",
-      "sourcePixels": [
+      "sourcePixels": null,
+      "webPixels": [
         1672,
         941
       ],
@@ -438,15 +481,22 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Responsive WebP exports; original source not independently verified",
+      "provenance": {
+        "status": "original-unverified",
+        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
+        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
+        "role": "replacement policy replay illustration"
+      }
     },
     "vow": {
-      "sourceSHA256": "3e0df6b94e8af4f66fd3f1550234455ef2df6d0dac5788a6a3fb60227257f35a",
-      "webSHA256": "63a9f4b03a5a696b9a77171e8956da92a6467b995091e27a7d4dcbe61e67fdea",
-      "uhdSHA256": "1f9738e896a9a5b851e03006920022bbe58c7bffa2426a1556a0c3532586b3ec",
+      "sourceSHA256": null,
+      "webSHA256": "b9fec73660d58a53d134cdddea7c69f7a705f89cc6caf752f3f8858a1e10b8d5",
+      "uhdSHA256": "af3b2aeae58eaff4067f7007b0195110b066a7b9d8164b13cb7df00c342f2f77",
       "webFile": "vow.webp",
       "uhdFile": "vow-uhd.webp",
-      "sourcePixels": [
+      "sourcePixels": null,
+      "webPixels": [
         1672,
         941
       ],
@@ -454,7 +504,13 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Responsive WebP exports; original source not independently verified",
+      "provenance": {
+        "status": "original-unverified",
+        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
+        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
+        "role": "replacement policy replay illustration"
+      }
     },
     "fashion": {
       "sourceSHA256": "c61e511e7f565c354c849d55977cac77d8feb10f085ade2a2eef1bf47a720c30",
@@ -470,7 +526,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "city": {
       "sourceSHA256": "e4a9edcacbb64bd0fd4bff3ac0612b22f787b90d00c7bf76c07b68d009bef5cf",
@@ -486,7 +546,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "engine": {
       "sourceSHA256": "f9147bcbc099c6c5c4af011527a0c4c9c5a3dc10f9573098a0a816c32ba111c4",
@@ -502,15 +566,20 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "crown": {
-      "sourceSHA256": "e0dc1b2d82f68b224084647f3296242bc1512d35fa3bb81a739a4481a95b4afd",
-      "webSHA256": "1f61baf251fc95346d12674c206a48513d2c6c1be684a496c91405cd0148ae72",
-      "uhdSHA256": "54220c5ccf980d1df6a831184820dccc2bf5e09d4e1a55db3ef848579f9448ad",
+      "sourceSHA256": null,
+      "webSHA256": "03e5c477b57a593497afe1b58fba6da7a799b3c43eb3b1a2f2b85b69cb3252f5",
+      "uhdSHA256": "aa3a58b31bb8d6250926d729f686a9d85dc19d6ade1a7d56aac55057bc4478f4",
       "webFile": "crown.webp",
       "uhdFile": "crown-uhd.webp",
-      "sourcePixels": [
+      "sourcePixels": null,
+      "webPixels": [
         1672,
         941
       ],
@@ -518,7 +587,13 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Responsive WebP exports; original source not independently verified",
+      "provenance": {
+        "status": "original-unverified",
+        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
+        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
+        "role": "replacement policy replay illustration"
+      }
     },
     "couture": {
       "sourceSHA256": "4753569a11a121c555a07cdc6a68d10ccbe4591446df5dc687e768b2c47b7ac3",
@@ -534,7 +609,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "horizon": {
       "sourceSHA256": "a35bfa5effcda66da7cd3c0e651effd8c4363e7f489da4fa39784d3f15ed6139",
@@ -550,7 +629,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "meridian": {
       "sourceSHA256": "0589c8ac354e21d5157e10562dd6d0e2d6088fb64137c64323cf74613d0105b6",
@@ -566,7 +649,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "aether": {
       "sourceSHA256": "9172dc49c52be34afae56ea857da6a8c2166cc3d759f54595cfd7cf9ee3f3a84",
@@ -582,7 +669,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "harvest": {
       "sourceSHA256": "778d5e94ce3877e4d8a8f0770158e0aea0d8d01502cca6cb777d15bfc24ec4e2",
@@ -598,7 +689,11 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     },
     "filament": {
       "sourceSHA256": "021c41ba649786f0643d30817343b49a4a470c947de60e42ef5fb157bdb952d9",
@@ -614,7 +709,57 @@
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
+    },
+    "road": {
+      "sourceSHA256": null,
+      "webSHA256": "13f4afdcd2ab7bd8214428110b18a519c3422a961d6e912c996ddda041a2d320",
+      "uhdSHA256": "bdb835281cb703f4707e5457a80fe2e25f0a45424c394ef4abc6401645087a7e",
+      "webFile": "road.webp",
+      "uhdFile": "road-uhd.webp",
+      "sourcePixels": null,
+      "webPixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Responsive WebP exports; original source not independently verified",
+      "provenance": {
+        "status": "original-unverified",
+        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
+        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
+        "role": "added delivery illustration"
+      }
+    },
+    "arrival": {
+      "sourceSHA256": null,
+      "webSHA256": "4686a98e8c5ab805377f9427d408a4b36f3747f737ec32e3bef8b697dda9ea1b",
+      "uhdSHA256": "e1a8a494fda7e306f1cee3ea378a664d4c4976acfce43b2c863fc7986960c32f",
+      "webFile": "arrival.webp",
+      "uhdFile": "arrival-uhd.webp",
+      "sourcePixels": null,
+      "webPixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Responsive WebP exports; original source not independently verified",
+      "provenance": {
+        "status": "original-unverified",
+        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
+        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
+        "role": "added delivery illustration"
+      }
     }
   },
   "replaySource": "https://github.com/HeruAhmose/QueenCalifia-CyberAI/blob/e32edfbf18db6886d85bdba300adad1a181fcc7c/sovereignty/action_policy.py",
