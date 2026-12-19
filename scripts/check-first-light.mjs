@@ -1,9 +1,18 @@
-// Run from the repo root with node scripts/check-first-light.mjs
+// Run from the repo root with node scripts/check-first-light.mjs.
+// Also accepts --public=dist/public and --decode (requires FFmpeg).
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
+import { join } from "node:path";
 import { readFileSync } from "node:fs";
 
-const read = name => readFileSync("client/public/studio/" + name);
+const args = process.argv.slice(2);
+const supplied = args.find(arg => arg.startsWith("--public="));
+assert(args.every(arg => arg === "--decode" || arg === supplied), "Unknown option");
+const publicDir = supplied ? supplied.slice("--public=".length) : "client/public";
+assert(publicDir, "Missing --public directory");
+const decode = args.includes("--decode");
+const read = name => readFileSync(join(publicDir, "studio", name));
 const film = JSON.parse(read("first-light.json"));
 const page = read("index.html").toString();
 const embedded = (start, end) => JSON.parse(page.split(start)[1].split(end)[0]);
@@ -49,7 +58,7 @@ assert.match(page, /el\('#visit'\)\.href=s\.url;el\('#visit'\)\.textContent=s\.c
 
 // The venture directory is distinct from the local scene index and cannot drift
 // from already verified source routes.
-const registry = JSON.parse(readFileSync("client/public/trai-ecosystem.json"));
+const registry = JSON.parse(readFileSync(join(publicDir, "trai-ecosystem.json")));
 const home = new Map(registry.properties.map(property => [property.id, property.url]));
 const catalog = Object.fromEntries(
   [...page.matchAll(/<a data-venture="([^"]+)" href="([^"]+)"/g)]
@@ -74,16 +83,69 @@ assert.match(page, /id="worlds" aria-label="Choose a scene"/);
 assert.match(page, /frameGo\.href=shot\?'#'\+shot\.id:'#cover'/);
 assert.match(page, /frameVisit\.href=shot\?shot\.url:'#ventures'/);
 
-for (const s of scenes.values()) {
-  assert.equal(new URL(s.url).protocol,"https:");
-  const data = read(s.name+"-uhd.webp");
-  const codec=data.toString("ascii",12,16);
-  assert(["VP8 ","VP8X"].includes(codec));
-  const shape = codec==="VP8 " ? [data.readUInt16LE(26)&16383,data.readUInt16LE(28)&16383] :
-    [data.readUIntLE(24,3)+1,data.readUIntLE(27,3)+1];
-  assert.deepEqual(shape,[3840,2160],s.id);
-  assert(read(s.name+".webp").length>0);
+for (const s of scenes.values()) assert.equal(new URL(s.url).protocol, "https:");
+
+// Validate each responsive pair once, including scenes that also have a separate
+// in-page responsive photograph. This proves the registered bytes, not camera
+// or authoring resolution. --decode also exercises the actual bitstream.
+const assetNames = [...new Set(film.scenes.map(scene => scene.name))].sort();
+assert.deepEqual(Object.keys(film.assets).sort(), assetNames, "First Light asset coverage");
+const isHash = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
+
+function webpSize(data, label) {
+  assert(data.length >= 30, label);
+  assert.equal(data.toString("ascii", 0, 4), "RIFF", label);
+  assert.equal(data.readUInt32LE(4) + 8, data.length, label);
+  assert.equal(data.toString("ascii", 8, 12), "WEBP", label);
+  const codec = data.toString("ascii", 12, 16);
+  if (codec === "VP8X") return [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+  if (codec === "VP8L") {
+    assert.equal(data[20], 0x2f, label);
+    const packed = data.readUInt32LE(21);
+    return [(packed & 0x3fff) + 1, ((packed >>> 14) & 0x3fff) + 1];
+  }
+  assert.equal(codec, "VP8 ", label);
+  assert.equal(data.readUIntLE(23, 3), 0x2a019d, label);
+  return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
 }
+function verifyDecode(data, pixels, label) {
+  const child = spawnSync("ffmpeg", [
+    "-nostdin", "-v", "error", "-xerror", "-threads", "1", "-i", "pipe:0",
+    "-map", "0:v:0", "-f", "framehash", "-",
+  ], { input: data, encoding: "utf8", timeout: 15000 });
+  assert.ifError(child.error);
+  assert.equal(child.status, 0, `${label}: ${child.stderr}`);
+  assert.match(child.stdout, new RegExp(`^#dimensions 0: ${pixels.join("x")}$`, "m"), label);
+  assert.equal(child.stdout.split("\n").filter(line => /^0,/.test(line)).length, 1, label);
+}
+for (const name of assetNames) {
+  assert.match(name, /^[a-z][a-z0-9-]*$/);
+  const row = film.assets[name];
+  if (row.provenance?.status === "original-unverified") {
+    assert.equal(row.sourcePixels, null, name);
+    assert.equal(row.sourceSHA256, null, name);
+    assert.match(row.provenance.introducedIn, /^https:\/\/github\.com\/HeruAhmose\/trai-portfolio\/pull\/\d+$/, name);
+    assert.match(row.provenance.commit, /^https:\/\/github\.com\/HeruAhmose\/trai-portfolio\/commit\/[0-9a-f]{40}$/, name);
+  } else {
+    assert(isHash(row.sourceSHA256), name);
+    assert(Array.isArray(row.sourcePixels) && row.sourcePixels.length === 2 &&
+      row.sourcePixels.every(value => Number.isInteger(value) && value > 0), name);
+  }
+  for (const [kind, suffix, size] of [
+    ["web", ".webp", row.webPixels],
+    ["uhd", "-uhd.webp", row.deliveryPixels],
+  ]) {
+    const file = name + suffix;
+    assert.equal(row[kind + "File"], file, name);
+    assert(isHash(row[kind + "SHA256"]), file);
+    assert.deepEqual(size, kind === "web" ? [1672, 941] : [3840, 2160], file);
+    const data = read(file);
+    assert.deepEqual(webpSize(data, file), size, file);
+    assert.equal(createHash("sha256").update(data).digest("hex"), row[kind + "SHA256"], file);
+    if (decode) verifyDecode(data, size, file);
+  }
+}
+console.log("First Light checked", assetNames.length * 2, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
 const studies=JSON.parse(read("studies.json"));
 const studiesPage = read("studies.html").toString();
 const inlineStudies = JSON.parse(studiesPage.split("const scenes=")[1].split(";\nconst media=null;")[0]);
