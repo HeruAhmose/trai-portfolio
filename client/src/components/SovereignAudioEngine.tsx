@@ -118,8 +118,7 @@ export const SovereignAudioEngine: React.FC<{
       window.dispatchEvent(new CustomEvent('trai:audio-enabled', { detail: { volume: boundedVolume } }));
     } else {
       master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(master.gain.value, now);
-      master.gain.linearRampToValueAtTime(0, now + 0.5);
+      master.gain.setValueAtTime(0, now);
     }
   }, [enabled, initialized, masterVolume]);
 
