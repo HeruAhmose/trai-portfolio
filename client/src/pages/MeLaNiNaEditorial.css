@@ -1,0 +1,30 @@
+.melanina-edition{background:#17120f;color:#f7ecda;padding:clamp(1.5rem,4.5vw,5rem) max(4vw,calc((100vw - 1460px)/2))}
+.melanina-edition>header{margin-bottom:1.4rem;padding-bottom:1.3rem;border-bottom:1px solid #b58d5c77}
+.melanina-edition>header p:first-child,.melanina-edition__plates span{font:650 .7rem/1.35 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ddbb8a}
+.melanina-edition h1{font:400 clamp(3.4rem,9vw,9rem)/.9 'Archive Serif',Georgia,serif;letter-spacing:-.055em;margin:.12em 0}
+.melanina-edition>header p:last-child{font:italic 400 clamp(1.2rem,2vw,2rem)/1.1 'Archive Serif',Georgia,serif}
+.melanina-edition__plates{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(.35rem,1.8vw,1.8rem);align-items:end}
+.melanina-edition__plates figure{min-width:0;margin:0}
+.melanina-edition__plates img{display:block;width:100%;height:auto;background:#f3ebe0}
+.melanina-edition__plates figcaption{display:grid;gap:.32rem;padding:.7rem 0;border-bottom:1px solid #b58d5c77}
+.melanina-edition__plates strong{font:400 clamp(.95rem,2.15vw,1.9rem)/1.05 'Archive Serif',Georgia,serif}
+.melanina-edition__disclosure{font-size:.78rem;color:#e1d3bc;margin-top:.8rem}
+@media(max-width:679px){.melanina-edition__plates{grid-template-columns:1fr 1fr}.melanina-edition__plates figure:first-child{grid-column:1/-1}}
+.melanina-edition__plates figure button{position:relative;display:block;width:100%;padding:0;cursor:pointer;border:1px solid #e8ceaa87;background:#f3ebe0}
+.melanina-edition__plates figure button>span{position:absolute;right:.55rem;bottom:.55rem;min-height:2rem;display:grid;place-items:center;padding:0 .5rem;background:#211811;color:#fff0dc;border:1px solid #b99161;font-size:.62rem;letter-spacing:.1em}
+.melanina-edition__plates figure button:is(:hover,:focus-visible)>span{background:#f5d5a4;color:#20170d}
+.melanina-inspection{width:min(92vw,49rem);max-height:92dvh;margin:auto;overflow:auto;border:1px solid #ad8558;background:#211811;color:#fff0dc;padding:clamp(.7rem,2vw,1.3rem);overscroll-behavior:contain}
+.melanina-inspection::backdrop{background:#0a0706e8}
+.melanina-inspection__header{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;margin-bottom:.7rem}
+.melanina-inspection__header h2{font:400 clamp(1.65rem,4vw,3rem)/1 'Archive Serif',Georgia,serif;margin:.3rem 0}
+.melanina-inspection p{font-size:.78rem;color:#e5caa8;margin:.4rem 0}
+.melanina-inspection img{width:100%;max-height:49dvh;object-fit:contain;background:#2b221b}
+.melanina-inspection__controls{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.65rem}
+.melanina-inspection button,.melanina-inspection a{min-height:44px;padding:.25rem .6rem;display:inline-flex;align-items:center;border:1px solid #ad8558;color:#ffe9c9;background:#211811;text-align:left;cursor:pointer;font-size:.84rem}
+.melanina-inspection a{text-decoration:underline;text-underline-offset:.22em}
+.melanina-inspection :is(a,button):focus-visible,.melanina-edition__plates button:focus-visible{outline:2px solid #f9e6c1;outline-offset:3px}
+.melanina-inspection__handoff{margin-top:.4rem}
+@media(prefers-reduced-motion:no-preference){
+  .melanina-inspection[open] img{animation:melanina-inspection-settle .25s ease-out both}
+  @keyframes melanina-inspection-settle{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
