@@ -272,7 +272,7 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <button class="micro" id="index" aria-label="All scenes"><svg aria-hidden="true"><use href="#grid"/></svg><span>All scenes</span></button>
 </div></header>
 <article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><div class="actions"><a id="visit"></a></div></article>
-<footer><div id="meter"></div><div id="info"><span class="note">AI concept art &nbsp; / &nbsp; </span><a id="download" download>4K upscale ↓</a></div>
+<footer><div id="meter"></div><div id="info"><span class="note">AI concept art &nbsp; / &nbsp; </span><a id="download" download>4K upscale ↓</a><a id="road-credit" href="../photography/credits.html#mobility" hidden>Illustrative photo credit ↗</a></div>
 <div class="transport"><button id="prev" aria-label="Previous scene"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count" class="micro"></span><button id="next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></footer>
 </main>
 <dialog id="tray" aria-label="All scenes"><header><a class="brand" href="#cover"><svg class="emblem" aria-hidden="true"><use href="#seal"/></svg>First Light</a><div class="traytools"><a class="micro" id="studies">Design studies ↗</a><button class="micro" id="close" aria-label="Close scene index"><span>Close</span> ×</button></div></header><nav id="frames" aria-label="Scene index"></nav></dialog>
@@ -564,6 +564,9 @@ const book=[
 ],media=null;
 const el=q=>document.querySelector(q),tray=el('#tray'),view=el('#view'),still=el('#still');
 const src=(s,hi=false)=>media?media[s.name]:s.name+(hi?'-uhd':'')+'.webp';
+// Screening and archived studies keep their original concept files.
+const roadPhoto=w=>'../photography/mobility-'+w+'.webp';
+const roadPhotographAlt='Light trails from nighttime traffic on an urban highway.';
 const pad=i=>String(i).padStart(2,'0'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const pieces=[
  ['califia',0,0,534,810,0,534,350,0],
@@ -604,11 +607,17 @@ const grid=el('#worlds');
 function pic(s,lazy=false){
  const img=new Image();img.alt='';img.width=1672;img.height=941;
  if(lazy)img.loading='lazy';
- if(!lazy && !media){
+ if(s.id!=='road' && !lazy && !media){
    img.sizes=['califia','nutameri','road'].includes(s.id)?'max(62vw, 105vh)':'max(40vw, 52vh)';
    img.srcset=src(s)+' 1672w, '+src(s,true)+' 3840w';
  }
- img.src=src(s);return img;
+ if(s.id==='road'){
+   img.width=960;img.height=540;
+   img.sizes='(max-width: 600px) 100vw, 55vw';
+   img.srcset=[960,1920,3840].map(w=>roadPhoto(w)+' '+w+'w').join(', ');
+   img.src=roadPhoto(960);
+ }else img.src=src(s);
+ return img;
 }
 for(const [id,x,y,w,h,t,u,v,b] of pieces){
  const s=book.find(s=>s.id===id),a=document.createElement('a');
@@ -697,16 +706,19 @@ async function render(){
  document.title=s.world+' · '+s.title;
  el('#scene').textContent=s.title;
  el('#scene-title').textContent=s.world;
- el('#copy').textContent=s.text;
+ el('#copy').textContent=s.id==='road'?'':s.text;
  el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
+ const isRoad=s.id==='road';
+ el('#info .note').hidden=isRoad;el('#download').hidden=isRoad;el('#road-credit').hidden=!isRoad;
  el('#download').href=src(s,true);el('#download').download='HeruAhmose-'+s.name+'-UHD.webp';
  el('#count').textContent=pad(cursor+1)+' / '+book.length;
  el('#meter').style.width=(cursor+1)*100/book.length+'%';
  if(focusPickedScene)focusSceneTitle();
- const img=new Image();img.src=src(s,innerWidth*devicePixelRatio>1672||innerHeight*devicePixelRatio>941);
- try{await img.decode()}catch{img.src=src(s)}
+ const img=new Image(),pixels=innerWidth*devicePixelRatio;
+ img.src=isRoad?roadPhoto(pixels>1920?3840:pixels>960?1920:960):src(s,pixels>1672||innerHeight*devicePixelRatio>941);
+ try{await img.decode()}catch{img.src=isRoad?roadPhoto(960):src(s)}
  if(run!==token)return;
- still.src=img.src;still.alt=s.alt;still.dataset.id=s.id;still.style.setProperty('--focus',s.focus+'%');
+ still.src=img.src;still.alt=isRoad?roadPhotographAlt:s.alt;still.dataset.id=s.id;still.style.setProperty('--focus',s.focus+'%');
  if(!reduce.matches){still.animate([{opacity:.35},{opacity:1}],{duration:520,easing:'ease-out'})}
 }
 
