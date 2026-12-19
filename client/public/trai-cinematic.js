@@ -29,8 +29,30 @@
   var script  = document.currentScript;
   var BRAND   = (script && script.dataset.brand) || 'trai';
   var SKIPKEY = 'trai-intro-' + BRAND;
-  var FIELD   = (script && script.dataset.field) !== 'off';
   var REDUCE  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // This marker controls presentation only. Capture the explicit Enter handoff
+  // before the portal compositor removes its query parameters.
+  var authoredEntry = (function () {
+    if (BRAND !== "trai" || REDUCE || location.hash) return "";
+    var url = new URL(location.href);
+    var receivers = {"/trai-portfolio":"trai", "/trai-portfolio/mela-nation":"mela",
+      "/trai-portfolio/melanina":"melanina"};
+    var route = url.pathname.replace(/\/$/, "");
+    var target = receivers[route], params = url.searchParams;
+    var keys = ["trai_v","trai_from","trai_to","trai_tx"];
+    var worlds = ["peoples","trai","tamerian","bluegold","califia","mela","melanina","techbridge","foundation"];
+    var from = params.get("trai_from"), tx = params.get("trai_tx");
+    var visit = performance.getEntriesByType("navigation")[0];
+    var age = Date.now() - parseInt(tx, 36);
+    if (url.origin !== "https://heruahmose.github.io" || !target || (visit && visit.type !== "navigate") ||
+        !keys.every(function (key) { return params.getAll(key).length === 1; }) ||
+        !["5","5.2"].includes(params.get("trai_v")) || params.get("trai_to") !== target ||
+        !worlds.includes(from) || from === target || !/^[a-z0-9]{1,20}$/.test(tx) ||
+        !Number.isFinite(age) || age < -5000 || age > 60000) return "";
+    document.documentElement.dataset.traiAuthoredEntry = target;
+    return target;
+  })();
+  var FIELD   = (script && script.dataset.field) !== 'off';
 
   /* ---------------------------------------------------------------- palette
      Each property keeps its own accent, but the geometry and motion are
@@ -123,9 +145,9 @@
     // A chapter deep link opens on its scene, not the house introduction.
     var basePath = script ? new URL('.', script.src).pathname.replace(/\/+$/, '') : '';
     var pagePath = window.location.pathname.replace(/\/+$/, '');
-    if (REDUCE || pagePath !== basePath || window.location.hash === "#atlas-render") { done(); return; }
+    if (REDUCE || pagePath !== basePath || window.location.hash) { done(); return; }
     try {
-      if (sessionStorage.getItem(SKIPKEY)) { done(); return; }
+      if (sessionStorage.getItem(SKIPKEY) && authoredEntry !== "trai") { done(); return; }
       sessionStorage.setItem(SKIPKEY, '1');
     } catch (e) {}
 
