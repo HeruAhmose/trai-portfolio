@@ -1,0 +1,253 @@
+.trai-route-opening {
+  --open-root: #111915;
+  --open-metal: #efc987;
+  --open-copy: #f5ecdd;
+  isolation: isolate;
+  display: grid;
+  align-items: stretch;
+  width: min(92%, 84rem);
+  min-width: 0;
+  margin: clamp(2rem, 4vw, 4rem) auto;
+  border: 1px solid color-mix(in srgb, var(--open-metal) 37%, transparent);
+  background: var(--open-root);
+  color: var(--open-copy);
+}
+.trai-route-opening[data-route-opening="materials"],
+.trai-route-opening[data-route-opening="claims"] {
+  --open-metal: #dcb694;
+  --open-root: #211a15;
+}
+.trai-route-opening[data-route-opening="energy"] {
+  --open-metal: #89d7cf;
+  --open-root: #111d21;
+}
+.trai-route-opening[data-route-opening="melange"] {
+  --open-metal: #f4a64b;
+  --open-root: #251a12;
+}
+.trai-route-opening[data-route-opening="foundation"] {
+  --open-metal: #b8d292;
+  --open-root: #152015;
+}
+.trai-route-opening[data-route-opening="founder"] {
+  --open-metal: #edc28d;
+  --open-root: #241c19;
+}
+.trai-route-opening[data-route-opening="timeline"] {
+  --open-metal: #91c5da;
+  --open-root: #151e27;
+}
+.trai-route-opening[data-route-opening="contact"] {
+  --open-metal: #fde0ab;
+  --open-root: #1e2026;
+}
+.route-opening-shot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-block-size: max(240px, 28vw);
+  background: var(--open-root);
+}
+.route-opening-shot img,
+.route-opening-luma {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.route-opening-shot img {
+  object-fit: cover;
+  object-position: var(--view-focus);
+  transform: scale(var(--view-scale));
+  opacity: 0;
+  transition:
+    opacity 450ms ease,
+    transform 680ms cubic-bezier(0.23, 0.7, 0.26, 1),
+    object-position 680ms cubic-bezier(0.23, 0.7, 0.26, 1);
+}
+.route-opening-shot img[data-frame-layer="active"] {
+  opacity: 1;
+  z-index: 2;
+}
+.route-opening-shot img[data-frame-layer="underlay"] {
+  opacity: 1;
+  z-index: 1;
+}
+.route-opening-luma {
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    #08090a5c,
+    transparent 38%,
+    #080a0b21 51%,
+    #090d10e8 100%
+  );
+}
+.route-opening-diagram {
+  position: absolute;
+  inset: auto 4% 18%;
+  z-index: 4;
+  width: 92%;
+  stroke: var(--open-metal);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: drop-shadow(0 1px 2px #080909) drop-shadow(0 1px 5px #080909);
+}
+.route-opening-diagram .act-two,
+.route-opening-diagram .act-three {
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.route-opening-diagram .trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    opacity 320ms ease,
+    stroke-dashoffset 650ms cubic-bezier(0.23, 0.7, 0.26, 1);
+}
+[data-cell="1"] .route-opening-diagram .act-two,
+[data-cell="2"] .route-opening-diagram :is(.act-two, .act-three) {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+.route-opening-inputs path {
+  opacity: 0;
+  transition: opacity 390ms ease;
+}
+[data-cell="0"] .route-opening-inputs .energy-stress,
+[data-cell="1"] .route-opening-inputs .energy-heat,
+[data-cell="2"] .route-opening-inputs .energy-magnetic {
+  opacity: 1;
+}
+.timeline-marker {
+  fill: var(--open-metal);
+  transition: transform 680ms cubic-bezier(0.23, 0.7, 0.26, 1);
+}
+[data-cell="1"] .timeline-marker {
+  transform: translateX(189px);
+}
+[data-cell="2"] .timeline-marker {
+  transform: translateX(379px);
+}
+.route-opening-super {
+  position: absolute;
+  z-index: 5;
+  inset: auto 6% 7%;
+  display: grid;
+  gap: 0.35rem;
+  color: #fff7ed;
+  pointer-events: none;
+}
+.route-opening-super span:first-child,
+.route-opening-kicker {
+  color: var(--open-metal);
+  font:
+    600 0.64rem/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.route-opening-super span:last-child {
+  font:
+    400 clamp(1.5rem, 3.4vw, 3.1rem)/1.02 "Cormorant Garamond",
+    Georgia,
+    serif;
+  text-wrap: balance;
+}
+.route-opening-desk {
+  min-inline-size: 0;
+  padding: clamp(1rem, 4.3vw, 4.4rem);
+  align-self: center;
+  text-align: left;
+}
+.route-opening-desk h2 {
+  margin-top: 0.45rem;
+  color: var(--open-copy);
+  font:
+    400 clamp(2.1rem, 4.1vw, 4.3rem)/0.98 "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.route-opening-story {
+  margin: 0.75rem 0 0.6rem;
+  min-height: 3lh;
+  color: var(--open-copy);
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+.route-opening-desk fieldset {
+  display: grid;
+  gap: 0.3rem;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.route-opening-desk label {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--open-copy);
+  padding: 0.5em 1em;
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--open-metal) 35%, transparent);
+  font-size: 0.83rem;
+}
+.route-opening-desk label:has(:checked) {
+  background: var(--open-metal);
+  color: var(--open-root);
+  border-color: var(--open-metal);
+}
+.route-opening-desk label span {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.route-opening-desk label b {
+  font:
+    600 0.66rem ui-monospace,
+    monospace;
+}
+.route-opening-desk input {
+  appearance: none;
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+.route-opening-desk :is(input, a):focus-visible {
+  outline: 2px solid #fff5e1;
+  outline-offset: 2px;
+}
+.route-opening-boundary {
+  margin: 0.8rem 0 0;
+  color: color-mix(in srgb, var(--open-copy) 82%, var(--open-root));
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+.route-opening-boundary a {
+  display: inline-flex;
+  min-block-size: 32px;
+  align-items: center;
+  margin-inline-start: 0.6rem;
+  color: var(--open-metal);
+  text-underline-offset: 0.2em;
+  text-decoration: underline;
+}
+@media (min-width: 850px) {
+  .trai-route-opening {
+    grid-template-columns: minmax(0, 1.21fr) minmax(0, 0.79fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trai-route-opening *,
+  .trai-route-opening *::before,
+  .trai-route-opening *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
