@@ -3,7 +3,6 @@ import { Photo, StudioPlate } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import { motion } from "framer-motion";
 
-import { DNAHelix } from "@/components/DNAHelix";
 
 const PHI_LAYERS = [
   {
@@ -152,8 +151,8 @@ export default function TrueMelangePhi() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            A saffron-hemp biotechnology platform. The biological heart of the
-            TRAI organism. First product: Blue-Gold Daily.
+            True Mélange Φ is developing saffron and hempseed formulations.
+            Blue-Gold Daily, its proposed first product, is a ready-to-drink saffron tea in bench development.
           </motion.p>
           <motion.div
             className="flex flex-wrap gap-3"
@@ -352,15 +351,22 @@ export default function TrueMelangePhi() {
             </div>
           </motion.div>
 
-          {/* DNA Helix visualization */}
-          <motion.div
-            className="h-[500px]"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-          >
-            <DNAHelix />
-          </motion.div>
+          <figure className="self-start overflow-hidden border border-[#d8aa43]/25 bg-[#0d1117]">
+            <img
+              className="block w-full h-auto"
+              src={import.meta.env.BASE_URL + "studio/melange.webp"}
+              srcSet={`${import.meta.env.BASE_URL}studio/melange.webp 1672w, ${import.meta.env.BASE_URL}studio/melange-uhd.webp 3840w`}
+              sizes="(max-width: 1023px) 90vw, 45vw"
+              width={1672}
+              height={941}
+              loading="lazy"
+              decoding="async"
+              alt="Blue-to-gold can concept beside amber tea and saffron threads."
+            />
+            <figcaption className="p-5 text-sm leading-relaxed text-[#f4f0e6]/80">
+              Blue-Gold Daily packaging study. AI-generated concept artwork, not a photograph of a manufactured product or validated formulation.
+            </figcaption>
+          </figure>
         </div>
       </section>
 

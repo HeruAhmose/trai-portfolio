@@ -3,15 +3,15 @@ import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 
 const chapters = {
   delivery: [
-    { id:"mobility", file:"mobility", name:"Pickup", time:"5:55 PM",
-      title:"At the door", alt:"The shopkeeper hands a parcel to the courier at dusk.",
-      body:"Five minutes before closing, a shopkeeper steps out into the rain. Inside the last box is a MeLaNiNa jacket. The driver checks the address with her." },
-    { id:"road", file:"road", name:"In transit", time:"6:08 PM",
-      title:"Across town", alt:"A Mela Nation truck passes the lit storefronts at blue hour.",
-      body:"One jacket. One promise to get it across Concord before dark. The gold triangle on the truck slips past the shop windows as a warning reaches dispatch." },
-    { id:"arrival", file:"arrival", name:"Arrival", time:"6:16 PM",
-      title:"The last knock", alt:"A woman opens her parcel and finds a bronze triangle on a folded jacket.",
-      body:"The driver waits under the awning until someone answers. At the kitchen table, she finds the same triangle she saw through the window, sewn into the cloth." },
+    { id:"mobility", file:"charlotte", name:"Pickup", time:"01 / Plan",
+      title:"Collect from a local shop", alt:"Charlotte, North Carolina, at night.",
+      body:"Mela Nation proposes local and regional deliveries for small businesses. In this example, a shop confirms the address and hands over a packed order." },
+    { id:"road", file:"mobility", name:"In transit", time:"02 / Route",
+      title:"Across town", alt:"Traffic at night in a long exposure.",
+      body:"The proposed service would group nearby stops into repeat routes. This example follows one parcel from a local seller to a customer in Concord." },
+    { id:"arrival", file:"network", name:"Arrival", time:"03 / Confirm",
+      title:"Confirm the handoff", alt:"Traffic moving through a city after dark.",
+      body:"The example closes when the customer receives the order. The route illustrates the service design, not a recorded delivery." },
   ],
   decision: [
     { id:"califia", file:"crown", name:"Voice", time:"Local engine",
@@ -47,15 +47,21 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
   async function openStop(i:number) {
     if (!delivery) { select(i); return; }
     const serial = ++request.current;
-    if (i === index) { setNotice(""); return; }
+    const hash = "#" + scenes[i].id;
+    if (i === index) {
+      if (location.hash !== hash) history.pushState(history.state, "", hash);
+      setNotice("");
+      return;
+    }
     setNotice("Preparing the next stop…");
     const image = new Image();
-    image.srcset = base+"studio/"+scenes[i].file+".webp 1672w, "+base+"studio/"+scenes[i].file+"-uhd.webp 3840w";
+    image.srcset = [960, 1920, 3840].map(w => base+"photography/"+scenes[i].file+"-"+w+".webp "+w+"w").join(", ");
     image.sizes = "100vw";
-    image.src = base+"studio/"+scenes[i].file+".webp";
+    image.src = base+"photography/"+scenes[i].file+"-960.webp";
     try { await image.decode(); }
     catch { if (serial === request.current) setNotice("That stop is unavailable. The current stop remains."); return; }
     if (serial !== request.current) return;
+    history.pushState(history.state, "", hash);
     setNotice("");
     select(i);
   }
@@ -65,12 +71,16 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
     if (!delivery) return;
     const followFragment = () => { request.current++; setNotice(""); select(deliveryIndex()); };
     window.addEventListener("hashchange", followFragment);
-    return () => window.removeEventListener("hashchange", followFragment);
+    window.addEventListener("popstate", followFragment);
+    return () => {
+      window.removeEventListener("hashchange", followFragment);
+      window.removeEventListener("popstate", followFragment);
+    };
   }, [delivery]);
-  const src = base+"studio/"+s.file;
+  const src = base+(delivery ? "photography/" : "studio/")+s.file;
   const next = delivery ? ["melanina/","queen-califia/","studio/index.html#arrival"][index] : "";
   return <section id={delivery ? "mela-delivery" : undefined} className="dispatch" data-scene={s.id} aria-label={delivery?"Follow a parcel":"Replay a policy decision"}>
-    <img className={delivery ? "dispatch-decoded" : undefined} key={s.id} src={src+".webp"} srcSet={src+".webp 1672w, "+src+"-uhd.webp 3840w"}
+    <img className={delivery ? "dispatch-decoded" : undefined} key={s.id} src={delivery ? src+"-960.webp" : src+".webp"} srcSet={delivery ? [960, 1920, 3840].map(w => src+"-"+w+".webp "+w+"w").join(", ") : src+".webp 1672w, "+src+"-uhd.webp 3840w"}
       sizes="100vw" alt={s.alt} fetchPriority="high" />
     <div className="dispatch-copy" aria-live="polite" aria-atomic="true">
       <p className="dispatch-label">{delivery ? "Mela Nation   /   Delivery concept" : "Queen Califia   /   Cybersecurity AI"}</p>
@@ -79,6 +89,7 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
         : s.title}</h1>
       <p>{s.body}</p>
       <div className={delivery ? "dispatch-links" : undefined}>
+      {delivery && <a href={base+"photography/credits.html#"+s.file}>Illustrative photo credit ↗</a>}
       <a href={delivery ? base+next : "https://heruahmose.github.io/QueenCalifia-CyberAI/#"+s.id}>
         {delivery ? ["Visit the atelier","Follow the warning","Living Blueprint: unboxing"][index] : "Enter the Queen Califia demo"} ↗
       </a>
