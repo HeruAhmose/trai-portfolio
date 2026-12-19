@@ -67,6 +67,10 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      // A native modal owns keys from its controls, even if this intro
+      // is still mounted behind the browser's top layer.
+      if (event.defaultPrevented || completedRef.current ||
+          (event.target instanceof Element && event.target.closest("dialog[open]"))) return;
       if (event.key === "Escape") {
         event.preventDefault();
         finish();

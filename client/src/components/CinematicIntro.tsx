@@ -32,6 +32,10 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      // A native modal owns keys from its controls, even if this intro
+      // is still mounted behind the browser's top layer.
+      if (event.defaultPrevented || completeRef.current ||
+          (event.target instanceof Element && event.target.closest("dialog[open]"))) return;
       if (event.key === "Escape" || event.key === "ArrowRight") {
         event.preventDefault();
         finish();
