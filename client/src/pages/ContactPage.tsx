@@ -1,3 +1,4 @@
+import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { Photo } from "@/components/Photo";
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
@@ -140,7 +141,9 @@ export default function ContactPage() {
       <hr className="sovereign-rule" />
 
       {/* Contact Methods */}
-      <section className="py-24 section-deep">
+      <RouteOpening name="contact" />
+
+      <section id="contact-options" className="scroll-mt-24 py-24 section-deep">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
             {CONTACT_METHODS.map((m, i) => (

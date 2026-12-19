@@ -1,5 +1,5 @@
+import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { SourceStudies } from "@/components/SourceStudies";
-import { Photo } from "@/components/Photo";
 import { useState } from "react";
 import { asset } from "@/lib/media";
 import { motion } from "framer-motion";
@@ -44,7 +44,8 @@ export default function MaterialsScience() {
               Integrated performance remains unvalidated.
             </p>
           </motion.div>
-        <Photo name="quartz" study="tamerian" /></section>
+        </section>
+        <RouteOpening name="materials" />
       <SourceStudies collection="filament" />
 
 

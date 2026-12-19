@@ -1,3 +1,4 @@
+import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { Photo } from "@/components/Photo";
 import { asset } from '@/lib/media';
 import React from 'react';
@@ -165,6 +166,8 @@ export default function FounderPage() {
       </section>
 
       <hr className="sovereign-rule" />
+
+      <RouteOpening name="founder" />
 
       {/* Timeline sections */}
       {TIMELINE.map((item, i) => (

@@ -1,4 +1,4 @@
-import { Photo } from "@/components/Photo";
+import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Filter, ChevronDown, Copy, Download } from "lucide-react";
@@ -94,7 +94,7 @@ export const SearchablePatentClaims: React.FC = () => {
         <h2 className="text-4xl font-bold text-primary mb-2">
           Provisional Application Claims Explorer
         </h2>
-<Photo name="weave" />
+<RouteOpening name="claims" />
         <p className="text-foreground/70">
           U.S. Provisional Application 63/934,269 · 25 application claims. These
           descriptions are claim language—not measured results or a granted
@@ -107,7 +107,8 @@ export const SearchablePatentClaims: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.1 }}
-        className="mb-8 space-y-4"
+        id="claim-filters"
+        className="scroll-mt-24 mb-8 space-y-4"
       >
         {/* Search Bar */}
         <div className="relative">

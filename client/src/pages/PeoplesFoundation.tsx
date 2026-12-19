@@ -1,3 +1,4 @@
+import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { BlueprintChapter } from "@/components/BlueprintChapter";
 import { SourceStudies } from "@/components/SourceStudies";
 import React from "react";
@@ -44,6 +45,7 @@ export default function PeoplesFoundation() {
         scene={{ id: "foundation", label: "The first tomato" }}
         next={{ id: "bridge", label: "Her hands on the keys" }}
       />
+      <RouteOpening name="foundation" />
       <SourceStudies collection="foundation" />
 
 

@@ -1,4 +1,4 @@
-import { Photo } from "@/components/Photo";
+import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { motion } from 'framer-motion';
 import InteractiveTimeline from '@/components/InteractiveTimeline';
 
@@ -16,8 +16,8 @@ export default function Timeline() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10"><Photo name="network" />
-        <InteractiveTimeline />
+      <div className="relative z-10"><RouteOpening name="timeline" />
+        <div id="full-chronology" className="scroll-mt-24"><InteractiveTimeline /></div>
       </div>
     </motion.div>
   );

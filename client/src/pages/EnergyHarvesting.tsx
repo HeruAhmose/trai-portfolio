@@ -1,3 +1,4 @@
+import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { BlueprintChapter } from "@/components/BlueprintChapter";
 
 const mechanisms = [
@@ -56,6 +57,7 @@ export const EnergyHarvesting = () => (
     >
       <p className="mt-4 text-sm font-semibold text-[#f2c78d]">Patent-application targets · not measured data</p>
     </BlueprintChapter>
+    <RouteOpening name="energy" />
 
     <div className="mx-auto w-[91%] max-w-[92rem]">
       <section className="py-12 md:py-20" aria-labelledby="conversion-paths">

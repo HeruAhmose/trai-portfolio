@@ -1,3 +1,4 @@
+import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { Photo, StudioPlate } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import { motion } from "framer-motion";
@@ -178,6 +179,8 @@ export default function TrueMelangePhi() {
         </div>
         <StudioPlate id="melange" />
       </section>
+
+      <RouteOpening name="melange" />
 
       {/* The Φ Layer System */}
       <section className="py-24 bg-[#070b0f]">

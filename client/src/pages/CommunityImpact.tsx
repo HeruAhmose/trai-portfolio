@@ -1,3 +1,4 @@
+import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { BlueprintChapter } from "@/components/BlueprintChapter";
 import { motion } from "framer-motion";
 import TechMinutesDashboard from "@/components/TechMinutesDashboard";
@@ -39,6 +40,7 @@ export default function CommunityImpact() {
           <div><dt>Host commitments</dt><dd>None confirmed</dd></div>
         </dl>
       </BlueprintChapter>
+      <RouteOpening name="community" />
       <div>
         <section className="container mx-auto border-t border-border px-4 py-12">
           <motion.div
