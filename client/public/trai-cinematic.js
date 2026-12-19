@@ -36,7 +36,7 @@
     if (BRAND !== "trai" || REDUCE || location.hash) return "";
     var url = new URL(location.href);
     var receivers = {"/trai-portfolio":"trai", "/trai-portfolio/mela-nation":"mela",
-      "/trai-portfolio/melanina":"melanina"};
+      "/trai-portfolio/melanina":"melanina", "/trai-portfolio/peoples-foundation":"foundation"};
     var route = url.pathname.replace(/\/$/, "");
     var target = receivers[route], params = url.searchParams;
     var keys = ["trai_v","trai_from","trai_to","trai_tx"];
