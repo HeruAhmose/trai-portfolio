@@ -1222,7 +1222,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
 .trai-v5-observatory .trai-v5-plate-credit[hidden] { display:none; }
 .trai-v5-observatory .trai-v5-index { order:0; position:relative; z-index:2; width:min(100%,70rem); min-width:0; padding:.5rem 0 0; background:transparent; border:0; border-top:1px solid #92784d82; text-align:center; }
 .trai-v5-observatory .trai-v5-index > p { margin:0 0 .35rem; }
-.trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-worlds { display:flex; flex-wrap:wrap; justify-content:center; padding:2px; overflow:visible; gap:.25rem; }
+.trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-worlds { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; padding:2px; overflow:visible; gap:.25rem; }
 .trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-world,
 .trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-world:is(:hover,[data-selected="true"]) { flex:0 0 auto; width:auto; min-height:44px; border:1px solid #92784d52; padding:.25rem .52rem; gap:.3rem; text-align:start; }
 .trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-world__index { min-width:0; }
