@@ -1,3 +1,4 @@
+import { useSoundPreferences } from "@/contexts/SoundPreferencesContext";
 import { useEffect, useRef, useState, useCallback } from 'react';
 
 export interface AudioCue {
@@ -19,7 +20,8 @@ export interface AudioSystemConfig {
 
 export const useAudioSystem = () => {
   const audioContextRef = useRef<AudioContext | null>(null);
-  const [isMuted, setIsMuted] = useState(false);
+  const { preferences, updatePreferences } = useSoundPreferences();
+  const isMuted = !preferences.enabled;
   const [masterVolume, setMasterVolume] = useState(0.3);
   const oscillatorsRef = useRef<Map<string, OscillatorNode>>(new Map());
 
@@ -34,8 +36,9 @@ export const useAudioSystem = () => {
 
   // Generate a cyberpunk boot-up sound
   const playBootUpSound = useCallback(async () => {
+    if (isMuted) return;
     const ctx = initAudioContext();
-    if (!ctx || isMuted) return;
+    if (!ctx) return;
 
     const now = ctx.currentTime;
     const gainNode = ctx.createGain();
@@ -67,8 +70,9 @@ export const useAudioSystem = () => {
 
   // Generate section transition sound
   const playSectionTransition = useCallback(async () => {
+    if (isMuted) return;
     const ctx = initAudioContext();
-    if (!ctx || isMuted) return;
+    if (!ctx) return;
 
     const now = ctx.currentTime;
     const gainNode = ctx.createGain();
@@ -99,8 +103,9 @@ export const useAudioSystem = () => {
 
   // Generate UI interaction click sound
   const playClickSound = useCallback(async () => {
+    if (isMuted) return;
     const ctx = initAudioContext();
-    if (!ctx || isMuted) return;
+    if (!ctx) return;
 
     const now = ctx.currentTime;
     const gainNode = ctx.createGain();
@@ -120,8 +125,9 @@ export const useAudioSystem = () => {
 
   // Generate hover sound
   const playHoverSound = useCallback(async () => {
+    if (isMuted) return;
     const ctx = initAudioContext();
-    if (!ctx || isMuted) return;
+    if (!ctx) return;
 
     const now = ctx.currentTime;
     const gainNode = ctx.createGain();
@@ -141,8 +147,9 @@ export const useAudioSystem = () => {
 
   // Generate success/completion sound
   const playSuccessSound = useCallback(async () => {
+    if (isMuted) return;
     const ctx = initAudioContext();
-    if (!ctx || isMuted) return;
+    if (!ctx) return;
 
     const now = ctx.currentTime;
     const gainNode = ctx.createGain();
@@ -165,8 +172,9 @@ export const useAudioSystem = () => {
 
   // Generate error/warning sound
   const playErrorSound = useCallback(async () => {
+    if (isMuted) return;
     const ctx = initAudioContext();
-    if (!ctx || isMuted) return;
+    if (!ctx) return;
 
     const now = ctx.currentTime;
     const gainNode = ctx.createGain();
@@ -196,13 +204,21 @@ export const useAudioSystem = () => {
 
   // Toggle mute state
   const toggleMute = useCallback(() => {
-    setIsMuted((prev) => !prev);
-  }, []);
+    updatePreferences({ enabled: isMuted });
+  }, [isMuted, updatePreferences]);
 
   // Update master volume
   const setVolume = useCallback((volume: number) => {
     setMasterVolume(Math.max(0, Math.min(1, volume)));
   }, []);
+
+  useEffect(() => {
+    if (isMuted && audioContextRef.current) {
+      const ctx = audioContextRef.current;
+      audioContextRef.current = null;
+      if (ctx.state !== "closed") void ctx.close();
+    }
+  }, [isMuted]);
 
   // Cleanup on unmount
   useEffect(() => {
