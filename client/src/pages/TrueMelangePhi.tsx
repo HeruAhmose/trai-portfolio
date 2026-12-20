@@ -9,13 +9,13 @@ const PHI_LAYERS = [
     id: "Φ-1",
     name: "Red-Gold Core",
     color: "#c8502a",
-    desc: "Saffron — Affron® 28 mg/day. Apocarotenoid mood and antioxidant support. Standardized to ≥3.5% Lepticrosalides (Pharmactive, patent US10933110B2).",
+    desc: "Saffron extract is an ingredient under consideration. Extract specifications are part of development, not a finished-beverage label.",
   },
   {
     id: "Φ-0",
     name: "Soma Matrix",
     color: "#6b8c3a",
-    desc: "Hempseed oil, hemp seed protein (GRAS GRN 765/771/778). No CBD, no THC, no hemp flower or leaf.",
+    desc: "The concept uses hempseed oil and seed protein, not flower or leaf. That ingredient choice is not a batch test.",
   },
   {
     id: "Φ-2",
@@ -27,19 +27,19 @@ const PHI_LAYERS = [
     id: "Φ-3",
     name: "Mind Lattice",
     color: "#3a8c6b",
-    desc: "Green tea + L-theanine. Calm-focus support. Low-dose caffeine 15–30 mg/serving.",
+    desc: "Green tea and L-theanine are ingredients under consideration. Final serving composition is not established here.",
   },
   {
     id: "Φ-5",
     name: "Longevity Root",
     color: "#8c3a6b",
-    desc: "Pomegranate, amla, turmeric, black seed. Polyphenol antioxidant and inflammatory-balance layer.",
+    desc: "Pomegranate, amla, turmeric, and black seed are portfolio concepts, not ingredients confirmed in Blue-Gold Daily.",
   },
   {
     id: "Φ-8",
     name: "Mito-Fungal Web",
     color: "#5a4a2a",
-    desc: "Ergothioneine mushrooms, lion's mane, spermidine ferment. Cellular-maintenance and mitochondrial-support layer.",
+    desc: "Mushroom and fermented-ingredient concepts sit in separate research lanes; they are not presented as part of Blue-Gold Daily.",
   },
   {
     id: "Φ-13",
@@ -161,11 +161,9 @@ export default function TrueMelangePhi() {
             transition={{ delay: 0.4 }}
           >
             {[
-              "Saffron 28 mg Affron®",
-              "GRAS Hemp Inputs",
-              "RTD Tea · $7–10",
-              "DTC-First Launch",
-              "Structure/Function Claims Only",
+              "Bench development",
+              "Proposed saffron tea",
+              "No finished-product results shown",
             ].map(tag => (
               <span
                 key={tag}
@@ -200,10 +198,9 @@ export default function TrueMelangePhi() {
               One architecture for story and science.
             </h2>
             <p className="text-[#f4f0e6]/50 font-sans max-w-2xl">
-              Every True Mélange Φ formula is built from Fibonacci-indexed
-              layers. Each layer is a piece of the mythos, a ritual element, and
-              a functional ingredient group. A product activates the layers it
-              needs; the rest stay dormant.
+              The Fibonacci-indexed layers organize the development portfolio.
+              They do not describe a tested composition or serve as an
+              ingredient list for Blue-Gold Daily.
             </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -242,114 +239,65 @@ export default function TrueMelangePhi() {
       </section>
 
       {/* Evidence Basis */}
-      <section className="py-24 max-w-[1380px] mx-auto px-6 lg:px-12">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-xs tracking-[0.22em] uppercase text-[#d8aa43]/70 mb-4 font-sans">
+      <section
+        aria-labelledby="melange-evidence"
+        className="py-24 max-w-[1380px] mx-auto px-6 lg:px-12"
+      >
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          <div className="min-w-0">
+            <p className="mb-4 font-sans text-xs uppercase tracking-[0.22em] text-[#d8aa43]/80">
               Evidence Basis
             </p>
             <h2
-              className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold mb-6"
+              id="melange-evidence"
+              className="mb-4 text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold"
               style={{ color: "#d8aa43", WebkitTextFillColor: "#d8aa43" }}
             >
-              Every hero dose cited to the human literature.
+              Ingredient research is not product evidence.
             </h2>
-            <div className="space-y-6">
-              {[
-                {
-                  active: "Saffron (Affron®) — 28 mg/day, 12 wk",
-                  tier: "Human RCT",
-                  finding:
-                    "202 adults with low mood: ~72% reached clinically significant mood improvement vs ~54% on placebo. Manufacturer-funded; extract- and dose-specific.",
-                  ref: "Ref. 1",
-                },
-                {
-                  active: "Saffron (Affron®) — dose-finding",
-                  tier: "Human RCT",
-                  finding:
-                    "128 adults: 28 mg effective where 22 mg was not — the basis for the 28 mg dose. Manufacturer-funded.",
-                  ref: "Ref. 2",
-                },
-                {
-                  active: "Saffron — GRADE meta-analysis",
-                  tier: "Meta-analysis",
-                  finding:
-                    "34 randomized trials support saffron's benefit for depressive, anxiety, and mood symptoms. Broader supporting evidence — not direct equivalence to this product.",
-                  ref: "Ref. 5",
-                },
-                {
-                  active: "L-theanine + green tea",
-                  tier: "Human-supported",
-                  finding:
-                    "Calm-focus rationale mechanistically supported. 150 mg used here is lower than monotherapy doses; finished-product effect unproven until tested.",
-                  ref: "Refs. 6–7",
-                },
-                {
-                  active: "Hempseed inputs",
-                  tier: "Regulatory",
-                  finding:
-                    "FDA raised no questions on GRAS conclusions for hulled hemp seed, hemp seed protein, and hemp seed oil.",
-                  ref: "GRAS GRN 765/771/778",
-                },
-              ].map((row, i) => (
-                <motion.div
-                  key={i}
-                  className="border-l-2 border-[#d8aa43]/20 pl-5"
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  <div className="flex items-center gap-3 mb-1">
-                    <span className="text-xs font-mono text-[#d8aa43]/60 border border-[#d8aa43]/20 px-2 py-0.5">
-                      {row.tier}
-                    </span>
-                    <span className="text-xs font-sans text-[#f4f0e6]/30">
-                      {row.ref}
-                    </span>
-                  </div>
-                  <p className="font-semibold text-[#f4f0e6] text-sm mb-1">
-                    {row.active}
-                  </p>
-                  <p className="text-sm text-[#f4f0e6]/50 font-sans leading-relaxed">
-                    {row.finding}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-            <div className="mt-8 border-t border-[#d8aa43]/10 pt-4 space-y-3">
-              <p className="text-xs font-sans text-[#d8aa43]/70 font-semibold">
-                Candidate structure/function language — pending counsel review:
-              </p>
-              <p className="text-xs font-sans text-[#f4f0e6]/50">
-                Supports mood and emotional wellbeing · Supports focus and calm
-                alertness · Supports antioxidant status · Supports stress
-                resilience · Made with saffron and traditional spices ·
-                Hempseed-derived, naturally colored, no synthetic dyes
-              </p>
-              <p className="text-xs font-sans text-[#d8aa43]/70 font-semibold mt-3">
-                Prohibited claims (fixed):
-              </p>
-              <p className="text-xs font-sans text-[#f4f0e6]/50">
-                Any claim to treat, prevent, or cure disease including
-                depression, anxiety, PTSD, insomnia, or ADHD · Anti-aging
-                reversal or lifespan-extension claims · Psychedelic or
-                vision-inducing framing · Population-specific biology claims ·
-                "FDA-approved"
-              </p>
-              <p className="text-xs font-sans text-[#f4f0e6]/30 mt-3">
-                Required label statement: "Contains no CBD, no THC; made with
-                hempseed oil and hemp seed protein only." Cautionary statement
-                required for saffron + serotonergic, dopaminergic,
-                sympathomimetic, or MAOI medications. All claims pending counsel
-                review.
-              </p>
-            </div>
-          </motion.div>
+            <p className="mb-6 max-w-prose font-sans leading-relaxed text-[#f4f0e6]/80">
+              Published studies inform what to investigate. They do not establish
+              a health benefit for Blue-Gold Daily.
+            </p>
+            <dl className="divide-y divide-[#d8aa43]/20 border-y border-[#d8aa43]/20">
+              <div className="grid gap-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-5">
+                <dt className="font-sans text-sm font-semibold text-[#f4f0e6]">
+                  Ingredient studies
+                </dt>
+                <dd className="m-0 font-sans text-sm leading-relaxed text-[#f4f0e6]/75">
+                  Saffron and tea-related studies examined specific ingredients
+                  or preparations, not the proposed finished beverage.
+                </dd>
+              </div>
+              <div className="grid gap-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-5">
+                <dt className="font-sans text-sm font-semibold text-[#f4f0e6]">
+                  Hempseed inputs
+                </dt>
+                <dd className="m-0 font-sans text-sm leading-relaxed text-[#f4f0e6]/75">
+                  The{" "}
+                  <a
+                    href="https://www.fda.gov/food/hfp-constituent-updates/fda-responds-three-gras-notices-hemp-seed-derived-ingredients-use-human-food"
+                    className="text-[#e7c776] underline underline-offset-4 focus-visible:outline focus-visible:outline-offset-4"
+                  >
+                    FDA’s responses to three hempseed ingredient notices
+                  </a>{" "}
+                  concern their stated uses. They are not approval or a lab
+                  result for Blue-Gold Daily.
+                </dd>
+              </div>
+              <div className="grid gap-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-5">
+                <dt className="font-sans text-sm font-semibold text-[#f4f0e6]">
+                  Finished beverage
+                </dt>
+                <dd className="m-0 font-sans text-sm leading-relaxed text-[#f4f0e6]/75">
+                  Still in bench development. This page presents no verified
+                  batch result for CBD or THC, no finished-product health
+                  results, and no final product label. Label language remains
+                  pending counsel review.
+                </dd>
+              </div>
+            </dl>
+          </div>
 
           <figure className="self-start overflow-hidden border border-[#d8aa43]/25 bg-[#0d1117]">
             <img
