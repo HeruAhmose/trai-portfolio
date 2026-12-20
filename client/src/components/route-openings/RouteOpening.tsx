@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import type { CSSProperties } from "react";
 import { chapters, type OpeningName } from "./chapters";
 import "./route-opening.css";
@@ -147,9 +148,13 @@ export function RouteOpening({ name }: { name: OpeningName }) {
   const chapter = chapters[name];
   const title = useId();
   const group = useId();
-  const [arrival, setArrival] = useState(() => name === "foundation" && document.documentElement.dataset.traiAuthoredEntry === "foundation");
+  const foundation = name === "foundation";
+  const reduceMotion = useReducedMotion() === true;
+  const [arrival, setArrival] = useState(() => foundation && document.documentElement.dataset.traiAuthoredEntry === "foundation");
   const [playing, setPlaying] = useState(arrival);
+  const entryFromPortal = useRef(arrival);
   const opening = useRef<HTMLElement>(null);
+  const playback = useRef<HTMLButtonElement>(null);
   const [requested, setRequested] = useState(0);
   const [visited, setVisited] = useState([0]);
   const [decoded, setDecoded] = useState<string[]>([]);
@@ -174,14 +179,35 @@ export function RouteOpening({ name }: { name: OpeningName }) {
     setRequested(index);
   }
   function pause() { setPlaying(false); setRequested(current); }
+  function startOpening() {
+    choose(0);
+    setArrival(true);
+    setPlaying(!reduceMotion);
+  }
+  function closeOpening() {
+    pause();
+    setArrival(false);
+    requestAnimationFrame(() => playback.current?.focus({ preventScroll: true }));
+  }
+  function toggleOpening() {
+    if (!arrival) startOpening();
+    else if (reduceMotion) closeOpening();
+    else if (playing) pause();
+    else if (current === chapter.frames.length - 1) startOpening();
+    else setPlaying(true);
+  }
   useEffect(() => {
-    if (!arrival) return;
+    if (!entryFromPortal.current) return;
+    entryFromPortal.current = false;
     delete document.documentElement.dataset.traiAuthoredEntry;
     opening.current?.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [arrival]);
+  }, []);
   useEffect(() => {
     if (!playing) return;
-    if (unavailable || current === chapter.frames.length - 1) { setPlaying(false); return; }
+    if (unavailable || (requested === current && current === chapter.frames.length - 1)) {
+      setPlaying(false);
+      return;
+    }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) { pause(); return; }
     const stop = () => { if (motion.matches) pause(); };
@@ -294,13 +320,14 @@ export function RouteOpening({ name }: { name: OpeningName }) {
             ? "The next frame could not load. The current view is retained."
             : frame.caption}
         </p>
-        {arrival && (
+        {foundation && (
           <div className="dispatch-opening-controls" role="group" aria-label="Foundation opening playback">
-            <button type="button" onClick={() => {
-              if (playing) pause();
-              else { if (current === chapter.frames.length - 1) choose(0); setPlaying(true); }
-            }}>{playing ? "Pause opening" : current === chapter.frames.length - 1 ? "Replay opening" : "Resume opening"}</button>
-            <button type="button" onClick={() => { pause(); setArrival(false); }}>Skip opening</button>
+            <button ref={playback} type="button" onClick={toggleOpening}>
+              {!arrival ? (reduceMotion ? "Open Foundation sequence" : "Play Foundation opening")
+                : reduceMotion ? "Close opening"
+                : playing ? "Pause opening" : current === chapter.frames.length - 1 ? "Replay opening" : "Resume opening"}
+            </button>
+            {arrival && !reduceMotion && <button type="button" onClick={closeOpening}>Skip opening</button>}
           </div>
         )}
         <fieldset>
