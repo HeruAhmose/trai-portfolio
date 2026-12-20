@@ -1273,6 +1273,11 @@ main .photo-hero > div.relative p {color:#e8e1d6}
  [data-audio-opt-in-prompt=true]{display:none}
 }
 @media(min-width:901px){.dispatch[data-scene=road] .dispatch-copy>p:nth-of-type(2){max-width:29ch}}
+/* The header already supplies the same sound control. On phones, the floating
+   duplicate can cover the delivery stop buttons on this route. */
+@media(max-width:640px){
+ body:has(#mela-delivery) [data-sovereign-audio-control="true"]{display:none}
+}
 
 /* Visitor-paced venture openings. No global overlays or auto-play. */
 .venture-opening{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1rem,5vw,5rem);align-items:center;padding:clamp(2rem,5vw,6rem) 6vw;color:#f8eddd;background:#101b24}
