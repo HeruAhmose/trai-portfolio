@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 
 const chapters = {
@@ -40,6 +41,8 @@ function deliveryIndex() {
 const base = import.meta.env.BASE_URL;
 export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
   const delivery = kind === "delivery";
+  const reduceMotion = useReducedMotion() === true;
+  const deliveryPlayback = useRef<HTMLButtonElement>(null);
   const [arrival, setArrival] = useState(() => delivery && document.documentElement.dataset.traiAuthoredEntry === "mela");
   const [playing, setPlaying] = useState(arrival);
   const [index, select] = useState(() => delivery && !arrival ? deliveryIndex() : 0);
@@ -48,6 +51,26 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
   const [notice,setNotice] = useState("");
   const [opening, setOpening] = useState(false);
   function pauseArrival() { request.current++; setNotice(""); setPlaying(false); }
+  function beginDeliveryOpening() {
+    request.current++;
+    setNotice("");
+    select(0);
+    setArrival(true);
+    setPlaying(!reduceMotion);
+  }
+  function closeDeliveryOpening() {
+    pauseArrival();
+    select(deliveryIndex());
+    setArrival(false);
+    requestAnimationFrame(() => deliveryPlayback.current?.focus({ preventScroll: true }));
+  }
+  function toggleDeliveryOpening() {
+    if (!arrival) beginDeliveryOpening();
+    else if (reduceMotion) closeDeliveryOpening();
+    else if (playing) pauseArrival();
+    else if (index === scenes.length - 1) beginDeliveryOpening();
+    else setPlaying(true);
+  }
   useEffect(() => {
     if (arrival) delete document.documentElement.dataset.traiAuthoredEntry;
   }, [arrival]);
@@ -114,9 +137,13 @@ export function DispatchStory({kind}:{kind:keyof typeof chapters}) {
       <h1 id={delivery ? s.id : undefined} tabIndex={delivery ? -1 : undefined}>{index === (delivery ? 1 : 0)
         ? (delivery?<>Mela <em>Nation</em></>:<>Queen <em>Califia</em></>)
         : s.title}</h1>
-      {arrival && <div className="dispatch-opening-controls" role="group" aria-label="Delivery opening playback">
-        <button type="button" onClick={() => playing ? pauseArrival() : (index === scenes.length - 1 ? (select(0), setPlaying(true)) : setPlaying(true))}>{playing ? "Pause opening" : index === scenes.length - 1 ? "Replay opening" : "Resume opening"}</button>
-        <button type="button" onClick={() => { pauseArrival(); setArrival(false); }}>Skip opening</button>
+      {delivery && <div className="dispatch-opening-controls" role="group" aria-label="Delivery opening playback">
+        <button ref={deliveryPlayback} type="button" onClick={toggleDeliveryOpening}>
+          {!arrival ? (reduceMotion ? "Open delivery sequence" : "Play delivery opening")
+            : reduceMotion ? "Close opening"
+            : playing ? "Pause opening" : index === scenes.length - 1 ? "Replay opening" : "Resume opening"}
+        </button>
+        {arrival && !reduceMotion && <button type="button" onClick={closeDeliveryOpening}>Skip opening</button>}
       </div>}
       {!delivery && (
         <div className="dispatch-opening-controls">
