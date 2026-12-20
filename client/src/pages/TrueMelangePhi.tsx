@@ -163,7 +163,7 @@ export default function TrueMelangePhi() {
             True Mélange Φ
           </motion.h1>
           <motion.p
-            className="text-xl text-[#f4f0e6]/60 max-w-[560px] leading-relaxed font-sans mb-8"
+            className="text-xl text-[#f4f0e6]/60 max-w-[560px] leading-relaxed font-sans mb-2"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
@@ -171,6 +171,12 @@ export default function TrueMelangePhi() {
             True Mélange Φ is developing saffron and hempseed formulations.
             Blue-Gold Daily, its proposed first product, is a ready-to-drink saffron tea in bench development.
           </motion.p>
+          <a
+            href="https://heruahmose.github.io/blue-gold-daily/layers.html"
+            className="mb-5 inline-flex min-h-11 max-w-full items-center rounded-sm text-sm font-medium text-[#e7c776] underline underline-offset-4 focus-visible:outline focus-visible:outline-offset-4"
+          >
+            Explore the Φ Layer System
+          </a>
           <motion.div
             className="flex flex-wrap gap-3"
             initial={{ opacity: 0 }}
