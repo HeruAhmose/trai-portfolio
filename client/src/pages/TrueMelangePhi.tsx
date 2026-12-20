@@ -2,6 +2,7 @@ import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { Photo, StudioPlate } from "@/components/Photo";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 
 const PHI_LAYERS = [
@@ -113,6 +114,22 @@ const MILESTONES = [
 ];
 
 export default function TrueMelangePhi() {
+  const evidenceHeading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (window.location.hash !== "#melange-evidence") return;
+    const frame = window.requestAnimationFrame(() => {
+      const heading = evidenceHeading.current;
+      if (!heading) return;
+      // On direct entry the browser sees the fragment before React mounts it.
+      if (document.activeElement === document.body) {
+        heading.focus({ preventScroll: true });
+      }
+      heading.scrollIntoView({ behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#050709] text-[#f4f0e6]">
       {/* Hero */}
@@ -250,7 +267,9 @@ export default function TrueMelangePhi() {
             </p>
             <h2
               id="melange-evidence"
-              className="mb-4 text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold"
+              ref={evidenceHeading}
+              tabIndex={-1}
+              className="scroll-mt-28 mb-4 text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold"
               style={{ color: "#d8aa43", WebkitTextFillColor: "#d8aa43" }}
             >
               Ingredient research is not product evidence.
