@@ -1719,10 +1719,28 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       link.addEventListener("click", function (event) {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
             event.ctrlKey || event.shiftKey || event.altKey ||
-            link.hasAttribute("target") || link.hasAttribute("download") ||
-            destination.pathname === window.location.pathname ||
-            !canPlayPortalBeat() || matchMedia("(prefers-reduced-motion: reduce)").matches ||
-            !window.TRAIEstateArrival || state.busy) return;
+            link.hasAttribute("target") || link.hasAttribute("download") || state.busy) return;
+        var current = new URL(window.location.href);
+        var samePage = destination.origin === current.origin &&
+          normalizedPath(destination.pathname) === normalizedPath(current.pathname);
+        if (samePage && destination.hash) {
+          var target = document.getElementById(destination.hash.slice(1));
+          if (!target) return;
+          // An in-page stop is not a crossing: keep the live page and its query.
+          event.preventDefault();
+          state.previousFocus = null;
+          closePortal();
+          window.location.hash = destination.hash;
+          requestAnimationFrame(function () {
+            if (!target.isConnected || state.dialog.open ||
+                window.location.hash !== destination.hash) return;
+            target.focus({ preventScroll: true });
+            target.scrollIntoView({ behavior: "instant", block: "start" });
+          });
+          return;
+        }
+        if (samePage || !canPlayPortalBeat() ||
+            matchMedia("(prefers-reduced-motion: reduce)").matches || !window.TRAIEstateArrival) return;
         event.preventDefault();
         void transitionToCompanion(destination.href, link);
       });
