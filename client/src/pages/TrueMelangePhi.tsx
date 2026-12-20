@@ -172,7 +172,7 @@ export default function TrueMelangePhi() {
             Blue-Gold Daily, its proposed first product, is a ready-to-drink saffron tea in bench development.
           </motion.p>
           <a
-            href="https://heruahmose.github.io/blue-gold-daily/layers.html"
+            href="https://heruahmose.github.io/blue-gold-daily/layers.html#main"
             className="mb-5 inline-flex min-h-11 max-w-full items-center rounded-sm text-sm font-medium text-[#e7c776] underline underline-offset-4 focus-visible:outline focus-visible:outline-offset-4"
           >
             Explore the Φ Layer System
