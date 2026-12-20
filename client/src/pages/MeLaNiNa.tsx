@@ -182,15 +182,94 @@ function EditionInspection() {
   );
 }
 
+function StreetwearArchive() {
+  const [selected, setSelected] = useState<number | null>(null);
+  const frame = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const piece = selected === null ? null : URBAN_ARCHIVE[selected];
+
+  function move(step: number) {
+    setSelected(index => index === null ? null : (index + step + URBAN_ARCHIVE.length) % URBAN_ARCHIVE.length);
+  }
+
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {URBAN_ARCHIVE.map(([key, label, alt, sourceWidth, sourceHeight], index) => (
+          <figure key={key} className="m-0 min-w-0 border border-[#d6b66a]/20">
+            <button type="button" aria-haspopup="dialog" aria-controls="melanina-streetwear-inspection"
+              aria-label={`Inspect ${label}`}
+              className="group relative block w-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3d7ac]"
+              onClick={event => {
+                opener.current = event.currentTarget;
+                setSelected(index);
+                frame.current?.showModal();
+              }}>
+              <img src={fashionMedia + key + "-640.webp"} loading="lazy" decoding="async" alt={alt}
+                className="block aspect-square w-full bg-[#ece6db] object-contain" />
+              <span aria-hidden="true" className="absolute bottom-2 right-2 border border-[#b99161] bg-[#211811] px-2 py-1 text-[.65rem] uppercase tracking-wider text-[#fff0dc] group-hover:bg-[#f5d5a4] group-hover:text-[#20170d] group-focus-visible:bg-[#f5d5a4] group-focus-visible:text-[#20170d]">Inspect</span>
+            </button>
+            <figcaption className="px-3 pt-3 text-sm text-[#eee1cc]">
+              <p>{label}</p>
+              <a className="inline-flex min-h-11 items-center text-xs text-[#f3d7ac] underline underline-offset-4 focus-visible:outline focus-visible:outline-2"
+                href={fashionMedia + key + "-" + sourceWidth + ".webp"} target="_blank" rel="noopener noreferrer"
+                aria-label={`View ${label} at ${sourceWidth} by ${sourceHeight} pixels (opens in a new tab)`}>
+                View full detail <span aria-hidden="true">↗</span>
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <dialog ref={frame} id="melanina-streetwear-inspection" className="melanina-inspection"
+        aria-labelledby="melanina-streetwear-title"
+        onClose={() => {
+          setSelected(null);
+          opener.current?.focus({ preventScroll: true });
+        }}
+        onKeyDown={event => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            move(event.key === "ArrowLeft" ? -1 : 1);
+          }
+        }}>
+        <div className="melanina-inspection__header">
+          <div role="status" aria-atomic="true">
+            <p>Streetwear archive{selected === null ? "" : ` · ${selected + 1} of ${URBAN_ARCHIVE.length}`}</p>
+            <h2 id="melanina-streetwear-title">{piece?.[1] ?? "Streetwear archive"}</h2>
+          </div>
+          <button type="button" onClick={() => frame.current?.close()}>Close</button>
+        </div>
+        {piece && (
+          <>
+            <img key={piece[0]} src={fashionMedia + piece[0] + "-" + piece[3] + ".webp"}
+              alt={piece[2]} width={piece[3]} height={piece[4]} decoding="async" />
+            <div className="melanina-inspection__controls">
+              <button type="button" onClick={() => move(-1)}>Previous piece</button>
+              <button type="button" onClick={() => move(1)}>Next piece</button>
+              <a href={fashionMedia + piece[0] + "-" + piece[3] + ".webp"} target="_blank" rel="noopener noreferrer">
+                Open full detail ↗
+              </a>
+            </div>
+            <p>Original archive design · {piece[3]} × {piece[4]} · Not a manufactured sample</p>
+          </>
+        )}
+      </dialog>
+    </>
+  );
+}
+
 export default function MeLaNiNa() {
   useArtworkFragment("atelier-studies");
   useArtworkFragment("pyramid-no-scheme");
   useArtworkFragment("root-and-seam");
+  useArtworkFragment("streetwear-archive");
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
       <nav aria-label="Explore the collection" className="relative z-10 mx-auto flex w-[92%] max-w-[1500px] flex-wrap gap-x-5 gap-y-1 border-b border-[#d6b66a]/35 py-2 text-sm text-[#f3d7ac]">
         <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#pyramid-no-scheme">Pyramid No Scheme</a>
         <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#root-and-seam">Root &amp; Seam</a>
+        <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#streetwear-archive">Streetwear archive</a>
         <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#atelier-studies">Three silhouettes</a>
         <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/index.html#fashion"}>Watch the Mill Jacket ↗</a>
       </nav>
@@ -243,23 +322,9 @@ export default function MeLaNiNa() {
           </section>
         </div>
 
-      <section aria-labelledby="melanina-urban-archive" className="mx-auto my-12 w-[92%] max-w-[1500px]">
+      <section id="streetwear-archive" tabIndex={-1} aria-labelledby="melanina-urban-archive" className="mx-auto my-12 w-[92%] max-w-[1500px] scroll-mt-24">
         <h3 id="melanina-urban-archive" className="mb-5 font-serif text-3xl">Streetwear from the archive</h3>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {URBAN_ARCHIVE.map(([key, label, alt, sourceWidth, sourceHeight]) => (
-            <figure key={key} className="m-0 min-w-0 border border-[#d6b66a]/20">
-              <img src={fashionMedia + key + "-640.webp"} loading="lazy" decoding="async" alt={alt} className="block aspect-square w-full bg-[#ece6db] object-contain" />
-              <figcaption className="px-3 pt-3 text-sm text-[#eee1cc]">
-                <p>{label}</p>
-                <a className="inline-flex min-h-11 items-center text-xs text-[#f3d7ac] underline underline-offset-4 focus-visible:outline focus-visible:outline-2"
-                  href={fashionMedia + key + "-" + sourceWidth + ".webp"} target="_blank" rel="noopener noreferrer"
-                  aria-label={`View ${label} at ${sourceWidth} by ${sourceHeight} pixels (opens in a new tab)`}>
-                  View full detail <span aria-hidden="true">↗</span>
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <StreetwearArchive />
         <p className="mt-4 text-sm text-[#d7c8b4]">Original archive design artwork and mockups, not product listings.</p>
         <details className="mt-5 border-y border-[#d6b66a]/20 py-3" data-melanina-collection-archive="true">
           <summary className="cursor-pointer text-[#f3d7ac]">Open the earlier collection visual</summary>
