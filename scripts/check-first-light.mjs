@@ -33,7 +33,8 @@ assert.equal(film.scenes.filter(s=>s.world==="Queen Califia").length,5);
 const trai = new URL("https://heruahmose.github.io/trai-portfolio/");
 const qc = "https://heruahmose.github.io/QueenCalifia-CyberAI/#";
 const materials = "https://tamerian-materials.com/";
-const melange = "https://heruahmose.github.io/blue-gold-daily/product.html";
+const melange = "true-melange/#melange-evidence";
+const bluegold = "https://heruahmose.github.io/blue-gold-daily/product.html";
 const bridge = "https://techbridge-collective.org/about#crossing-title";
 const expected = {
   aether: "research/#aether-resonance-lab", filament: materials + "#filament-study", tamerian: materials + "#tech",
@@ -56,6 +57,7 @@ function assertRoutes(rows, routes, label) {
   }
 }
 assertRoutes(film.scenes, expected, "First Light");
+assert.equal(scenes.get("melange").cta, "Read the product evidence");
 assert.equal(scenes.get("filament").cta, "Compare weave and cross-section");
 assert.match(page, /el\('#visit'\)\.href=s\.url;el\('#visit'\)\.textContent=s\.cta/);
 
@@ -74,7 +76,7 @@ assert.deepEqual(catalog, {
   califia: scenes.get("califia").url,
   tamerian: scenes.get("filament").url,
   techbridge: scenes.get("bridge").url,
-  bluegold: scenes.get("melange").url,
+  bluegold,
   melanina: scenes.get("silhouette").url,
   mela: scenes.get("mobility").url,
   foundation: scenes.get("foundation").url,
