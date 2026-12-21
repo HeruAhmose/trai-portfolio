@@ -36,7 +36,7 @@ const materials = "https://tamerian-materials.com/";
 const melange = "https://heruahmose.github.io/blue-gold-daily/product.html";
 const bridge = "https://techbridge-collective.org/about#crossing-title";
 const expected = {
-  aether: "research/#aether-resonance-lab", filament: materials + "#filament-study", tamerian: materials,
+  aether: "research/#aether-resonance-lab", filament: materials + "#filament-study", tamerian: materials + "#tech",
   engine: "research/#engine", helm: "research/#helm",
   melanina: "melanina/#pyramid-no-scheme", silhouette: "melanina/#atelier-studies", fashion: "melanina/#atelier-studies",
   nutameri: "nu-ta-meri/#meridian-arrival", city: "nu-ta-meri/#meridian-arrival",
@@ -46,7 +46,7 @@ const expected = {
   califia: qc+"califia", ridge: qc+"ridge", motion: qc+"motion", vow: qc+"vow", mirror: qc+"mirror",
 };
 const studyExpected = {
-  tamerian: materials, helm: expected.helm, califia: qc+"mirror", bridge, melange,
+  tamerian: expected.tamerian, helm: expected.helm, califia: qc+"mirror", bridge, melange,
   melanina: expected.silhouette, mobility: expected.mobility, nutameri: expected.nutameri,
 };
 function assertRoutes(rows, routes, label) {
