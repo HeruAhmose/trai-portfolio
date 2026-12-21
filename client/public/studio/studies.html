@@ -103,7 +103,7 @@ h1,h2,.source-print{font-family:"Archive Serif",serif}body{font-family:"Relay Sa
 <img id="back" alt="">
 <header><a href="index.html">The Living Blueprint</a><span class="kicker">HeruAhmose Studios &nbsp; / &nbsp; Design studies</span></header>
 <main>
-<article aria-live="polite" aria-atomic="true"><div class="kicker" id="label"></div><h1></h1><h2></h2><p></p><a id="visit"></a><button id="archive-link">More scenes ↓</button></article>
+<article aria-live="polite" aria-atomic="true"><div class="kicker" id="label"></div><h1 tabindex="-1"></h1><h2></h2><p></p><a id="visit"></a><button id="archive-link">More scenes ↓</button></article>
 <figure><button id="open" aria-label="Enlarge the concept artwork" aria-haspopup="dialog"><img id="art" width="1672" height="941" alt=""></button><figcaption><span>AI concept art &nbsp; / &nbsp; 1672 × 941</span><button id="expand" aria-haspopup="dialog">Enlarge ↗</button></figcaption></figure>
 </main>
 <nav aria-label="Select a study"></nav>
@@ -386,6 +386,7 @@ const collections={
 const originals=null;
 const el=q=>document.querySelector(q);
 let current=0;
+let archiveReturn=null;
 const menu=scenes.map(s=>{
  const a=document.createElement('a'),n=document.createElement('span');
  a.href='#'+s.id;n.textContent=s.num;a.append(n,s.label);a.setAttribute('aria-label',s.num+' '+s.title);
@@ -413,7 +414,9 @@ const chapters=Object.entries(collections).map(([id,data])=>{
  const detail=make('div'),link=make('a',null,'View the design study ↑');
  link.href='#'+id;
  link.onclick=e=>{
-  if(location.hash==='#'+id){e.preventDefault();backToStudy()}
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(location.hash==='#'+id){e.preventDefault();focusStudyHeading()}
+  else archiveReturn='#'+id;
  };
  detail.append(make('p',null,data.text),link);
  head.append(title,detail);
@@ -435,6 +438,10 @@ const chapters=Object.entries(collections).map(([id,data])=>{
  section.append(head,strip);
  return section;
 });
+function focusStudyHeading(){
+ scrollTo(0,0);
+ el('h1').focus({preventScroll:true});
+}
 function backToStudy(){
  scrollTo(0,0);
  el('#archive-link').focus({preventScroll:true});
@@ -470,7 +477,11 @@ el('#open').onclick=el('#expand').onclick=()=>{
  modal.showModal()
 };
 el('#close').onclick=()=>modal.close();
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{
+ const returning=archiveReturn===location.hash;archiveReturn=null;
+ render();
+ if(returning)focusStudyHeading();else scrollTo(0,0);
+});
 addEventListener('keydown',e=>{
  if(modal.open||e.target.closest?.('#archive')||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
