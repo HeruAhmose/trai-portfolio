@@ -36,7 +36,7 @@ const materials = "https://tamerian-materials.com/";
 const melange = "https://heruahmose.github.io/blue-gold-daily/product.html";
 const bridge = "https://techbridge-collective.org/about#crossing-title";
 const expected = {
-  aether: "research/", filament: materials + "#filament-study", tamerian: materials,
+  aether: "research/#aether-resonance-lab", filament: materials + "#filament-study", tamerian: materials,
   engine: "research/#engine", helm: "research/#helm",
   melanina: "melanina/", silhouette: "melanina/#atelier-studies", fashion: "melanina/",
   nutameri: "nu-ta-meri/#meridian-arrival", city: "nu-ta-meri/#meridian-arrival",
