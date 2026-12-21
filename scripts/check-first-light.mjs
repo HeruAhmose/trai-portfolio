@@ -38,7 +38,7 @@ const bridge = "https://techbridge-collective.org/about#crossing-title";
 const expected = {
   aether: "research/#aether-resonance-lab", filament: materials + "#filament-study", tamerian: materials,
   engine: "research/#engine", helm: "research/#helm",
-  melanina: "melanina/", silhouette: "melanina/#atelier-studies", fashion: "melanina/",
+  melanina: "melanina/#pyramid-no-scheme", silhouette: "melanina/#atelier-studies", fashion: "melanina/#atelier-studies",
   nutameri: "nu-ta-meri/#meridian-arrival", city: "nu-ta-meri/#meridian-arrival",
   walk: "nu-ta-meri/#meridian-arrival", horizon: "nu-ta-meri/#meridian-arrival",
   bridge, melange, foundation: "peoples-foundation/",
