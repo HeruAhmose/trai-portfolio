@@ -296,7 +296,24 @@ async function main() {
     report.checks.push({check:"TRAI Coin proof observatory "+width,status:"passed",evidenceSelections:6,reviewBranches:branches,...finalState});
   }
   await send("Emulation.setTouchEmulationEnabled",{enabled:false});
-  console.log("TRAI_COIN_PROOF_OBSERVATORY=PASS (54 evidence and review interactions)");
+  const coinRoutes = [
+    ["materials","TAMERIAN MATERIALS"], ["true-melange","True Mélange"],
+    ["queen-califia","Queen Califia"], ["mela-nation","Mela Nation"],
+    ["melanina","MeLaNiNa"], ["community","TECHBRIDGE"],
+    ["peoples-foundation","The Peoples Foundation"],
+  ];
+  for(let i=0;i<coinRoutes.length;i++){
+    const [route,title]=coinRoutes[i], selector=".coin-organs a:nth-child("+(i+1)+")";
+    await sleep(350);
+    await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:"center",behavior:"instant"})`);
+    await waitFor("unobscured coin venture "+route,`(() => {const a=document.querySelector(${JSON.stringify(selector)}),r=a?.getBoundingClientRect();return r&&r.top>=0&&r.bottom<=innerHeight&&a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));})()`);
+    await trustedClick(selector);
+    await waitFor("coin venture "+route,`location.pathname.replace(/[/]$/,"").endsWith("/"+${JSON.stringify(route)}) && document.body.innerText.toLowerCase().includes(${JSON.stringify(title.toLowerCase())})`);
+    await evaluate("history.back(); true");
+    await waitFor("coin return "+route,"location.pathname.replace(/[/]$/,'').endsWith('/trai-coin') && location.hash==='#decision-ledger' && document.querySelectorAll('.coin-organs a').length===7");
+  }
+  report.checks.push({check:"TRAI Coin venture roundtrips",status:"passed",roundtrips:coinRoutes.length});
+  console.log("TRAI_COIN_PROOF_OBSERVATORY=PASS (54 evidence and review interactions; 7 venture roundtrips)");
 
   report.finishedAt = new Date().toISOString();
   report.summary = { checks: report.checks.length, failures: report.failures.length };
