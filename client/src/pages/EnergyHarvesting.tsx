@@ -1,38 +1,49 @@
 import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { BlueprintChapter } from "@/components/BlueprintChapter";
 
+// Public scientific evidence belongs beside, not inside, the proposed design.
 const mechanisms = [
   {
     name: "Piezoelectric direction",
     description:
-      "Mechanical stress is the proposed input for quartz and tourmaline constituents.",
-    targets: [
-      ["Application range", "50–500 μW/cm²"],
-      ["Quartz d₃₃ reference", "~2.3 pC/N"],
-      ["Tourmaline d₃₃ reference", "~5–10 pC/N"],
+      "Mechanical stress is the proposed input for quartz and tourmaline constituents. Their known piezoelectric behavior motivates the hypothesis, but does not establish the response of the integrated composite.",
+    evidence: [
+      ["Public quartz measurement", "d₁₁ = 2.315(25) pC/N"],
+      ["Tourmaline literature", "Species- and chemistry-dependent response"],
+      ["Integrated result", "Not measured"],
+    ],
+    references: [
+      ["Toroń et al. · Measurement (2023), quartz measurement", "https://doi.org/10.1016/j.measurement.2022.112274"],
+      ["Lu et al. · Electrical effect and influence factors of tourmaline", "https://doi.org/10.1002/9781119263722.ch10"],
     ],
   },
   {
     name: "Thermoelectric direction",
     description:
-      "A thermal gradient is the proposed input for an integrated conversion pathway.",
-    targets: [
-      ["Application ZT range", "1.0–2.5"],
-      ["Application comparison (not independently verified)", "5–10× vs Bi₂Te₃"],
+      "A temperature gradient is the proposed input for an integrated conversion pathway. The material metric zT does not by itself establish actual device efficiency.",
+    evidence: [
+      ["Public scientific metric", "zT · dimensionless figure of merit"],
+      ["Device comparison", "Not independently verified"],
       ["Integrated result", "Not measured"],
+    ],
+    references: [
+      ["Relationship between thermoelectric figure of merit and energy conversion efficiency", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500231/"],
     ],
   },
   {
     name: "Spin-Seebeck direction",
     description:
-      "Magnetite is proposed as a magnetic constituent within a coupled thermal pathway.",
-    targets: [
-      ["Application enhancement", "+40–60%"],
-      ["Magnetite fraction", "2–20 vol%"],
+      "Magnetite is proposed as a magnetic constituent within a coupled thermal pathway. Published work on iron-oxide thin films illustrates why the effect must be evaluated in its own material and measurement context.",
+    evidence: [
+      ["Public related experiment", "Spin-Seebeck response in iron-oxide films"],
+      ["Proposed composite role", "Magnetic constituent"],
       ["Integrated result", "Not measured"],
     ],
+    references: [
+      ["Chanda et al. · Spin Seebeck Effect in Iron Oxide Thin Films (2022)", "https://doi.org/10.1021/acsami.1c23284"],
+    ],
   },
-];
+] as const;
 
 const stages = [
   ["Input", "Calibrate the applied mechanical, thermal, or magnetic perturbation."],
@@ -51,11 +62,11 @@ export const EnergyHarvesting = () => (
       alt="A fictional layered specimen held on a brass microscope stage, with light striking its torn edge."
       focus="55% center"
       tone="matter"
-      description="U.S. Provisional Application 63/934,269 describes three proposed conversion pathways. The visible layers in the film are a way to picture the question, not a tested sample. The values below are application ranges or literature references, not results from an integrated TRAI device."
+      description="U.S. Provisional Application 63/934,269 describes three proposed conversion pathways. The visible layers in the film are a way to picture the question, not a tested sample. The published constituent studies below are evidence from other material systems, not results from an integrated TRAI device. Exact proposed design targets are not reproduced in this public overview."
       scene={{ id: "tamerian", label: "The cut edge" }}
       next={{ id: "aether", label: "Project Aether’s standing-wave study" }}
     >
-      <p className="mt-4 text-sm font-semibold text-[#f2c78d]">Patent-application targets · not measured data</p>
+      <p className="mt-4 text-sm font-semibold text-[#f2c78d]">Patent-application targets · not measured data. The published constituent studies below are separate evidence, not TRAI results.</p>
     </BlueprintChapter>
     <RouteOpening name="energy" />
 
@@ -64,21 +75,28 @@ export const EnergyHarvesting = () => (
         <p className="font-mono text-xs uppercase tracking-[.2em] text-[#f2c78d]">01 / Proposed inputs</p>
         <h2 id="conversion-paths" className="mt-4 mb-8 text-4xl text-[#fff2dc]">Three pathways, three distinct tests.</h2>
         <ol className="border-y border-[#8abbbb]/30">
-          {mechanisms.map(({ name, description, targets }, index) => (
+          {mechanisms.map(({ name, description, evidence, references }, index) => (
             <li key={name} className="grid gap-4 border-b border-[#8abbbb]/25 py-7 last:border-b-0 md:grid-cols-[4rem_1fr_1fr] md:gap-8">
               <span className="font-mono text-sm text-[#f2c78d]" aria-hidden="true">0{index + 1}</span>
               <div>
                 <h3 className="text-2xl text-[#fff2dc]">{name}</h3>
                 <p className="mt-3 max-w-[52ch] leading-relaxed">{description}</p>
               </div>
-              <dl className="divide-y divide-[#8abbbb]/20 text-sm">
-                {targets.map(([label, value]) => (
-                  <div key={label} className="grid grid-cols-[1.45fr_1fr] gap-3 py-2 first:pt-0">
-                    <dt className="text-[#bdcbcf]">{label}</dt>
-                    <dd className="text-[#b5f3ef]">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="min-w-0">
+                <dl className="divide-y divide-[#8abbbb]/20 text-sm" data-energy-evidence={index}>
+                  {evidence.map(([label, value]) => (
+                    <div key={label} className="grid grid-cols-[1.1fr_1fr] gap-3 py-2 first:pt-0">
+                      <dt className="min-w-0 break-words text-[#bdcbcf]">{label}</dt>
+                      <dd className="min-w-0 break-words text-[#b5f3ef]">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <ul className="mt-3 border-t border-[#8abbbb]/20 pt-2" aria-label={name + " public scientific sources"}>
+                  {references.map(([label, url]) => (
+                    <li key={url}><a data-energy-reference className="inline-flex min-h-12 items-center break-words text-sm text-[#b5f3ef] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2" href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a></li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ol>
@@ -88,7 +106,7 @@ export const EnergyHarvesting = () => (
         <p className="font-mono text-xs uppercase tracking-[.2em] text-[#f2c78d]">02 / Proposed device path</p>
         <h2 id="energy-gate" className="mt-4 text-4xl text-[#fff2dc]">The evidence gate</h2>
         <p className="mt-5 max-w-[68ch] leading-relaxed">
-          The application’s proposed combined output range is 80–800 μW/cm². That range and the constituent targets are not measured integrated performance. A defensible result requires a documented specimen, calibrated inputs, controls, uncertainty, raw data, and reproducible testing.
+          The combined response is a research hypothesis. Exact owner-specific output targets and formulation parameters are not reproduced here, and integrated performance has not been measured. A defensible result requires a documented specimen, calibrated inputs, controls, uncertainty, raw data, and reproducible testing.
         </p>
         <ol className="mt-10 grid border-y border-[#8abbbb]/30 md:grid-cols-4">
           {stages.map(([stage, action], index) => (
