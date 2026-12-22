@@ -831,6 +831,19 @@ async function auditStudioResponsiveArtwork(viewport) {
       document.querySelector("#info .note").textContent.includes("Native 4K Blender artwork") &&
       document.documentElement.scrollWidth === document.documentElement.clientWidth;
   })()`);
+  await send("Page.navigate", { url: new URL("studio/studies.html#tamerian", baseUrl).href });
+  await waitFor("Aether Studies native artwork and preserved original link", `(() => {
+    const chapter = document.querySelector('[data-collection="aether"]');
+    const sceneLink = chapter?.querySelector('a[href="index.html#aether"]');
+    const archiveLink = chapter?.querySelector('a[href="aether-original.webp"]');
+    return chapter?.textContent.includes("Native 4K optical artwork") &&
+      sceneLink?.textContent.includes("Open the Aether scene") && archiveLink?.target === "_blank";
+  })()`);
+  await evaluate(`document.querySelector('[data-collection="aether"] a[href="index.html#aether"]').click()`);
+  await waitFor("Aether Studies returns to the exact Living Blueprint scene", `(() => {
+    return location.hash === "#aether" && document.querySelector("#still")?.dataset.id === "aether" &&
+      document.querySelector("#scene-title")?.textContent === "Project Aether";
+  })()`);
   const routeIssues = report.runtimeIssues.slice(issueStart);
   if (routeIssues.length) recordFailure(check, "Studio runtime or network errors", routeIssues);
   report.checks.push({
