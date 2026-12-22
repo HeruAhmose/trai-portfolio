@@ -245,7 +245,14 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 .opening-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .opening-go:not([hidden]){display:inline-flex;text-decoration:underline;color:#ffda95}
 #view:has(#native-seam-study:not([hidden]),#engine-materials-study:not([hidden])) .actions{flex-wrap:wrap;column-gap:1.25rem;row-gap:0}
-#native-seam-study,#engine-materials-study{color:#ffe1af}
+#native-seam-study,#owner-dress-study,#engine-materials-study{color:#ffe1af}
+/* Compact icons prevent the third archive action from clipping the transport
+   on short phones; the buttons retain their 44px touch targets. */
+@media(max-width:600px) and (max-height:680px){
+ #view:has(#owner-dress-study:not([hidden])) #tools svg{height:22px}
+ #view:has(#owner-dress-study:not([hidden])) .transport svg{height:28px}
+}
+
 
 /* mirror is a native editorial composition and source-derived responsive reading plate. */
 #view:not(.clean) #still[data-id=mirror]{object-fit:contain;object-position:center;mask-image:none}
@@ -267,6 +274,34 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
  #view:not(.clean):has(#still:is([data-id=mirror],[data-id=ridge],[data-id=motion],[data-id=vow],[data-id=filament],[data-id=tamerian],[data-id=engine])) footer{grid-row:4}
 }
 #view:has(#still[data-id=mirror]) .actions{flex-wrap:wrap;gap:.4rem 1rem}
+/* Bridge: source-authentic editorial photography remains uncropped in the scene viewer. */
+#view:not(.clean) #still[data-id=bridge]{object-fit:contain;object-position:center;mask-image:none}
+#view:not(.clean):has(#still[data-id=bridge]) #veil{background:none}
+@media(min-width:1001px) and (min-aspect-ratio:5/4){
+ #view:not(.clean) #still[data-id=bridge]{left:auto;right:3%;top:12%;width:62.5%;height:74%}
+ #view:not(.clean):has(#still[data-id=bridge]) #story{max-width:29vw;align-self:center;padding-bottom:0}
+ #view:not(.clean):has(#still[data-id=bridge]) h2{font-size:clamp(38px,4.8vw,180px)}
+}
+@media(max-width:1000px),(max-aspect-ratio:5/4){
+ #view:not(.clean):has(#still[data-id=bridge]){height:auto;min-height:100svh;grid-template-rows:auto auto auto auto;overflow:visible}
+ #view:not(.clean) #still[data-id=bridge]{position:relative;inset:auto;grid-row:2;display:block;width:90%;height:auto;aspect-ratio:16/9;margin-inline:auto;padding:0;z-index:0}
+ #view:not(.clean):has(#still[data-id=bridge]) #story{grid-row:3;align-self:start;padding-block:1.25rem}
+ #view:not(.clean):has(#still[data-id=bridge]) footer{grid-row:4}
+}
+#view:has(#still[data-id=bridge]) .actions{flex-wrap:wrap;gap:.4rem 1rem}
+#view:has(#still[data-id=bridge]) #bridge-disclosure{font-size:.8rem;color:#c9c1ae;margin:.35rem 0}
+
+/* Foundation documentary close-up preserves both hands on narrow screens. */
+#view:has(#still[data-id=foundation]) .actions{flex-wrap:wrap;gap:.4rem 1rem}
+#foundation-credit,#foundation-archive{color:#ffe1af}
+@media(max-width:1000px),(max-aspect-ratio:4/5){
+ #view:not(.clean):has(#still[data-id=foundation]){height:auto;min-height:100svh;grid-template-rows:auto auto auto auto;align-content:start;overflow:visible}
+ #view:not(.clean) #still[data-id=foundation]{position:relative;inset:auto;grid-row:2;display:block;width:90%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;mask-image:none;margin-inline:auto;padding:0;z-index:0}
+ #view:not(.clean):has(#still[data-id=foundation]) #veil{background:none}
+ #view:not(.clean):has(#still[data-id=foundation]) #story{grid-row:3;align-self:start;padding-block:1.25rem}
+ #view:not(.clean):has(#still[data-id=foundation]) footer{grid-row:4}
+ #view:not(.clean):has(#still[data-id=foundation]) #info .note{display:inline}
+}
 </style>
 </head>
 <body>
@@ -309,7 +344,8 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <button class="micro" id="fit" aria-label="Show the full frame" aria-pressed="false"><svg aria-hidden="true"><use href="#full"/></svg><span>Full frame</span></button>
 <button class="micro" id="index" aria-label="All scenes"><svg aria-hidden="true"><use href="#grid"/></svg><span>All scenes</span></button>
 </div></header>
-<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><div class="actions"><a id="visit"></a><a id="engine-materials-study" href="engine-materials.html" hidden>Inspect labeled materials ↗</a><a id="native-seam-study" href="https://heruahmose.github.io/trai-portfolio/melanina/#interrupted-seam-study" hidden>Inspect the native 4K seam ↗</a><a id="mirror-credit" href="../photography/credits.html#access" target="_blank" rel="noopener noreferrer" hidden>Editorial photo credit ↗</a><a id="mirror-archive" href="califia.webp" target="_blank" rel="noopener noreferrer" hidden>Original portrait · 1672 × 941 ↗</a></div></article>
+<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><p id="bridge-disclosure" hidden>Licensed illustrative tutoring photograph; not a TechBridge participant or service record.</p><div class="actions"><a id="visit"></a><a id="engine-materials-study" href="engine-materials.html" hidden>Inspect labeled materials ↗</a><a id="owner-dress-study" href="https://heruahmose.github.io/trai-portfolio/melanina/#edition-dress" hidden>Compare the original one-shoulder ↗</a><a id="native-seam-study" href="https://heruahmose.github.io/trai-portfolio/melanina/#interrupted-seam-study" hidden>Inspect the native 4K seam ↗</a><a id="mirror-credit" href="../photography/credits.html#access" target="_blank" rel="noopener noreferrer" hidden>Editorial photo credit ↗</a><a id="mirror-archive" href="califia.webp" target="_blank" rel="noopener noreferrer" hidden>Original portrait · 1672 × 941 ↗</a><a id="bridge-credit" href="https://www.pexels.com/photo/young-ethnic-female-student-doing-assignment-with-tutor-in-university-5940706/" target="_blank" rel="noopener noreferrer" hidden>Kampus Production / Pexels credit ↗</a><a id="bridge-archive" href="bridge.webp" target="_blank" rel="noopener noreferrer" hidden>Original concept · 1672 × 941 ↗</a><a id="bridge-casebook" href="https://techbridge-collective.org/#scenario-0" hidden>Navigator casebook ↗</a><a id="foundation-credit" href="https://www.pexels.com/photo/crop-ethnic-women-harvesting-vegetables-in-green-garden-5529760/" target="_blank" rel="noopener noreferrer" hidden>Photo: Zen Chung / Pexels ↗</a><a id="foundation-archive" href="harvest.webp" target="_blank" rel="noopener noreferrer" hidden>Original concept · 1672 × 941 ↗</a></div></article>
+
 <footer><div id="meter"></div><div id="info"><span class="note">AI concept art &nbsp; / &nbsp; </span><a id="download" download>UHD WebP ↓</a><a id="road-credit" href="../photography/credits.html#mobility" hidden>Illustrative photo credit ↗</a></div>
 <div class="transport"><button id="prev" aria-label="Previous scene"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count" class="micro"></span><button id="next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></footer>
 </main>
@@ -389,7 +425,7 @@ const book=[
     "world": "MeLaNiNa",
     "tag": "Pyramid No Scheme",
     "title": "The turn",
-    "text": "Follow the copper pleats as they open. Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust.",
+    "text": "Copper pleats open in this imagined couture study. Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust.",
     "focus": 61,
     "alt": "A woman turns in a sculptural gown of pleated copper cloth.",
     "url": "https://heruahmose.github.io/trai-portfolio/melanina/#pyramid-no-scheme",
@@ -445,13 +481,13 @@ const book=[
   },
   {
     "id": "bridge",
-    "name": "bridge",
+    "name": "bridge-mentor",
     "world": "TechBridge",
     "tag": "The Collective",
     "title": "Her hands on the keys",
-    "text": "Notice who is at the keys: the resident. TechBridge proposes paid Digital Navigators to help people finish their tasks.",
-    "focus": 55,
-    "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
+    "text": "The learner stays at her laptop. TechBridge’s proposed Concord pilot would pair residents with paid Digital Navigators to guide tasks and verify what was completed.",
+    "focus": 62,
+    "alt": "Illustrative library tutoring photograph: a tutor sits beside a Black woman working at her own laptop. Neither is a TechBridge participant.",
     "url": "https://techbridge-collective.org/about#crossing-title",
     "cta": "Visit the proposed Concord pilot"
   },
@@ -469,15 +505,15 @@ const book=[
   },
   {
     "id": "foundation",
-    "name": "harvest",
+    "name": "foundation-handoff",
     "world": "The Peoples Foundation",
     "tag": "Community",
     "title": "The first tomato",
-    "text": "See knowledge pass between generations in an imagined garden: community return is proposed, not a funded program.",
-    "focus": 52,
-    "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
-    "url": "https://heruahmose.github.io/trai-portfolio/peoples-foundation/",
-    "cta": "Explore the foundation"
+    "text": "One ripe tomato passes from hand to hand. A proposed community return requires approved, funded allocations and accountable records. Editorial photograph, not a Foundation program.",
+    "focus": 55,
+    "alt": "Hands in ochre and green sleeves pass a single ripe tomato between two gardeners in a leafy vegetable garden.",
+    "url": "https://heruahmose.github.io/trai-portfolio/peoples-foundation/#community-return",
+    "cta": "Trace community return"
   },
   {
     "id": "mobility",
@@ -608,10 +644,12 @@ const roadPhotographAlt='Light trails from nighttime traffic on an urban highway
 const policyPlates=new Set(['ridge','motion','vow']);
 const isPolicyPlate=s=>policyPlates.has(s.name);
 const isNativeEditorial=s=>s.name==="mirror";
+const isNativeBridge=s=>s.name==="bridge-mentor";
+const isCameraEditorial=s=>s.name==="foundation-handoff";
 const mirrorSmall=()=>!view.classList.contains("clean")&&matchMedia("(max-aspect-ratio:4/5)").matches;
 const nativeBlender=new Set(["aether","filament","tamerian","engine"]);
-const isFullField=s=>isPolicyPlate(s)||nativeBlender.has(s.name)||isNativeEditorial(s);
-const hasNativePreview=s=>isPolicyPlate(s)||nativeBlender.has(s.name)||isNativeEditorial(s);
+const isFullField=s=>isPolicyPlate(s)||nativeBlender.has(s.name)||isNativeEditorial(s)||isNativeBridge(s);
+const hasNativePreview=s=>isPolicyPlate(s)||nativeBlender.has(s.name)||isNativeEditorial(s)||isNativeBridge(s)||isCameraEditorial(s);
 const imageAspect=16/9;
 // Use the painted image width, not the whole browser height. A contained wide
 // diagram on a tall phone occupies the phone width, not its full height.
@@ -827,15 +865,18 @@ async function render(){
  el('#copy').textContent=s.id==='road'?'':s.text;
  el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
  el('#native-seam-study').hidden=s.id!=='melanina';
+ el('#owner-dress-study').hidden=s.id!=='melanina';
  el('#engine-materials-study').hidden=s.id!=='engine';
  el('#mirror-credit').hidden=s.id!=='mirror';el('#mirror-archive').hidden=s.id!=='mirror';
+ el('#foundation-credit').hidden=s.id!=='foundation';el('#foundation-archive').hidden=s.id!=='foundation';
+ for(const id of ['bridge-credit','bridge-archive','bridge-casebook','bridge-disclosure'])el('#'+id).hidden=s.id!=='bridge';
  const isRoad=s.id==='road';
  const isPolicy=isPolicyPlate(s), isNativeBlender=nativeBlender.has(s.name);
- el('#info .note').textContent=isNativeEditorial(s)?'Native 4K editorial evidence still / ':isPolicy?'Native 4K vector illustration / ':isNativeBlender?'Native 4K Blender artwork / ':'AI concept art / ';
+ el('#info .note').textContent=isCameraEditorial(s)?'Camera-derived 4K photo / ':isNativeBridge(s)?'Native-detail 4K editorial photography / ':isNativeEditorial(s)?'Native 4K editorial evidence still / ':isPolicy?'Native 4K vector illustration / ':isNativeBlender?'Native 4K Blender artwork / ':'AI concept art / ';
  el('#info .note').hidden=isRoad;el('#download').hidden=isRoad;el('#road-credit').hidden=!isRoad;
  const download=el('#download');
  download.href=src(s,true);
- if(isPolicy||isNativeBlender||isNativeEditorial(s)){download.removeAttribute('download');download.target='_blank';download.rel='noopener noreferrer';download.textContent='Open 4K image';}
+ if(isPolicy||isNativeBlender||isNativeEditorial(s)||isNativeBridge(s)||isCameraEditorial(s)){download.removeAttribute('download');download.target='_blank';download.rel='noopener noreferrer';download.textContent='Open 4K image';}
  else{download.download='HeruAhmose-'+s.name+'-UHD.webp';download.removeAttribute('target');download.removeAttribute('rel');download.textContent='Enlarged UHD ↓';}
  el('#count').textContent=pad(cursor+1)+' / '+book.length;
  el('#meter').style.width=(cursor+1)*100/book.length+'%';
@@ -920,7 +961,7 @@ const edit=[
   ],
   [
     19.5,
-    "bridge",
+    "bridge-mentor",
     "cut",
     "TechBridge"
   ],
@@ -932,7 +973,7 @@ const edit=[
   ],
   [
     25.5,
-    "harvest",
+    "foundation-handoff",
     "cut",
     "The Peoples Foundation"
   ],
@@ -1036,7 +1077,7 @@ function filmFrame(force=false){
  if(shot){
   frame.style.setProperty('--subject',shot.focus+'%');
   if(isFullField(shot))frame.className='diagram';
-  else if(['road','arrival','harvest','mobility','bridge','aether','melanina','engine','helm','meridian','couture','melange'].includes(shot.name))frame.className='wide';
+  else if(['road','arrival','foundation-handoff','mobility','bridge-mentor','aether','melanina','engine','helm','meridian','couture','melange'].includes(shot.name))frame.className='wide';
  }else frame.className='end';
  frame.src=path(edit[i]);
  pending=edit.slice(i+1,i+3).map(item=>{const next=new Image();next.src=path(item);return next});

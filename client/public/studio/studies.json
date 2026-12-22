@@ -296,15 +296,15 @@
       ]
     },
     "foundation": {
-      "tag": "The Peoples Foundation  /  AI concept art",
+      "tag": "The Peoples Foundation / Camera-derived 4K editorial photograph",
       "title": "The first tomato",
-      "text": "At the end of the row, two generations compare the first fruit of the season. An imagined community garden gives the foundation’s proposal a human scale.",
+      "text": "One ripe tomato passes from hand to hand. A proposed community return requires approved, funded allocations and accountable records. Editorial photograph, not a Foundation program.",
       "items": [
         {
-          "file": "harvest.webp",
-          "uhd": "harvest-uhd.webp",
-          "title": "Community",
-          "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
+          "file": "foundation-handoff.webp",
+          "uhd": "foundation-handoff-uhd.webp",
+          "title": "The handoff",
+          "alt": "Hands in ochre and green sleeves pass a single ripe tomato between two gardeners in a leafy vegetable garden.",
           "width": 1672,
           "height": 941
         }
@@ -833,6 +833,85 @@
           "process": "Original concept and its enlarged UHD export retained unchanged."
         }
       }
+    },
+    "foundation-handoff": {
+      "sourceSHA256": "924b1083e2d52b60bad2b68a6261d94e828c078b1615582f72d35a36d6a238aa",
+      "webSHA256": "56da19f957bdef559a00848afe396bfa7fad7537afb9f653c9ce58046ca6faee",
+      "uhdSHA256": "49e26dcc5a0c03421474a96ce547b634f8facf167aba5758f273b98e91559b44",
+      "webFile": "foundation-handoff.webp",
+      "uhdFile": "foundation-handoff-uhd.webp",
+      "sourcePixels": [
+        6000,
+        4000
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Genuine credited camera photograph; contiguous 4480 × 2520 crop from 6000 × 4000 source, Lanczos downsampling to 3840 × 2160 and responsive WebPs. No enlargement or synthetic additions.",
+      "webPixels": [
+        1672,
+        941
+      ],
+      "previewFile": "foundation-handoff-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "8f9503e9ead81b591901bd02c74169bfcf6a69e570929eb0909bf79e6233b3f9",
+      "provenance": {
+        "status": "camera-derived-editorial",
+        "source": "https://www.pexels.com/photo/crop-ethnic-women-harvesting-vegetables-in-green-garden-5529760/",
+        "credit": "Zen Chung / Pexels 5529760",
+        "license": "Pexels",
+        "terms": "https://www.pexels.com/license/",
+        "downloadURL": "https://images.pexels.com/photos/5529760/pexels-photo-5529760.jpeg",
+        "sourceSHA256": "924b1083e2d52b60bad2b68a6261d94e828c078b1615582f72d35a36d6a238aa",
+        "sourcePixels": [
+          6000,
+          4000
+        ],
+        "cameraMetadataFromPublisher": {
+          "camera": "Sony ILCE-7M3",
+          "focalLength": "50.0 mm",
+          "aperture": "f/2.5",
+          "ISO": 200,
+          "shutter": "1/2000 s",
+          "taken": "2020-09-13"
+        },
+        "cropXYXY": [
+          1500,
+          1040,
+          5980,
+          3560
+        ],
+        "cropPixels": [
+          4480,
+          2520
+        ],
+        "role": "Unrelated editorial harvest photograph. Not Foundation participants, an affiliation or a funded program. Community-return mechanism is proposed.",
+        "archiveAsset": "harvest"
+      }
+    },
+    "harvest": {
+      "sourceSHA256": "778d5e94ce3877e4d8a8f0770158e0aea0d8d01502cca6cb777d15bfc24ec4e2",
+      "webSHA256": "ccd0b1602b634623c3606e8b393f4f438e5f7b73f129ff49040c3aee9ace73a9",
+      "uhdSHA256": "b24958cbd2564f1682c01b442759f9fc0ef3d120ee8b73a054cfb1d2cf81fdf2",
+      "webFile": "harvest.webp",
+      "uhdFile": "harvest-uhd.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Upscaled UHD export • Lanczos",
+      "webPixels": [
+        1672,
+        941
+      ]
     }
   }
 }

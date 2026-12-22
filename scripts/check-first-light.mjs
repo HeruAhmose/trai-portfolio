@@ -43,7 +43,7 @@ const expected = {
   melanina: "melanina/#pyramid-no-scheme", silhouette: "melanina/#atelier-studies", fashion: "melanina/#atelier-studies",
   nutameri: "nu-ta-meri/#meridian-arrival", city: "nu-ta-meri/#meridian-arrival",
   walk: "nu-ta-meri/#meridian-arrival", horizon: "nu-ta-meri/#meridian-arrival",
-  bridge, melange, foundation: "peoples-foundation/",
+  bridge, melange, foundation: "peoples-foundation/#community-return",
   mobility: "mela-nation/#mobility", road: "mela-nation/#road", arrival: "mela-nation/#arrival",
   califia: qc, ridge: qcClassroom, motion: qcClassroom, vow: qcClassroom, mirror: qcClassroom,
 };
@@ -82,7 +82,7 @@ assert.deepEqual(catalog, {
   bluegold,
   melanina: scenes.get("silhouette").url,
   mela: scenes.get("mobility").url,
-  foundation: scenes.get("foundation").url,
+  foundation: new URL("peoples-foundation/", trai).href,
   aether: scenes.get("aether").url,
   nutameri: scenes.get("nutameri").url,
 });
@@ -103,9 +103,13 @@ for (const s of scenes.values()) assert.equal(new URL(s.url).protocol, "https:")
 // or authoring resolution. --decode also exercises the actual bitstream.
 const activeAssetNames = [...new Set(film.scenes.map(scene => scene.name))].sort();
 // The source portrait remains a separately registered Design Studies archive.
-const archivedStudyAssets = ["califia"];
+const archivedStudyAssets = ["califia", "bridge", "harvest"];
 const assetNames = [...activeAssetNames, ...archivedStudyAssets].sort();
 assert(!activeAssetNames.includes("califia"));
+assert(!activeAssetNames.includes("bridge"));
+assert.equal(scenes.get("bridge").name,"bridge-mentor");
+assert(!activeAssetNames.includes("harvest"));
+assert.equal(scenes.get("foundation").name, "foundation-handoff");
 assert.equal(scenes.get("mirror").name, "mirror");
 assert.equal(scenes.get("mirror").text,
   "At 0.96, the analyst clears both checks. In approval mode, the last decision belongs to a person. This exercise ends before anyone acts. Outside, the driver still has a promise to keep.");
@@ -165,6 +169,22 @@ for (const name of assetNames) {
         if (decode) verifyDecode(bytes, size, archive[kind + "File"]);
       }
     }
+    if (row.provenance?.status === "camera-derived-editorial") {
+      assert.equal(name, "foundation-handoff");
+      assert.deepEqual(row.sourcePixels, [6000,4000]);
+      assert.equal(row.sourceSHA256,row.provenance.sourceSHA256);
+      assert.equal(row.provenance.source,"https://www.pexels.com/photo/crop-ethnic-women-harvesting-vegetables-in-green-garden-5529760/");
+      assert.equal(row.provenance.credit,"Zen Chung / Pexels 5529760");
+      assert.equal(row.provenance.terms,"https://www.pexels.com/license/");
+      assert.deepEqual(row.provenance.cropXYXY,[1500,1040,5980,3560]);
+      assert.deepEqual(row.provenance.cropPixels,[4480,2520]);
+      assert(row.provenance.cropPixels[0]>=row.deliveryPixels[0]&&row.provenance.cropPixels[1]>=row.deliveryPixels[1]);
+      assert.equal(row.provenance.archiveAsset,"harvest");
+      assert.match(row.provenance.role,/Not Foundation participants/);
+      assert.deepEqual(film.assets.harvest.sourcePixels,[1672,941]);
+      assert.equal(film.assets.harvest.webSHA256,"ccd0b1602b634623c3606e8b393f4f438e5f7b73f129ff49040c3aee9ace73a9");
+      assert.equal(film.assets.harvest.uhdSHA256,"b24958cbd2564f1682c01b442759f9fc0ef3d120ee8b73a054cfb1d2cf81fdf2");
+    }
     if (row.provenance?.status === "native-editorial-evidence") {
       assert.equal(name, "mirror");
       assert.deepEqual(row.sourcePixels, [3840, 2160]);
@@ -221,6 +241,23 @@ for (const name of assetNames) {
         if(decode)verifyDecode(bytes,pixels,variant.file);
       }
     }
+    if (row.provenance?.status === "native-camera-editorial") {
+      assert.equal(name, "bridge-mentor");
+      assert.deepEqual(row.sourcePixels,[3908,2606]);
+      const {cropBox, source, credit, license, nativeMasterSHA256, archiveAsset, classification} = row.provenance;
+      assert.deepEqual(cropBox,[2,180,3906,2376]);
+      assert(cropBox[2]-cropBox[0]>=3840 && cropBox[3]-cropBox[1]>=2160);
+      assert(cropBox[2]<=row.sourcePixels[0] && cropBox[3]<=row.sourcePixels[1]);
+      assert.equal(source,"https://www.pexels.com/photo/young-ethnic-female-student-doing-assignment-with-tutor-in-university-5940706/");
+      assert.equal(credit,"Kampus Production · Pexels 5940706");
+      assert.equal(license,"https://www.pexels.com/license/");
+      assert(isHash(nativeMasterSHA256));
+      assert.equal(archiveAsset,"bridge");
+      assert.match(classification,/not a TechBridge participant, pilot service or completion record/);
+      assert.deepEqual(film.assets.bridge.sourcePixels,[1672,941]);
+      assert.equal(film.assets.bridge.webSHA256,"7de640eb7276de300660bd9c0a2be8de3da6f1f778fe026d0ec6502f94e8fde4");
+      assert.equal(film.assets.bridge.uhdSHA256,"3bca0c1edbd47facecf37d064d5188a7dfdaa4ae4108941d4ee0c3e8ced1fbf2");
+    }
     if (row.provenance?.status === "native-vector") {
       assert(["ridge", "motion", "vow"].includes(name), name);
       assert.equal(row.provenance.sourceFile, "sources/policy-" + name + ".svg", name);
@@ -235,7 +272,7 @@ for (const name of assetNames) {
     assert(Array.isArray(row.sourcePixels) && row.sourcePixels.length === 2 &&
       row.sourcePixels.every(value => Number.isInteger(value) && value > 0), name);
   }
-  if (["native-vector", "native-blender", "native-editorial-evidence"].includes(row.provenance?.status)) {
+  if (["native-vector", "native-blender", "native-editorial-evidence", "native-camera-editorial", "camera-derived-editorial"].includes(row.provenance?.status)) {
     assert.equal(row.previewFile, name + "-960.webp", name);
     assert.deepEqual(row.previewPixels, [960, 540], name);
     assert(isHash(row.previewSHA256), name);
@@ -280,6 +317,9 @@ assert.deepEqual(studies.assets.aether, film.assets.aether);
 assert.deepEqual(studies.assets.filament, film.assets.filament);
 assert.deepEqual(studies.assets.tamerian, film.assets.tamerian);
 assert.deepEqual(studies.assets.engine, film.assets.engine);
+assert.deepEqual(studies.assets["foundation-handoff"], film.assets["foundation-handoff"]);
+assert.deepEqual(studies.assets.harvest, film.assets.harvest);
+assert.match(studies.sequences.foundation.text,/Editorial photograph, not a Foundation program/);
 // Every scene now has source-aligned editorial guidance; preserve the policy
 // replay and its separate evidence status rather than falling back to blanks.
 assert(film.scenes.every(scene => typeof scene.text === "string" && scene.text.trim().length > 0));
@@ -316,9 +356,9 @@ for (const name of ["califia", "crown", "road", "arrival"]) {
 }
 assert.equal(activeAssetNames.filter(name =>
   film.assets[name].sourcePixels?.join("x") === "1672x941"
-).length, 15);
+).length, 13);
 assert.equal(film.assets.califia.sourcePixels.join("x"),"1672x941");
-assert.match(page, /if\(isPolicy\|\|isNativeBlender\|\|isNativeEditorial\(s\)\)\{download\.removeAttribute\('download'\);download\.target='_blank'/);
+assert.match(page, /if\(isPolicy\|\|isNativeBlender\|\|isNativeEditorial\(s\)\|\|isNativeBridge\(s\)\|\|isCameraEditorial\(s\)\)\{download\.removeAttribute\('download'\);download\.target='_blank'/);
 assert.match(page, /else\{download\.download='HeruAhmose-'\+s\.name\+'-UHD\.webp';download\.removeAttribute\('target'\)/);
 // Native diagram previews remain separate from their full-resolution masters.
 assert.match(page, /hasNativePreview\(s\)&&pixels<=960/);
@@ -335,5 +375,16 @@ assert(page.includes("#view:not(.clean) #still:is("+portraitEvidence+"){position
 assert(page.includes("#view:not(.clean) #still[data-id=mirror]{aspect-ratio:4/3}"));
 assert.match(page, /if\(item\.shot\?\.id==='mirror'&&matchMedia\('\(max-aspect-ratio:4\/5\)'\)\.matches\)/);
 assert.match(page, /id="mirror-credit" href="\.\.\/photography\/credits\.html#access"/);
+assert.match(page, /id="owner-dress-study" href="https:\/\/heruahmose\.github\.io\/trai-portfolio\/melanina\/#edition-dress" hidden>Compare the original one-shoulder/);
+assert.match(page, /el\('#owner-dress-study'\)\.hidden=s\.id!==\x27melanina\x27/);
+assert.match(scenes.get("melanina").text, /imagined couture study/);
 assert.match(page, /id="mirror-archive" href="califia.webp"[^>]+>Original portrait · 1672 × 941/);
+assert.match(page, /isCameraEditorial=s=>s\.name==="foundation-handoff"/);
+assert.match(page, /id="foundation-archive" href="harvest.webp"[^>]+>Original concept · 1672 × 941/);
+assert.match(studiesPage, /Camera-derived 4K ↓/);
 console.log("First Light passed",scenes.size,"UHD scenes across",worlds.size,"subjects");
+
+assert.match(page, /id="bridge-archive" href="bridge\.webp"[^>]+>Original concept · 1672 × 941/);
+assert.match(page, /id="bridge-casebook" href="https:\/\/techbridge-collective\.org\/#scenario-0"/);
+assert.match(page, /id="bridge-disclosure" hidden>Licensed illustrative tutoring photograph; not a TechBridge participant or service record/);
+assert.match(page, /const isNativeBridge=s=>s\.name==="bridge-mentor"/);

@@ -323,15 +323,15 @@ const collections={
     ]
   },
   "foundation": {
-    "tag": "The Peoples Foundation  /  AI concept art",
+    "tag": "The Peoples Foundation / Camera-derived 4K editorial photograph",
     "title": "The first tomato",
-    "text": "At the end of the row, two generations compare the first fruit of the season. An imagined community garden gives the foundation’s proposal a human scale.",
+    "text": "One ripe tomato passes from hand to hand. A proposed community return requires approved, funded allocations and accountable records. Editorial photograph, not a Foundation program.",
     "items": [
       {
-        "file": "harvest.webp",
-        "uhd": "harvest-uhd.webp",
-        "title": "Community",
-        "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
+        "file": "foundation-handoff.webp",
+        "uhd": "foundation-handoff-uhd.webp",
+        "title": "The handoff",
+        "alt": "Hands in ochre and green sleeves pass a single ripe tomato between two gardeners in a leafy vegetable garden.",
         "width": 1672,
         "height": 941
       }
@@ -399,11 +399,12 @@ function openImage(name,alt){
  const src=originals?originals[name]:name;
  el('#full').src=src;el('#full').alt=alt;
  el('#uhd').href=src;el('#uhd').download=name;
- const native=nativeArtworkFiles.has(name);
- el('#uhd').textContent=native?'Native 4K ↓':'4K upscale ↓';
+ const native=nativeArtworkFiles.has(name),camera=name==="foundation-handoff-uhd.webp";
+ el('#uhd').textContent=camera?'Camera-derived 4K ↓':native?'Native 4K ↓':'4K upscale ↓';
  const original=el('#original-art');
- original.hidden=!native;
- if(native)original.href=name.replace('-uhd.webp','-original.webp');
+ original.hidden=!(native||camera);
+ if(camera)original.href='harvest.webp';
+ else if(native)original.href=name.replace('-uhd.webp','-original.webp');
  else original.removeAttribute('href');
 }
 function make(tag,cls,text){
@@ -435,6 +436,7 @@ const chapters=Object.entries(collections).map(([id,data])=>{
  };
  detail.append(make('p',null,data.text),link);
  if(nativeArchive){const archive=make('a',null,'Original 1672 × 941 concept ↗');archive.href=(id==='tamerian'?'engine':id)+'-original.webp';archive.target='_blank';archive.rel='noopener noreferrer';detail.append(archive);}
+ if(id==='foundation'){const credit=make('a',null,'Photo: Zen Chung / Pexels ↗');credit.href='https://www.pexels.com/photo/crop-ethnic-women-harvesting-vegetables-in-green-garden-5529760/';credit.target='_blank';credit.rel='noopener noreferrer';detail.append(credit);const archive=make('a',null,'Original 1672 × 941 concept ↗');archive.href='harvest.webp';archive.target='_blank';archive.rel='noopener noreferrer';detail.append(archive);}
  if(id==='tamerian'){const materials=make('a',null,'Inspect labeled materials ↗');materials.href='engine-materials.html';detail.append(materials);}
  head.append(title,detail);
  const strip=make('div','source-frames');
@@ -447,7 +449,7 @@ const chapters=Object.entries(collections).map(([id,data])=>{
   button.append(img,make('span','source-index','0'+(i+1)+'　↗'),item.title);
   button.onclick=()=>{
    openImage(item.uhd,item.alt);
-   el('#desc').textContent=item.title+(id==='aether'?' · Native 4K optical artwork':id==='filament'||id==='tamerian'?' · Native 4K material concept':' · AI concept art');
+   el('#desc').textContent=item.title+(id==='foundation'?' · Camera-derived 4K editorial photograph; not a Foundation program':id==='aether'?' · Native 4K optical artwork':id==='filament'||id==='tamerian'?' · Native 4K material concept':' · AI concept art');
    modal.showModal();
   };
   strip.append(button);

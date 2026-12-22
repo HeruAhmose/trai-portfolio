@@ -1,6 +1,6 @@
 {
   "edition": "First Light",
-  "description": "Concept imagery and illustrated policy replay. Three policy diagrams are native 3840 × 2160 vector artwork. Aether Confluence, Tamerian Materials filament and cut-edge scenes, and Tamerian Engine are original native 3840 × 2160 Blender concept renders, not physical evidence. The mirror scene is an original native 3840 × 2160 editorial evidence composition of the public Queen Califia synthetic classroom export and a credited keyboard photograph; its portrait reading plate is a native responsive vector reflow, not a live operational image. Fifteen active scene illustrations originate at 1672 × 941 and are not verified native UHD. The original califia portrait remains a 1672 × 941 archive for the Design Studies route, not native UHD. Policy dialogue and outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
+  "description": "Concept imagery and illustrated policy replay. Three policy diagrams are native 3840 × 2160 vector artwork. Aether Confluence, Tamerian Materials filament and cut-edge scenes, and Tamerian Engine are original native 3840 × 2160 Blender concept renders, not physical evidence. The mirror scene is an original native 3840 × 2160 editorial evidence composition of the public Queen Califia synthetic classroom export and a credited keyboard photograph; its portrait reading plate is a native responsive vector reflow, not a live operational image. The Foundation scene is a credited camera-derived 3840 × 2160 editorial crop from a 6000 × 4000 photograph, not a Foundation program. Thirteen active scene illustrations originate at 1672 × 941 and are not verified native UHD. The Bridge scene is a credited camera-derived 3840 × 2160 editorial crop, not a TechBridge participant or service record. Original califia, bridge and harvest artwork remains archived at 1672 × 941, not native UHD. Policy dialogue and outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
   "scenes": [
     {
       "id": "aether",
@@ -68,7 +68,7 @@
       "world": "MeLaNiNa",
       "tag": "Pyramid No Scheme",
       "title": "The turn",
-      "text": "Follow the copper pleats as they open. Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust.",
+      "text": "Copper pleats open in this imagined couture study. Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust.",
       "focus": 61,
       "alt": "A woman turns in a sculptural gown of pleated copper cloth.",
       "url": "https://heruahmose.github.io/trai-portfolio/melanina/#pyramid-no-scheme",
@@ -124,13 +124,13 @@
     },
     {
       "id": "bridge",
-      "name": "bridge",
+      "name": "bridge-mentor",
       "world": "TechBridge",
       "tag": "The Collective",
       "title": "Her hands on the keys",
-      "text": "Notice who is at the keys: the resident. TechBridge proposes paid Digital Navigators to help people finish their tasks.",
-      "focus": 55,
-      "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
+      "text": "The learner stays at her laptop. TechBridge’s proposed Concord pilot would pair residents with paid Digital Navigators to guide tasks and verify what was completed.",
+      "focus": 62,
+      "alt": "Illustrative library tutoring photograph: a tutor sits beside a Black woman working at her own laptop. Neither is a TechBridge participant.",
       "url": "https://techbridge-collective.org/about#crossing-title",
       "cta": "Visit the proposed Concord pilot"
     },
@@ -148,15 +148,15 @@
     },
     {
       "id": "foundation",
-      "name": "harvest",
+      "name": "foundation-handoff",
       "world": "The Peoples Foundation",
       "tag": "Community",
       "title": "The first tomato",
-      "text": "See knowledge pass between generations in an imagined garden: community return is proposed, not a funded program.",
-      "focus": 52,
-      "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
-      "url": "https://heruahmose.github.io/trai-portfolio/peoples-foundation/",
-      "cta": "Explore the foundation"
+      "text": "One ripe tomato passes from hand to hand. A proposed community return requires approved, funded allocations and accountable records. Editorial photograph, not a Foundation program.",
+      "focus": 55,
+      "alt": "Hands in ochre and green sleeves pass a single ripe tomato between two gardeners in a leafy vegetable garden.",
+      "url": "https://heruahmose.github.io/trai-portfolio/peoples-foundation/#community-return",
+      "cta": "Trace community return"
     },
     {
       "id": "mobility",
@@ -441,6 +441,48 @@
         1672,
         941
       ]
+    },
+    "bridge-mentor": {
+      "sourceSHA256": "4d9cb555b6278d62683d79fcf2ca80603bead28fe175a8afa0b7aa996d8f6630",
+      "webSHA256": "8a483d66d03c3c1d9204c5a017abcc8ee73155cf3208fb858c2e758c74c88ba6",
+      "uhdSHA256": "b4a3d18ecc7ac80762c5a37c27c8c5b36d790292f95baaf2a7361d6aa70f6944",
+      "webFile": "bridge-mentor.webp",
+      "uhdFile": "bridge-mentor-uhd.webp",
+      "sourcePixels": [
+        3908,
+        2606
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "webPixels": [
+        1672,
+        941
+      ],
+      "previewFile": "bridge-mentor-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "9577dbe5b06921875db707452dc4b6129156daa41d891c1d2390c6e08e19f665",
+      "process": "Licensed camera photograph cropped from 3904 × 2196 source pixels, downsampled to 3840 × 2160, restrained global color grade; no upscale or generated detail.",
+      "provenance": {
+        "status": "native-camera-editorial",
+        "credit": "Kampus Production · Pexels 5940706",
+        "source": "https://www.pexels.com/photo/young-ethnic-female-student-doing-assignment-with-tutor-in-university-5940706/",
+        "license": "https://www.pexels.com/license/",
+        "nativeMasterSHA256": "771f3ace24479d98056ce39cb295c0894cdca5d379ca9121a2fbbc964fe4bbc4",
+        "cropBox": [
+          2,
+          180,
+          3906,
+          2376
+        ],
+        "camera": "Canon EOS 6D (publisher metadata)",
+        "archiveAsset": "bridge",
+        "classification": "Illustrative university tutoring photograph; not a TechBridge participant, pilot service or completion record."
+      }
     },
     "melange": {
       "sourceSHA256": "6bdbda70451db7cfec8512f429b1fa710093d30871ca4b7b0ff17790d158bac6",
@@ -1044,6 +1086,65 @@
           "classification": "Responsive vector reflow of source-observed classroom labels; no upscale. Mobile reading variant shares the mirror scene, not an additional scene replacement."
         },
         "archiveAsset": "califia"
+      }
+    },
+    "foundation-handoff": {
+      "sourceSHA256": "924b1083e2d52b60bad2b68a6261d94e828c078b1615582f72d35a36d6a238aa",
+      "webSHA256": "56da19f957bdef559a00848afe396bfa7fad7537afb9f653c9ce58046ca6faee",
+      "uhdSHA256": "49e26dcc5a0c03421474a96ce547b634f8facf167aba5758f273b98e91559b44",
+      "webFile": "foundation-handoff.webp",
+      "uhdFile": "foundation-handoff-uhd.webp",
+      "sourcePixels": [
+        6000,
+        4000
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Genuine credited camera photograph; contiguous 4480 × 2520 crop from 6000 × 4000 source, Lanczos downsampling to 3840 × 2160 and responsive WebPs. No enlargement or synthetic additions.",
+      "webPixels": [
+        1672,
+        941
+      ],
+      "previewFile": "foundation-handoff-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "8f9503e9ead81b591901bd02c74169bfcf6a69e570929eb0909bf79e6233b3f9",
+      "provenance": {
+        "status": "camera-derived-editorial",
+        "source": "https://www.pexels.com/photo/crop-ethnic-women-harvesting-vegetables-in-green-garden-5529760/",
+        "credit": "Zen Chung / Pexels 5529760",
+        "license": "Pexels",
+        "terms": "https://www.pexels.com/license/",
+        "downloadURL": "https://images.pexels.com/photos/5529760/pexels-photo-5529760.jpeg",
+        "sourceSHA256": "924b1083e2d52b60bad2b68a6261d94e828c078b1615582f72d35a36d6a238aa",
+        "sourcePixels": [
+          6000,
+          4000
+        ],
+        "cameraMetadataFromPublisher": {
+          "camera": "Sony ILCE-7M3",
+          "focalLength": "50.0 mm",
+          "aperture": "f/2.5",
+          "ISO": 200,
+          "shutter": "1/2000 s",
+          "taken": "2020-09-13"
+        },
+        "cropXYXY": [
+          1500,
+          1040,
+          5980,
+          3560
+        ],
+        "cropPixels": [
+          4480,
+          2520
+        ],
+        "role": "Unrelated editorial harvest photograph. Not Foundation participants, an affiliation or a funded program. Community-return mechanism is proposed.",
+        "archiveAsset": "harvest"
       }
     }
   },

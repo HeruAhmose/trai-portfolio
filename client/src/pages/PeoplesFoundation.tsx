@@ -6,6 +6,7 @@ import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 import "./ReturnLedger.css";
 
 export default function PeoplesFoundation() {
+  useArtworkFragment("community-return");
   useArtworkFragment("foundation-entity");
   useArtworkFragment("foundation-purpose");
   useArtworkFragment("foundation-governance");
@@ -25,7 +26,7 @@ export default function PeoplesFoundation() {
           <a href="#foundation-status">Entity status ↓</a>
         </nav>
       </BlueprintChapter>
-      <section id="community-return" aria-label="Trace community return">
+      <section id="community-return" tabIndex={-1} aria-label="Trace community return">
         <RouteOpening name="foundation" />
       </section>
       <section id="foundation-status" className="return-ledger-case" aria-labelledby="status-title">

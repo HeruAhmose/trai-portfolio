@@ -839,12 +839,12 @@ async function auditStudioResponsiveArtwork(viewport) {
     return chapter?.textContent.includes("Native 4K optical artwork") &&
       sceneLink?.textContent.includes("Open the Aether scene") && archiveLink?.target === "_blank";
   })()`);
-  for (const [id, native] of [["aether", true], ["filament", true], ["tamerian", true], ["foundation", false]]) {
+  for (const [id, label] of [["aether", "Native 4K ↓"], ["filament", "Native 4K ↓"], ["tamerian", "Native 4K ↓"], ["foundation", "Camera-derived 4K ↓"]]) {
     await evaluate(`document.querySelector('[data-collection="${id}"] button.source-print').click()`);
     await waitFor("Study modal native provenance " + id, `(() => {
       const modal = document.querySelector("dialog"), original = document.querySelector("#original-art");
-      return modal?.open && document.querySelector("#uhd").textContent === "${native ? "Native 4K ↓" : "4K upscale ↓"}" &&
-        original.hidden === ${!native} && (!${native} || original.getAttribute("href") === "${id === "tamerian" ? "engine" : id}-original.webp") &&
+      return modal?.open && document.querySelector("#uhd").textContent === "${label}" &&
+        !original.hidden && original.getAttribute("href") === "${id === "foundation" ? "harvest.webp" : (id === "tamerian" ? "engine" : id) + "-original.webp"}" &&
         modal.scrollWidth === modal.clientWidth;
     })()`);
     await evaluate('document.querySelector("#close").click()');
