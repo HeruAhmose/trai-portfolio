@@ -91,15 +91,15 @@
     ]
   },
   "foundation": {
-    "tag": "The Peoples Foundation  /  AI concept art",
+    "tag": "The Peoples Foundation / Camera-derived 4K editorial photograph",
     "title": "The first tomato",
-    "text": "At the end of the row, two generations compare the first fruit of the season. An imagined community garden gives the foundation’s proposal a human scale.",
+    "text": "One ripe tomato passes from hand to hand. A proposed community return requires approved, funded allocations and accountable records. Editorial photograph, not a Foundation program.",
     "items": [
       {
-        "file": "harvest.webp",
-        "uhd": "harvest-uhd.webp",
-        "title": "Community",
-        "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
+        "file": "foundation-handoff.webp",
+        "uhd": "foundation-handoff-uhd.webp",
+        "title": "The handoff",
+        "alt": "Hands in ochre and green sleeves pass a single ripe tomato between two gardeners in a leafy vegetable garden.",
         "width": 1672,
         "height": 941
       }
