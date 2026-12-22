@@ -246,6 +246,27 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 .opening-go:not([hidden]){display:inline-flex;text-decoration:underline;color:#ffda95}
 #view:has(#native-seam-study:not([hidden]),#engine-materials-study:not([hidden])) .actions{flex-wrap:wrap;column-gap:1.25rem;row-gap:0}
 #native-seam-study,#engine-materials-study{color:#ffe1af}
+
+/* mirror is a native editorial composition and source-derived responsive reading plate. */
+#view:not(.clean) #still[data-id=mirror]{object-fit:contain;object-position:center;mask-image:none}
+#view:not(.clean):has(#still[data-id=mirror]) #veil{background:none}
+@media(min-width:1001px) and (min-aspect-ratio:5/4){
+ #view:not(.clean) #still[data-id=mirror]{left:auto;right:3%;top:12%;width:62.5%;height:74%}
+ #view:not(.clean):has(#still[data-id=mirror]) #story{max-width:29vw;align-self:center;padding-bottom:0}
+ #view:not(.clean):has(#still[data-id=mirror]) h2{font-size:clamp(38px,4.8vw,180px)}
+}
+@media(max-width:1000px),(max-aspect-ratio:5/4){
+ #view:not(.clean) #still[data-id=mirror]{left:0;top:8%;width:100%;height:42%}
+}
+/* Keep measured-overlap evidence scenes in natural portrait flow; aether already fits. */
+@media(max-aspect-ratio:4/5){
+ #view:not(.clean):has(#still:is([data-id=mirror],[data-id=ridge],[data-id=motion],[data-id=vow],[data-id=filament],[data-id=tamerian],[data-id=engine])){height:auto;min-height:100svh;grid-template-rows:auto auto auto auto;overflow:visible}
+ #view:not(.clean) #still:is([data-id=mirror],[data-id=ridge],[data-id=motion],[data-id=vow],[data-id=filament],[data-id=tamerian],[data-id=engine]){position:relative;inset:auto;grid-row:2;display:block;width:90%;height:auto;aspect-ratio:16/9;margin-inline:auto;padding:0;z-index:0}
+ #view:not(.clean) #still[data-id=mirror]{aspect-ratio:4/3}
+ #view:not(.clean):has(#still:is([data-id=mirror],[data-id=ridge],[data-id=motion],[data-id=vow],[data-id=filament],[data-id=tamerian],[data-id=engine])) #story{grid-row:3;align-self:start;padding-block:1.25rem}
+ #view:not(.clean):has(#still:is([data-id=mirror],[data-id=ridge],[data-id=motion],[data-id=vow],[data-id=filament],[data-id=tamerian],[data-id=engine])) footer{grid-row:4}
+}
+#view:has(#still[data-id=mirror]) .actions{flex-wrap:wrap;gap:.4rem 1rem}
 </style>
 </head>
 <body>
@@ -288,7 +309,7 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <button class="micro" id="fit" aria-label="Show the full frame" aria-pressed="false"><svg aria-hidden="true"><use href="#full"/></svg><span>Full frame</span></button>
 <button class="micro" id="index" aria-label="All scenes"><svg aria-hidden="true"><use href="#grid"/></svg><span>All scenes</span></button>
 </div></header>
-<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><div class="actions"><a id="visit"></a><a id="engine-materials-study" href="engine-materials.html" hidden>Inspect labeled materials ↗</a><a id="native-seam-study" href="https://heruahmose.github.io/trai-portfolio/melanina/#interrupted-seam-study" hidden>Inspect the native 4K seam ↗</a></div></article>
+<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><div class="actions"><a id="visit"></a><a id="engine-materials-study" href="engine-materials.html" hidden>Inspect labeled materials ↗</a><a id="native-seam-study" href="https://heruahmose.github.io/trai-portfolio/melanina/#interrupted-seam-study" hidden>Inspect the native 4K seam ↗</a><a id="mirror-credit" href="../photography/credits.html#access" target="_blank" rel="noopener noreferrer" hidden>Editorial photo credit ↗</a><a id="mirror-archive" href="califia.webp" target="_blank" rel="noopener noreferrer" hidden>Original portrait · 1672 × 941 ↗</a></div></article>
 <footer><div id="meter"></div><div id="info"><span class="note">AI concept art &nbsp; / &nbsp; </span><a id="download" download>UHD WebP ↓</a><a id="road-credit" href="../photography/credits.html#mobility" hidden>Illustrative photo credit ↗</a></div>
 <div class="transport"><button id="prev" aria-label="Previous scene"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count" class="micro"></span><button id="next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></footer>
 </main>
@@ -520,13 +541,13 @@ const book=[
   },
   {
     "id": "mirror",
-    "name": "califia",
+    "name": "mirror",
     "world": "Queen Califia",
     "tag": "Policy replay",
     "title": "Before the command",
     "text": "At 0.96, the analyst clears both checks. In approval mode, the last decision belongs to a person. This exercise ends before anyone acts. Outside, the driver still has a promise to keep.",
-    "focus": 65,
-    "alt": "An operator studies Queen Califia’s portrait on a screen at blue hour.",
+    "focus": 70,
+    "alt": "Actual Queen Califia public synthetic classroom: analyst confidence 0.96, both decisions require human review, no live action; editorial workstation photograph, not QC personnel or hardware.",
     "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
     "cta": "Try the dispatch exercise"
   },
@@ -586,9 +607,11 @@ const roadPhoto=w=>'../photography/mobility-'+w+'.webp';
 const roadPhotographAlt='Light trails from nighttime traffic on an urban highway.';
 const policyPlates=new Set(['ridge','motion','vow']);
 const isPolicyPlate=s=>policyPlates.has(s.name);
+const isNativeEditorial=s=>s.name==="mirror";
+const mirrorSmall=()=>!view.classList.contains("clean")&&matchMedia("(max-aspect-ratio:4/5)").matches;
 const nativeBlender=new Set(["aether","filament","tamerian","engine"]);
-const isFullField=s=>isPolicyPlate(s)||nativeBlender.has(s.name);
-const hasNativePreview=s=>isPolicyPlate(s)||nativeBlender.has(s.name);
+const isFullField=s=>isPolicyPlate(s)||nativeBlender.has(s.name)||isNativeEditorial(s);
+const hasNativePreview=s=>isPolicyPlate(s)||nativeBlender.has(s.name)||isNativeEditorial(s);
 const imageAspect=16/9;
 // Use the painted image width, not the whole browser height. A contained wide
 // diagram on a tall phone occupies the phone width, not its full height.
@@ -596,12 +619,17 @@ function scenePixels(s){
  const previous=still.dataset.id;
  still.dataset.id=s.id;
  const box=still.getBoundingClientRect(),fit=getComputedStyle(still).objectFit;
- const painted=fit==='contain'?Math.min(box.width,box.height*imageAspect):Math.max(box.width,box.height*imageAspect);
+ const aspect=s.id==="mirror"&&mirrorSmall()?4/3:imageAspect;
+ const painted=fit==='contain'?Math.min(box.width,box.height*aspect):Math.max(box.width,box.height*aspect);
  if(previous===undefined)delete still.dataset.id;else still.dataset.id=previous;
  return Math.ceil(painted*(devicePixelRatio||1));
 }
 function artwork(s,pixels,scene=false){
  if(media)return {path:src(s),width:1672};
+ if(scene&&s.id==="mirror"){
+  if(mirrorSmall()){const width=pixels<=960?960:3840;return {path:"mirror-mobile-"+width+".webp",width,variant:"mirror-mobile"};}
+  const width=pixels<=960?960:pixels<=1672?1672:3840;return {path:width===960?"mirror-960.webp":src(s,width===3840),width,variant:"mirror-full"};
+ }
  if(scene&&s.id==='road'){
   const width=pixels<=960?960:pixels<=1920?1920:3840;
   return {path:roadPhoto(width),width};
@@ -619,12 +647,12 @@ function scheduleArtworkUpgrade(){
   const s=book[cursor];
   if(view.hidden||!s||!activeArtwork||activeArtwork.id!==s.id||media)return;
   const desired=artwork(s,scenePixels(s),true);
-  if(desired.width<=activeArtwork.width)return;
+  if(desired.width<=activeArtwork.width&&desired.variant===activeArtwork.variant)return;
   const ticket=++artworkTicket,run=token,img=new Image();
   img.src=desired.path;
   try{await img.decode()}catch{return}
-  if(ticket!==artworkTicket||run!==token||view.hidden||activeArtwork?.id!==s.id||desired.width<=activeArtwork.width)return;
-  still.src=img.src;activeArtwork={id:s.id,width:desired.width};
+  if(ticket!==artworkTicket||run!==token||view.hidden||activeArtwork?.id!==s.id||(desired.width<=activeArtwork.width&&desired.variant===activeArtwork.variant))return;
+  still.src=img.src;activeArtwork={id:s.id,width:desired.width,variant:desired.variant};
  },120);
 }
 addEventListener('resize',scheduleArtworkUpgrade,{passive:true});
@@ -800,13 +828,14 @@ async function render(){
  el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
  el('#native-seam-study').hidden=s.id!=='melanina';
  el('#engine-materials-study').hidden=s.id!=='engine';
+ el('#mirror-credit').hidden=s.id!=='mirror';el('#mirror-archive').hidden=s.id!=='mirror';
  const isRoad=s.id==='road';
  const isPolicy=isPolicyPlate(s), isNativeBlender=nativeBlender.has(s.name);
- el('#info .note').textContent=isPolicy?'Native 4K vector illustration / ':isNativeBlender?'Native 4K Blender artwork / ':'AI concept art / ';
+ el('#info .note').textContent=isNativeEditorial(s)?'Native 4K editorial evidence still / ':isPolicy?'Native 4K vector illustration / ':isNativeBlender?'Native 4K Blender artwork / ':'AI concept art / ';
  el('#info .note').hidden=isRoad;el('#download').hidden=isRoad;el('#road-credit').hidden=!isRoad;
  const download=el('#download');
  download.href=src(s,true);
- if(isPolicy||isNativeBlender){download.removeAttribute('download');download.target='_blank';download.rel='noopener noreferrer';download.textContent='Open 4K image';}
+ if(isPolicy||isNativeBlender||isNativeEditorial(s)){download.removeAttribute('download');download.target='_blank';download.rel='noopener noreferrer';download.textContent='Open 4K image';}
  else{download.download='HeruAhmose-'+s.name+'-UHD.webp';download.removeAttribute('target');download.removeAttribute('rel');download.textContent='Enlarged UHD ↓';}
  el('#count').textContent=pad(cursor+1)+' / '+book.length;
  el('#meter').style.width=(cursor+1)*100/book.length+'%';
@@ -821,7 +850,7 @@ async function render(){
  }
  if(run!==token)return;
  still.src=img.src;still.alt=isRoad?roadPhotographAlt:s.alt;still.dataset.id=s.id;still.style.setProperty('--focus',s.focus+'%');
- activeArtwork={id:s.id,width:desired.width};
+ activeArtwork={id:s.id,width:desired.width,variant:desired.variant};
  scheduleArtworkUpgrade();
  if(!reduce.matches){still.animate([{opacity:.35},{opacity:1}],{duration:520,easing:'ease-out'})}
 }
@@ -939,7 +968,7 @@ const edit=[
   ],
   [
     42,
-    "califia",
+    "mirror",
     "cut",
     "Queen Califia"
   ],
@@ -995,6 +1024,11 @@ function filmFrame(force=false){
  const diagramPixels=Math.ceil(Math.min(projectedBox.width,projectedBox.height*imageAspect)*(devicePixelRatio||1));
  const path=item=>{
   const s=item.shot||book.at(-1);
+  if(item.shot?.id==='mirror'&&matchMedia('(max-aspect-ratio:4/5)').matches){
+   const portraitPixels=Math.ceil(Math.min(projectedBox.width,projectedBox.height*4/3)*(devicePixelRatio||1));
+   const width=portraitPixels<=960?960:3840;
+   return 'mirror-mobile-'+width+'.webp';
+  }
   return artwork(s,isFullField(s)?diagramPixels:screenPixels).path;
  };
  const frame=new Image();

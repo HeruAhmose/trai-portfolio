@@ -46,10 +46,11 @@ Claimed ranges and research targets — not achieved measurements:
 - Biocompatibility: ISO 10993-5 testing is part of the validation plan; compliance is not established
 - Thermal stability: patent target -50°C to +500°C; not independently validated
 
-Patent record:
+Historical filing record:
 - U.S. provisional application 63/934,269
 - Filed Dec 11 2025
-- 25 claims
+- 25 application claims
+- Describe the dated filing only; do not assert an active application, current legal rights, or a later filing.
 
 Research status:
 - 2026 preprint; not peer reviewed
@@ -228,7 +229,7 @@ export const hkAssistantRouter = router({
       ],
       researchStatus: {
         preprint: "2026 preprint; not peer reviewed",
-        patents: "U.S. provisional application 63/934,269 filed; 25 claims",
+        patents: "U.S. provisional application 63/934,269 filed Dec 11, 2025; 25 application claims; historical record only",
         literature: "51 peer-reviewed papers cited for constituent mechanisms",
         integratedValidation: "Not independently validated",
       },

@@ -64,7 +64,7 @@ const SYNERGIES = [
     from: "Queen Califia",
     to: "Tamerian Materials",
     type: "Security",
-    desc: "Proposed security support for the patent estate and research data for App 63/934,269",
+    desc: "Proposed security support for research data and the historical filing record for App 63/934,269",
   },
   {
     from: "Queen Califia",

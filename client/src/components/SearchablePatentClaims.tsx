@@ -94,7 +94,7 @@ export const SearchablePatentClaims: React.FC = () => {
         </h2>
 <RouteOpening name="claims" />
         <p className="text-foreground/70">
-          U.S. Provisional Application 63/934,269 · 25 application claims. These public thematic summaries are not full legal claim text, design parameters, measured results or a granted patent.
+          Historical filing · U.S. Provisional Application 63/934,269 · Filed December 11, 2025 · 25 application claims. These public thematic summaries are not full legal claim text, design parameters, measured results or a granted patent. No current legal status is represented.
         </p>
       </motion.div>
 

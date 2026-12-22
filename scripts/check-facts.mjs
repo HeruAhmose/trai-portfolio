@@ -90,7 +90,11 @@ const FORBIDDEN = [
   },
   {
     re: /\bpatent(ed)?\s+(technology|process|material)\b/i,
-    why: 'the application is filed, not granted — say "patent filed"',
+    why: "the historical filing record is not a granted patent",
+  },
+  {
+    re: /\b(?:patent[- ]pending|patent[- ]protected|patent applicant|patent estate)\b/i,
+    why: "only the dated historical filing is represented; do not assert active patent status",
   },
   {
     re: /\bpatent[- ]granted\b/i,

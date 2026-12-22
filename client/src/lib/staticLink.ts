@@ -38,7 +38,9 @@ function staticFixture(path: string, input: unknown): unknown {
       const question =
         typeof payload.question === "string" ? payload.question.trim() : "";
       return {
-        response: question
+        response: /patent|provisional|\bfiling\b/i.test(question)
+          ? "The historical record documents U.S. Provisional Application 63/934,269, filed December 11, 2025, with 25 application claims. It does not establish current legal status or granted patent rights."
+          : question
           ? "H.K. is running as a bounded static guide with no external model. Explore the verified TRAI pages for the seven-organ architecture, research record, and organ status."
           : "H.K. is running as a bounded static guide with no external model.",
       };

@@ -132,7 +132,7 @@ const ARCHIVE_RAW: MediaItem[] = [
 ];
 
 /* ---------------------------------------------------------------- tamerian
-   Renderings. Illustrations of a real, patent-anchored materials program —
+   Renderings. Illustrations of a real, materials program with a documented provisional filing —
    never presented as micrographs or measurements. */
 const TAMERIAN_RAW: MediaItem[] = [
   {
@@ -262,7 +262,7 @@ export const TECHNOLOGIES: Technology[] = [
     name: "Tamerian Ore",
     role: "The substrate",
     body: "A hemp-derived carbon composite carrying piezoelectric quartz and tourmaline, magnetite and rare-earth dopants in one body, so a single material converts mechanical, thermal and magnetic gradients at once.",
-    stage: "Patent filed · 63/934,269 · 25 claims",
+    stage: "Provisional filed Dec 11, 2025 · 63/934,269 · 25 application claims",
     media: TAMERIAN[0],
   },
   {

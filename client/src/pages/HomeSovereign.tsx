@@ -336,7 +336,7 @@ export default function HomeSovereign() {
           >
             {[
               ["07", "Organs"],
-              ["01", "Patent Filed"],
+              ["01", "Historical Filing"],
               ["\u221e", "Flywheel"],
             ].map(([val, label]) => (
               <div key={label}>
@@ -661,8 +661,8 @@ export default function HomeSovereign() {
                 Six programs. One substrate.
               </h2>
               <p className="text-[#f4f0e6]/55 font-sans leading-relaxed max-w-[58ch]">
-                Every card states its stage. Tamerian has a U.S. provisional
-                application, Queen Califia has a live human-authorized command
+                Every card states its stage. Tamerian documents a U.S. provisional
+                filing from December 11, 2025; Queen Califia has a live human-authorized command
                 demo, and the remaining work is labeled as research, design, or
                 pre-launch. A published interface is not proof of operating
                 maturity.
