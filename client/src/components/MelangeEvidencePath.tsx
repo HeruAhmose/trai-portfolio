@@ -39,7 +39,7 @@ export function MelangeEvidencePath() {
       <div className="p-4 sm:p-6">
         <p className="text-xs uppercase tracking-[.18em] text-[#e8ca85] mb-3">From ingredient to evidence</p>
         <svg className="block w-full h-auto mb-4" viewBox="0 0 600 160" role="img" aria-label={"Evidence path: "+step.label+" selected"}>
-          <defs><linearGradient id={id+"-track"}><stop stopColor="#c87a2a"/><stop offset=".55" stopColor="#d8aa43"/><stop offset="1" stopColor="#528fbd"/></linearGradient></defs>
+          <defs><linearGradient id={id+"-track"} gradientUnits="userSpaceOnUse" x1="100" y1="65" x2="500" y2="65"><stop stopColor="#c87a2a"/><stop offset=".55" stopColor="#d8aa43"/><stop offset="1" stopColor="#528fbd"/></linearGradient></defs>
           <path d="M100 65H500" stroke={"url(#"+id+"-track)"} strokeWidth="4" opacity=".7" />
           {[100,300,500].map((x,i)=><g key={x} opacity={i===selected?1:.67}><circle cx={x} cy="65" r="49" fill="#111d20" stroke={i===selected?"#f1da97":"#a68b55"} strokeWidth={i===selected?3:1.4}/><circle cx={x} cy="65" r="39" fill="none" stroke="#d8aa43" strokeDasharray="2 8"/><text x={x} y="73" textAnchor="middle" fill="#f4f0e6" fontSize="27" fontFamily="serif">0{i+1}</text><text x={x} y="138" textAnchor="middle" fill="#f4f0e6" fontSize="15" fontFamily="sans-serif">{["LITERATURE","BENCH","VERIFY"][i]}</text></g>)}
         </svg>
