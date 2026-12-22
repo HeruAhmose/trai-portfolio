@@ -262,10 +262,14 @@ async function main() {
     const mobile = width < 500;
     await send("Emulation.setDeviceMetricsOverride", {width,height:width===320?568:mobile?844:1000,deviceScaleFactor:1,mobile});
     await send("Emulation.setTouchEmulationEnabled",{enabled:mobile});
-    await navigate(new URL("trai-coin/#decision-ledger",baseUrl).href);
-    await waitFor("coin proof observatory", "document.querySelectorAll('[data-evidence-choice]').length===6");
+    await navigate(new URL("trai-coin/?proof-audit="+width+"#decision-ledger",baseUrl).href);
+    await waitFor("coin proof observatory fresh width", `new URLSearchParams(location.search).get("proof-audit")===String(${width}) && document.querySelectorAll('[data-evidence-choice]').length===6 && document.querySelector('[data-evidence-result]')?.dataset.evidenceResult==="pending"`);
+    await sleep(350);
     const input = async selector => {
-      const point = JSON.parse(await evaluate(`JSON.stringify((() => {const b=document.querySelector(${JSON.stringify(selector)});b.focus({preventScroll:true});b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})())`));
+      await evaluate(`(() => {const b=document.querySelector(${JSON.stringify(selector)});b.focus({preventScroll:true});b.scrollIntoView({block:'center',behavior:'instant'});})()`);
+      await sleep(125);
+      await waitFor("coin input visible "+selector,`(() => {const b=document.querySelector(${JSON.stringify(selector)}),r=b?.getBoundingClientRect();return r&&r.top>=0&&r.bottom<=innerHeight&&b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));})()`);
+      const point = JSON.parse(await evaluate(`JSON.stringify((() => {const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})())`));
       if(mobile){
         await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
         await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
@@ -277,10 +281,12 @@ async function main() {
     let branches=0;
     for(let i=0;i<6;i++){
       await input('[data-evidence-choice="'+i+'"]');
+      await waitFor("coin evidence state "+width+"/"+i,`document.querySelectorAll('[data-evidence-choice]')[${i}].getAttribute('aria-pressed')==='true' && document.querySelector('[data-evidence-result]').dataset.evidenceResult==='pending'`);
       const state = await evaluate(`(() => {const n=document.querySelectorAll('[data-evidence-choice]')[${i}];return {selected:n.getAttribute('aria-pressed')==='true',one:document.querySelectorAll('[data-evidence-choice][aria-pressed=true]').length===1,label:document.querySelector('.coin-evidence-detail h3').textContent,fields:document.querySelectorAll('.coin-evidence-detail dt').length,pending:document.querySelector('[data-evidence-result]').dataset.evidenceResult==='pending',fit:[...document.querySelectorAll('[data-evidence-choice],[data-review-choice]')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1;}),overflow:document.documentElement.scrollWidth>innerWidth+1};})()`);
       if(!state.selected||!state.one||state.label!==proofTitles[i]||state.fields!==3||!state.pending||!state.fit||state.overflow)throw Error("TRAI Coin evidence "+width+"/"+i+" "+JSON.stringify(state));
       for(const [choice,text] of [["missing","HOLD"],["verified","RECORD ONLY"]]){
         await input('[data-review-choice="'+choice+'"]');
+        await waitFor("coin branch "+width+"/"+i+"/"+choice,`document.querySelector('[data-evidence-result]').dataset.evidenceResult===${JSON.stringify(choice)}`);
         const result=await evaluate("({state:document.querySelector('[data-evidence-result]').dataset.evidenceResult,diagram:document.querySelector('.coin-evidence-map').dataset.reviewState,text:document.querySelector('[data-evidence-result]').textContent})");
         if(result.state!==choice||result.diagram!==choice||!result.text.startsWith(text))throw Error("TRAI Coin review branch "+width+"/"+i+" "+JSON.stringify(result));
         branches++;
@@ -291,11 +297,17 @@ async function main() {
         if(!restored)throw Error("TRAI Coin mobile return focus");
       }
     }
+    for(const selector of [".coin-hero-plate a[href*='credits.html']", ".coin-hero-plate a[href$='network-3840.webp']"]){
+      await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:"center",behavior:"instant"})`);
+      await waitFor("coin photo credit hit target "+width,`(() => {const a=document.querySelector(${JSON.stringify(selector)}),r=a.getBoundingClientRect();return r.height>=44&&a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));})()`);
+    }
     const finalState=await evaluate(`(async()=>{const link=document.querySelector('.coin-hero-plate a[href$="network-3840.webp"]');const bitmap=await createImageBitmap(await (await fetch(link.href)).blob());return {pixels:[bitmap.width,bitmap.height],links:[...document.querySelectorAll('.coin-organs a')].map(a=>new URL(a.href).pathname.split('/').filter(Boolean).pop()),phases:document.querySelectorAll('.coin-horizons li').length,noForm:!document.querySelector('.coin-workbench form'),credit:document.querySelector('.coin-hero-plate a').href.includes('#network'),notIssued:document.querySelector('.return-ledger-title').textContent.includes('Not issued'),reduced:getComputedStyle(document.querySelector('.coin-hero-atlas')).animationName==='none'};})()`);
     if(finalState.pixels.join('x')!=="3840x2160"||finalState.links.join(',')!=="materials,true-melange,queen-califia,mela-nation,melanina,community,peoples-foundation"||finalState.phases!==3||!finalState.noForm||!finalState.credit||!finalState.notIssued||!finalState.reduced)throw Error("TRAI Coin final contract "+JSON.stringify(finalState));
     report.checks.push({check:"TRAI Coin proof observatory "+width,status:"passed",evidenceSelections:6,reviewBranches:branches,...finalState});
   }
   await send("Emulation.setTouchEmulationEnabled",{enabled:false});
+  await navigate(new URL("trai-coin/#decision-ledger",baseUrl).href);
+  await waitFor("coin roundtrip root","document.querySelectorAll('.coin-organs a').length===7");
   const coinRoutes = [
     ["materials","TAMERIAN MATERIALS"], ["true-melange","True Mélange"],
     ["queen-califia","Queen Califia"], ["mela-nation","Mela Nation"],
