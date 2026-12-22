@@ -3,6 +3,11 @@ import { createHash } from "node:crypto";
 
 const contracts = [
   {
+    file: "client/src/components/MelaninaAtelierPortal.tsx",
+    forbidden: ["QuantumComputingViz", "Math.random"],
+    required: ["interrupted-seam", "archive-root-back", "archive-white-crew", "edition-dress", "archive-lowtops", "not a manufactured sample", "Mandate of Mistrust", "aria-pressed={active === index}"],
+  },
+  {
     file: "client/src/pages/QueenCalifia.tsx",
     forbidden: ["NeuralNetworkViz", "QuantumComputingViz", "BlockchainVisualization", "Named for the first Black queen of California."],
     required: ["CalifiaEvidencePath", "core={activeCore}", "aria-pressed={activeCore === c.id}", "Named for the legendary queen of California."],
@@ -14,8 +19,8 @@ const contracts = [
   },
   {
     file: "client/src/components/OrganPortal.tsx",
-    forbidden: ["NeuralNetworkViz"],
-    required: ["viz: <CalifiaEvidencePath showPhoto />"],
+    forbidden: ["NeuralNetworkViz", "QuantumComputingViz"],
+    required: ["viz: <CalifiaEvidencePath showPhoto />", "viz: <MelaninaAtelierPortal />"],
   },
   {
     file: "client/src/components/CalifiaEvidencePath.tsx",
@@ -30,7 +35,7 @@ const contracts = [
   {
     file: "client/src/pages/MeLaNiNa.tsx",
     forbidden: ["DNAHelix", "/media/tamerian/"],
-    required: ["IdentityTextileVisual", "05 · Skin · Identity Sovereignty", "#d98758"],
+    required: ["IdentityTextileVisual", "05 · Skin · Identity Sovereignty", "#d98758", 'useArtworkFragment("edition-dress")', 'useArtworkFragment("archive-white-crew")', 'useArtworkFragment("archive-lowtops")'],
   },
 ];
 

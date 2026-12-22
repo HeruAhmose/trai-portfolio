@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CalifiaEvidencePath } from "./CalifiaEvidencePath";
-import { QuantumComputingViz } from "./QuantumComputingViz";
+import { MelaninaAtelierPortal } from "./MelaninaAtelierPortal";
 import { BlockchainVisualization } from "./BlockchainVisualization";
 import { MelangeEvidencePath } from "./MelangeEvidencePath";
 import { MobilityEvidenceMap } from "./MobilityEvidenceMap";
@@ -100,15 +100,15 @@ const ORGAN_CONTENT: Record<
     tagline: "The skin that carries memory. Identity as sovereignty.",
     facts: [
       "Hemp-derived apparel and cultural expression platform",
-      "Employee-ownership pathways built into the business model",
+      "Proposed employee-ownership and community-reinvestment pathways",
       "Cultural memory encoded in material — not just fashion",
       "Melanin as architecture, not aesthetic",
-      "Coordinates with True Mélange Φ on hemp supply chain",
+      "Proposed hemp supply-chain coordination with True Mélange Φ",
       "Community co-design model — not top-down product development",
     ],
     status: "Concept Stage · Designing",
     statusColor: "#9b59b6",
-    viz: <QuantumComputingViz />,
+    viz: <MelaninaAtelierPortal />,
     color: "#9b59b6",
   },
   "06": {
