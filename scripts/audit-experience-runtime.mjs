@@ -305,27 +305,55 @@ async function main() {
     if(finalState.pixels.join('x')!=="3840x2160"||finalState.links.join(',')!=="materials,true-melange,queen-califia,mela-nation,melanina,community,peoples-foundation"||finalState.phases!==3||!finalState.noForm||!finalState.credit||!finalState.notIssued||!finalState.reduced)throw Error("TRAI Coin final contract "+JSON.stringify(finalState));
     report.checks.push({check:"TRAI Coin proof observatory "+width,status:"passed",evidenceSelections:6,reviewBranches:branches,...finalState});
   }
-  await send("Emulation.setTouchEmulationEnabled",{enabled:false});
-  await navigate(new URL("trai-coin/#decision-ledger",baseUrl).href);
-  await waitFor("coin roundtrip root","document.querySelectorAll('.coin-organs a').length===7");
   const coinRoutes = [
     ["materials","TAMERIAN MATERIALS"], ["true-melange","True Mélange"],
     ["queen-califia","Queen Califia"], ["mela-nation","Mela Nation"],
     ["melanina","MeLaNiNa"], ["community","TECHBRIDGE"],
     ["peoples-foundation","The Peoples Foundation"],
   ];
-  for(let i=0;i<coinRoutes.length;i++){
-    const [route,title]=coinRoutes[i], selector=".coin-organs a:nth-child("+(i+1)+")";
-    await sleep(350);
-    await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:"center",behavior:"instant"})`);
-    await waitFor("unobscured coin venture "+route,`(() => {const a=document.querySelector(${JSON.stringify(selector)}),r=a?.getBoundingClientRect();return r&&r.top>=0&&r.bottom<=innerHeight&&a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));})()`);
-    await trustedClick(selector);
-    await waitFor("coin venture "+route,`location.pathname.replace(/[/]$/,"").endsWith("/"+${JSON.stringify(route)}) && document.body.innerText.toLowerCase().includes(${JSON.stringify(title.toLowerCase())})`);
-    await evaluate("history.back(); true");
-    await waitFor("coin return "+route,"location.pathname.replace(/[/]$/,'').endsWith('/trai-coin') && location.hash==='#decision-ledger' && document.querySelectorAll('.coin-organs a').length===7");
+  // Exercise real mobile taps and keyboard activation, not a mouse event
+  // immediately after the CDP target has switched from mobile touch emulation.
+  for(const width of [390,1440]){
+    const mobile=width<500;
+    await send("Emulation.setDeviceMetricsOverride",{width,height:mobile?844:1000,deviceScaleFactor:1,mobile});
+    await send("Emulation.setTouchEmulationEnabled",{enabled:mobile});
+    const root=new URL("trai-coin/?venture-audit="+width+"#decision-ledger",baseUrl).href;
+    await navigate(root);
+    const returnState=`location.pathname.replace(/[/]$/,'').endsWith('/trai-coin') && location.hash==='#decision-ledger' && new URLSearchParams(location.search).get('venture-audit')===String(${width}) && document.querySelectorAll('.coin-organs a').length===7`;
+    await waitFor("coin roundtrip root "+width,returnState);
+    for(let i=0;i<coinRoutes.length;i++){
+      const [route,title]=coinRoutes[i], selector=".coin-organs a:nth-child("+(i+1)+")";
+      await waitFor("coin venture anchor "+route,`document.querySelector(${JSON.stringify(selector)})?.getAttribute('href')?.replace(/[/]$/,'').endsWith('/'+${JSON.stringify(route)})`);
+      await evaluate(`(() => {const a=document.querySelector(${JSON.stringify(selector)});a.focus({preventScroll:true});a.scrollIntoView({block:"center",behavior:"instant"});})()`);
+      // Lazy route images and scroll restoration can move the anchor after the
+      // first scroll. Re-center until its real hit target stays unobscured.
+      try {
+        await waitFor("unobscured coin venture "+width+"/"+route,`(async () => {const a=document.querySelector(${JSON.stringify(selector)});if(!a)return false;a.scrollIntoView({block:"center",behavior:"instant"});await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);const r=a.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));})()`);
+      } catch (error) {
+        const state=await evaluate(`(() => {const a=document.querySelector(${JSON.stringify(selector)}),r=a?.getBoundingClientRect();return {href:location.href,rect:r?.toJSON(),hit:r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.outerHTML?.slice(0,300),viewport:[innerWidth,innerHeight],scrollY};})()`);
+        throw Error(error.message+" "+JSON.stringify(state));
+      }
+      if(mobile){
+        const point=await evaluate(`(() => {const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
+        await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
+        await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+      }else{
+        await waitFor("focused coin venture "+route,`(async()=>{const a=document.querySelector(${JSON.stringify(selector)});if(!a)return false;a.focus({preventScroll:true});await new Promise(requestAnimationFrame);return document.activeElement===a;})()`);
+        await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+        await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+      }
+      try {
+        await waitFor("coin venture "+width+"/"+route,`location.pathname.replace(/[/]$/,"").endsWith("/"+${JSON.stringify(route)}) && document.body.innerText.toLowerCase().includes(${JSON.stringify(title.toLowerCase())})`);
+      } catch(error) {
+        const state=await evaluate(`({href:location.href,heading:document.querySelector('main h1')?.innerText,focus:document.activeElement?.outerHTML?.slice(0,250),viewport:[innerWidth,innerHeight]})`);
+        throw Error(error.message+" "+JSON.stringify(state));
+      }
+      await evaluate("history.back(); true");
+      await waitFor("coin return "+width+"/"+route,returnState);
+    }
+    report.checks.push({check:"TRAI Coin venture roundtrips "+width,status:"passed",roundtrips:coinRoutes.length});
   }
-  report.checks.push({check:"TRAI Coin venture roundtrips",status:"passed",roundtrips:coinRoutes.length});
-  console.log("TRAI_COIN_PROOF_OBSERVATORY=PASS (54 evidence and review interactions; 7 venture roundtrips)");
+  console.log("TRAI_COIN_PROOF_OBSERVATORY=PASS (54 evidence and review interactions; 14 venture roundtrips)");
 
   report.finishedAt = new Date().toISOString();
   report.summary = { checks: report.checks.length, failures: report.failures.length };
