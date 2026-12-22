@@ -217,6 +217,18 @@ assert.deepEqual(studies.assets.aether, film.assets.aether);
 assert.deepEqual(studies.assets.filament, film.assets.filament);
 assert.deepEqual(studies.assets.tamerian, film.assets.tamerian);
 assert.deepEqual(studies.assets.engine, film.assets.engine);
+// Every scene now has source-aligned editorial guidance; preserve the policy
+// replay and its separate evidence status rather than falling back to blanks.
+assert(film.scenes.every(scene => typeof scene.text === "string" && scene.text.trim().length > 0));
+assert.match(studies.sequences.melanina.text, /Foundational Black American Mandate of Mistrust/);
+const engineObservatory = read("engine-materials.html").toString();
+for (const phrase of [
+  "Fibonacci quantum dots", "Flower of Life quantum wells", "Casimir caverns",
+  "ZPE research / quantum ground-state energy", "Proprietary measurements",
+  "visual-coach", "Pyrite", "BSCCO", "Central crystal focal point",
+]) assert(engineObservatory.includes(phrase), "Engine observatory missing " + phrase);
+assert.doesNotMatch(engineObservatory, /docs\.google\.com|drive\.google\.com/i);
+
 const nativeBlenderNames=assetNames.filter(name=>film.assets[name].provenance?.status==="native-blender").sort();
 assert.deepEqual(JSON.parse(page.split("const nativeBlender=new Set(")[1].split(");")[0]).sort(), nativeBlenderNames);
 assert.deepEqual(JSON.parse(studiesPage.split("const nativeArtworkFiles=new Set(")[1].split(");")[0]).sort(), nativeBlenderNames.map(name=>name+"-uhd.webp"));
