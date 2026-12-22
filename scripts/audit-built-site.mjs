@@ -844,6 +844,25 @@ async function auditStudioResponsiveArtwork(viewport) {
     return location.hash === "#aether" && document.querySelector("#still")?.dataset.id === "aether" &&
       document.querySelector("#scene-title")?.textContent === "Project Aether";
   })()`);
+  for (const [archiveId, world] of [["filament", "Tamerian Materials"], ["foundation", "The Peoples Foundation"]]) {
+    await send("Page.navigate", { url: new URL("studio/studies.html#tamerian", baseUrl).href });
+    await waitFor("Archive scene link " + archiveId, `(() => {
+      const section = document.querySelector('[data-collection="${archiveId}"]');
+      return !!section?.querySelector('a[href="index.html#${archiveId}"]');
+    })()`);
+    await evaluate(`document.querySelector('[data-collection="${archiveId}"] a[href="index.html#${archiveId}"]').click()`);
+    await waitFor("Exact Studio scene " + archiveId, `(() => {
+      return location.hash === "#${archiveId}" && document.querySelector("#still")?.dataset.id === "${archiveId}" &&
+        document.querySelector("#scene-title")?.textContent === "${world}";
+    })()`);
+    if (archiveId === "filament") {
+      await waitFor("Filament native 4K accessible", `(() => {
+        const link = document.querySelector("#download"), image = document.querySelector("#still");
+        return image?.complete && image.naturalWidth >= 960 && link?.target === "_blank" &&
+          link.href.endsWith("/filament-uhd.webp") && document.querySelector("#info .note").textContent.includes("Native 4K Blender artwork");
+      })()`);
+    }
+  }
   const routeIssues = report.runtimeIssues.slice(issueStart);
   if (routeIssues.length) recordFailure(check, "Studio runtime or network errors", routeIssues);
   report.checks.push({

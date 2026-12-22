@@ -106,14 +106,14 @@
     ]
   },
   "filament": {
-    "tag": "Tamerian Materials  /  AI concept art",
+    "tag": "Tamerian Materials / Native 4K material concept",
     "title": "A strand of light",
-    "text": "One raw fiber catches the sun before it disappears into the dark weave. Follow that thread from the field to the bench.",
+    "text": "A loose bast fiber meets the dark woven tow. Native 4K illustrative material study, not a physical specimen or measured microscopy.",
     "items": [
       {
         "file": "filament.webp",
         "uhd": "filament-uhd.webp",
-        "title": "Fiber studies",
+        "title": "A strand of light",
         "alt": "Clear beads gather between strands of flaxen fiber and a dark twill weave.",
         "width": 1672,
         "height": 941
