@@ -76,8 +76,8 @@ export default function ResearchLab() {
                 Emergent Transduction in Hemp-Carbon Composites
               </h3>
               <p className="text-sm text-muted-foreground font-mono mb-4">
-                Jonathan Peoples (2026) — Preprint — Not peer reviewed — U.S.
-                Patent Application 63/934,269 (25 Claims)
+                Jonathan Peoples (2026) · Preprint, not peer reviewed · Historical
+                U.S. provisional filing 63/934,269 (25 application claims)
               </p>
             </div>
 
@@ -336,8 +336,8 @@ export default function ResearchLab() {
                 307-0174
               </p>
               <p className="text-foreground/70 mt-4">
-                Patent Application: U.S. App. No. 63/934,269 · Filed December
-                11, 2025 · Confirmation #6305
+                Historical filing: U.S. Provisional Application 63/934,269 · Filed
+                December 11, 2025. No current patent status is represented.
               </p>
             </div>
           </div>
