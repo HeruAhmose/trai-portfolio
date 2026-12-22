@@ -126,7 +126,7 @@ export default function TraiCoin() {
             </svg>
             <span className="coin-hero-label">The record sits at the center</span>
           </div>
-          <figcaption>Editorial city photograph with a symbolic evidence diagram; not a live ledger. <a href={photo+"credits.html#network"} target="_blank" rel="noopener noreferrer">Photo credit ↗</a> · <a href={photo+"network-3840.webp"} target="_blank" rel="noopener noreferrer">4K photo ↗</a></figcaption>
+          <figcaption>Editorial city photograph with a symbolic evidence diagram; not a live ledger.<span className="coin-photo-links"><a href={photo+"credits.html#network"} target="_blank" rel="noopener noreferrer">Photo credit ↗</a><a href={photo+"network-3840.webp"} target="_blank" rel="noopener noreferrer">4K photo ↗</a></span></figcaption>
         </figure>
       </section>
 
