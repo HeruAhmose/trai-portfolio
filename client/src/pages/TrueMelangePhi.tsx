@@ -65,7 +65,7 @@ const PHI_LAYERS = [
 const MILESTONES = [
   { months: "01", label: "Bench formulation and sensory, analytical and stability review." },
   { months: "02", label: "Qualified process, allergen, food-category, label and claims review." },
-  { months: "03", label: "Entity and intellectual-property status verification with counsel; qualify potential manufacturing partners." },
+  { months: "03", label: "Entity and intellectual-property status verification with counsel; no shared approval or registration status is assumed. Qualify potential manufacturing partners." },
   { months: "04", label: "Development and pilot batches only after qualification and process review." },
   { months: "05", label: "Evaluate distribution and commercial readiness following verified finished-product evidence and release review." },
   { months: "06", label: "Separately governed research and agronomic projects require their own protocols, approvals and evidence." },
@@ -338,7 +338,7 @@ export default function TrueMelangePhi() {
             ))}
           </div>
           <p className="mt-6 max-w-2xl text-sm leading-6 text-[#f4f0e6]/45">
-            These are planned stages, not dates or achievements. No manufacturer agreement, commercial pilot or sale is represented. Each stage depends on the relevant review and evidence.
+            These are planned stages, not dates or achievements; no manufacturing agreement is represented, and no commercial pilot or sale is represented. Each stage depends on the relevant review and evidence.
           </p>
         </div>
       </section>
