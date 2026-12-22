@@ -5,18 +5,10 @@ import { CinematicIntro } from "../components/CinematicIntro";
 import ManufacturingProcess from "../components/ManufacturingProcess";
 
 const releaseTargets = [
-  { name: "Electrical", value: "10²–10⁶ S/m", claim: "Application Claim 1" },
-  {
-    name: "Piezoelectric",
-    value: ">100 mV @ 1g",
-    claim: "Application Claim 20",
-  },
-  {
-    name: "Thermal",
-    value: ">50 mV @ 10°C/min",
-    claim: "Application Claim 21",
-  },
-  { name: "Mechanical", value: ">10⁶ cycles", claim: "Application Claim 12" },
+  { name: "Electrical", value: "Conductive behavior", claim: "Application Claim 1" },
+  { name: "Piezoelectric", value: "Stress-linked response", claim: "Application Claim 20" },
+  { name: "Thermal", value: "Temperature-linked response", claim: "Application Claim 21" },
+  { name: "Mechanical", value: "Durability", claim: "Application Claim 12" },
 ];
 
 export const Manufacturing: React.FC = () => {
@@ -66,12 +58,10 @@ export const Manufacturing: React.FC = () => {
           className="mt-12 rounded-xl border border-yellow-400/30 bg-black/50 p-7"
         >
           <h2 className="text-center text-2xl font-bold text-yellow-300">
-            APPLICATION RELEASE TARGETS
+            APPLICATION EVIDENCE DIRECTIONS
           </h2>
           <p className="mx-auto mb-7 mt-3 max-w-3xl text-center text-sm leading-relaxed text-cyan-100/65">
-            These acceptance targets come from the provisional application. They
-            are a proposed design envelope—not measured data, achieved
-            specifications, or quality-control results.
+            These evaluation themes come from the provisional application. The public overview does not reproduce exact design targets, measured data, achieved specifications or quality-control results.
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {releaseTargets.map(target => (

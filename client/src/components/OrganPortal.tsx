@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { CalifiaEvidencePath } from "./CalifiaEvidencePath";
 import { MelaninaAtelierPortal } from "./MelaninaAtelierPortal";
 import { TechBridgeCasebookPath } from "./TechBridgeCasebookPath";
 import { MelangeEvidencePath } from "./MelangeEvidencePath";
 import { MobilityEvidenceMap } from "./MobilityEvidenceMap";
-import AMCVisualization from "./AMCVisualization";
+import { MaterialsConstituentPlate } from "./MaterialsConstituentPlate";
+import { FoundationReturnPath } from "./FoundationReturnPath";
 
 interface OrganData {
   num: string;
@@ -34,20 +35,17 @@ const ORGAN_CONTENT: Record<
   }
 > = {
   "01": {
-    tagline: "The structural foundation. Where carbon becomes sovereignty.",
+    tagline: "The structural foundation. Where carbon meets crystal.",
     facts: [
-      "U.S. Patent App 63/934,269 · Filed Dec 11, 2025 · 25 Claims",
-      "Confirmation #6305 · Micro Entity · Jonathan Peoples, inventor",
-      "Hemp-Carbon Matrix: 40–70 vol%, pyrolysis 700–1400°C",
-      "Conductivity: 10²–10⁶ S/m (vs. copper: 5.8×10⁷)",
-      "Piezoelectric output: 50–500 μW/cm² (proposed)",
-      "Thermoelectric ZT: 1.0–2.5 target (vs. Bi₂Te₃ baseline)",
-      "Quantum coherence T₂ > 500 ns at 300K (research target)",
-      "51 peer-reviewed papers cited in validation framework",
+      "U.S. provisional application 63/934,269 · Filed December 11, 2025 · 25 application claims",
+      "Five proposed constituent classes: hemp-derived carbon, quartz, tourmaline, magnetite and rare-earth phase",
+      "Proposed multifunctional sensing architecture; integrated performance remains unvalidated",
+      "Known constituent mechanisms do not establish achieved composite output",
+      "Composite taxonomy is separate from the Tamerian Engine research concept",
     ],
     status: "U.S. Provisional Filed · Research Stage",
     statusColor: "#c87941",
-    viz: <AMCVisualization isActive={true} />,
+    viz: <MaterialsConstituentPlate portal />,
     color: "#c87941",
   },
   "02": {
@@ -141,13 +139,15 @@ const ORGAN_CONTENT: Record<
     ],
     status: "Entity Formed · Tax-Exempt Status Pending Counsel Confirmation",
     statusColor: "#d8aa43",
-    viz: <AMCVisualization isActive={true} />,
+    viz: <FoundationReturnPath />,
     color: "#d8aa43",
   },
 };
 
 export function OrganPortal({ organ, onClose, onNavigate }: Props) {
   const content = organ ? ORGAN_CONTENT[organ.num] : null;
+  const reduceMotion = useReducedMotion() === true;
+  const portalStill = reduceMotion;
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreTo = useRef<HTMLElement | null>(null);
 
@@ -211,11 +211,11 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label={organ.name + " — " + organ.role}
-          className={"fixed inset-0 flex items-stretch " + (organ.num === "06" ? "z-[2147482600]" : "z-[200]")}
-          initial={{ opacity: 0 }}
+          className="fixed inset-0 z-[2147482600] flex items-stretch"
+          initial={portalStill ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: portalStill ? 0 : 0.4 }}
         >
           {/* Backdrop */}
           <motion.div
@@ -226,9 +226,10 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
             }}
             onClick={onClose}
             aria-hidden="true"
-            initial={{ opacity: 0 }}
+            initial={portalStill ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={portalStill ? { duration: 0 } : undefined}
           />
 
           {/* Portal content */}
@@ -236,14 +237,14 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
             ref={panelRef}
             tabIndex={-1}
             className="relative z-10 w-full flex flex-col lg:flex-row overflow-y-auto outline-none"
-            initial={{ scale: 0.94, opacity: 0, y: 40 }}
+            initial={portalStill ? false : { scale: 0.94, opacity: 0, y: 40 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 20 }}
-            transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: portalStill ? 0 : 0.5, ease: [0.23, 1, 0.32, 1] }}
           >
             {/* Left: Visualization */}
             <div
-              className={"lg:w-[55%] relative flex justify-center min-h-[320px] lg:min-h-screen " + (organ.num === "06" ? "w-full shrink-0 self-start items-start overflow-visible" : "items-center overflow-hidden")}
+              className="lg:w-[55%] relative flex justify-center min-h-[320px] lg:min-h-screen w-full shrink-0 self-start items-start overflow-visible"
               style={{
                 background: `radial-gradient(ellipse at 40% 50%, ${content.color}12 0%, #030406 70%)`,
               }}
@@ -255,7 +256,7 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
                   background: `linear-gradient(180deg, transparent, ${content.color}40, transparent)`,
                 }}
               />
-              <div className={"w-full min-w-0 min-h-[400px] p-4 sm:p-8 " + (organ.num === "06" ? "h-auto" : "h-full")}>
+              <div className="w-full min-w-0 min-h-[400px] p-4 sm:p-8 h-auto">
                 {content.viz}
               </div>
               {/* Organ number watermark */}
@@ -323,12 +324,11 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
                     <motion.div
                       key={i}
                       className="flex gap-3 items-start"
-                      initial={{ opacity: 0, x: 16 }}
+                      initial={portalStill ? false : { opacity: 0, x: 16 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        delay: 0.1 + i * 0.06,
-                        ease: [0.23, 1, 0.32, 1],
-                      }}
+                      transition={portalStill
+                        ? { duration: 0 }
+                        : { delay: 0.1 + i * 0.06, ease: [0.23, 1, 0.32, 1] }}
                     >
                       <div
                         className="w-1 h-1 rounded-full mt-2 flex-shrink-0"
