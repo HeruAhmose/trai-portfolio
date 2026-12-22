@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { NeuralNetworkViz } from "./NeuralNetworkViz";
+import { CalifiaEvidencePath } from "./CalifiaEvidencePath";
 import { QuantumComputingViz } from "./QuantumComputingViz";
 import { BlockchainVisualization } from "./BlockchainVisualization";
 import { MelangeEvidencePath } from "./MelangeEvidencePath";
@@ -78,7 +78,7 @@ const ORGAN_CONTENT: Record<
     ],
     status: "Live Command Demo · Active Development",
     statusColor: "#4a9eff",
-    viz: <NeuralNetworkViz />,
+    viz: <CalifiaEvidencePath showPhoto />,
     color: "#4a9eff",
   },
   "04": {

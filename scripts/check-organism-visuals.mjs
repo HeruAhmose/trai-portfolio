@@ -3,6 +3,26 @@ import { createHash } from "node:crypto";
 
 const contracts = [
   {
+    file: "client/src/pages/QueenCalifia.tsx",
+    forbidden: ["NeuralNetworkViz", "QuantumComputingViz", "BlockchainVisualization", "Named for the first Black queen of California."],
+    required: ["CalifiaEvidencePath", "core={activeCore}", "aria-pressed={activeCore === c.id}", "Named for the legendary queen of California."],
+  },
+  {
+    file: "client/src/pages/HomeSovereign.tsx",
+    forbidden: ["NeuralNetworkViz"],
+    required: ["<CalifiaEvidencePath showPhoto />"],
+  },
+  {
+    file: "client/src/components/OrganPortal.tsx",
+    forbidden: ["NeuralNetworkViz"],
+    required: ["viz: <CalifiaEvidencePath showPhoto />"],
+  },
+  {
+    file: "client/src/components/CalifiaEvidencePath.tsx",
+    forbidden: ["Math.random", "setInterval", "trainingMetrics"],
+    required: ["No model evaluation, live analysis", "data-califia-choice", "aria-pressed={active === i}", "board-3840.webp"],
+  },
+  {
     file: "client/src/pages/MelaNation.tsx",
     forbidden: ["/media/tamerian/", "DNAHelix"],
     required: ["VesselNetworkVisual", "04 · Vessels · Mobility Sovereignty", "#1f66ad"],

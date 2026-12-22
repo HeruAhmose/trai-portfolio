@@ -4,13 +4,11 @@ import { DispatchStory } from "@/components/DispatchStory";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-import { NeuralNetworkViz } from "@/components/NeuralNetworkViz";
-import { QuantumComputingViz } from "@/components/QuantumComputingViz";
-import { BlockchainVisualization } from "@/components/BlockchainVisualization";
+import { CalifiaEvidencePath } from "@/components/CalifiaEvidencePath";
 
 const CORES = [
   {
-    id: "cyber",
+    id: "cyber" as const,
     num: "01",
     name: "Cyber Core",
     color: "#00d9ff",
@@ -27,12 +25,12 @@ const CORES = [
       "Potential pathway · not an award: NSF, DARPA, and DoD cybersecurity programs",
   },
   {
-    id: "identity",
+    id: "identity" as const,
     num: "02",
     name: "Identity Core",
     color: "#d8aa43",
     glow: "rgba(216,170,67,0.15)",
-    desc: "Sovereign identity architecture. Manages authentication, authorization, and the cultural identity layer that carries the Afrofuturist sovereignty philosophy.",
+    desc: "Proposed sovereign identity architecture: separates authentication evidence, authorization and the cultural identity layer that carries the sovereignty philosophy.",
     capabilities: [
       "Sovereign identity management",
       "Cultural identity layer",
@@ -40,10 +38,10 @@ const CORES = [
       "Portfolio brand coherence",
       "Community trust architecture",
     ],
-    funding: "Veteran-owned & Black-owned business designations",
+    funding: "Veteran-owned & Black-owned identity; formal program eligibility requires verification.",
   },
   {
-    id: "markets",
+    id: "markets" as const,
     num: "03",
     name: "Markets Core",
     color: "#6b8c3a",
@@ -66,7 +64,7 @@ const SYNERGIES = [
     from: "Queen Califia",
     to: "Tamerian Materials",
     type: "Security",
-    desc: "Protects the patent estate and research data for App 63/934,269",
+    desc: "Proposed security support for the patent estate and research data for App 63/934,269",
   },
   {
     from: "Queen Califia",
@@ -89,7 +87,7 @@ const SYNERGIES = [
 ];
 
 export default function QueenCalifia() {
-  const [activeCore, setActiveCore] = useState("cyber");
+  const [activeCore, setActiveCore] = useState<"cyber" | "identity" | "markets">("cyber");
   const core = CORES.find(c => c.id === activeCore) || CORES[0];
 
   return (
@@ -132,6 +130,8 @@ export default function QueenCalifia() {
                 <motion.button
                   key={c.id}
                   className={`w-full text-left p-6 border transition-all ${activeCore === c.id ? "border-[#00d9ff]/50 bg-[#00d9ff]/5" : "border-[#d8aa43]/10 hover:border-[#d8aa43]/30"}`}
+                  data-califia-core={c.id}
+                  aria-pressed={activeCore === c.id}
                   onClick={() => setActiveCore(c.id)}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -218,12 +218,8 @@ export default function QueenCalifia() {
                     </p>
                   </div>
                   {/* Visualization */}
-                  <div className="mt-6 h-48 overflow-hidden">
-                    {activeCore === "cyber" && <NeuralNetworkViz />}
-                    {activeCore === "identity" && <QuantumComputingViz />}
-                    {activeCore === "markets" && (
-                      <BlockchainVisualization blockCount={5} />
-                    )}
+                  <div className="mt-6 min-w-0">
+                    <CalifiaEvidencePath key={activeCore} core={activeCore} />
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -255,7 +251,7 @@ export default function QueenCalifia() {
                 className="text-[clamp(2rem,4vw,3rem)] font-bold mb-6"
                 style={{ color: "#f4f0e6", WebkitTextFillColor: "#f4f0e6" }}
               >
-                Named for the first Black queen of California.
+                Named for the legendary queen of California.
               </h2>
               <p className="text-[#f4f0e6]/60 font-sans leading-relaxed mb-6">
                 Queen Califia — the legendary Black warrior queen from Garci
@@ -289,12 +285,12 @@ export default function QueenCalifia() {
               </div>
             </motion.div>
             <motion.div
-              className="h-[400px]"
+              className="min-w-0"
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
             >
-              <NeuralNetworkViz />
+              <CalifiaEvidencePath core="identity" />
             </motion.div>
           </div>
         </div>
@@ -438,9 +434,7 @@ export default function QueenCalifia() {
 
       {/* ── CTA ── */}
       <section className="py-32 bg-[#070b0f] text-center relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none opacity-10">
-          <NeuralNetworkViz />
-        </div>
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{background:"radial-gradient(ellipse at center, rgba(0,217,255,.10), transparent 68%)"}} />
         <motion.div
           className="relative z-10 max-w-2xl mx-auto px-6"
           initial={{ opacity: 0, y: 30 }}
