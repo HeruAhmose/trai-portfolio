@@ -255,6 +255,49 @@ async function main() {
   }
   report.checks.push({ check: "reduced-motion experience", status: report.failures.some(f => f.check === "reduced motion") ? "failed" : "passed", ...reduced });
 
+  // Proof-of-progress is an educational state machine, never a token transaction.
+  const proofWidths = [320, 390, 1440];
+  const proofTitles = ["Filing receipt","Public URL","Facility access","Learning completion","Reviewed accounts","Award letter"];
+  for (const width of proofWidths) {
+    const mobile = width < 500;
+    await send("Emulation.setDeviceMetricsOverride", {width,height:width===320?568:mobile?844:1000,deviceScaleFactor:1,mobile});
+    await send("Emulation.setTouchEmulationEnabled",{enabled:mobile});
+    await navigate(new URL("trai-coin/#decision-ledger",baseUrl).href);
+    await waitFor("coin proof observatory", "document.querySelectorAll('[data-evidence-choice]').length===6");
+    const input = async selector => {
+      const point = JSON.parse(await evaluate(`JSON.stringify((() => {const b=document.querySelector(${JSON.stringify(selector)});b.focus({preventScroll:true});b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})())`));
+      if(mobile){
+        await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
+        await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+      }else{
+        await send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32});
+        await send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
+      }
+    };
+    let branches=0;
+    for(let i=0;i<6;i++){
+      await input('[data-evidence-choice="'+i+'"]');
+      const state = await evaluate(`(() => {const n=document.querySelectorAll('[data-evidence-choice]')[${i}];return {selected:n.getAttribute('aria-pressed')==='true',one:document.querySelectorAll('[data-evidence-choice][aria-pressed=true]').length===1,label:document.querySelector('.coin-evidence-detail h3').textContent,fields:document.querySelectorAll('.coin-evidence-detail dt').length,pending:document.querySelector('[data-evidence-result]').dataset.evidenceResult==='pending',fit:[...document.querySelectorAll('[data-evidence-choice],[data-review-choice]')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1;}),overflow:document.documentElement.scrollWidth>innerWidth+1};})()`);
+      if(!state.selected||!state.one||state.label!==proofTitles[i]||state.fields!==3||!state.pending||!state.fit||state.overflow)throw Error("TRAI Coin evidence "+width+"/"+i+" "+JSON.stringify(state));
+      for(const [choice,text] of [["missing","HOLD"],["verified","RECORD ONLY"]]){
+        await input('[data-review-choice="'+choice+'"]');
+        const result=await evaluate("({state:document.querySelector('[data-evidence-result]').dataset.evidenceResult,diagram:document.querySelector('.coin-evidence-map').dataset.reviewState,text:document.querySelector('[data-evidence-result]').textContent})");
+        if(result.state!==choice||result.diagram!==choice||!result.text.startsWith(text))throw Error("TRAI Coin review branch "+width+"/"+i+" "+JSON.stringify(result));
+        branches++;
+      }
+      if(mobile){
+        await input(".coin-choose-again");
+        const restored=await evaluate(`document.activeElement===document.querySelectorAll('[data-evidence-choice]')[${i}]`);
+        if(!restored)throw Error("TRAI Coin mobile return focus");
+      }
+    }
+    const finalState=await evaluate(`(async()=>{const link=document.querySelector('.coin-hero-plate a[href$="network-3840.webp"]');const bitmap=await createImageBitmap(await (await fetch(link.href)).blob());return {pixels:[bitmap.width,bitmap.height],links:[...document.querySelectorAll('.coin-organs a')].map(a=>new URL(a.href).pathname.split('/').filter(Boolean).pop()),phases:document.querySelectorAll('.coin-horizons li').length,noForm:!document.querySelector('.coin-workbench form'),credit:document.querySelector('.coin-hero-plate a').href.includes('#network'),notIssued:document.querySelector('.return-ledger-title').textContent.includes('Not issued'),reduced:getComputedStyle(document.querySelector('.coin-hero-atlas')).animationName==='none'};})()`);
+    if(finalState.pixels.join('x')!=="3840x2160"||finalState.links.join(',')!=="materials,true-melange,queen-califia,mela-nation,melanina,community,peoples-foundation"||finalState.phases!==3||!finalState.noForm||!finalState.credit||!finalState.notIssued||!finalState.reduced)throw Error("TRAI Coin final contract "+JSON.stringify(finalState));
+    report.checks.push({check:"TRAI Coin proof observatory "+width,status:"passed",evidenceSelections:6,reviewBranches:branches,...finalState});
+  }
+  await send("Emulation.setTouchEmulationEnabled",{enabled:false});
+  console.log("TRAI_COIN_PROOF_OBSERVATORY=PASS (54 evidence and review interactions)");
+
   report.finishedAt = new Date().toISOString();
   report.summary = { checks: report.checks.length, failures: report.failures.length };
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
