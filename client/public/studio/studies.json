@@ -16,11 +16,11 @@
       "url": "https://tamerian-materials.com/#tech",
       "link": "Explore the material",
       "sourceSize": [
-        1672,
-        941
+        3840,
+        2160
       ],
-      "sourceSHA256": "b6998cf82faecefff62fcbefcf331a830188c3c557fd49dfb9779333d94018c2",
-      "webSHA256": "948dbbbf66f59a643cd32d8820a3acad3a505422594f6e0102796124e8fc49d2",
+      "sourceSHA256": "82287e8f62f1c14b92e9874846c52bcd6c3024761354afb89eec176ddbd0cd1c",
+      "webSHA256": "6580afdcda143ffeefb3e4bc9d33ecb10ea7948509b5a6142c3fdde428c30ffd",
       "backdropSize": [
         3840,
         2160
@@ -391,20 +391,56 @@
       "process": "Upscaled UHD export • Lanczos"
     },
     "tamerian": {
-      "sourceSHA256": "b6998cf82faecefff62fcbefcf331a830188c3c557fd49dfb9779333d94018c2",
-      "webSHA256": "948dbbbf66f59a643cd32d8820a3acad3a505422594f6e0102796124e8fc49d2",
-      "uhdSHA256": "29fb2db291a22209dedd0e47ba71ed866e6fe2c730fe9e51775204bb1cfd3dc6",
+      "sourceSHA256": "82287e8f62f1c14b92e9874846c52bcd6c3024761354afb89eec176ddbd0cd1c",
+      "webSHA256": "6580afdcda143ffeefb3e4bc9d33ecb10ea7948509b5a6142c3fdde428c30ffd",
+      "uhdSHA256": "a78e68db81d07ef34627e0594c28c70ae74f63af60318ca370cd1a6d328594f0",
       "webFile": "tamerian.webp",
       "uhdFile": "tamerian-uhd.webp",
       "sourcePixels": [
-        1672,
-        941
+        3840,
+        2160
       ],
       "deliveryPixels": [
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Original procedural composite-edge and microscope-stage concept with individual embedded fibers and machined surfaces; rendered directly in Blender Cycles at 3840 × 2160, adaptive 112-sample maximum, 16-bit master; responsive WebPs from native source, no upscaling.",
+      "webPixels": [
+        1672,
+        941
+      ],
+      "previewFile": "tamerian-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "b71e1cbf30f5e43c91ff826aee6ce99bbcddaf99f17eb9d00a57a97ad6aae2b3",
+      "provenance": {
+        "status": "native-blender",
+        "nativeMasterSHA256": "82287e8f62f1c14b92e9874846c52bcd6c3024761354afb89eec176ddbd0cd1c",
+        "sceneSHA256": "a2fd8b1dd7d8271ea9982b871f38445cbdc400aead04fa51aee713677c6f4675",
+        "renderer": "Blender 4.3.2 Cycles CPU",
+        "renderSamples": 112,
+        "masterBitDepth": 16,
+        "nativeLargerOriginalVerified": true,
+        "role": "Illustrative proposed material cross-section and microscopy-stage artwork. Not a real specimen, measured microscopy or experimental evidence.",
+        "archive": {
+          "sourcePixels": [
+            1672,
+            941
+          ],
+          "sourceSHA256": "b6998cf82faecefff62fcbefcf331a830188c3c557fd49dfb9779333d94018c2",
+          "webFile": "tamerian-original.webp",
+          "webSHA256": "948dbbbf66f59a643cd32d8820a3acad3a505422594f6e0102796124e8fc49d2",
+          "uhdFile": "tamerian-original-uhd.webp",
+          "uhdSHA256": "29fb2db291a22209dedd0e47ba71ed866e6fe2c730fe9e51775204bb1cfd3dc6",
+          "deliveryPixels": [
+            3840,
+            2160
+          ],
+          "process": "Original concept and its enlarged UHD export retained unchanged."
+        }
+      }
     },
     "melanina": {
       "sourceSHA256": "0896e7407da00c6e9c5cd0f07a96211e28ef6eb0e567044fc20427db059dca17",

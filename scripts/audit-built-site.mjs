@@ -839,6 +839,24 @@ async function auditStudioResponsiveArtwork(viewport) {
     return chapter?.textContent.includes("Native 4K optical artwork") &&
       sceneLink?.textContent.includes("Open the Aether scene") && archiveLink?.target === "_blank";
   })()`);
+  for (const [id, native] of [["aether", true], ["filament", true], ["foundation", false]]) {
+    await evaluate(`document.querySelector('[data-collection="${id}"] button.source-print').click()`);
+    await waitFor("Study modal native provenance " + id, `(() => {
+      const modal = document.querySelector("dialog"), original = document.querySelector("#original-art");
+      return modal?.open && document.querySelector("#uhd").textContent === "${native ? "Native 4K ↓" : "4K upscale ↓"}" &&
+        original.hidden === ${!native} && (!${native} || original.getAttribute("href") === "${id}-original.webp") &&
+        modal.scrollWidth === modal.clientWidth;
+    })()`);
+    await evaluate('document.querySelector("#close").click()');
+  }
+  await evaluate('document.querySelector("#open").click()');
+  await waitFor("Tamerian Cut Edge main study native master and original", `(() => {
+    const modal = document.querySelector("dialog"), original = document.querySelector("#original-art");
+    return modal?.open && document.querySelector("#uhd").textContent === "Native 4K ↓" &&
+      original.getAttribute("href") === "tamerian-original.webp" && !original.hidden &&
+      document.querySelector("#full").naturalWidth === 3840;
+  })()`);
+  await evaluate('document.querySelector("#close").click()');
   await evaluate(`document.querySelector('[data-collection="aether"] a[href="index.html#aether"]').click()`);
   await waitFor("Aether Studies returns to the exact Living Blueprint scene", `(() => {
     return location.hash === "#aether" && document.querySelector("#still")?.dataset.id === "aether" &&
