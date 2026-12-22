@@ -142,15 +142,15 @@ for (const name of assetNames) {
     assert.match(row.provenance.commit, /^https:\/\/github\.com\/HeruAhmose\/trai-portfolio\/commit\/[0-9a-f]{40}$/, name);
   } else {
     if (row.provenance?.status === "native-blender") {
-      assert.equal(name, "aether");
+      assert(["aether", "filament"].includes(name), name);
       assert.deepEqual(row.sourcePixels, [3840, 2160]);
       assert.equal(row.sourceSHA256, row.provenance.nativeMasterSHA256);
       assert(isHash(row.provenance.sceneSHA256), name);
       assert.equal(row.provenance.masterBitDepth, 16);
       const archive = row.provenance.archive;
       assert.deepEqual(archive.sourcePixels, [1672, 941]);
-      assert.equal(archive.webFile, "aether-original.webp");
-      assert.equal(archive.uhdFile, "aether-original-uhd.webp");
+      assert.equal(archive.webFile, name + "-original.webp");
+      assert.equal(archive.uhdFile, name + "-original-uhd.webp");
       for (const [kind, size] of [["web", archive.sourcePixels], ["uhd", archive.deliveryPixels]]) {
         const bytes = read(archive[kind + "File"]);
         assert.equal(createHash("sha256").update(bytes).digest("hex"), archive[kind + "SHA256"]);
@@ -198,8 +198,8 @@ for (const name of assetNames) {
   }
 }
 assert.deepEqual(assetNames.filter(name => film.assets[name].provenance?.status === "native-vector"), ["motion", "ridge", "vow"]);
-assert.match(page, /#view #still:is\(\[data-id=ridge\],\[data-id=motion\],\[data-id=vow\],\[data-id=aether\]\)\{object-fit:contain\}/);
-console.log("First Light checked", assetNames.length * 2 + 4, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
+assert.match(page, /#view #still:is\(\[data-id=ridge\],\[data-id=motion\],\[data-id=vow\],\[data-id=aether\],\[data-id=filament\]\)\{object-fit:contain\}/);
+console.log("First Light checked", assetNames.length * 2 + 5, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
 const studies=JSON.parse(read("studies.json"));
 const studiesPage = read("studies.html").toString();
 const inlineStudies = JSON.parse(studiesPage.split("const scenes=")[1].split(";\nconst media=null;")[0]);
@@ -214,9 +214,10 @@ console.log("Venture route contracts passed for", film.scenes.length, "First Lig
 
 assert.deepEqual(studies.sequences,JSON.parse(readFileSync("client/src/components/sourceStudies.json")));
 assert.deepEqual(studies.assets.aether, film.assets.aether);
+assert.deepEqual(studies.assets.filament, film.assets.filament);
 assert.match(studiesPage, /Native 4K optical artwork/);
-assert.match(studiesPage, /index\.html#aether/);
-assert.match(studiesPage, /aether-original\.webp/);
+assert.match(studiesPage, /index\.html#.*id/);
+assert.match(studiesPage, /id\+\x27-original\.webp\x27/);
 for (const a of Object.values(studies.assets)) {
   for (const size of ["web","uhd"]) {
     assert.equal(createHash("sha256").update(read(a[size+"File"])).digest("hex"),a[size+"SHA256"],a[size+"File"]);
@@ -233,11 +234,11 @@ for (const name of ["califia", "crown", "road", "arrival"]) {
 }
 assert.equal(assetNames.filter(name =>
   film.assets[name].sourcePixels?.join("x") === "1672x941"
-).length, 19);
-assert.match(page, /if\(isPolicy\|\|isNativeAether\)\{download\.removeAttribute\('download'\);download\.target='_blank'/);
+).length, 18);
+assert.match(page, /if\(isPolicy\|\|isNativeBlender\)\{download\.removeAttribute\('download'\);download\.target='_blank'/);
 assert.match(page, /else\{download\.download='HeruAhmose-'\+s\.name\+'-UHD\.webp';download\.removeAttribute\('target'\)/);
 // Native diagram previews remain separate from their full-resolution masters.
-assert.match(page, /isFullField\(s\)&&pixels<=960/);
+assert.match(page, /hasNativePreview\(s\)&&pixels<=960/);
 assert.match(page, /fit==='contain'\?Math\.min\(box\.width,box\.height\*imageAspect\):Math\.max/);
 assert.match(page, /if\(desired\.width<=activeArtwork\.width\)return/);
 assert.match(page, /artwork\(s,scenePixels\(s\),true\)/);

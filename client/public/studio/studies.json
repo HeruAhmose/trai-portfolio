@@ -311,14 +311,14 @@
       ]
     },
     "filament": {
-      "tag": "Tamerian Materials  /  AI concept art",
+      "tag": "Tamerian Materials / Native 4K material concept",
       "title": "A strand of light",
-      "text": "One raw fiber catches the sun before it disappears into the dark weave. Follow that thread from the field to the bench.",
+      "text": "A loose bast fiber meets the dark woven tow. Native 4K illustrative material study, not a physical specimen or measured microscopy.",
       "items": [
         {
           "file": "filament.webp",
           "uhd": "filament-uhd.webp",
-          "title": "Fiber studies",
+          "title": "A strand of light",
           "alt": "Clear beads gather between strands of flaxen fiber and a dark twill weave.",
           "width": 1672,
           "height": 941
@@ -702,6 +702,58 @@
         540
       ],
       "previewSHA256": "90ff70ad22ca6b5a007d7129e056010c282fd0c2bdcf861edd3f720f8f832855"
+    },
+    "filament": {
+      "sourceSHA256": "f404ccd600839bc62aaa3196752890ef59c1f1bfbf66a93cac0a6c3164b68fc3",
+      "webSHA256": "eba0a772bde55b14b9b8cd46f8d68bc368e58e70a18878af328ee16d7827e9c0",
+      "uhdSHA256": "1948c5d177fa683aa273d7989be71d45a06f6ee3ae10e9f267bd772dee9c6ee9",
+      "webFile": "filament.webp",
+      "uhdFile": "filament-uhd.webp",
+      "sourcePixels": [
+        3840,
+        2160
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "process": "Original procedural fiber geometry, transparent surface droplets and editorial macro optics rendered directly in Blender Cycles at 3840 × 2160, 96-sample maximum, 16-bit master; responsive WebP derivatives, no upscaling.",
+      "webPixels": [
+        1672,
+        941
+      ],
+      "previewFile": "filament-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "04ae1584750e405785a9681e8790b2fec6af66d1a87d582853e96b81c55d1f70",
+      "provenance": {
+        "status": "native-blender",
+        "nativeMasterSHA256": "f404ccd600839bc62aaa3196752890ef59c1f1bfbf66a93cac0a6c3164b68fc3",
+        "sceneSHA256": "354e4d137f8374dbbb60792f45e6ce252be26972ad5fb7cece54cf6a8a7ea216",
+        "renderer": "Blender 4.3.2 Cycles CPU",
+        "renderSamples": 96,
+        "masterBitDepth": 16,
+        "nativeLargerOriginalVerified": true,
+        "role": "Illustrative woven-fiber macro artwork, not a photograph or test of a physical Tamerian specimen.",
+        "archive": {
+          "sourcePixels": [
+            1672,
+            941
+          ],
+          "sourceSHA256": "021c41ba649786f0643d30817343b49a4a470c947de60e42ef5fb157bdb952d9",
+          "webFile": "filament-original.webp",
+          "webSHA256": "6ebaf39654962299d436733ab8003b8e21f595735473b2cecadabacd1a8a3ad6",
+          "uhdFile": "filament-original-uhd.webp",
+          "uhdSHA256": "fee1d3b7bc6d66fe97aa777db8e05655e83cfb4639d4d2cea49a563c27425968",
+          "deliveryPixels": [
+            3840,
+            2160
+          ],
+          "process": "Original concept and its enlarged UHD export retained unchanged."
+        }
+      }
     }
   }
 }
