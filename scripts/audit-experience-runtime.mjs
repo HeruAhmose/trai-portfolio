@@ -255,6 +255,58 @@ async function main() {
   }
   report.checks.push({ check: "reduced-motion experience", status: report.failures.some(f => f.check === "reduced motion") ? "failed" : "passed", ...reduced });
 
+  // Use a static browser function and value-only CDP arguments. No values
+  // obtained from the browser or loop variables are spliced into executable JS.
+  const declaration = `async function(op, arg, arg2) {
+    const q = selector => document.querySelector(selector);
+    const qa = selector => [...document.querySelectorAll(selector)];
+    const center = node => { if(node) node.scrollIntoView({block:"center",behavior:"instant"}); };
+    const frame = () => new Promise(requestAnimationFrame);
+    const hit = node => {
+      const r=node?.getBoundingClientRect();
+      return Boolean(r && r.top>=0 && r.bottom<=innerHeight && node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)));
+    };
+    const rect = node => node?.getBoundingClientRect();
+    switch(op){
+      case "proofRoot": return new URLSearchParams(location.search).get("proof-audit")===String(arg) && qa("[data-evidence-choice]").length===6 && q("[data-evidence-result]")?.dataset.evidenceResult==="pending";
+      case "focusCenter": { const b=q(arg); if(!b)return false;b.focus({preventScroll:true});center(b);return true; }
+      case "hit": return hit(q(arg));
+      case "point": {const r=rect(q(arg));return {x:r.left+r.width/2,y:r.top+r.height/2};}
+      case "evidenceReady": return qa("[data-evidence-choice]")[arg]?.getAttribute("aria-pressed")==="true" && q("[data-evidence-result]")?.dataset.evidenceResult==="pending";
+      case "evidenceState": return {selected:qa("[data-evidence-choice]")[arg]?.getAttribute("aria-pressed")==="true",one:qa("[data-evidence-choice][aria-pressed=true]").length===1,label:q(".coin-evidence-detail h3").textContent,fields:qa(".coin-evidence-detail dt").length,pending:q("[data-evidence-result]").dataset.evidenceResult==="pending",fit:qa("[data-evidence-choice],[data-review-choice]").every(b=>{const r=rect(b);return r.left>=0&&r.right<=innerWidth+1&&b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1;}),overflow:document.documentElement.scrollWidth>innerWidth+1};
+      case "reviewReady": return q("[data-evidence-result]")?.dataset.evidenceResult===arg;
+      case "reviewState": return {state:q("[data-evidence-result]").dataset.evidenceResult,diagram:q(".coin-evidence-map").dataset.reviewState,text:q("[data-evidence-result]").textContent};
+      case "selectionFocus": return document.activeElement===qa("[data-evidence-choice]")[arg];
+      case "creditHit": { const a=q(arg);center(a);await frame();const r=rect(a);return Boolean(r&&r.height>=44&&hit(a)); }
+      case "finalState": { const link=q('.coin-hero-plate a[href$="network-3840.webp"]');const bitmap=await createImageBitmap(await (await fetch(link.href)).blob());return {pixels:[bitmap.width,bitmap.height],links:qa(".coin-organs a").map(a=>new URL(a.href).pathname.split("/").filter(Boolean).pop()),phases:qa(".coin-horizons li").length,noForm:!q(".coin-workbench form"),credit:q(".coin-hero-plate a").href.includes("#network"),notIssued:q(".return-ledger-title").textContent.includes("Not issued"),reduced:getComputedStyle(q(".coin-hero-atlas")).animationName==="none"}; }
+      case "returnState": return location.pathname.replace(/[/]$/,"").endsWith("/trai-coin")&&location.hash==="#decision-ledger"&&new URLSearchParams(location.search).get("venture-audit")===String(arg)&&qa(".coin-organs a").length===7;
+      case "ventureHref": return q(arg)?.getAttribute("href")?.replace(/[/]$/,"").endsWith("/"+arg2);
+      case "centerHit": {const a=q(arg);if(!a)return false;center(a);await frame();await frame();return hit(a);}
+      case "hitDiagnostic": {const a=q(arg),r=rect(a);return {href:location.href,rect:r?.toJSON(),hit:r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.outerHTML?.slice(0,300),viewport:[innerWidth,innerHeight],scrollY};}
+      case "focused": {const a=q(arg);if(!a)return false;a.focus({preventScroll:true});await frame();return document.activeElement===a;}
+      case "ventureState": return location.pathname.replace(/[/]$/,"").endsWith("/"+arg)&&document.body.innerText.toLowerCase().includes(arg2.toLowerCase());
+      case "navigateDiagnostic": return {href:location.href,heading:q("main h1")?.innerText,focus:document.activeElement?.outerHTML?.slice(0,250),viewport:[innerWidth,innerHeight]};
+      case "back": history.back(); return true;
+      default: throw Error("Unknown audit operation");
+    }
+  }`;
+  async function probe(op, ...args){
+    const global=await send("Runtime.evaluate",{expression:"globalThis",returnByValue:false});
+    const objectId=global?.result?.objectId;
+    if(!objectId)throw Error("Browser global unavailable: "+op);
+    try{
+      const out=await send("Runtime.callFunctionOn",{objectId,functionDeclaration:declaration,arguments:[op,...args].map(value=>({value})),awaitPromise:true,returnByValue:true});
+      if(out?.exceptionDetails)throw Error(out.exceptionDetails.exception?.description||out.exceptionDetails.text||"Audit probe failed");
+      return out?.result?.value;
+    }finally{
+      await send("Runtime.releaseObject",{objectId}).catch(()=>{});
+    }
+  }
+  async function waitProbe(label, op, ...args){
+    const deadline=Date.now()+12000;
+    while(Date.now()<deadline){if(await probe(op,...args))return;await sleep(125);}
+    throw Error("Timed out waiting for "+label);
+  }
   // Proof-of-progress is an educational state machine, never a token transaction.
   const proofWidths = [320, 390, 1440];
   const proofTitles = ["Filing receipt","Public URL","Facility access","Learning completion","Reviewed accounts","Award letter"];
@@ -263,17 +315,18 @@ async function main() {
     await send("Emulation.setDeviceMetricsOverride", {width,height:width===320?568:mobile?844:1000,deviceScaleFactor:1,mobile});
     await send("Emulation.setTouchEmulationEnabled",{enabled:mobile});
     await navigate(new URL("trai-coin/?proof-audit="+width+"#decision-ledger",baseUrl).href);
-    await waitFor("coin proof observatory fresh width", `new URLSearchParams(location.search).get("proof-audit")===String(${width}) && document.querySelectorAll('[data-evidence-choice]').length===6 && document.querySelector('[data-evidence-result]')?.dataset.evidenceResult==="pending"`);
+    await waitProbe("coin proof observatory fresh width","proofRoot",width);
     await sleep(350);
     const input = async selector => {
-      await evaluate(`(() => {const b=document.querySelector(${JSON.stringify(selector)});b.focus({preventScroll:true});b.scrollIntoView({block:'center',behavior:'instant'});})()`);
+      await probe("focusCenter",selector);
       await sleep(125);
-      await waitFor("coin input visible "+selector,`(() => {const b=document.querySelector(${JSON.stringify(selector)}),r=b?.getBoundingClientRect();return r&&r.top>=0&&r.bottom<=innerHeight&&b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));})()`);
-      const point = JSON.parse(await evaluate(`JSON.stringify((() => {const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})())`));
+      await waitProbe("coin input visible "+selector,"centerHit",selector);
+      const point = await probe("point",selector);
       if(mobile){
         await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
         await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
       }else{
+        await waitProbe("focused coin input "+selector,"focused",selector);
         await send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32});
         await send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
       }
@@ -281,27 +334,25 @@ async function main() {
     let branches=0;
     for(let i=0;i<6;i++){
       await input('[data-evidence-choice="'+i+'"]');
-      await waitFor("coin evidence state "+width+"/"+i,`document.querySelectorAll('[data-evidence-choice]')[${i}].getAttribute('aria-pressed')==='true' && document.querySelector('[data-evidence-result]').dataset.evidenceResult==='pending'`);
-      const state = await evaluate(`(() => {const n=document.querySelectorAll('[data-evidence-choice]')[${i}];return {selected:n.getAttribute('aria-pressed')==='true',one:document.querySelectorAll('[data-evidence-choice][aria-pressed=true]').length===1,label:document.querySelector('.coin-evidence-detail h3').textContent,fields:document.querySelectorAll('.coin-evidence-detail dt').length,pending:document.querySelector('[data-evidence-result]').dataset.evidenceResult==='pending',fit:[...document.querySelectorAll('[data-evidence-choice],[data-review-choice]')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1;}),overflow:document.documentElement.scrollWidth>innerWidth+1};})()`);
+      await waitProbe("coin evidence state "+width+"/"+i,"evidenceReady",i);
+      const state=await probe("evidenceState",i);
       if(!state.selected||!state.one||state.label!==proofTitles[i]||state.fields!==3||!state.pending||!state.fit||state.overflow)throw Error("TRAI Coin evidence "+width+"/"+i+" "+JSON.stringify(state));
       for(const [choice,text] of [["missing","HOLD"],["verified","RECORD ONLY"]]){
         await input('[data-review-choice="'+choice+'"]');
-        await waitFor("coin branch "+width+"/"+i+"/"+choice,`document.querySelector('[data-evidence-result]').dataset.evidenceResult===${JSON.stringify(choice)}`);
-        const result=await evaluate("({state:document.querySelector('[data-evidence-result]').dataset.evidenceResult,diagram:document.querySelector('.coin-evidence-map').dataset.reviewState,text:document.querySelector('[data-evidence-result]').textContent})");
+        await waitProbe("coin branch "+width+"/"+i+"/"+choice,"reviewReady",choice);
+        const result=await probe("reviewState");
         if(result.state!==choice||result.diagram!==choice||!result.text.startsWith(text))throw Error("TRAI Coin review branch "+width+"/"+i+" "+JSON.stringify(result));
         branches++;
       }
       if(mobile){
         await input(".coin-choose-again");
-        const restored=await evaluate(`document.activeElement===document.querySelectorAll('[data-evidence-choice]')[${i}]`);
-        if(!restored)throw Error("TRAI Coin mobile return focus");
+        if(!await probe("selectionFocus",i))throw Error("TRAI Coin mobile return focus");
       }
     }
     for(const selector of [".coin-hero-plate a[href*='credits.html']", ".coin-hero-plate a[href$='network-3840.webp']"]){
-      await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:"center",behavior:"instant"})`);
-      await waitFor("coin photo credit hit target "+width,`(() => {const a=document.querySelector(${JSON.stringify(selector)}),r=a.getBoundingClientRect();return r.height>=44&&a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));})()`);
+      await waitProbe("coin photo credit hit target "+width,"creditHit",selector);
     }
-    const finalState=await evaluate(`(async()=>{const link=document.querySelector('.coin-hero-plate a[href$="network-3840.webp"]');const bitmap=await createImageBitmap(await (await fetch(link.href)).blob());return {pixels:[bitmap.width,bitmap.height],links:[...document.querySelectorAll('.coin-organs a')].map(a=>new URL(a.href).pathname.split('/').filter(Boolean).pop()),phases:document.querySelectorAll('.coin-horizons li').length,noForm:!document.querySelector('.coin-workbench form'),credit:document.querySelector('.coin-hero-plate a').href.includes('#network'),notIssued:document.querySelector('.return-ledger-title').textContent.includes('Not issued'),reduced:getComputedStyle(document.querySelector('.coin-hero-atlas')).animationName==='none'};})()`);
+    const finalState=await probe("finalState");
     if(finalState.pixels.join('x')!=="3840x2160"||finalState.links.join(',')!=="materials,true-melange,queen-califia,mela-nation,melanina,community,peoples-foundation"||finalState.phases!==3||!finalState.noForm||!finalState.credit||!finalState.notIssued||!finalState.reduced)throw Error("TRAI Coin final contract "+JSON.stringify(finalState));
     report.checks.push({check:"TRAI Coin proof observatory "+width,status:"passed",evidenceSelections:6,reviewBranches:branches,...finalState});
   }
@@ -311,45 +362,32 @@ async function main() {
     ["melanina","MeLaNiNa"], ["community","TECHBRIDGE"],
     ["peoples-foundation","The Peoples Foundation"],
   ];
-  // Exercise real mobile taps and keyboard activation, not a mouse event
-  // immediately after the CDP target has switched from mobile touch emulation.
   for(const width of [390,1440]){
     const mobile=width<500;
     await send("Emulation.setDeviceMetricsOverride",{width,height:mobile?844:1000,deviceScaleFactor:1,mobile});
     await send("Emulation.setTouchEmulationEnabled",{enabled:mobile});
     const root=new URL("trai-coin/?venture-audit="+width+"#decision-ledger",baseUrl).href;
     await navigate(root);
-    const returnState=`location.pathname.replace(/[/]$/,'').endsWith('/trai-coin') && location.hash==='#decision-ledger' && new URLSearchParams(location.search).get('venture-audit')===String(${width}) && document.querySelectorAll('.coin-organs a').length===7`;
-    await waitFor("coin roundtrip root "+width,returnState);
+    await waitProbe("coin roundtrip root "+width,"returnState",width);
     for(let i=0;i<coinRoutes.length;i++){
       const [route,title]=coinRoutes[i], selector=".coin-organs a:nth-child("+(i+1)+")";
-      await waitFor("coin venture anchor "+route,`document.querySelector(${JSON.stringify(selector)})?.getAttribute('href')?.replace(/[/]$/,'').endsWith('/'+${JSON.stringify(route)})`);
-      await evaluate(`(() => {const a=document.querySelector(${JSON.stringify(selector)});a.focus({preventScroll:true});a.scrollIntoView({block:"center",behavior:"instant"});})()`);
-      // Lazy route images and scroll restoration can move the anchor after the
-      // first scroll. Re-center until its real hit target stays unobscured.
-      try {
-        await waitFor("unobscured coin venture "+width+"/"+route,`(async () => {const a=document.querySelector(${JSON.stringify(selector)});if(!a)return false;a.scrollIntoView({block:"center",behavior:"instant"});await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);const r=a.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));})()`);
-      } catch (error) {
-        const state=await evaluate(`(() => {const a=document.querySelector(${JSON.stringify(selector)}),r=a?.getBoundingClientRect();return {href:location.href,rect:r?.toJSON(),hit:r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.outerHTML?.slice(0,300),viewport:[innerWidth,innerHeight],scrollY};})()`);
-        throw Error(error.message+" "+JSON.stringify(state));
-      }
+      await waitProbe("coin venture anchor "+route,"ventureHref",selector,route);
+      await probe("focusCenter",selector);
+      try{await waitProbe("unobscured coin venture "+width+"/"+route,"centerHit",selector);}
+      catch(error){throw Error(error.message+" "+JSON.stringify(await probe("hitDiagnostic",selector)));}
       if(mobile){
-        const point=await evaluate(`(() => {const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
+        const point=await probe("point",selector);
         await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
         await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
       }else{
-        await waitFor("focused coin venture "+route,`(async()=>{const a=document.querySelector(${JSON.stringify(selector)});if(!a)return false;a.focus({preventScroll:true});await new Promise(requestAnimationFrame);return document.activeElement===a;})()`);
+        await waitProbe("focused coin venture "+route,"focused",selector);
         await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
         await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
       }
-      try {
-        await waitFor("coin venture "+width+"/"+route,`location.pathname.replace(/[/]$/,"").endsWith("/"+${JSON.stringify(route)}) && document.body.innerText.toLowerCase().includes(${JSON.stringify(title.toLowerCase())})`);
-      } catch(error) {
-        const state=await evaluate(`({href:location.href,heading:document.querySelector('main h1')?.innerText,focus:document.activeElement?.outerHTML?.slice(0,250),viewport:[innerWidth,innerHeight]})`);
-        throw Error(error.message+" "+JSON.stringify(state));
-      }
-      await evaluate("history.back(); true");
-      await waitFor("coin return "+width+"/"+route,returnState);
+      try{await waitProbe("coin venture "+width+"/"+route,"ventureState",route,title);}
+      catch(error){throw Error(error.message+" "+JSON.stringify(await probe("navigateDiagnostic")));}
+      await probe("back");
+      await waitProbe("coin return "+width+"/"+route,"returnState",width);
     }
     report.checks.push({check:"TRAI Coin venture roundtrips "+width,status:"passed",roundtrips:coinRoutes.length});
   }
