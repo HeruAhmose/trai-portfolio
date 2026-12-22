@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { emailService } from '../_core/emailService';
 
 describe('Email Notification System', () => {
   describe('Email Templates', () => {
@@ -45,9 +46,25 @@ describe('Email Notification System', () => {
       expect(preferences.recommendationEmails).toBe(false);
     });
 
-    it('should generate unsubscribe token', () => {
-      const token = Math.random().toString(36).substring(2, 15);
-      expect(token.length).toBeGreaterThanOrEqual(10);
+    it('should generate stable, distinct 256-bit unsubscribe tokens through the actual service', () => {
+      const tokens = Array.from({ length: 64 }, (_, index) => {
+        const userId = `unsubscribe-test-${index}`;
+        const token = emailService.setEmailPreferences(userId, {}).unsubscribeToken;
+        expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/);
+        expect(Buffer.from(token, 'base64url')).toHaveLength(32);
+        expect(emailService.setEmailPreferences(userId, { weeklyDigest: false }).unsubscribeToken).toBe(token);
+        return token;
+      });
+      expect(new Set(tokens).size).toBe(tokens.length);
+    });
+
+    it('should unsubscribe only the synthetic recipient whose token matches', () => {
+      const first = emailService.setEmailPreferences('unsubscribe-first', { weeklyDigest: true, recommendationEmails: true, analyticsReports: true });
+      const second = emailService.setEmailPreferences('unsubscribe-second', { weeklyDigest: true });
+      expect(emailService.unsubscribeUser('not-a-valid-token')).toBe(false);
+      expect(emailService.unsubscribeUser(first.unsubscribeToken)).toBe(true);
+      expect(emailService.getEmailPreferences(first.userId)).toMatchObject({ weeklyDigest: false, recommendationEmails: false, analyticsReports: false });
+      expect(emailService.getEmailPreferences(second.userId)?.weeklyDigest).toBe(true);
     });
 
     it('should validate email address', () => {
