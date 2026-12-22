@@ -137,6 +137,13 @@
   right: auto;
   left: max(1rem, env(safe-area-inset-left));
 }
+/* A cinematic modal already covers this launcher. Do not expose a hidden
+   action to keyboard or assistive-technology users until the intro exits. */
+body:has([role="dialog"][aria-modal="true"][aria-label$="introduction"]) .trai-v5-launcher {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .trai-v5-launcher:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--trai-v5-current, var(--trai-v5-gold)) 72%, transparent);
