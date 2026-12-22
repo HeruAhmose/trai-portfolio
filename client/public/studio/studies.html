@@ -44,7 +44,7 @@ nav a[aria-current],nav a:hover{border-color:var(--brass);color:var(--brass)}
 dialog{background:#080a0c;border:1px solid var(--rule);width:max-content;max-width:min(96vw,3880px);padding:1rem;color:inherit}
 dialog::backdrop{background:#020609ed}
 dialog img{display:block;max-height:78svh;width:auto;height:auto;max-width:min(90vw,100%);margin:auto}
-dialog .line{margin-top:1rem;flex-wrap:wrap;font-size:clamp(13px,1.2vw,28px)}dialog #close{min-height:40px}dialog #uhd{color:var(--brass)}
+dialog .line{margin-top:1rem;flex-wrap:wrap;font-size:clamp(13px,1.2vw,28px)}dialog #close{min-height:40px}dialog #uhd,dialog #original-art{color:var(--brass)}
 @media(max-width:900px){
 main{display:flex;flex-direction:column;gap:1.5rem;align-items:start;padding-block:1.5rem}
 figure{order:-1}article{max-width:none}
@@ -112,7 +112,7 @@ h1,h2,.source-print{font-family:"Archive Serif",serif}body{font-family:"Relay Sa
 </div>
 <div id="archive" tabindex="-1" role="region" aria-label="Cinematic sequences"></div>
 <button id="top">Back to the study ↑</button>
-<dialog aria-label="Enlarged artwork"><img id="full" alt=""><div class="line"><span id="desc"></span><a id="uhd" download>4K upscale ↓</a><button id="close">Close ×</button></div></dialog>
+<dialog aria-label="Enlarged artwork"><img id="full" alt=""><div class="line"><span id="desc"></span><a id="uhd" download>4K upscale ↓</a><a id="original-art" target="_blank" rel="noopener noreferrer" hidden>Original concept ↗</a><button id="close">Close ×</button></div></dialog>
 <noscript>Enable JavaScript to view the eight design studies.</noscript>
 <script>
 const scenes=[
@@ -394,10 +394,17 @@ const menu=scenes.map(s=>{
  el('nav').append(a);return a;
 });
 const modal=el('dialog');
+const nativeArtworkFiles=new Set(["aether-uhd.webp","filament-uhd.webp","tamerian-uhd.webp"]);
 function openImage(name,alt){
  const src=originals?originals[name]:name;
  el('#full').src=src;el('#full').alt=alt;
  el('#uhd').href=src;el('#uhd').download=name;
+ const native=nativeArtworkFiles.has(name);
+ el('#uhd').textContent=native?'Native 4K ↓':'4K upscale ↓';
+ const original=el('#original-art');
+ original.hidden=!native;
+ if(native)original.href=name.replace('-uhd.webp','-original.webp');
+ else original.removeAttribute('href');
 }
 function make(tag,cls,text){
  const n=document.createElement(tag);
@@ -469,6 +476,10 @@ function render(){
  el('#photo').href='https://heruahmose.github.io/trai-portfolio/photography/story.html#'+s.photo;
  el('#credit').href=s.credit;el('#credit').title=s.photoAlt;
  art.alt=s.alt;art.src=media?media[s.id][0]:s.id+'.webp';
+ const native=nativeArtworkFiles.has(s.id+'-uhd.webp');
+ el('figcaption span').textContent=native?'Native 4K concept / responsive preview':'AI concept art / 1672 × 941';
+ el('#expand').textContent=native?'View native 4K ↗':'Enlarge ↗';
+ el('#open').setAttribute('aria-label',native?'View native 4K concept artwork':'Enlarge the concept artwork');
  if(!media){el('#back').sizes='100vw';el('#back').srcset=[960,1920,3840].map(w=>bg+w+'.webp '+w+'w').join(', ')}
  el('#back').src=media?media[s.id][1]:bg+'1920.webp';
  menu.forEach((a,i)=>i===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -481,7 +492,7 @@ function move(step){location.hash=scenes[(current+scenes.length+step)%scenes.len
 el('#next').onclick=()=>move(1);el('#prev').onclick=()=>move(-1);
 el('#open').onclick=el('#expand').onclick=()=>{
  openImage(scenes[current].id+'-uhd.webp',el('#art').alt);
- el('#desc').textContent=scenes[current].title+' · AI concept art';
+ el('#desc').textContent=scenes[current].title+(nativeArtworkFiles.has(scenes[current].id+'-uhd.webp')?' · Native 4K material concept':' · AI concept art');
  modal.showModal()
 };
 el('#close').onclick=()=>modal.close();
