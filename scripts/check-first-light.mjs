@@ -155,6 +155,17 @@ for (const name of assetNames) {
     assert(Array.isArray(row.sourcePixels) && row.sourcePixels.length === 2 &&
       row.sourcePixels.every(value => Number.isInteger(value) && value > 0), name);
   }
+  if (row.provenance?.status === "native-vector") {
+    assert.equal(row.previewFile, name + "-960.webp", name);
+    assert.deepEqual(row.previewPixels, [960, 540], name);
+    assert(isHash(row.previewSHA256), name);
+    const preview = read(row.previewFile);
+    assert.equal(createHash("sha256").update(preview).digest("hex"), row.previewSHA256, name);
+    assert.deepEqual(webpSize(preview, row.previewFile), row.previewPixels, name);
+    if (decode) verifyDecode(preview, row.previewPixels, row.previewFile);
+  } else {
+    assert.equal(row.previewFile, undefined, name);
+  }
   for (const [kind, suffix, size] of [
     ["web", ".webp", row.webPixels],
     ["uhd", "-uhd.webp", row.deliveryPixels],
@@ -171,7 +182,7 @@ for (const name of assetNames) {
 }
 assert.deepEqual(assetNames.filter(name => film.assets[name].provenance?.status === "native-vector"), ["motion", "ridge", "vow"]);
 assert.match(page, /#view #still:is\(\[data-id=ridge\],\[data-id=motion\],\[data-id=vow\]\)\{object-fit:contain\}/);
-console.log("First Light checked", assetNames.length * 2, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
+console.log("First Light checked", assetNames.length * 2 + 3, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
 const studies=JSON.parse(read("studies.json"));
 const studiesPage = read("studies.html").toString();
 const inlineStudies = JSON.parse(studiesPage.split("const scenes=")[1].split(";\nconst media=null;")[0]);
@@ -204,4 +215,10 @@ assert.equal(assetNames.filter(name =>
 ).length, 20);
 assert.match(page, /if\(isPolicy\)\{download\.removeAttribute\('download'\);download\.target='_blank'/);
 assert.match(page, /else\{download\.download='HeruAhmose-'\+s\.name\+'-UHD\.webp';download\.removeAttribute\('target'\)/);
+// Native diagram previews remain separate from their full-resolution masters.
+assert.match(page, /isPolicyPlate\(s\)&&pixels<=960/);
+assert.match(page, /fit==='contain'\?Math\.min\(box\.width,box\.height\*imageAspect\):Math\.max/);
+assert.match(page, /if\(desired\.width<=activeArtwork\.width\)return/);
+assert.match(page, /artwork\(s,scenePixels\(s\),true\)/);
+assert.match(page, /download\.textContent='Enlarged UHD ↓'/);
 console.log("First Light passed",scenes.size,"UHD scenes across",worlds.size,"subjects");

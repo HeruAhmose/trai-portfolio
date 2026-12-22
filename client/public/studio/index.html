@@ -583,6 +583,47 @@ const src=(s,hi=false)=>media?media[s.name]:s.name+(hi?'-uhd':'')+'.webp';
 // Screening and archived studies keep their original concept files.
 const roadPhoto=w=>'../photography/mobility-'+w+'.webp';
 const roadPhotographAlt='Light trails from nighttime traffic on an urban highway.';
+const policyPlates=new Set(['ridge','motion','vow']);
+const isPolicyPlate=s=>policyPlates.has(s.name);
+const imageAspect=16/9;
+// Use the painted image width, not the whole browser height. A contained wide
+// diagram on a tall phone occupies the phone width, not its full height.
+function scenePixels(s){
+ const previous=still.dataset.id;
+ still.dataset.id=s.id;
+ const box=still.getBoundingClientRect(),fit=getComputedStyle(still).objectFit;
+ const painted=fit==='contain'?Math.min(box.width,box.height*imageAspect):Math.max(box.width,box.height*imageAspect);
+ if(previous===undefined)delete still.dataset.id;else still.dataset.id=previous;
+ return Math.ceil(painted*(devicePixelRatio||1));
+}
+function artwork(s,pixels,scene=false){
+ if(media)return {path:src(s),width:1672};
+ if(scene&&s.id==='road'){
+  const width=pixels<=960?960:pixels<=1920?1920:3840;
+  return {path:roadPhoto(width),width};
+ }
+ if(isPolicyPlate(s)&&pixels<=960)return {path:s.name+'-960.webp',width:960};
+ const width=pixels>1672?3840:1672;
+ return {path:src(s,width===3840),width};
+}
+let activeArtwork=null,artworkTimer=0,artworkTicket=0;
+// Resize or full-frame inspection raises resolution if necessary; never fetch
+// a smaller copy merely because a previously sharp image is resized down.
+function scheduleArtworkUpgrade(){
+ clearTimeout(artworkTimer);
+ artworkTimer=setTimeout(async()=>{
+  const s=book[cursor];
+  if(view.hidden||!s||!activeArtwork||activeArtwork.id!==s.id||media)return;
+  const desired=artwork(s,scenePixels(s),true);
+  if(desired.width<=activeArtwork.width)return;
+  const ticket=++artworkTicket,run=token,img=new Image();
+  img.src=desired.path;
+  try{await img.decode()}catch{return}
+  if(ticket!==artworkTicket||run!==token||view.hidden||activeArtwork?.id!==s.id||desired.width<=activeArtwork.width)return;
+  still.src=img.src;activeArtwork={id:s.id,width:desired.width};
+ },120);
+}
+addEventListener('resize',scheduleArtworkUpgrade,{passive:true});
 const pad=i=>String(i).padStart(2,'0'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const pieces=[
  ['califia',0,0,534,810,0,534,350,0],
@@ -698,6 +739,7 @@ function fit(active){
  el('#fit').setAttribute('aria-pressed',String(active));
  const label=active?'Show titles':'Full frame';
  el('#fit span').textContent=label;el('#fit').setAttribute('aria-label',label);
+ scheduleArtworkUpgrade();
 }
 el('#fit').onclick=()=>fit(!view.classList.contains('clean'));
 function move(step){location.hash=book[(cursor+step+book.length)%book.length].id}
@@ -712,6 +754,7 @@ addEventListener('keydown',e=>{
 });
 async function render(){
  const run=++token;
+ activeArtwork=null;artworkTicket++;
  if(tray.open)tray.close();
  if(screening.open)screening.close();
  cursor=book.findIndex(s=>s.id===location.hash.slice(1));
@@ -753,21 +796,28 @@ async function render(){
  el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
  el('#native-seam-study').hidden=s.id!=='melanina';
  const isRoad=s.id==='road';
- const isPolicy=['ridge','motion','vow'].includes(s.id);
+ const isPolicy=isPolicyPlate(s);
  el('#info .note').textContent=isPolicy?'Native 4K vector illustration / ':'AI concept art / ';
  el('#info .note').hidden=isRoad;el('#download').hidden=isRoad;el('#road-credit').hidden=!isRoad;
  const download=el('#download');
  download.href=src(s,true);
  if(isPolicy){download.removeAttribute('download');download.target='_blank';download.rel='noopener noreferrer';download.textContent='Open 4K image';}
- else{download.download='HeruAhmose-'+s.name+'-UHD.webp';download.removeAttribute('target');download.removeAttribute('rel');download.textContent='UHD WebP ↓';}
+ else{download.download='HeruAhmose-'+s.name+'-UHD.webp';download.removeAttribute('target');download.removeAttribute('rel');download.textContent='Enlarged UHD ↓';}
  el('#count').textContent=pad(cursor+1)+' / '+book.length;
  el('#meter').style.width=(cursor+1)*100/book.length+'%';
  if(focusPickedScene)focusSceneTitle();
- const img=new Image(),pixels=innerWidth*devicePixelRatio;
- img.src=isRoad?roadPhoto(pixels>1920?3840:pixels>960?1920:960):src(s,pixels>1672||innerHeight*devicePixelRatio>941);
- try{await img.decode()}catch{img.src=isRoad?roadPhoto(960):src(s)}
+ const img=new Image();
+ let desired=artwork(s,scenePixels(s),true);
+ img.src=desired.path;
+ try{await img.decode()}catch{
+  desired=isRoad?{path:roadPhoto(960),width:960}:{path:src(s),width:1672};
+  img.src=desired.path;
+  try{await img.decode()}catch{if(run===token){still.removeAttribute('src');still.alt=s.alt;still.dataset.id=s.id;}return}
+ }
  if(run!==token)return;
  still.src=img.src;still.alt=isRoad?roadPhotographAlt:s.alt;still.dataset.id=s.id;still.style.setProperty('--focus',s.focus+'%');
+ activeArtwork={id:s.id,width:desired.width};
+ scheduleArtworkUpgrade();
  if(!reduce.matches){still.animate([{opacity:.35},{opacity:1}],{duration:520,easing:'ease-out'})}
 }
 
@@ -935,13 +985,18 @@ function filmFrame(force=false){
  const consecutive=i===shown+1&&!force;
  shown=i;
  const {shot,cut,title}=edit[i],run=++serial;
- const large=innerWidth*devicePixelRatio>1672;
- const path=item=>item.shot?src(item.shot,large):src(book.at(-1),large);
+ const projectedBox=projection.getBoundingClientRect();
+ const screenPixels=innerWidth*(devicePixelRatio||1);
+ const diagramPixels=Math.ceil(Math.min(projectedBox.width,projectedBox.height*imageAspect)*(devicePixelRatio||1));
+ const path=item=>{
+  const s=item.shot||book.at(-1);
+  return artwork(s,isPolicyPlate(s)?diagramPixels:screenPixels).path;
+ };
  const frame=new Image();
  frame.alt=shot?shot.alt:'The Living Blueprint by HeruAhmose Studios. Lights across the city at dusk.';
  if(shot){
   frame.style.setProperty('--subject',shot.focus+'%');
-  if(['vow','motion','ridge'].includes(shot.name))frame.className='diagram';
+  if(isPolicyPlate(shot))frame.className='diagram';
   else if(['road','arrival','harvest','mobility','bridge','aether','melanina','engine','helm','meridian','couture','melange'].includes(shot.name))frame.className='wide';
  }else frame.className='end';
  frame.src=path(edit[i]);
@@ -964,7 +1019,7 @@ function filmFrame(force=false){
  }
  frame.decode().then(display).catch(()=>{
   if(!valid())return;
-  if(shot&&large){frame.src=src(shot);frame.decode().then(display).catch(()=>{if(valid())display()})}
+  if(shot&&frame.src!==new URL(src(shot),location.href).href){frame.src=src(shot);frame.decode().then(display).catch(()=>{if(valid())display()})}
   else display();
  });
 }
