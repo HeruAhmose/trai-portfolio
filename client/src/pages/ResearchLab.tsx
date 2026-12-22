@@ -52,6 +52,7 @@ export default function ResearchLab() {
           <p className="text-xs uppercase tracking-widest text-[#dbbe8e]">Design study 03 / Form</p>
           <h2 id="engine-title" className="my-5 font-serif text-4xl">The Tamerian Engine</h2>
           <p className="max-w-xl text-lg leading-relaxed text-foreground/80">Proposed form study. Performance remains unverified.</p>
+          <a className="mt-5 inline-flex min-h-11 items-center text-[#dbbe8e] underline underline-offset-4" href={import.meta.env.BASE_URL + "studio/engine-materials.html"}>Inspect labeled materials ↗</a>
         </div>
       </section>
       <SourceStudies collection="tamerian" />

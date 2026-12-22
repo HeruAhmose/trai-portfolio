@@ -68,7 +68,7 @@ h2{font-size:clamp(46px,6.1vw,248px);line-height:.97;letter-spacing:-.045em;font
 .transport button{width:clamp(40px,3.5vw,100px);justify-content:center}
 .transport svg{width:clamp(28px,2.4vw,86px)}
 #view.clean #still{object-fit:contain}
-#view #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian]){object-fit:contain}
+#view #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian],[data-id=engine]){object-fit:contain}
 #view.clean :is(#veil,#story,footer,.brand,#index){opacity:0;pointer-events:none;visibility:hidden}
 #view.clean #fit{background:#05070bbb;padding:.5rem .8rem}
 #tray{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;color:#f6ecd8;padding:0;background:#080a0e;overscroll-behavior:contain}
@@ -127,15 +127,15 @@ h2{font-size:clamp(46px,9.4vw,84px)}
  #view:not(.clean) #veil{background:linear-gradient(#030508e6,transparent 19%,transparent 34%,#030508ac 58%,#040508 74%)}
 }
 /* The policy diagrams carry information: never crop them or overlay story text. */
-#view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian]){mask-image:none}
-#view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian])) #veil{background:none}
+#view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian],[data-id=engine]){mask-image:none}
+#view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian],[data-id=engine])) #veil{background:none}
 @media(min-width:1001px) and (min-aspect-ratio:5/4){
- #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian]){left:auto;right:4.2%;top:12%;width:59%;height:74%;object-position:center}
- #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian])) #story{max-width:30vw;align-self:center;padding-bottom:0}
- #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian])) h2{font-size:clamp(38px,4.8vw,180px)}
+ #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian],[data-id=engine]){left:auto;right:4.2%;top:12%;width:59%;height:74%;object-position:center}
+ #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian],[data-id=engine])) #story{max-width:30vw;align-self:center;padding-bottom:0}
+ #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian],[data-id=engine])) h2{font-size:clamp(38px,4.8vw,180px)}
 }
 @media(max-aspect-ratio:4/5){
- #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian]){top:15%;height:35%;object-position:center}
+ #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether],[data-id=filament],[data-id=tamerian],[data-id=engine]){top:15%;height:35%;object-position:center}
 }
 @media(max-height:550px) and (orientation:landscape){
  #view{min-height:100svh}
@@ -244,8 +244,8 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 .opening-stage:has(img:not([hidden])){aspect-ratio:16/9}
 .opening-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .opening-go:not([hidden]){display:inline-flex;text-decoration:underline;color:#ffda95}
-#view:has(#native-seam-study:not([hidden])) .actions{flex-wrap:wrap;column-gap:1.25rem;row-gap:0}
-#native-seam-study{color:#ffe1af}
+#view:has(#native-seam-study:not([hidden]),#engine-materials-study:not([hidden])) .actions{flex-wrap:wrap;column-gap:1.25rem;row-gap:0}
+#native-seam-study,#engine-materials-study{color:#ffe1af}
 </style>
 </head>
 <body>
@@ -288,7 +288,7 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <button class="micro" id="fit" aria-label="Show the full frame" aria-pressed="false"><svg aria-hidden="true"><use href="#full"/></svg><span>Full frame</span></button>
 <button class="micro" id="index" aria-label="All scenes"><svg aria-hidden="true"><use href="#grid"/></svg><span>All scenes</span></button>
 </div></header>
-<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><div class="actions"><a id="visit"></a><a id="native-seam-study" href="https://heruahmose.github.io/trai-portfolio/melanina/#interrupted-seam-study" hidden>Inspect the native 4K seam ↗</a></div></article>
+<article id="story" aria-live="polite" aria-atomic="true"><div id="scene" class="micro"></div><h2 id="scene-title" tabindex="-1"></h2><p id="copy"></p><div class="actions"><a id="visit"></a><a id="engine-materials-study" href="engine-materials.html" hidden>Inspect labeled materials ↗</a><a id="native-seam-study" href="https://heruahmose.github.io/trai-portfolio/melanina/#interrupted-seam-study" hidden>Inspect the native 4K seam ↗</a></div></article>
 <footer><div id="meter"></div><div id="info"><span class="note">AI concept art &nbsp; / &nbsp; </span><a id="download" download>UHD WebP ↓</a><a id="road-credit" href="../photography/credits.html#mobility" hidden>Illustrative photo credit ↗</a></div>
 <div class="transport"><button id="prev" aria-label="Previous scene"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button><span id="count" class="micro"></span><button id="next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></footer>
 </main>
@@ -308,7 +308,7 @@ const book=[
     "world": "Project Aether",
     "tag": "Resonance",
     "title": "Where the light holds still",
-    "text": "Standing-wave artwork, not a measurement.",
+    "text": "Trace the blue and gold paths meeting at luminous nodes: a standing-wave design study, not a measurement.",
     "focus": 50,
     "alt": "Symmetric blue and gold waves converge at a luminous center.",
     "url": "https://heruahmose.github.io/trai-portfolio/research/#aether-resonance-lab",
@@ -320,7 +320,7 @@ const book=[
     "world": "Tamerian Materials",
     "tag": "Hemp and carbon",
     "title": "A strand of light",
-    "text": "",
+    "text": "Follow the light bast fiber into the darker weave: a hemp-carbon material concept, not a physical specimen.",
     "focus": 50,
     "alt": "Clear beads gather between strands of flaxen fiber and a dark twill weave.",
     "url": "https://tamerian-materials.com/#filament-study",
@@ -332,7 +332,7 @@ const book=[
     "world": "Tamerian Materials",
     "tag": "",
     "title": "The cut edge",
-    "text": "Could a crystal layer help a hemp-derived composite sense strain?",
+    "text": "Look at the cut layers beneath the microscope: hemp-derived carbon and crystalline coupling in a proposed composite.",
     "focus": 58,
     "alt": "A dark layered sample held on a brass microscope stage, its torn edge lit from the side.",
     "url": "https://tamerian-materials.com/#tech",
@@ -344,9 +344,9 @@ const book=[
     "world": "Tamerian Engine",
     "tag": "",
     "title": "The last lens",
-    "text": "Proposed Engine form study; performance remains unverified.",
+    "text": "Follow the central crystal down to the linked-loop core. Inspect the design-specified Ore materials and research geometry.",
     "focus": 59,
-    "alt": "A hand steadies a ring of clear lenses on a circular model.",
+    "alt": "Two crystalline rings and a central crystal focal point above a dark linked-loop lattice, with an empty seat and a loose crystal on the workshop table.",
     "url": "https://heruahmose.github.io/trai-portfolio/research/#engine",
     "cta": "View the Engine study"
   },
@@ -356,7 +356,7 @@ const book=[
     "world": "Tamerian Helm",
     "tag": "",
     "title": "The crown at rest",
-    "text": "Proposed neural interface. Who decides what happens after it reads a signal?",
+    "text": "Trace the crystal crown and layered band: a proposed neural interface that leaves decisions with the person.",
     "focus": 54,
     "alt": "The imagined Helm with green crystal points and a V-shaped brass rim on a workbench.",
     "url": "https://heruahmose.github.io/trai-portfolio/research/#helm",
@@ -368,7 +368,7 @@ const book=[
     "world": "MeLaNiNa",
     "tag": "Pyramid No Scheme",
     "title": "The turn",
-    "text": "",
+    "text": "Follow the copper pleats as they open. Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust.",
     "focus": 61,
     "alt": "A woman turns in a sculptural gown of pleated copper cloth.",
     "url": "https://heruahmose.github.io/trai-portfolio/melanina/#pyramid-no-scheme",
@@ -380,7 +380,7 @@ const book=[
     "world": "MeLaNiNa",
     "tag": "",
     "title": "Three silhouettes",
-    "text": "",
+    "text": "Read the forms from left to right: the Fold, the Column, the Mantle. Three MeLaNiNa concept silhouettes.",
     "focus": 55,
     "alt": "Three models in a folded clay wrap, an ivory column and a charcoal mantle in a sunlit stone gallery.",
     "url": "https://heruahmose.github.io/trai-portfolio/melanina/#atelier-studies",
@@ -392,7 +392,7 @@ const book=[
     "world": "MeLaNiNa",
     "tag": "",
     "title": "The mill jacket",
-    "text": "",
+    "text": "Trace the angular geometry across the jacket’s back: the Mill Jacket is a MeLaNiNa design study.",
     "focus": 65,
     "alt": "A model looks over the shoulder of a geometric jacket in a textile mill.",
     "url": "https://heruahmose.github.io/trai-portfolio/melanina/#atelier-studies",
@@ -404,7 +404,7 @@ const book=[
     "world": "Nu Ta Meri",
     "tag": "The living city",
     "title": "The water gardens",
-    "text": "Nu Ta Meri is a proposed North Carolina city.",
+    "text": "Follow the terraced water below the transit viaduct: ecology and connected access in a proposed city.",
     "focus": 51,
     "alt": "A train crosses a garden city of waterfalls and curved terraces beneath a glass pyramid.",
     "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
@@ -416,7 +416,7 @@ const book=[
     "world": "Nu Ta Meri",
     "tag": "",
     "title": "The first boat out",
-    "text": "Unbuilt city concept.",
+    "text": "Trace the path to the water: canopy walkways and floating gardens are Nu Ta Meri design intentions.",
     "focus": 50,
     "alt": "A visitor descends to a lake with forested timber terraces and a conservatory.",
     "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
@@ -428,7 +428,7 @@ const book=[
     "world": "TechBridge",
     "tag": "The Collective",
     "title": "Her hands on the keys",
-    "text": "Imagined scene for a proposed TechBridge pilot.",
+    "text": "Notice who is at the keys: the resident. TechBridge proposes paid Digital Navigators to help people finish their tasks.",
     "focus": 55,
     "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
     "url": "https://techbridge-collective.org/about#crossing-title",
@@ -440,7 +440,7 @@ const book=[
     "world": "True Mélange Φ",
     "tag": "Blue-Gold Daily",
     "title": "The first pour",
-    "text": "Proposed product. What evidence supports each claim?",
+    "text": "Notice the amber tea and saffron threads: Blue-Gold is a proposed saffron-hempseed beverage in development.",
     "focus": 57,
     "alt": "Blue and gold packaging concept beside an amber drink and saffron threads in window light.",
     "url": "https://heruahmose.github.io/trai-portfolio/true-melange/#melange-evidence",
@@ -452,7 +452,7 @@ const book=[
     "world": "The Peoples Foundation",
     "tag": "Community",
     "title": "The first tomato",
-    "text": "The Peoples Foundation imagines a place where growing knowledge can pass between generations.",
+    "text": "See knowledge pass between generations in an imagined garden: community return is proposed, not a funded program.",
     "focus": 52,
     "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
     "url": "https://heruahmose.github.io/trai-portfolio/peoples-foundation/",
@@ -464,7 +464,7 @@ const book=[
     "world": "Mela Nation",
     "tag": "Local delivery",
     "title": "Five minutes to six",
-    "text": "Imagined Mela Nation pilot.",
+    "text": "Follow the parcel from shop to courier: Mela Nation proposes last-mile delivery for local small businesses.",
     "focus": 53,
     "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
     "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/#mobility",
@@ -548,7 +548,7 @@ const book=[
     "world": "Mela Nation",
     "tag": "Local delivery",
     "title": "The other side of town",
-    "text": "",
+    "text": "See the recipient lift the garment from the parcel: a fictional link from MeLaNiNa to Mela Nation and the customer.",
     "focus": 64,
     "alt": "At a kitchen window, a woman lifts a black jacket with a bronze triangle from a parcel.",
     "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/#arrival",
@@ -560,7 +560,7 @@ const book=[
     "world": "Nu Ta Meri",
     "tag": "",
     "title": "The walk home",
-    "text": "",
+    "text": "Follow the pedestrian rail beside water and planted balconies: the city concept connects circulation with ecology.",
     "focus": 57,
     "alt": "A pedestrian bridge follows the river past timber terraces and planted balconies in an imagined mountain city at dusk.",
     "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
@@ -572,7 +572,7 @@ const book=[
     "world": "Nu Ta Meri",
     "tag": "",
     "title": "After the rain",
-    "text": "",
+    "text": "Trace the lights along the water: Nu Ta Meri is a proposed regenerative city, not a built landscape.",
     "focus": 74,
     "alt": "A terraced tower overlooks a river of city lights between blue ridges at dusk.",
     "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
@@ -586,7 +586,7 @@ const roadPhoto=w=>'../photography/mobility-'+w+'.webp';
 const roadPhotographAlt='Light trails from nighttime traffic on an urban highway.';
 const policyPlates=new Set(['ridge','motion','vow']);
 const isPolicyPlate=s=>policyPlates.has(s.name);
-const nativeBlender=new Set(["aether","filament","tamerian"]);
+const nativeBlender=new Set(["aether","filament","tamerian","engine"]);
 const isFullField=s=>isPolicyPlate(s)||nativeBlender.has(s.name);
 const hasNativePreview=s=>isPolicyPlate(s)||nativeBlender.has(s.name);
 const imageAspect=16/9;
@@ -799,6 +799,7 @@ async function render(){
  el('#copy').textContent=s.id==='road'?'':s.text;
  el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
  el('#native-seam-study').hidden=s.id!=='melanina';
+ el('#engine-materials-study').hidden=s.id!=='engine';
  const isRoad=s.id==='road';
  const isPolicy=isPolicyPlate(s), isNativeBlender=nativeBlender.has(s.name);
  el('#info .note').textContent=isPolicy?'Native 4K vector illustration / ':isNativeBlender?'Native 4K Blender artwork / ':'AI concept art / ';

@@ -22,7 +22,7 @@ const studies = {
   engine: [
     "03",
     "Tamerian Engine",
-    "A hand steadies a ring of clear lenses on a circular model.",
+    "Two crystalline rings and a central crystal focal point above a dark linked-loop lattice, with an empty seat and a loose crystal on the workshop table.",
   ],
   tamerian: [
     "01",
@@ -82,6 +82,7 @@ export function StudioPlate({
 }) {
   const [number, title, description] = studies[id];
   const [file, alt] = openingArt[id] ?? [id, description];
+  const native4k = id === "engine" || id === "tamerian";
   return (
     <a
       className="studio-plate"
@@ -92,7 +93,7 @@ export function StudioPlate({
       <img
         src={import.meta.env.BASE_URL + "studio/" + file + ".webp"}
         data-studio={id}
-        srcSet={`${import.meta.env.BASE_URL}studio/${file}.webp 1672w, ${import.meta.env.BASE_URL}studio/${file}-uhd.webp 3840w`}
+        srcSet={`${native4k ? import.meta.env.BASE_URL + "studio/" + file + "-960.webp 960w, " : ""}${import.meta.env.BASE_URL}studio/${file}.webp 1672w, ${import.meta.env.BASE_URL}studio/${file}-uhd.webp 3840w`}
         sizes="(min-width: 1024px) 55vw, 100vw"
         width={1672}
         height={941}
@@ -102,7 +103,7 @@ export function StudioPlate({
       />
       <span className="studio-meta">
         <span>
-          {number} / {title} · AI concept
+          {number} / {title} · {native4k ? "Native 4K concept" : "AI concept"}
         </span>
         <b>View story ↗</b>
       </span>

@@ -142,7 +142,7 @@ for (const name of assetNames) {
     assert.match(row.provenance.commit, /^https:\/\/github\.com\/HeruAhmose\/trai-portfolio\/commit\/[0-9a-f]{40}$/, name);
   } else {
     if (row.provenance?.status === "native-blender") {
-      assert(["aether", "filament", "tamerian"].includes(name), name);
+      assert(["aether", "filament", "tamerian", "engine"].includes(name), name);
       assert.deepEqual(row.sourcePixels, [3840, 2160]);
       assert.equal(row.sourceSHA256, row.provenance.nativeMasterSHA256);
       assert(isHash(row.provenance.sceneSHA256), name);
@@ -198,8 +198,8 @@ for (const name of assetNames) {
   }
 }
 assert.deepEqual(assetNames.filter(name => film.assets[name].provenance?.status === "native-vector"), ["motion", "ridge", "vow"]);
-assert.match(page, /#view #still:is\(\[data-id=ridge\],\[data-id=motion\],\[data-id=vow\],\[data-id=aether\],\[data-id=filament\],\[data-id=tamerian\]\)\{object-fit:contain\}/);
-console.log("First Light checked", assetNames.length * 2 + 6, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
+assert.match(page, /#view #still:is\(\[data-id=ridge\],\[data-id=motion\],\[data-id=vow\],\[data-id=aether\],\[data-id=filament\],\[data-id=tamerian\],\[data-id=engine\]\)\{object-fit:contain\}/);
+console.log("First Light checked", assetNames.length * 2 + 7, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
 const studies=JSON.parse(read("studies.json"));
 const studiesPage = read("studies.html").toString();
 const inlineStudies = JSON.parse(studiesPage.split("const scenes=")[1].split(";\nconst media=null;")[0]);
@@ -216,6 +216,19 @@ assert.deepEqual(studies.sequences,JSON.parse(readFileSync("client/src/component
 assert.deepEqual(studies.assets.aether, film.assets.aether);
 assert.deepEqual(studies.assets.filament, film.assets.filament);
 assert.deepEqual(studies.assets.tamerian, film.assets.tamerian);
+assert.deepEqual(studies.assets.engine, film.assets.engine);
+// Every scene now has source-aligned editorial guidance; preserve the policy
+// replay and its separate evidence status rather than falling back to blanks.
+assert(film.scenes.every(scene => typeof scene.text === "string" && scene.text.trim().length > 0));
+assert.match(studies.sequences.melanina.text, /Foundational Black American Mandate of Mistrust/);
+const engineObservatory = read("engine-materials.html").toString();
+for (const phrase of [
+  "Fibonacci quantum dots", "Flower of Life quantum wells", "Casimir caverns",
+  "ZPE research / quantum ground-state energy", "Proprietary measurements",
+  "visual-coach", "Pyrite", "BSCCO", "Central crystal focal point",
+]) assert(engineObservatory.includes(phrase), "Engine observatory missing " + phrase);
+assert.doesNotMatch(engineObservatory, /docs\.google\.com|drive\.google\.com/i);
+
 const nativeBlenderNames=assetNames.filter(name=>film.assets[name].provenance?.status==="native-blender").sort();
 assert.deepEqual(JSON.parse(page.split("const nativeBlender=new Set(")[1].split(");")[0]).sort(), nativeBlenderNames);
 assert.deepEqual(JSON.parse(studiesPage.split("const nativeArtworkFiles=new Set(")[1].split(");")[0]).sort(), nativeBlenderNames.map(name=>name+"-uhd.webp"));
@@ -223,7 +236,7 @@ assert.match(studiesPage, /Native 4K ↓/);
 assert.match(studiesPage, /id="original-art"/);
 assert.match(studiesPage, /Native 4K optical artwork/);
 assert.match(studiesPage, /index\.html#.*id/);
-assert.match(studiesPage, /id\+\x27-original\.webp\x27/);
+assert.match(studiesPage, /\(id===\x27tamerian\x27\?\x27engine\x27:id\)\+\x27-original\.webp\x27/);
 for (const a of Object.values(studies.assets)) {
   for (const size of ["web","uhd"]) {
     assert.equal(createHash("sha256").update(read(a[size+"File"])).digest("hex"),a[size+"SHA256"],a[size+"File"]);
@@ -240,7 +253,7 @@ for (const name of ["califia", "crown", "road", "arrival"]) {
 }
 assert.equal(assetNames.filter(name =>
   film.assets[name].sourcePixels?.join("x") === "1672x941"
-).length, 17);
+).length, 16);
 assert.match(page, /if\(isPolicy\|\|isNativeBlender\)\{download\.removeAttribute\('download'\);download\.target='_blank'/);
 assert.match(page, /else\{download\.download='HeruAhmose-'\+s\.name\+'-UHD\.webp';download\.removeAttribute\('target'\)/);
 // Native diagram previews remain separate from their full-resolution masters.

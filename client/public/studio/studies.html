@@ -265,7 +265,7 @@ const collections={
   "melanina": {
     "tag": "MeLaNiNa  /  Pyramid No Scheme  /  AI concept art",
     "title": "Cut on the turn",
-    "text": "A turn of the shoulder breaks the pyramid into copper, indigo and linen. Seen from behind, the jacket carries the pleats of the ivory dress across the room. This new interpretation of Collection 001 imagines the print sewn in pieces.",
+    "text": "Follow the turning copper folds and the geometry across the jacket’s back. Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust: keep the scrutiny, show the structure, remove the scheme. These concept illustrations explore cultural identity and contemporary luxury, not manufactured garments.",
     "items": [
       {
         "file": "fashion.webp",
@@ -293,15 +293,15 @@ const collections={
     ]
   },
   "tamerian": {
-    "tag": "Tamerian Engine  /  AI concept art",
+    "tag": "Tamerian Engine  /  Native 4K concept",
     "title": "The last lens",
-    "text": "A hand steadies the upper ring. Daylight passes through the clear points and catches the copper lattice below. This imagined scale model explores the geometry of the proposed Engine. Its performance remains unverified.",
+    "text": "Two crystalline rings and a central focal crystal frame a dark linked-loop lattice. An unoccupied seat and a loose lens carry the scene’s story. The material observatory identifies the complete proposed Ore array and illustrates Hopf-linked geometry; proprietary material-site mappings are withheld and device performance remains experimentally unverified.",
     "items": [
       {
         "file": "engine.webp",
         "uhd": "engine-uhd.webp",
         "title": "At the workbench",
-        "alt": "A hand rests on a circular design model with two rings of clear lenses around a woven copper core.",
+        "alt": "Two crystalline rings and a central crystal focal point above a dark linked-loop lattice, with an empty seat and a loose crystal on the workshop table.",
         "width": 1672,
         "height": 941
       }
@@ -394,7 +394,7 @@ const menu=scenes.map(s=>{
  el('nav').append(a);return a;
 });
 const modal=el('dialog');
-const nativeArtworkFiles=new Set(["aether-uhd.webp","filament-uhd.webp","tamerian-uhd.webp"]);
+const nativeArtworkFiles=new Set(["aether-uhd.webp","filament-uhd.webp","tamerian-uhd.webp","engine-uhd.webp"]);
 function openImage(name,alt){
  const src=originals?originals[name]:name;
  el('#full').src=src;el('#full').alt=alt;
@@ -420,11 +420,12 @@ const chapters=Object.entries(collections).map(([id,data])=>{
  section.setAttribute('aria-labelledby',h.id);
  title.append(make('span',null,data.tag),h);
  const detail=make('div'),link=make('a',null,'View the design study ↑');
- const nativeArchive=id==='aether'||id==='filament';
+ const nativeArchive=id==='aether'||id==='filament'||id==='tamerian';
  const directScene=nativeArchive||id==='foundation';
- link.href=directScene?'index.html#'+id:'#'+id;
+ link.href=directScene?'index.html#'+(id==='tamerian'?'engine':id):'#'+id;
  if(id==='aether')link.textContent='Open the Aether scene ↗';
  if(id==='filament')link.textContent='Open the filament scene ↗';
+ if(id==='tamerian')link.textContent='Open the Engine scene ↗';
  if(id==='foundation')link.textContent='Open the Peoples Foundation scene ↗';
  link.onclick=e=>{
   if(directScene)return;
@@ -433,7 +434,8 @@ const chapters=Object.entries(collections).map(([id,data])=>{
   else archiveReturn='#'+id;
  };
  detail.append(make('p',null,data.text),link);
- if(nativeArchive){const archive=make('a',null,'Original 1672 × 941 concept ↗');archive.href=id+'-original.webp';archive.target='_blank';archive.rel='noopener noreferrer';detail.append(archive);}
+ if(nativeArchive){const archive=make('a',null,'Original 1672 × 941 concept ↗');archive.href=(id==='tamerian'?'engine':id)+'-original.webp';archive.target='_blank';archive.rel='noopener noreferrer';detail.append(archive);}
+ if(id==='tamerian'){const materials=make('a',null,'Inspect labeled materials ↗');materials.href='engine-materials.html';detail.append(materials);}
  head.append(title,detail);
  const strip=make('div','source-frames');
  strip.style.setProperty('--count',data.items.length);
@@ -445,7 +447,7 @@ const chapters=Object.entries(collections).map(([id,data])=>{
   button.append(img,make('span','source-index','0'+(i+1)+'　↗'),item.title);
   button.onclick=()=>{
    openImage(item.uhd,item.alt);
-   el('#desc').textContent=item.title+(id==='aether'?' · Native 4K optical artwork':id==='filament'?' · Native 4K material concept':' · AI concept art');
+   el('#desc').textContent=item.title+(id==='aether'?' · Native 4K optical artwork':id==='filament'||id==='tamerian'?' · Native 4K material concept':' · AI concept art');
    modal.showModal();
   };
   strip.append(button);

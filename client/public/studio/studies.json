@@ -238,7 +238,7 @@
     "melanina": {
       "tag": "MeLaNiNa  /  Pyramid No Scheme  /  AI concept art",
       "title": "Cut on the turn",
-      "text": "A turn of the shoulder breaks the pyramid into copper, indigo and linen. Seen from behind, the jacket carries the pleats of the ivory dress across the room. This new interpretation of Collection 001 imagines the print sewn in pieces.",
+      "text": "Follow the turning copper folds and the geometry across the jacket’s back. Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust: keep the scrutiny, show the structure, remove the scheme. These concept illustrations explore cultural identity and contemporary luxury, not manufactured garments.",
       "items": [
         {
           "file": "fashion.webp",
@@ -266,15 +266,15 @@
       ]
     },
     "tamerian": {
-      "tag": "Tamerian Engine  /  AI concept art",
+      "tag": "Tamerian Engine  /  Native 4K concept",
       "title": "The last lens",
-      "text": "A hand steadies the upper ring. Daylight passes through the clear points and catches the copper lattice below. This imagined scale model explores the geometry of the proposed Engine. Its performance remains unverified.",
+      "text": "Two crystalline rings and a central focal crystal frame a dark linked-loop lattice. An unoccupied seat and a loose lens carry the scene’s story. The material observatory identifies the complete proposed Ore array and illustrates Hopf-linked geometry; proprietary material-site mappings are withheld and device performance remains experimentally unverified.",
       "items": [
         {
           "file": "engine.webp",
           "uhd": "engine-uhd.webp",
           "title": "At the workbench",
-          "alt": "A hand rests on a circular design model with two rings of clear lenses around a woven copper core.",
+          "alt": "Two crystalline rings and a central crystal focal point above a dark linked-loop lattice, with an empty seat and a loose crystal on the workshop table.",
           "width": 1672,
           "height": 941
         }
@@ -624,20 +624,63 @@
       "process": "Upscaled UHD export • Lanczos"
     },
     "engine": {
-      "sourceSHA256": "f9147bcbc099c6c5c4af011527a0c4c9c5a3dc10f9573098a0a816c32ba111c4",
-      "webSHA256": "8130f243d2820b2e75c7466eb8c9c98ae9eff78cc22da00540263ff51f813ae6",
-      "uhdSHA256": "d7e4802894074cc667f4e4e620d9070da0f1ec52f832af80f97d53759a78cbb6",
+      "sourceSHA256": "01e212fdb61af155cfb437cbbd7c2f4ea9c2bdf5cf2dfb55f93135830c344bf7",
+      "webSHA256": "75d137f5b620668ec080c1b8ee709b5717309ec43ee97912db932333b1902df4",
+      "uhdSHA256": "e737796790edca882bed90c67c1e4a98ec9298ee96dbd83c5328309af791c786",
       "webFile": "engine.webp",
       "uhdFile": "engine-uhd.webp",
       "sourcePixels": [
-        1672,
-        941
+        3840,
+        2160
       ],
       "deliveryPixels": [
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos"
+      "process": "Original native Blender Cycles concept derived from the owner’s two-tier Engine design: dark linked-loop topology motif, restored center crystal, optical ring geometry and workshop context. Native 3840 × 2160, adaptive 256-sample maximum, four losslessly assembled camera border strips, 16-bit master; responsive WebPs from native source, no upscaling.",
+      "webPixels": [
+        1672,
+        941
+      ],
+      "previewFile": "engine-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "3cdce5887d517dae9bb4db19ae0931cec217901b80b9653eede36cefdf7c96c8",
+      "provenance": {
+        "status": "native-blender",
+        "nativeMasterSHA256": "01e212fdb61af155cfb437cbbd7c2f4ea9c2bdf5cf2dfb55f93135830c344bf7",
+        "sceneSHA256": "d8692c67edfff6385defa2c6a3514d7e565e9a07a9eb4e6db2a3160f0ed32e3a",
+        "renderer": "Blender 4.3.2 Cycles CPU",
+        "renderSamples": 256,
+        "masterBitDepth": 16,
+        "nativeBorderStrips": 4,
+        "losslessRowAssembly": true,
+        "nativeLargerOriginalVerified": true,
+        "role": "Illustrative Engine form study from owner concept art and research materials. Not a manufactured device, fabrication drawing, or demonstration of performance. Exact material-site mappings and proprietary specifications are withheld from this public visualization.",
+        "contextTextures": [
+          "https://polyhaven.com/a/fine_grained_wood",
+          "https://polyhaven.com/a/metal_plate_02",
+          "https://polyhaven.com/a/empty_workshop"
+        ],
+        "archive": {
+          "sourcePixels": [
+            1672,
+            941
+          ],
+          "sourceSHA256": "f9147bcbc099c6c5c4af011527a0c4c9c5a3dc10f9573098a0a816c32ba111c4",
+          "webFile": "engine-original.webp",
+          "webSHA256": "8130f243d2820b2e75c7466eb8c9c98ae9eff78cc22da00540263ff51f813ae6",
+          "uhdFile": "engine-original-uhd.webp",
+          "uhdSHA256": "d7e4802894074cc667f4e4e620d9070da0f1ec52f832af80f97d53759a78cbb6",
+          "deliveryPixels": [
+            3840,
+            2160
+          ],
+          "process": "Original concept and its enlarged UHD export retained unchanged."
+        }
+      }
     },
     "crown": {
       "webFile": "crown.webp",
