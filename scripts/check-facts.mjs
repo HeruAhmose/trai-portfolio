@@ -97,6 +97,14 @@ const FORBIDDEN = [
     why: "only the dated historical filing is represented; do not assert active patent status",
   },
   {
+    re: /\bPatent\s+App(?:lication)?(?:\s*:\s*U\.S\.\s+App\.\s+No\.)?\s+63\/934,269\b/i,
+    why: "identify the dated filing explicitly as historical and provisional",
+  },
+  {
+    re: /\bConfirmation\s*#\s*6305\b/i,
+    why: "internal filing confirmation identifiers do not belong in public copy",
+  },
+  {
     re: /\bpatent[- ]granted\b/i,
     why: "the application is filed, not granted",
   },
@@ -258,6 +266,8 @@ const PROJECTION_RULES = [
       "not peer reviewed",
       "No phase is represented as complete",
       "51 peer-reviewed references",
+      "U.S. provisional filing 63/934,269",
+      "No current patent status is represented.",
     ],
     forbidden: ["Validation complete", "Experimental Data"],
   },
@@ -267,6 +277,7 @@ const PROJECTION_RULES = [
       "Bio-derived multifunctional composites for self-powered sensing",
       "Application sequence · not executed",
       "actual materials or devices",
+      "Historical filing · U.S. Provisional Application 63/934,269",
     ],
     forbidden: ["carbon-negative material", "validated composite"],
   },
@@ -284,6 +295,8 @@ const PROJECTION_RULES = [
     required: [
       "Mandate of Mistrust",
       "Deterministic H.K. triage",
+      "Historical provisional filing 63/934,269",
+      "No current patent status represented",
       "EIN obtained",
       "tax-exempt status pending counsel confirmation",
       "separate regenerative-beneficiary",

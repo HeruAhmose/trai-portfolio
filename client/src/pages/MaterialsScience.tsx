@@ -36,9 +36,9 @@ export default function MaterialsScience() {
               Bio-derived multifunctional composites for self-powered sensing
             </p>
             <p className="text-xl text-foreground/80 max-w-2xl">
-              U.S. Provisional Application 63/934,269 · Filed December 11, 2025
-              · 25 application claims · Confirmation #6305 · Micro Entity.
-              Integrated performance remains unvalidated.
+              Historical filing · U.S. Provisional Application 63/934,269 · Filed
+              December 11, 2025 · 25 application claims. No current patent status
+              is represented. Integrated performance remains unvalidated.
             </p>
           </motion.div>
         </section>

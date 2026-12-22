@@ -924,7 +924,7 @@ export default function HomeSovereign() {
                 Room-temperature target.
               </h2>
               <p className="text-xl text-[#f4f0e6]/55 font-sans leading-relaxed mb-6">
-                Patent App 63/934,269 proposes quantum sensing via
+                The 2025 provisional filing 63/934,269 describes proposed quantum sensing via
                 NV-center-like defects in the hemp-carbon matrix. Target
                 coherence T&#x2082; &gt; 500 ns at 300K. Active research
                 hypothesis — not yet confirmed.
@@ -990,8 +990,8 @@ export default function HomeSovereign() {
               </p>
               <div className="space-y-3 mb-8">
                 {[
-                  "Patent App 63/934,269 · Filed Dec 11 2025",
-                  "25 claims · Confirmation #6305 · Micro Entity",
+                  "Historical provisional filing 63/934,269 · Dec 11, 2025",
+                  "25 application claims · No current patent status represented",
                   "Jon Peoples · U.S. Navy Veteran (OEF) · Concord, NC",
                 ].map(f => (
                   <div key={f} className="flex gap-3 items-center">
