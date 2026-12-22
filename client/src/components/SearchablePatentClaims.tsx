@@ -14,7 +14,8 @@ function exportClaim(claim: PatentClaim): void {
     "",
     claim.description,
     "",
-    "Specifications:",
+    "Public thematic overview, not complete legal claim text or design parameters.",
+    "Research scope and evidence boundary:",
     ...Object.entries(claim.specifications).map(
       ([key, value]) => `  ${key}: ${value}`
     ),
@@ -61,12 +62,9 @@ export const SearchablePatentClaims: React.FC = () => {
     // Sort
     if (sortBy === "relevance" && searchQuery) {
       filtered.sort((a, b) => {
-        const aScore = (
-          a.title.toLowerCase().match(new RegExp(searchQuery, "g")) || []
-        ).length;
-        const bScore = (
-          b.title.toLowerCase().match(new RegExp(searchQuery, "g")) || []
-        ).length;
+        const query = searchQuery.toLowerCase();
+        const aScore = a.title.toLowerCase().split(query).length - 1;
+        const bScore = b.title.toLowerCase().split(query).length - 1;
         return bScore - aScore;
       });
     } else {
@@ -96,9 +94,7 @@ export const SearchablePatentClaims: React.FC = () => {
         </h2>
 <RouteOpening name="claims" />
         <p className="text-foreground/70">
-          U.S. Provisional Application 63/934,269 · 25 application claims. These
-          descriptions are claim language—not measured results or a granted
-          patent.
+          U.S. Provisional Application 63/934,269 · 25 application claims. These public thematic summaries are not full legal claim text, design parameters, measured results or a granted patent.
         </p>
       </motion.div>
 
@@ -115,8 +111,8 @@ export const SearchablePatentClaims: React.FC = () => {
           <Search className="absolute left-3 top-3 text-primary/50" size={20} />
           <input
             type="text"
-            placeholder="Search claims by title, number, or specifications..."
-            aria-label="Search patent claims by title, number, or specifications"
+            placeholder="Search claims by title, number, or research scope..."
+            aria-label="Search patent claims by title, number, or research scope"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-3 bg-background/50 border border-primary/30 rounded-lg text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50"
@@ -204,14 +200,14 @@ export const SearchablePatentClaims: React.FC = () => {
                 }
                 aria-expanded={expandedClaim === claim.number}
                 aria-controls={`searchable-claim-detail-${claim.number}`}
-                className="w-full px-6 py-4 bg-background/50 hover:bg-background/70 transition-colors text-left flex items-center justify-between"
+                className="w-full px-4 sm:px-6 py-4 bg-background/50 hover:bg-background/70 transition-colors text-left flex items-center justify-between gap-2"
               >
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-1">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
                     <span className="text-primary font-bold text-lg">
                       #{claim.number}
                     </span>
-                    <span className="text-sm font-semibold text-foreground">
+                    <span className="text-sm font-semibold text-foreground break-words">
                       {claim.title}
                     </span>
                     <span
@@ -247,7 +243,7 @@ export const SearchablePatentClaims: React.FC = () => {
                 </div>
                 <ChevronDown
                   size={20}
-                  className={`text-primary transition-transform ${expandedClaim === claim.number ? "rotate-180" : ""}`}
+                  className={`shrink-0 text-primary transition-transform ${expandedClaim === claim.number ? "rotate-180" : ""}`}
                 />
               </button>
 
@@ -265,7 +261,7 @@ export const SearchablePatentClaims: React.FC = () => {
                     {/* Specifications */}
                     <div>
                       <h4 className="font-semibold text-foreground mb-3">
-                        Claimed parameters · not measured
+                        Research scope · not measured
                       </h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {Object.entries(claim.specifications).map(
@@ -302,7 +298,7 @@ export const SearchablePatentClaims: React.FC = () => {
                         onClick={() => exportClaim(claim)}
                         className="flex items-center gap-2 px-3 py-2 bg-primary/20 hover:bg-primary/40 text-primary rounded text-sm font-semibold transition-colors"
                       >
-                        <Download size={16} /> Export
+                        <Download size={16} /> Export overview
                       </button>
                     </div>
                   </motion.div>

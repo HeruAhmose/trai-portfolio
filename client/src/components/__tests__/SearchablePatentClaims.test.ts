@@ -68,14 +68,14 @@ describe('SearchablePatentClaims data', () => {
     expect(blob).not.toContain('5g/lte/wifi');
   });
 
-  it('reflects the real filing figures used elsewhere in the repo', () => {
-    const claim1 = PATENT_CLAIMS[0];
-    expect(claim1.specifications['Pyrolysis Temperature']).toBe('700–1400°C');
-    expect(claim1.specifications['Conductivity']).toBe('10²–10⁶ S/m');
-
-    const claim2 = PATENT_CLAIMS[1];
-    expect(claim2.specifications['Quartz']).toBe('15–45%');
-    expect(claim2.specifications['Tourmaline']).toBe('3–25%');
-    expect(claim2.specifications['Magnetite']).toBe('2–20%');
+  it('presents only public research scope and preserves non-validated status', () => {
+    const text = JSON.stringify(PATENT_CLAIMS);
+    expect(text).not.toMatch(/\d(?:[.–−-]\d+)?\s*(?:%|°C|μm|µm|nm|S\/m|mV|ns|pC\/N)/i);
+    expect(PATENT_CLAIMS[0].title).toBe('Hemp-Carbon Matrix Pyrolysis');
+    expect(PATENT_CLAIMS[1].title).toBe('Crystalline Phase Integration');
+    PATENT_CLAIMS.forEach(claim => {
+      expect(claim.specifications['Evidence boundary']).toContain('does not establish achieved performance');
+      expect(claim.specifications['Research scope']).toBeTruthy();
+    });
   });
 });

@@ -9,92 +9,77 @@ interface Step {
   details: string[];
 }
 
+// Public stage labels only; this is not a fabrication protocol.
 const manufacturingSteps: Step[] = [
   {
-    id: "710",
-    number: 710,
-    title: "Fiber Preparation",
-    description:
-      "Proposed sourcing, cleaning, and cutting of industrial hemp bast fibers.",
-    details: [
-      "Select hemp varieties with high cellulose and lignin content",
-      "Pre-condition fibers for optimal pyrolysis",
-      "Target fiber diameter: 5–50 μm",
-      "Target aspect ratio: >100:1",
-    ],
+    "id": "710",
+    "number": 710,
+    "title": "Fiber Preparation",
+    "description": "The proposal identifies a feedstock-preparation stage.",
+    "details": [
+      "Public scope: bio-derived feedstock.",
+      "No preparation parameters or production evidence are represented."
+    ]
   },
   {
-    id: "720",
-    number: 720,
-    title: "Pyrolysis",
-    description:
-      "Proposed controlled heating at 700–1400°C in an inert atmosphere.",
-    details: [
-      "Temperature range: 700–1400°C",
-      "Inert atmosphere (nitrogen or argon)",
-      "Study carbon yield and microstructure",
-      "Application conductivity range: 10²–10⁶ S/m",
-    ],
+    "id": "720",
+    "number": 720,
+    "title": "Pyrolysis",
+    "description": "The proposal describes a carbon-matrix research stage.",
+    "details": [
+      "Public scope: material conversion toward a carbon matrix.",
+      "Process conditions and quantitative targets are not reproduced."
+    ]
   },
   {
-    id: "730",
-    number: 730,
-    title: "Crystal Synthesis",
-    description: "Proposed preparation of crystalline constituents.",
-    details: [
-      "Quartz SiO₂ (15–45%)",
-      "Tourmaline (3–25%)",
-      "Magnetite Fe₃O₄ (2–20%)",
-      "Rare-earth dopants (0.3–10%)",
-    ],
+    "id": "730",
+    "number": 730,
+    "title": "Crystal Synthesis",
+    "description": "The proposal recognizes crystalline constituent classes.",
+    "details": [
+      "Public scope: constituent preparation and integration research.",
+      "No recipes, constituent ratios or geometry are reproduced."
+    ]
   },
   {
-    id: "740",
-    number: 740,
-    title: "Dispersion",
-    description: "Proposed dispersion of constituents in a polymer matrix.",
-    details: [
-      "Target uniform spatial distribution",
-      "Evaluate particle-size distribution",
-      "Target reduced agglomeration",
-      "Test coupling geometry",
-    ],
+    "id": "740",
+    "number": 740,
+    "title": "Dispersion",
+    "description": "The proposal considers how constituents belong within the material system.",
+    "details": [
+      "Public scope: composite integration.",
+      "No fabrication sequence, measurements or achieved material quality is represented."
+    ]
   },
   {
-    id: "750",
-    number: 750,
-    title: "Binder Addition",
-    description: "Proposed addition of a polymer binder such as PDMS or PVDF.",
-    details: [
-      "Control binder viscosity and flow",
-      "Maintain constituent dispersion",
-      "Test mechanical stress transfer",
-      "Evaluate environmental encapsulation",
-    ],
+    "id": "750",
+    "number": 750,
+    "title": "Binder Addition",
+    "description": "The proposal identifies a supporting binder architecture.",
+    "details": [
+      "Public scope: material cohesion and integration.",
+      "No formulation or process parameters are reproduced."
+    ]
   },
   {
-    id: "760",
-    number: 760,
-    title: "Forming & Curing",
-    description: "Proposed forming and curing into a test geometry.",
-    details: [
-      "Casting or molding techniques",
-      "Temperature-controlled curing",
-      "Measure resulting mechanical properties",
-      "Evaluate the crystal-field environment",
-    ],
+    "id": "760",
+    "number": 760,
+    "title": "Forming & Curing",
+    "description": "The proposal identifies a future material-forming stage.",
+    "details": [
+      "Public scope: specimen-development research.",
+      "No fabrication method or completed manufacturing run is represented."
+    ]
   },
   {
-    id: "770",
-    number: 770,
-    title: "QC & Electrodes",
-    description: "Planned characterization and electrode integration.",
-    details: [
-      "Electrical characterization",
-      "Mechanical testing",
-      "Integrate signal electrodes",
-      "Final packaging and sealing",
-    ],
+    "id": "770",
+    "number": 770,
+    "title": "QC & Electrodes",
+    "description": "The proposal identifies characterization and device integration as research stages.",
+    "details": [
+      "Public scope: evidence and repeatability.",
+      "No qualified product or quality-control result is represented."
+    ]
   },
 ];
 
@@ -113,8 +98,8 @@ export default function ManufacturingProcess() {
     >
       <div className="rounded-lg border border-yellow-400/30 bg-yellow-400/5 p-4 text-sm leading-relaxed text-foreground/70">
         <span className="font-bold text-yellow-300">Proposed sequence:</span>{" "}
-        these steps describe the provisional application and future test work.
-        They do not report an executed manufacturing run.
+        these public stage labels summarize the provisional application. Exact design parameters are not reproduced.
+        They do not report an executed manufacturing run or provide a fabrication protocol.
       </div>
       {/* Process Flow Visualization */}
       <div className="relative">
@@ -130,10 +115,14 @@ export default function ManufacturingProcess() {
             return (
               <motion.button
                 key={step.id}
+                type="button"
+                aria-pressed={isActive}
+                data-manufacturing-stage={step.id}
+                style={{ minHeight: 48 }}
                 onClick={() => setActiveStep(step.id)}
                 onMouseEnter={() => setHoveredStep(step.id)}
                 onMouseLeave={() => setHoveredStep(null)}
-                className={`relative p-4 rounded border transition-all ${
+                className={`relative min-w-0 p-3 rounded border transition-all ${
                   isActive
                     ? "bg-primary text-background border-primary neon-border-glow"
                     : isHovered
@@ -162,7 +151,7 @@ export default function ManufacturingProcess() {
                 {/* Connection Arrow */}
                 {idx < manufacturingSteps.length - 1 && (
                   <div
-                    className={`absolute -right-3 top-1/2 transform -translate-y-1/2 text-lg ${isActive || isHovered ? "text-primary" : "text-border"}`}
+                    className={`absolute hidden lg:block -right-3 top-1/2 transform -translate-y-1/2 text-lg ${isActive || isHovered ? "text-primary" : "text-border"}`}
                   >
                     →
                   </div>
@@ -178,6 +167,7 @@ export default function ManufacturingProcess() {
         {currentStep && (
           <motion.div
             key={currentStep.id}
+            data-manufacturing-detail={currentStep.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -226,16 +216,7 @@ export default function ManufacturingProcess() {
                 transition={{ delay: 0.2 }}
               >
                 <div className="text-center">
-                  <motion.div
-                    className="text-6xl mb-4"
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      duration: 4,
-                      repeat: Infinity,
-                      repeatType: "loop",
-                      ease: "linear",
-                    }}
-                  >
+                  <div className="text-6xl mb-4" aria-hidden="true">
                     {currentStep.number === 710 && "🌾"}
                     {currentStep.number === 720 && "🔥"}
                     {currentStep.number === 730 && "💎"}
@@ -243,7 +224,7 @@ export default function ManufacturingProcess() {
                     {currentStep.number === 750 && "🧪"}
                     {currentStep.number === 760 && "🔨"}
                     {currentStep.number === 770 && "✓"}
-                  </motion.div>
+                  </div>
                   <p className="font-mono text-xs text-muted-foreground">
                     Step{" "}
                     {manufacturingSteps.findIndex(

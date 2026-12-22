@@ -3,6 +3,22 @@ import { createHash } from "node:crypto";
 
 const contracts = [
   {
+    file: "client/src/components/MaterialsConstituentPlate.tsx",
+    forbidden: ["Math.random", "setInterval", "AMCVisualization"],
+    required: ["hemp-carbon", "quartz", "tourmaline", "magnetite", "rare-earth", "No specimen dimensions, composition ratios, or component arrangement", "data-material-study-link", "not a Tamerian specimen", "quartz-3840.webp", "aria-pressed={selected === i}"],
+  },
+
+  {
+    file: "client/src/components/FoundationReturnPath.tsx",
+    forbidden: ["AMCVisualization", "Math.random", "setInterval"],
+    required: ["data-foundation-choice", "aria-pressed={active === index}", "study-3840.webp", "foundation-entity", "foundation-purpose", "foundation-governance", "foundation-evidence", "not a Foundation facility or service record", "not an executed funds pathway"],
+  },
+  {
+    file: "client/src/pages/PeoplesFoundation.tsx",
+    forbidden: ["AMCVisualization"],
+    required: ['useArtworkFragment("foundation-entity")', 'useArtworkFragment("foundation-purpose")', 'useArtworkFragment("foundation-governance")', 'useArtworkFragment("foundation-evidence")', "Tax-exempt status pending counsel confirmation", "No tax-exempt determination", "Not adopted or automatic"],
+  },
+  {
     file: "client/src/components/TechBridgeCasebookPath.tsx",
     forbidden: ["BlockchainVisualization", "Math.random", "fetch(", "setInterval"],
     required: ["data-techbridge-case", "data-techbridge-stage", "data-techbridge-result", "SPAN §5.4", "Final FAFSA submission has not been verified", "final application submission is not verified", "Concord, serving Cabarrus County", "access-3840.webp", '"#scenario-"'],
@@ -24,8 +40,8 @@ const contracts = [
   },
   {
     file: "client/src/components/OrganPortal.tsx",
-    forbidden: ["NeuralNetworkViz", "QuantumComputingViz", "BlockchainVisualization"],
-    required: ["viz: <CalifiaEvidencePath showPhoto />", "viz: <MelaninaAtelierPortal />", "viz: <TechBridgeCasebookPath />"],
+    forbidden: ["NeuralNetworkViz", "QuantumComputingViz", "BlockchainVisualization", "AMCVisualization", "z-[200]"],
+    required: ["viz: <CalifiaEvidencePath showPhoto />", "viz: <MelaninaAtelierPortal />", "viz: <TechBridgeCasebookPath />", "viz: <FoundationReturnPath />", "viz: <MaterialsConstituentPlate portal />", "z-[2147482600]", "overflow-visible", "const portalStill = reduceMotion"],
   },
   {
     file: "client/src/components/CalifiaEvidencePath.tsx",

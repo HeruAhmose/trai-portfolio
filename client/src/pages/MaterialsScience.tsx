@@ -92,39 +92,16 @@ export default function MaterialsScience() {
                 transition={{ delay: 0.4 }}
               >
                 <h3 className="font-bold text-foreground mb-4">
-                  APPLICATION TARGETS · NOT MEASURED
+                  APPLICATION DIRECTIONS · NOT MEASURED
                 </h3>
                 <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <p className="text-lime-500 font-bold">
-                      Piezoelectric application range:
-                    </p>
-                    <p className="text-foreground/80">50–500 μW/cm²</p>
-                  </div>
-                  <div>
-                    <p className="text-lime-500 font-bold">
-                      Thermoelectric application range:
-                    </p>
-                    <p className="text-foreground/80">ZT 1.0–2.5</p>
-                  </div>
-                  <div>
-                    <p className="text-lime-500 font-bold">
-                      Spin-Seebeck application enhancement:
-                    </p>
-                    <p className="text-foreground/80">+40–60%</p>
-                  </div>
-                  <div>
-                    <p className="text-lime-500 font-bold">
-                      Combined application range:
-                    </p>
-                    <p className="text-foreground/80">80–800 μW/cm²</p>
-                  </div>
+                  <div><p className="text-lime-500 font-bold">Piezoelectric direction</p><p className="text-foreground/80">Mechanical stress-linked electrical response is a proposed research direction.</p></div>
+                  <div><p className="text-lime-500 font-bold">Thermoelectric direction</p><p className="text-foreground/80">Temperature-linked energy conversion is a proposed research direction.</p></div>
+                  <div><p className="text-lime-500 font-bold">Spin-Seebeck direction</p><p className="text-foreground/80">Magnetic and thermal interactions are proposed for investigation.</p></div>
+                  <div><p className="text-lime-500 font-bold">Combined architecture</p><p className="text-foreground/80">The integrated multi-modal response is unvalidated.</p></div>
                 </div>
                 <p className="text-foreground/80 leading-relaxed mt-4">
-                  Quantum-sensing hypothesis: rare-earth candidates (Eu³⁺, Nd³⁺,
-                  Er³⁺, Yb³⁺, Ce³⁺) with a target coherence T₂ {">"}500 ns at
-                  300 K. This target and self-powered sensing direction are not
-                  confirmed measurements.
+                  Quantum-sensing and self-powered sensing are research hypotheses. Exact design parameters are not reproduced in this public overview; no integrated-composite measurements are asserted.
                 </p>
               </motion.div>
             </motion.div>

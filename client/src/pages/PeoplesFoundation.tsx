@@ -2,9 +2,14 @@ import { BlueprintChapter } from "@/components/BlueprintChapter";
 import { RouteOpening } from "@/components/route-openings/RouteOpening";
 import { SourceStudies } from "@/components/SourceStudies";
 import { Link } from "wouter";
+import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 import "./ReturnLedger.css";
 
 export default function PeoplesFoundation() {
+  useArtworkFragment("foundation-entity");
+  useArtworkFragment("foundation-purpose");
+  useArtworkFragment("foundation-governance");
+  useArtworkFragment("foundation-evidence");
   return (
     <main className="return-ledger return-ledger--foundation">
       <BlueprintChapter
@@ -27,9 +32,10 @@ export default function PeoplesFoundation() {
         <p className="ceremonial-label">Entity and funding status</p>
         <h2 id="status-title">Separate affiliate. Proposed funding.</h2>
         <dl className="return-ledger-status">
-          <div><dt>Entity</dt><dd>Separate regenerative-beneficiary affiliate · EIN obtained</dd></div>
-          <div><dt>Tax status</dt><dd>Tax-exempt status pending counsel confirmation. No tax-exempt determination or recognition is represented.</dd></div>
-          <div><dt>Community return</dt><dd>Not adopted or automatic. Any allocation depends on funded revenue, governing documents, agreements and applicable law. No grant or allocation is shown.</dd></div>
+          <div><dt id="foundation-entity" tabIndex={-1}>Entity and tax status</dt><dd>Separate regenerative-beneficiary affiliate · EIN obtained. Tax-exempt status pending counsel confirmation. No tax-exempt determination or recognition is represented.</dd></div>
+          <div><dt id="foundation-purpose" tabIndex={-1}>Intended program areas</dt><dd>Bereavement, violence interruption, youth athletics and community wellbeing are intended areas. Digital navigation coordination with TechBridge is planned, not a delivered service.</dd></div>
+          <div><dt id="foundation-governance" tabIndex={-1}>Community return</dt><dd>Not adopted or automatic. Any allocation depends on funded revenue, governing documents, agreements, applicable law and counsel review. No grant or allocation is shown.</dd></div>
+          <div><dt id="foundation-evidence" tabIndex={-1}>Intended accountability</dt><dd>The proposed safeguard is a public record of how value is allocated. No funded program, grant award or measured impact is represented by this exhibit.</dd></div>
         </dl>
         <nav className="return-ledger-actions" aria-label="Continue exploring">
           <a href="https://calendly.com/aitconsult22/30min" target="_blank" rel="noopener noreferrer">Book a conversation ↗</a>
