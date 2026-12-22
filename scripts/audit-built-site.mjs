@@ -782,6 +782,57 @@ async function auditRoute(route, viewport) {
   });
 }
 
+async function auditStudioResponsiveArtwork(viewport) {
+  const check = `${viewport.name}:Studio responsive native artwork`;
+  activeCheck = check;
+  const issueStart = report.runtimeIssues.length;
+  await setViewport(viewport);
+  await send("Emulation.setEmulatedMedia", { media: "screen", features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  const navigation = await send("Page.navigate", {
+    url: new URL("studio/index.html#ridge", baseUrl).href,
+  });
+  if (navigation?.errorText) throw new Error("Studio navigation failed");
+  await waitFor("native policy preview", `(() => {
+    const image = document.querySelector("#still");
+    return image?.dataset.id === "ridge" && image.complete &&
+      image.naturalWidth === 960 && image.src.endsWith("/ridge-960.webp");
+  })()`);
+  const scene = JSON.parse(await evaluate(`JSON.stringify((() => {
+    const image = document.querySelector("#still");
+    const link = document.querySelector("#download");
+    return {
+      fit: getComputedStyle(image).objectFit,
+      fullSizeLink: new URL(link.href).pathname.endsWith("/studio/ridge-uhd.webp"),
+      opensNewTab: link.target === "_blank",
+      noOverflow: document.documentElement.scrollWidth === document.documentElement.clientWidth,
+    };
+  })())`));
+  if (scene.fit !== "contain" || !scene.fullSizeLink || !scene.opensNewTab || !scene.noOverflow)
+    recordFailure(check, "Policy preview or native master access is incorrect", scene);
+  if (!viewport.mobile) {
+    await evaluate('document.querySelector("#fit").click()');
+    await waitFor("full-frame artwork resolution upgrade", `(() => {
+      const image = document.querySelector("#still");
+      return image.complete && image.naturalWidth === 1672 && document.querySelector("#view").classList.contains("clean");
+    })()`);
+    await evaluate('document.querySelector("#fit").click()');
+  }
+  await evaluate('location.hash = "motion"');
+  await waitFor("next scene right-sized preview", `(() => {
+    const image = document.querySelector("#still");
+    return image?.dataset.id === "motion" && image.complete && image.naturalWidth === 960;
+  })()`);
+  const routeIssues = report.runtimeIssues.slice(issueStart);
+  if (routeIssues.length) recordFailure(check, "Studio runtime or network errors", routeIssues);
+  report.checks.push({
+    check,
+    status: report.failures.some(failure => failure.check === check) ? "failed" : "passed",
+    ...scene,
+    fullFrameUpgrade: !viewport.mobile,
+    runtimeIssues: routeIssues.length,
+  });
+}
+
 async function main() {
   let target;
   for (let attempt = 0; attempt < 40; attempt += 1) {
@@ -817,6 +868,8 @@ async function main() {
       await auditRoute(route, viewport);
     }
   }
+
+  for (const viewport of viewports) await auditStudioResponsiveArtwork(viewport);
 
   await captureCinematicAtlasMaster();
 

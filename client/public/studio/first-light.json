@@ -475,7 +475,13 @@
         "nativeMasterSHA256": "ccd31f5ebddc18632efc9079e6d9842c7c0ebcfc6f5e41b165376f1668a18cc1",
         "renderer": "Inkscape SVG rasterization",
         "role": "Illustrative policy replay; not a live dashboard or physical measurement."
-      }
+      },
+      "previewFile": "ridge-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "30690fce2fc4fa973c3f11f02c593507931446363b4907588e1e78ba16fe6878"
     },
     "motion": {
       "sourceSHA256": "51098d2f85ec1bdddd27d4862962191f408be31b4259a6f3e05ff221c5ca8e29",
@@ -502,7 +508,13 @@
         "nativeMasterSHA256": "46d37150faced61a5cb3583d3a6a92d532d4da54c1f64cf3c7d65aa67e93b6b5",
         "renderer": "Inkscape SVG rasterization",
         "role": "Illustrative policy replay; not a live dashboard or physical measurement."
-      }
+      },
+      "previewFile": "motion-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "9bf4f257d894bd1f21215878581b68b89548d4000753cfe95872409dfbc08d4b"
     },
     "vow": {
       "sourceSHA256": "f71f4d8ca56dbba3aaa34e24fbc26204d3149efc876a2aa5010e5b40b795b107",
@@ -529,7 +541,13 @@
         "nativeMasterSHA256": "0d2c00ddb353a3517d83a74a5c5bd83f35994ed89cf69198a08ec45bd5fb3e3f",
         "renderer": "Inkscape SVG rasterization",
         "role": "Illustrative policy replay; not a live dashboard or physical measurement."
-      }
+      },
+      "previewFile": "vow-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "d16880df91e2536099f662a3825d31b3fb43562e1078b0c2dc73c72291925500"
     },
     "fashion": {
       "sourceSHA256": "c61e511e7f565c354c849d55977cac77d8feb10f085ade2a2eef1bf47a720c30",
