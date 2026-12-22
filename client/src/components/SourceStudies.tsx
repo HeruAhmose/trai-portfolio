@@ -17,14 +17,15 @@ export function SourceStudies({ collection }: { collection: keyof typeof groups 
         {group.items.map((item,i)=>{
           const url = import.meta.env.BASE_URL + "studio/" + item.file;
           return (
-            <a key={item.file} className="source-print" href={import.meta.env.BASE_URL + "studio/" + item.uhd} aria-label={"View " + item.title + " as an upscaled 4K image"}>
+            <a key={item.file} className="source-print" href={import.meta.env.BASE_URL + "studio/" + item.uhd} aria-label={"View " + item.title + (collection === "aether" ? " as a native 4K image" : " as an upscaled 4K image")}>
               <img src={url} width={item.width} height={item.height} alt={item.alt} decoding="async" loading="lazy" />
-              <span className="source-index">0{i+1} · 4K upscale ↗</span>
+              <span className="source-index">0{i+1} · {collection === "aether" ? "Native 4K" : "4K upscale"} ↗</span>
               {item.title}
             </a>
           );
         })}
       </div>
+      {collection === "aether" && <a href={import.meta.env.BASE_URL + "studio/aether-original.webp"} target="_blank" rel="noopener noreferrer">Original 1672 × 941 concept ↗</a>}
     </section>
   );
 }

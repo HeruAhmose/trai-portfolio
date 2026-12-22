@@ -1,6 +1,6 @@
 {
   "edition": "First Light",
-  "description": "Concept imagery and illustrated policy replay. Three policy diagrams are newly rendered from native vector artwork at 3840 × 2160. The other twenty scene illustrations match records of 1672 × 941 concept sources and are not verified native UHD. The dialogue and policy outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
+  "description": "Concept imagery and illustrated policy replay. Three policy diagrams are rendered from native vector artwork at 3840 × 2160. The Project Aether standing-wave artwork is a new native 3840 × 2160 Blender render. Nineteen scene illustrations still match records of 1672 × 941 concept sources and are not verified native UHD. The dialogue and policy outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
   "scenes": [
     {
       "id": "aether",
@@ -700,24 +700,56 @@
       ]
     },
     "aether": {
-      "sourceSHA256": "9172dc49c52be34afae56ea857da6a8c2166cc3d759f54595cfd7cf9ee3f3a84",
-      "webSHA256": "f37fad642691ac6335c89fedd3220638d73c6f5d1678682c3ae5626c12855415",
-      "uhdSHA256": "166cfbc35919510c28492b3e17aaee487ba4c4cdf630d6e298363148df938536",
+      "sourceSHA256": "81d6ee650f0e25f6b54f78c7e48e9e7903bbf7e74a878b2065e20bf9c54ed4f0",
+      "webSHA256": "797487cab83fc0227d1c468cb01dfa05206119f24574724d2ef48397e037accc",
+      "uhdSHA256": "f6f44fbd77759212a35e7cfe84b0378ae090bbb32a1b9ea047a24ddabdf3e67c",
       "webFile": "aether.webp",
       "uhdFile": "aether-uhd.webp",
       "sourcePixels": [
-        1672,
-        941
+        3840,
+        2160
       ],
       "deliveryPixels": [
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos",
+      "process": "Original procedurally authored optical-field concept rendered directly in Blender Cycles at 3840 × 2160, 128 samples, 16-bit master; 1672 × 941 responsive WebP and 3840 × 2160 WebP from native source; no upscaling.",
       "webPixels": [
         1672,
         941
-      ]
+      ],
+      "provenance": {
+        "status": "native-blender",
+        "nativeMasterSHA256": "81d6ee650f0e25f6b54f78c7e48e9e7903bbf7e74a878b2065e20bf9c54ed4f0",
+        "sceneSHA256": "f2fff0f80447fa5b70082705d5a071565f071bd0eb4471a4e944a29813a9105f",
+        "renderer": "Blender 4.3.2 Cycles CPU",
+        "renderSamples": 128,
+        "masterBitDepth": 16,
+        "nativeLargerOriginalVerified": true,
+        "role": "Illustrative standing-wave artwork, not physical measurement or experimental data.",
+        "archive": {
+          "sourcePixels": [
+            1672,
+            941
+          ],
+          "sourceSHA256": "9172dc49c52be34afae56ea857da6a8c2166cc3d759f54595cfd7cf9ee3f3a84",
+          "webFile": "aether-original.webp",
+          "webSHA256": "f37fad642691ac6335c89fedd3220638d73c6f5d1678682c3ae5626c12855415",
+          "uhdFile": "aether-original-uhd.webp",
+          "uhdSHA256": "166cfbc35919510c28492b3e17aaee487ba4c4cdf630d6e298363148df938536",
+          "deliveryPixels": [
+            3840,
+            2160
+          ],
+          "process": "Original 1672 × 941 concept and its enlarged UHD export, retained unchanged."
+        }
+      },
+      "previewFile": "aether-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "90ff70ad22ca6b5a007d7129e056010c282fd0c2bdcf861edd3f720f8f832855"
     },
     "harvest": {
       "sourceSHA256": "778d5e94ce3877e4d8a8f0770158e0aea0d8d01502cca6cb777d15bfc24ec4e2",

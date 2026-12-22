@@ -68,7 +68,7 @@ h2{font-size:clamp(46px,6.1vw,248px);line-height:.97;letter-spacing:-.045em;font
 .transport button{width:clamp(40px,3.5vw,100px);justify-content:center}
 .transport svg{width:clamp(28px,2.4vw,86px)}
 #view.clean #still{object-fit:contain}
-#view #still:is([data-id=ridge],[data-id=motion],[data-id=vow]){object-fit:contain}
+#view #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether]){object-fit:contain}
 #view.clean :is(#veil,#story,footer,.brand,#index){opacity:0;pointer-events:none;visibility:hidden}
 #view.clean #fit{background:#05070bbb;padding:.5rem .8rem}
 #tray{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;color:#f6ecd8;padding:0;background:#080a0e;overscroll-behavior:contain}
@@ -127,15 +127,15 @@ h2{font-size:clamp(46px,9.4vw,84px)}
  #view:not(.clean) #veil{background:linear-gradient(#030508e6,transparent 19%,transparent 34%,#030508ac 58%,#040508 74%)}
 }
 /* The policy diagrams carry information: never crop them or overlay story text. */
-#view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow]){mask-image:none}
-#view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow])) #veil{background:none}
+#view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether]){mask-image:none}
+#view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether])) #veil{background:none}
 @media(min-width:1001px) and (min-aspect-ratio:5/4){
- #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow]){left:auto;right:4.2%;top:12%;width:59%;height:74%;object-position:center}
- #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow])) #story{max-width:30vw;align-self:center;padding-bottom:0}
- #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow])) h2{font-size:clamp(38px,4.8vw,180px)}
+ #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether]){left:auto;right:4.2%;top:12%;width:59%;height:74%;object-position:center}
+ #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether])) #story{max-width:30vw;align-self:center;padding-bottom:0}
+ #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether])) h2{font-size:clamp(38px,4.8vw,180px)}
 }
 @media(max-aspect-ratio:4/5){
- #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow]){top:15%;height:35%;object-position:center}
+ #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow],[data-id=aether]){top:15%;height:35%;object-position:center}
 }
 @media(max-height:550px) and (orientation:landscape){
  #view{min-height:100svh}
@@ -586,6 +586,7 @@ const roadPhoto=w=>'../photography/mobility-'+w+'.webp';
 const roadPhotographAlt='Light trails from nighttime traffic on an urban highway.';
 const policyPlates=new Set(['ridge','motion','vow']);
 const isPolicyPlate=s=>policyPlates.has(s.name);
+const isFullField=s=>isPolicyPlate(s)||s.name==='aether';
 const imageAspect=16/9;
 // Use the painted image width, not the whole browser height. A contained wide
 // diagram on a tall phone occupies the phone width, not its full height.
@@ -603,7 +604,7 @@ function artwork(s,pixels,scene=false){
   const width=pixels<=960?960:pixels<=1920?1920:3840;
   return {path:roadPhoto(width),width};
  }
- if(isPolicyPlate(s)&&pixels<=960)return {path:s.name+'-960.webp',width:960};
+ if(isFullField(s)&&pixels<=960)return {path:s.name+'-960.webp',width:960};
  const width=pixels>1672?3840:1672;
  return {path:src(s,width===3840),width};
 }
@@ -797,12 +798,12 @@ async function render(){
  el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
  el('#native-seam-study').hidden=s.id!=='melanina';
  const isRoad=s.id==='road';
- const isPolicy=isPolicyPlate(s);
- el('#info .note').textContent=isPolicy?'Native 4K vector illustration / ':'AI concept art / ';
+ const isPolicy=isPolicyPlate(s), isNativeAether=s.name==='aether';
+ el('#info .note').textContent=isPolicy?'Native 4K vector illustration / ':isNativeAether?'Native 4K Blender artwork / ':'AI concept art / ';
  el('#info .note').hidden=isRoad;el('#download').hidden=isRoad;el('#road-credit').hidden=!isRoad;
  const download=el('#download');
  download.href=src(s,true);
- if(isPolicy){download.removeAttribute('download');download.target='_blank';download.rel='noopener noreferrer';download.textContent='Open 4K image';}
+ if(isPolicy||isNativeAether){download.removeAttribute('download');download.target='_blank';download.rel='noopener noreferrer';download.textContent='Open 4K image';}
  else{download.download='HeruAhmose-'+s.name+'-UHD.webp';download.removeAttribute('target');download.removeAttribute('rel');download.textContent='Enlarged UHD ↓';}
  el('#count').textContent=pad(cursor+1)+' / '+book.length;
  el('#meter').style.width=(cursor+1)*100/book.length+'%';
@@ -991,13 +992,13 @@ function filmFrame(force=false){
  const diagramPixels=Math.ceil(Math.min(projectedBox.width,projectedBox.height*imageAspect)*(devicePixelRatio||1));
  const path=item=>{
   const s=item.shot||book.at(-1);
-  return artwork(s,isPolicyPlate(s)?diagramPixels:screenPixels).path;
+  return artwork(s,isFullField(s)?diagramPixels:screenPixels).path;
  };
  const frame=new Image();
  frame.alt=shot?shot.alt:'The Living Blueprint by HeruAhmose Studios. Lights across the city at dusk.';
  if(shot){
   frame.style.setProperty('--subject',shot.focus+'%');
-  if(isPolicyPlate(shot))frame.className='diagram';
+  if(isFullField(shot))frame.className='diagram';
   else if(['road','arrival','harvest','mobility','bridge','aether','melanina','engine','helm','meridian','couture','melange'].includes(shot.name))frame.className='wide';
  }else frame.className='end';
  frame.src=path(edit[i]);
