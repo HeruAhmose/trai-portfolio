@@ -12,7 +12,7 @@ import { SovereignStarfield } from "@/components/SovereignStarfield";
 import { SovereignNebulaGL } from "@/components/SovereignNebulaGL";
 import { SovereignWorldMap } from "@/components/SovereignWorldMap";
 import { OrganPortal } from "@/components/OrganPortal";
-import { NeuralNetworkViz } from "@/components/NeuralNetworkViz";
+import { CalifiaEvidencePath } from "@/components/CalifiaEvidencePath";
 import { QuantumComputingViz } from "@/components/QuantumComputingViz";
 import { BlockchainVisualization } from "@/components/BlockchainVisualization";
 import { MelangeEvidencePath } from "@/components/MelangeEvidencePath";
@@ -864,12 +864,12 @@ export default function HomeSovereign() {
         <div className="max-w-[1380px] mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-24 items-center">
             <motion.div
-              className="h-[520px] relative"
+              className="min-w-0 relative"
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
             >
-              <NeuralNetworkViz />
+              <CalifiaEvidencePath showPhoto />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 30 }}
