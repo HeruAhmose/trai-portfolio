@@ -90,6 +90,7 @@ assert.match(page, /id="visit-ventures" href="#ventures">Visit the ventures/);
 assert.match(page, /id="worlds" aria-label="Choose a scene"/);
 assert.match(page, /frameGo\.href=shot\?'#'\+shot\.id:'#cover'/);
 assert.match(page, /frameVisit\.href=shot\?shot\.url:'#ventures'/);
+assert.ok(page.includes("frameVisit.textContent=shot?(shot.world==='Queen Califia'?shot.cta:"));
 
 for (const s of scenes.values()) assert.equal(new URL(s.url).protocol, "https:");
 
@@ -163,6 +164,7 @@ assert.deepEqual(inlineStudies, studies.scenes.map(({
   sourceSize, sourceSHA256, webSHA256, backdropSize, backdropSHA256, ...visible
 }) => visible));
 assertRoutes(studies.scenes, studyExpected, "Studies");
+assert.equal(studies.scenes.find(s => s.id === "califia").link, "Try the dispatch exercise");
 assert.match(studiesPage, /el\('#visit'\)\.href=s\.url;el\('#visit'\)\.textContent=s\.link/);
 console.log("Venture route contracts passed for", film.scenes.length, "First Light and", studies.scenes.length, "Studies scenes");
 
