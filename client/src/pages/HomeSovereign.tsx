@@ -15,7 +15,7 @@ import { OrganPortal } from "@/components/OrganPortal";
 import { NeuralNetworkViz } from "@/components/NeuralNetworkViz";
 import { QuantumComputingViz } from "@/components/QuantumComputingViz";
 import { BlockchainVisualization } from "@/components/BlockchainVisualization";
-import { DNAHelix } from "@/components/DNAHelix";
+import { MelangeEvidencePath } from "@/components/MelangeEvidencePath";
 import { AdvancedPhysicsSimulation } from "@/components/AdvancedPhysicsSimulation";
 import { useSovereignSound } from "@/hooks/useSovereignSound";
 import {
@@ -835,9 +835,7 @@ export default function HomeSovereign() {
                 The body as architecture.
               </h2>
               <p className="text-xl text-[#f4f0e6]/55 font-sans leading-relaxed mb-8">
-                True Mélange Φ encodes sovereignty into daily ritual. Affron® 28
-                mg/day. Hempseed-only inputs. Blue-Gold Daily — a 12 oz RTD tea
-                that is the biological heart of the organism.
+                True Mélange Φ is the biological heart of the TRAI organism. Blue-Gold Daily is its proposed first saffron tea. Follow the path from ingredient research through bench development to product-specific verification.
               </p>
               <button
                 onClick={() => handleOrganClick(ORGANS[1])}
@@ -848,13 +846,13 @@ export default function HomeSovereign() {
               </button>
             </div>
             <motion.div
-              className="h-[520px] relative"
+              className="min-w-0 relative"
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <DNAHelix interactive={true} />
+              <MelangeEvidencePath />
             </motion.div>
           </div>
         </div>
