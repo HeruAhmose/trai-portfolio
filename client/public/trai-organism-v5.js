@@ -137,11 +137,15 @@
   right: auto;
   left: max(1rem, env(safe-area-inset-left));
 }
-/* A cinematic modal already covers this launcher. Do not expose a hidden
-   action to keyboard or assistive-technology users until the intro exits. */
-body:has([role="dialog"][aria-modal="true"][aria-label$="introduction"]) .trai-v5-launcher {
-  visibility: hidden;
-  pointer-events: none;
+/* Keep the same world launcher within the intro's focus boundary.
+   Its upper-left anchor leaves the upper-right Skip action unobstructed. */
+[role="dialog"][aria-modal="true"][aria-label$="introduction"] .trai-v5-launcher {
+  position: absolute;
+  right: auto;
+  bottom: auto;
+  left: max(1rem, env(safe-area-inset-left));
+  top: max(1rem, env(safe-area-inset-top));
+  z-index: 30;
 }
 
 .trai-v5-launcher:hover {
@@ -2552,8 +2556,16 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     });
   }
 
+  function syncLauncherToIntroduction() {
+    if (!state.launcher) return;
+    var intro = document.querySelector('[role="dialog"][aria-modal="true"][aria-label$="introduction"]');
+    var mount = intro || document.body;
+    if (state.launcher.parentNode !== mount) mount.appendChild(state.launcher);
+  }
+
   function observeAnchors() {
     var observer = new MutationObserver(function (records) {
+      syncLauncherToIntroduction();
       records.forEach(function (record) {
         record.addedNodes.forEach(function (node) {
           if (node.nodeType === Node.ELEMENT_NODE) {
@@ -2636,6 +2648,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     rewriteAnchors(document);
     buildPortal();
     buildLauncher();
+    syncLauncherToIntroduction();
     preconnectWorlds();
     observeAnchors();
 
