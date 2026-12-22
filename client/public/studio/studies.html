@@ -308,14 +308,14 @@ const collections={
     ]
   },
   "aether": {
-    "tag": "Project Aether  /  AI concept art",
+    "tag": "Project Aether / Native 4K optical artwork",
     "title": "Where the light holds still",
-    "text": "Two ribbons seem to breathe around a fixed point. This artistic interpretation of resonance introduces a question for Project Aether. Where does motion give way to stillness?",
+    "text": "Blue envelopes and golden paths converge at five fixed points. The new native 4K render interprets standing-wave geometry through light, not experimental measurement.",
     "items": [
       {
         "file": "aether.webp",
         "uhd": "aether-uhd.webp",
-        "title": "Resonance",
+        "title": "Confluence",
         "alt": "Symmetric blue and gold waves converge at a luminous center.",
         "width": 1672,
         "height": 941
@@ -413,13 +413,16 @@ const chapters=Object.entries(collections).map(([id,data])=>{
  section.setAttribute('aria-labelledby',h.id);
  title.append(make('span',null,data.tag),h);
  const detail=make('div'),link=make('a',null,'View the design study ↑');
- link.href='#'+id;
+ link.href=id==='aether'?'index.html#aether':'#'+id;
+ if(id==='aether')link.textContent='Open the Aether scene ↗';
  link.onclick=e=>{
+  if(id==='aether')return;
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   if(location.hash==='#'+id){e.preventDefault();focusStudyHeading()}
   else archiveReturn='#'+id;
  };
  detail.append(make('p',null,data.text),link);
+ if(id==='aether'){const archive=make('a',null,'Original 1672 × 941 concept ↗');archive.href='aether-original.webp';archive.target='_blank';archive.rel='noopener noreferrer';detail.append(archive);}
  head.append(title,detail);
  const strip=make('div','source-frames');
  strip.style.setProperty('--count',data.items.length);
@@ -431,7 +434,7 @@ const chapters=Object.entries(collections).map(([id,data])=>{
   button.append(img,make('span','source-index','0'+(i+1)+'　↗'),item.title);
   button.onclick=()=>{
    openImage(item.uhd,item.alt);
-   el('#desc').textContent=item.title+' · AI concept art';
+   el('#desc').textContent=item.title+(id==='aether'?' · Native 4K optical artwork':' · AI concept art');
    modal.showModal();
   };
   strip.append(button);

@@ -822,6 +822,15 @@ async function auditStudioResponsiveArtwork(viewport) {
     const image = document.querySelector("#still");
     return image?.dataset.id === "motion" && image.complete && image.naturalWidth === 960;
   })()`);
+  await evaluate('location.hash = "aether"');
+  await waitFor("native Aether optical field preview", `(() => {
+    const image = document.querySelector("#still"), link = document.querySelector("#download");
+    return image?.dataset.id === "aether" && image.complete && image.naturalWidth === 960 &&
+      image.src.endsWith("/aether-960.webp") && getComputedStyle(image).objectFit === "contain" &&
+      link.target === "_blank" && link.href.endsWith("/aether-uhd.webp") &&
+      document.querySelector("#info .note").textContent.includes("Native 4K Blender artwork") &&
+      document.documentElement.scrollWidth === document.documentElement.clientWidth;
+  })()`);
   const routeIssues = report.runtimeIssues.slice(issueStart);
   if (routeIssues.length) recordFailure(check, "Studio runtime or network errors", routeIssues);
   report.checks.push({
@@ -914,3 +923,4 @@ try {
   process.exitCode = 1;
   socket?.close();
 }
+

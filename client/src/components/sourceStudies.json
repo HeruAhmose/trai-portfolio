@@ -76,14 +76,14 @@
     ]
   },
   "aether": {
-    "tag": "Project Aether  /  AI concept art",
+    "tag": "Project Aether / Native 4K optical artwork",
     "title": "Where the light holds still",
-    "text": "Two ribbons seem to breathe around a fixed point. This artistic interpretation of resonance introduces a question for Project Aether. Where does motion give way to stillness?",
+    "text": "Blue envelopes and golden paths converge at five fixed points. The new native 4K render interprets standing-wave geometry through light, not experimental measurement.",
     "items": [
       {
         "file": "aether.webp",
         "uhd": "aether-uhd.webp",
-        "title": "Resonance",
+        "title": "Confluence",
         "alt": "Symmetric blue and gold waves converge at a luminous center.",
         "width": 1672,
         "height": 941
