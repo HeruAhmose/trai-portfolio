@@ -1,6 +1,7 @@
 import { DispatchStory } from "@/components/DispatchStory";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { MobilityMap } from "@/components/MobilityEvidenceMap";
 import { VesselNetworkVisual } from "@/components/OrganVisuals";
 import { Link } from "wouter";
 
@@ -31,55 +32,6 @@ const ROUTES = [
   },
 ] as const;
 
-function MobilityField({ active }: { active: number }) {
-  return (
-    <div
-      className="relative aspect-[16/11] overflow-hidden border bg-[#03080d]"
-      style={{ borderColor: "#1f66ad" }}
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_28%,rgba(31,102,173,.18),transparent_27%),linear-gradient(180deg,rgba(6,17,29,.15),rgba(6,17,29,.88))]" />
-      {[18, 36, 54, 72].map((top, i) => (
-        <motion.div
-          key={top}
-          className="absolute left-[9%] right-[9%] h-px bg-gradient-to-r from-transparent via-[#7bc4ff]/45 to-transparent"
-          style={{ top: `${top}%`, rotate: `${i % 2 ? -4 : 5}deg` }}
-          animate={{
-            opacity: i === active ? [0.35, 0.9, 0.35] : 0.17,
-            scaleX: i === active ? [0.72, 1, 0.82] : 0.78,
-          }}
-          transition={{ duration: 3.8, repeat: Infinity }}
-        />
-      ))}
-      {Array.from({ length: 11 }).map((_, i) => (
-        <motion.span
-          key={i}
-          className="absolute h-2 w-2 rounded-full border border-[#d8aa43]/60 bg-[#08111a]"
-          style={{
-            left: `${10 + ((i * 8) % 78)}%`,
-            top: `${20 + ((i * 17) % 60)}%`,
-          }}
-          animate={{
-            boxShadow: [
-              "0 0 0 rgba(216,170,67,0)",
-              "0 0 18px rgba(216,170,67,.35)",
-              "0 0 0 rgba(216,170,67,0)",
-            ],
-          }}
-          transition={{
-            duration: 3 + (i % 4),
-            repeat: Infinity,
-            delay: i * 0.12,
-          }}
-        />
-      ))}
-      <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-white/28">
-        <span>proposed launch model</span>
-        <span>clients · routes · fleet</span>
-      </div>
-    </div>
-  );
-}
-
 export default function MelaNation() {
   const [active, setActive] = useState(0);
   return (
@@ -109,7 +61,7 @@ export default function MelaNation() {
               {ROUTES.map((route, i) => (
                 <button
                   key={route.id}
-                  aria-pressed={active === i} onClick={() => setActive(i)}
+                  data-mobility-route={i} aria-pressed={active === i} onClick={() => setActive(i)}
                   className={`w-full border px-5 py-5 text-left transition ${active === i ? "border-[#7bc4ff]/45 bg-[#7bc4ff]/[.06]" : "border-white/10 hover:border-white/20"}`}
                 >
                   <div className="flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-white/30">
@@ -125,8 +77,8 @@ export default function MelaNation() {
                 </button>
               ))}
             </div>
-            <div className="route-field">
-              <MobilityField active={active} />
+            <div className="mobility-field">
+              <MobilityMap active={active} />
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
@@ -192,7 +144,7 @@ export default function MelaNation() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#06111d] py-28">
+      <section id="next-route" className="relative overflow-hidden bg-[#06111d] py-28 scroll-mt-24">
         <div className="absolute inset-0 opacity-38">
           <VesselNetworkVisual />
         </div>
@@ -211,6 +163,11 @@ export default function MelaNation() {
             <p className="mb-8 text-lg leading-8 text-white/52">
               Imagine a device on its way to a TechBridge hub, a case of True Mélange Φ for a neighborhood shop or a MeLaNiNa return heading back to the maker. Each trip asks what the future streets of Nu Ta Meri should make easier.
             </p>
+            <div className="mb-6 flex flex-wrap gap-3" aria-label="Related ventures">
+              <Link href="/community" className="min-h-12 inline-flex items-center text-[#afd9ff] underline">TechBridge ↗</Link>
+              <Link href="/true-melange" className="min-h-12 inline-flex items-center text-[#afd9ff] underline">True Mélange Φ ↗</Link>
+              <Link href="/melanina" className="min-h-12 inline-flex items-center text-[#afd9ff] underline">MeLaNiNa ↗</Link>
+            </div>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/nu-ta-meri"

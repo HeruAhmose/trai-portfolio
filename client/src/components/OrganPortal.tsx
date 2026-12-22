@@ -4,7 +4,7 @@ import { NeuralNetworkViz } from "./NeuralNetworkViz";
 import { QuantumComputingViz } from "./QuantumComputingViz";
 import { BlockchainVisualization } from "./BlockchainVisualization";
 import { MelangeEvidencePath } from "./MelangeEvidencePath";
-import { AdvancedPhysicsSimulation } from "./AdvancedPhysicsSimulation";
+import { MobilityEvidenceMap } from "./MobilityEvidenceMap";
 import AMCVisualization from "./AMCVisualization";
 
 interface OrganData {
@@ -84,16 +84,16 @@ const ORGAN_CONTENT: Record<
   "04": {
     tagline: "The blood vessels. Moving what the heart makes.",
     facts: [
-      "Last-mile logistics and community access infrastructure",
-      "Resilient distribution routes for TRAI organ products",
+      "Proposed last-mile logistics and community access infrastructure",
+      "Proposed distribution routes for TRAI venture products when available",
       "Community mobility sovereignty — not extraction, circulation",
-      "Designed to serve the Triangle Area (Durham, Raleigh, Chapel Hill)",
-      "Coordinates with TechBridge for digital access delivery",
-      "Employee-ownership pathway built into operating structure",
+      "North Carolina early-development concept; launch geography remains subject to source reconciliation",
+      "Proposed coordination with TechBridge for digital access delivery",
+      "Employee-ownership pathway is proposed rather than an established benefit",
     ],
     status: "Concept Stage · Structuring",
     statusColor: "#e85d3a",
-    viz: <AdvancedPhysicsSimulation />,
+    viz: <MobilityEvidenceMap />,
     color: "#e85d3a",
   },
   "05": {
