@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { readFileSync } from "node:fs";
+import { createContext, runInContext } from "node:vm";
 
 const args = process.argv.slice(2);
 const supplied = args.find(arg => arg.startsWith("--public="));
@@ -221,4 +222,27 @@ assert.match(page, /fit==='contain'\?Math\.min\(box\.width,box\.height\*imageAsp
 assert.match(page, /if\(desired\.width<=activeArtwork\.width\)return/);
 assert.match(page, /artwork\(s,scenePixels\(s\),true\)/);
 assert.match(page, /download\.textContent='Enlarged UHD ↓'/);
+// Execute the actual pure sizing/asset-selection helpers under deterministic
+// synthetic painted-box scenarios, without browser networking.
+const sizeCode = page.split("const policyPlates=")[1].split("let activeArtwork=")[0];
+const sizing = {
+  media: null, devicePixelRatio: 2,
+  still: { dataset: { id: "before" }, getBoundingClientRect: () => ({ width: 390, height: 423 }) },
+  getComputedStyle: () => ({ objectFit: "contain" }),
+  src: (s, high = false) => s.name + (high ? "-uhd" : "") + ".webp",
+  roadPhoto: width => "mobility-" + width + ".webp",
+};
+const context = createContext(sizing, { codeGeneration: { strings: false, wasm: false } });
+runInContext("const policyPlates=" + sizeCode + "\n;globalThis.pick = artwork;globalThis.measure = scenePixels;", context, { timeout: 500 });
+assert.equal(sizing.measure({ id: "ridge" }), 780);
+assert.equal(sizing.still.dataset.id, "before");
+sizing.getComputedStyle = () => ({ objectFit: "cover" });
+assert.equal(sizing.measure({ id: "ridge" }), 1504);
+assert.equal(sizing.pick({ id: "ridge", name: "ridge" }, 960, true).width, 960);
+assert.equal(sizing.pick({ id: "ridge", name: "ridge" }, 961, true).width, 1672);
+assert.equal(sizing.pick({ id: "ridge", name: "ridge" }, 1673, true).width, 3840);
+assert.equal(sizing.pick({ id: "bridge", name: "bridge" }, 1664, true).width, 1672);
+assert.equal(sizing.pick({ id: "road", name: "road" }, 1920, true).width, 1920);
+assert.equal(sizing.pick({ id: "road", name: "road" }, 1921, true).width, 3840);
+assert.equal(sizing.pick({ id: "road", name: "road" }, 960, false).path, "road.webp");
 console.log("First Light passed",scenes.size,"UHD scenes across",worlds.size,"subjects");
