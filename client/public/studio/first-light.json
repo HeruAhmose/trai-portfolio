@@ -1,6 +1,6 @@
 {
   "edition": "First Light",
-  "description": "Concept imagery and illustrated policy replay. Known 1672 × 941 originals were upscaled. Original sizes of the replacement replay and additional delivery illustrations are unverified. The dialogue and policy outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
+  "description": "Concept imagery and illustrated policy replay. Three policy diagrams are newly rendered from native vector artwork at 3840 × 2160. The other twenty scene illustrations match records of 1672 × 941 concept sources and are not verified native UHD. The dialogue and policy outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
   "scenes": [
     {
       "id": "aether",
@@ -189,7 +189,7 @@
       "tag": "Policy replay",
       "title": "Who can ask?",
       "text": "A warning lights up at dispatch. A viewer submits a proposal to isolate the workstation. The confidence score reads 0.96. Queen Califia’s policy checks the viewer’s role first and refuses the request.",
-      "focus": 69,
+      "focus": 50,
       "alt": "A role check denies the request because the viewer lacks analyst privileges.",
       "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
       "cta": "Try the dispatch exercise"
@@ -201,7 +201,7 @@
       "tag": "Policy replay",
       "title": "One hundredth short",
       "text": "An analyst tries at 0.91. The policy floor in this exercise is 0.92. At that next hundredth the request can reach a human reviewer.",
-      "focus": 69,
+      "focus": 50,
       "alt": "A circular scale places 0.91 below the 0.92 confidence floor.",
       "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
       "cta": "Try the dispatch exercise"
@@ -213,7 +213,7 @@
       "tag": "Policy replay",
       "title": "A change in the record",
       "text": "Four test decisions pass the audit check. Change a single score in a copy and run the check again. It finds the break at the second record.",
-      "focus": 69,
+      "focus": 50,
       "alt": "Four verified records form a linked golden orbit.",
       "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
       "cta": "Try the dispatch exercise"
@@ -281,12 +281,15 @@
   ],
   "assets": {
     "califia": {
-      "sourceSHA256": null,
+      "sourceSHA256": "3f475c2d665201d2d842bbcfae3b9634e4e53092bb8f98c2895a7da16ce82827",
       "webSHA256": "e1388c9b5905444951e468fbbdf87323215f2ad325fc708ad25aaee744e38c63",
       "uhdSHA256": "a206c59384bf9ff965e0f023e2560dd2980878ce7f5d9dfff05e51f9cf4882ee",
       "webFile": "califia.webp",
       "uhdFile": "califia-uhd.webp",
-      "sourcePixels": null,
+      "sourcePixels": [
+        1672,
+        941
+      ],
       "webPixels": [
         1672,
         941
@@ -295,12 +298,16 @@
         3840,
         2160
       ],
-      "process": "Responsive WebP exports; original source not independently verified",
+      "process": "Matching 1672 × 941 archive image recovered; UHD delivery is not verified native detail.",
       "provenance": {
-        "status": "original-unverified",
+        "status": "matching-archive-raster",
         "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
         "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
-        "role": "replacement policy replay illustration"
+        "role": "replacement policy replay illustration",
+        "sourceTitle": "Blue-Hour Review with Queen Califia.png",
+        "compositionCorrelationAt256x144": 0.99979846,
+        "meanAbsoluteRgbErrorAt256x144": 0.47069,
+        "nativeLargerOriginalVerified": false
       }
     },
     "nutameri": {
@@ -444,12 +451,15 @@
       ]
     },
     "ridge": {
-      "sourceSHA256": null,
-      "webSHA256": "ad8bf69bfac8866ae5fb6adf8189f85c76ed790c2cab595481a635298d540c19",
-      "uhdSHA256": "cf2da08d56a815dd4d16d6a2260532b46975d518b7a060ea1c1e6adbe99e975d",
+      "sourceSHA256": "546e352bd7673a3659fa894b00bf43db5a40655cc0ae4f9fcb1ff90fc915eb70",
+      "webSHA256": "6f98e71357f65dab2b46998955551353a97080d069a032287ce6f7fff2ab231b",
+      "uhdSHA256": "6b94a4bcbcb34ee9c2e48aa366390539646bcaaa7231ae99b61e3c60a65cd897",
       "webFile": "ridge.webp",
       "uhdFile": "ridge-uhd.webp",
-      "sourcePixels": null,
+      "sourcePixels": [
+        3840,
+        2160
+      ],
       "webPixels": [
         1672,
         941
@@ -458,21 +468,25 @@
         3840,
         2160
       ],
-      "process": "Responsive WebP exports; original source not independently verified",
+      "process": "Vector artwork rasterized directly at 3840 × 2160; responsive WebP derived from native master; no upscaling.",
       "provenance": {
-        "status": "original-unverified",
-        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
-        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
-        "role": "replacement policy replay illustration"
+        "status": "native-vector",
+        "sourceFile": "sources/policy-ridge.svg",
+        "nativeMasterSHA256": "ccd31f5ebddc18632efc9079e6d9842c7c0ebcfc6f5e41b165376f1668a18cc1",
+        "renderer": "Inkscape SVG rasterization",
+        "role": "Illustrative policy replay; not a live dashboard or physical measurement."
       }
     },
     "motion": {
-      "sourceSHA256": null,
-      "webSHA256": "81a47f3a3eec7353f9c579cc0550ce26151e642522e29168ca889fc79512d142",
-      "uhdSHA256": "646be81a2639fcad84d5115b050156c60653e0b02782bb705ecbc099a817ea4a",
+      "sourceSHA256": "51098d2f85ec1bdddd27d4862962191f408be31b4259a6f3e05ff221c5ca8e29",
+      "webSHA256": "1d180629ea29da57a0ece985a9e3840db5b2b0de5ad278d6a32e68c8a21b09ec",
+      "uhdSHA256": "534fce4bfae3397df4d30a542894fa9137004944246b2783ba52432c818625fa",
       "webFile": "motion.webp",
       "uhdFile": "motion-uhd.webp",
-      "sourcePixels": null,
+      "sourcePixels": [
+        3840,
+        2160
+      ],
       "webPixels": [
         1672,
         941
@@ -481,21 +495,25 @@
         3840,
         2160
       ],
-      "process": "Responsive WebP exports; original source not independently verified",
+      "process": "Vector artwork rasterized directly at 3840 × 2160; responsive WebP derived from native master; no upscaling.",
       "provenance": {
-        "status": "original-unverified",
-        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
-        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
-        "role": "replacement policy replay illustration"
+        "status": "native-vector",
+        "sourceFile": "sources/policy-motion.svg",
+        "nativeMasterSHA256": "46d37150faced61a5cb3583d3a6a92d532d4da54c1f64cf3c7d65aa67e93b6b5",
+        "renderer": "Inkscape SVG rasterization",
+        "role": "Illustrative policy replay; not a live dashboard or physical measurement."
       }
     },
     "vow": {
-      "sourceSHA256": null,
-      "webSHA256": "b9fec73660d58a53d134cdddea7c69f7a705f89cc6caf752f3f8858a1e10b8d5",
-      "uhdSHA256": "af3b2aeae58eaff4067f7007b0195110b066a7b9d8164b13cb7df00c342f2f77",
+      "sourceSHA256": "f71f4d8ca56dbba3aaa34e24fbc26204d3149efc876a2aa5010e5b40b795b107",
+      "webSHA256": "ec134abbdc002885d9220d1cee7ce9fe386f813090c91aa56655439dc9951bd6",
+      "uhdSHA256": "9ad69ce13c4cb2169f9aa828ef1316b9355fc018d47f4cdb6dd564b443d04e0a",
       "webFile": "vow.webp",
       "uhdFile": "vow-uhd.webp",
-      "sourcePixels": null,
+      "sourcePixels": [
+        3840,
+        2160
+      ],
       "webPixels": [
         1672,
         941
@@ -504,12 +522,13 @@
         3840,
         2160
       ],
-      "process": "Responsive WebP exports; original source not independently verified",
+      "process": "Vector artwork rasterized directly at 3840 × 2160; responsive WebP derived from native master; no upscaling.",
       "provenance": {
-        "status": "original-unverified",
-        "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
-        "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
-        "role": "replacement policy replay illustration"
+        "status": "native-vector",
+        "sourceFile": "sources/policy-vow.svg",
+        "nativeMasterSHA256": "0d2c00ddb353a3517d83a74a5c5bd83f35994ed89cf69198a08ec45bd5fb3e3f",
+        "renderer": "Inkscape SVG rasterization",
+        "role": "Illustrative policy replay; not a live dashboard or physical measurement."
       }
     },
     "fashion": {
@@ -573,12 +592,15 @@
       ]
     },
     "crown": {
-      "sourceSHA256": null,
+      "sourceSHA256": "284fe66ba19cb48f769ba94801838726ecb761130106098bad76723c864ef7f7",
       "webSHA256": "03e5c477b57a593497afe1b58fba6da7a799b3c43eb3b1a2f2b85b69cb3252f5",
       "uhdSHA256": "aa3a58b31bb8d6250926d729f686a9d85dc19d6ade1a7d56aac55057bc4478f4",
       "webFile": "crown.webp",
       "uhdFile": "crown-uhd.webp",
-      "sourcePixels": null,
+      "sourcePixels": [
+        1672,
+        941
+      ],
       "webPixels": [
         1672,
         941
@@ -587,12 +609,16 @@
         3840,
         2160
       ],
-      "process": "Responsive WebP exports; original source not independently verified",
+      "process": "Matching 1672 × 941 archive image recovered; UHD delivery is not verified native detail.",
       "provenance": {
-        "status": "original-unverified",
+        "status": "matching-archive-raster",
         "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
         "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
-        "role": "replacement policy replay illustration"
+        "role": "replacement policy replay illustration",
+        "sourceTitle": "Golden Circuit Oracle in the Server Glow.png",
+        "compositionCorrelationAt256x144": 0.99947116,
+        "meanAbsoluteRgbErrorAt256x144": 0.57267,
+        "nativeLargerOriginalVerified": false
       }
     },
     "couture": {
@@ -716,12 +742,15 @@
       ]
     },
     "road": {
-      "sourceSHA256": null,
+      "sourceSHA256": "cee52ecdbe580d18f5c0cfca5763caebcb93d86e1f25cc6062da6dae5cc20a0b",
       "webSHA256": "13f4afdcd2ab7bd8214428110b18a519c3422a961d6e912c996ddda041a2d320",
       "uhdSHA256": "bdb835281cb703f4707e5457a80fe2e25f0a45424c394ef4abc6401645087a7e",
       "webFile": "road.webp",
       "uhdFile": "road-uhd.webp",
-      "sourcePixels": null,
+      "sourcePixels": [
+        1672,
+        941
+      ],
       "webPixels": [
         1672,
         941
@@ -730,21 +759,28 @@
         3840,
         2160
       ],
-      "process": "Responsive WebP exports; original source not independently verified",
+      "process": "Matching 1672 × 941 archive image recovered; UHD delivery is not verified native detail.",
       "provenance": {
-        "status": "original-unverified",
+        "status": "matching-archive-raster",
         "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
         "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
-        "role": "added delivery illustration"
+        "role": "added delivery illustration",
+        "sourceTitle": "Mela Nation Delivery Truck at Dusk.png",
+        "compositionCorrelationAt256x144": 0.9997835,
+        "meanAbsoluteRgbErrorAt256x144": 0.58494,
+        "nativeLargerOriginalVerified": false
       }
     },
     "arrival": {
-      "sourceSHA256": null,
+      "sourceSHA256": "a2d4c0e474ccad41e3ee4d5f391d69cbccadee340b138d244a9ec3e2320858b4",
       "webSHA256": "4686a98e8c5ab805377f9427d408a4b36f3747f737ec32e3bef8b697dda9ea1b",
       "uhdSHA256": "e1a8a494fda7e306f1cee3ea378a664d4c4976acfce43b2c863fc7986960c32f",
       "webFile": "arrival.webp",
       "uhdFile": "arrival-uhd.webp",
-      "sourcePixels": null,
+      "sourcePixels": [
+        1672,
+        941
+      ],
       "webPixels": [
         1672,
         941
@@ -753,12 +789,16 @@
         3840,
         2160
       ],
-      "process": "Responsive WebP exports; original source not independently verified",
+      "process": "Matching 1672 × 941 archive image recovered; UHD delivery is not verified native detail.",
       "provenance": {
-        "status": "original-unverified",
+        "status": "matching-archive-raster",
         "introducedIn": "https://github.com/HeruAhmose/trai-portfolio/pull/93",
         "commit": "https://github.com/HeruAhmose/trai-portfolio/commit/e3639c31d84fae3a7dc0f9c99ab4f7064bfc6a11",
-        "role": "added delivery illustration"
+        "role": "added delivery illustration",
+        "sourceTitle": "Black jacket, bronze triangle, blue hour.png",
+        "compositionCorrelationAt256x144": 0.99987418,
+        "meanAbsoluteRgbErrorAt256x144": 0.54555,
+        "nativeLargerOriginalVerified": false
       }
     }
   },

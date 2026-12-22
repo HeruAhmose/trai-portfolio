@@ -67,6 +67,7 @@ h2{font-size:clamp(46px,6.1vw,248px);line-height:.97;letter-spacing:-.045em;font
 .transport button{width:clamp(40px,3.5vw,100px);justify-content:center}
 .transport svg{width:clamp(28px,2.4vw,86px)}
 #view.clean #still{object-fit:contain}
+#view #still:is([data-id=ridge],[data-id=motion],[data-id=vow]){object-fit:contain}
 #view.clean :is(#veil,#story,footer,.brand,#index){opacity:0;pointer-events:none;visibility:hidden}
 #view.clean #fit{background:#05070bbb;padding:.5rem .8rem}
 #tray{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;color:#f6ecd8;padding:0;background:#080a0e;overscroll-behavior:contain}
@@ -124,6 +125,17 @@ h2{font-size:clamp(46px,9.4vw,84px)}
  #view:not(.clean) #still[data-id=melanina]{height:61%;top:8%}
  #view:not(.clean) #veil{background:linear-gradient(#030508e6,transparent 19%,transparent 34%,#030508ac 58%,#040508 74%)}
 }
+/* The policy diagrams carry information: never crop them or overlay story text. */
+#view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow]){mask-image:none}
+#view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow])) #veil{background:none}
+@media(min-width:1001px) and (min-aspect-ratio:5/4){
+ #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow]){left:auto;right:4.2%;top:12%;width:59%;height:74%;object-position:center}
+ #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow])) #story{max-width:30vw;align-self:center;padding-bottom:0}
+ #view:not(.clean):has(#still:is([data-id=ridge],[data-id=motion],[data-id=vow])) h2{font-size:clamp(38px,4.8vw,180px)}
+}
+@media(max-aspect-ratio:4/5){
+ #view:not(.clean) #still:is([data-id=ridge],[data-id=motion],[data-id=vow]){top:15%;height:35%;object-position:center}
+}
 @media(max-height:550px) and (orientation:landscape){
  #view{min-height:100svh}
  #view header,#view footer{padding-block:2px}
@@ -156,7 +168,7 @@ body:has(#screen[open]){overflow:hidden}
  #screen[open]{grid-template-rows:auto minmax(0,1fr) auto auto}
  #screen #projection img{object-fit:cover;object-position:var(--subject,50%) center;height:min(100%,127vw);margin:auto;mask-image:linear-gradient(transparent,#000 10%,#000 85%,transparent 100%)}
  #screen #projection img.wide{height:min(100%,80vw);object-position:center}
- #screen #projection img.end{height:100%;object-fit:contain;mask-image:none}
+ #screen #projection img.end,#screen #projection img.diagram{height:100%;object-fit:contain;mask-image:none}
  #screen #shotName{display:block;font-size:clamp(25px,6.8vw,52px);padding:0 .6em .15em;text-align:center;text-wrap:balance}
  #screen #frameGo{color:#f4d096;border:0;font:500 clamp(10px,2.7vw,18px)/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em}
  #screen footer{border-top:none;padding-top:0;gap:.48rem}
@@ -282,7 +294,7 @@ html,.brand,#screen{font-family:"Archive Serif",Georgia,serif}
 <dialog id="tray" aria-label="All scenes"><header><a class="brand" href="#cover"><svg class="emblem" aria-hidden="true"><use href="#seal"/></svg>First Light</a><div class="traytools"><a class="micro" id="studies">Design studies ↗</a><button class="micro" id="close" aria-label="Close scene index"><span>Close</span> ×</button></div></header><nav id="frames" aria-label="Scene index"></nav></dialog>
 
 <dialog id="screen" aria-label="First Light, a visual study of concept stills with instrumental music">
- <header><span class="micro">First Light</span><span class="footnote micro">AI concept art · Original score · 1 min</span><button class="micro" id="leave" autofocus>Close <span aria-hidden="true" class="close-x">×</span></button></header>
+ <header><span class="micro">First Light</span><span class="footnote micro">Illustrated replay · Original score · 1 min</span><button class="micro" id="leave" autofocus>Close <span aria-hidden="true" class="close-x">×</span></button></header>
  <div id="projection"></div><p id="shotName"></p>
  <footer><div class="frame-links"><a id="frameGo" href="#aether" aria-label="Open scene: Project Aether">Open scene</a><a id="frameVisit" href="https://heruahmose.github.io/trai-portfolio/research/#aether-resonance-lab">Visit Project Aether</a></div><audio controls preload="none" id="score" aria-label="Play, pause, seek or mute First Light"></audio><span id="filmStatus" class="micro">01 / 23</span></footer>
 </dialog>
@@ -476,7 +488,7 @@ const book=[
     "tag": "Policy replay",
     "title": "Who can ask?",
     "text": "A warning lights up at dispatch. A viewer submits a proposal to isolate the workstation. The confidence score reads 0.96. Queen Califia’s policy checks the viewer’s role first and refuses the request.",
-    "focus": 69,
+    "focus": 50,
     "alt": "A role check denies the request because the viewer lacks analyst privileges.",
     "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
     "cta": "Try the dispatch exercise"
@@ -488,7 +500,7 @@ const book=[
     "tag": "Policy replay",
     "title": "One hundredth short",
     "text": "An analyst tries at 0.91. The policy floor in this exercise is 0.92. At that next hundredth the request can reach a human reviewer.",
-    "focus": 69,
+    "focus": 50,
     "alt": "A circular scale places 0.91 below the 0.92 confidence floor.",
     "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
     "cta": "Try the dispatch exercise"
@@ -500,7 +512,7 @@ const book=[
     "tag": "Policy replay",
     "title": "A change in the record",
     "text": "Four test decisions pass the audit check. Change a single score in a copy and run the check again. It finds the break at the second record.",
-    "focus": 69,
+    "focus": 50,
     "alt": "Four verified records form a linked golden orbit.",
     "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
     "cta": "Try the dispatch exercise"
@@ -741,8 +753,13 @@ async function render(){
  el('#visit').href=s.url;el('#visit').textContent=s.cta+'  ↗';
  el('#native-seam-study').hidden=s.id!=='melanina';
  const isRoad=s.id==='road';
+ const isPolicy=['ridge','motion','vow'].includes(s.id);
+ el('#info .note').textContent=isPolicy?'Native 4K vector illustration / ':'AI concept art / ';
  el('#info .note').hidden=isRoad;el('#download').hidden=isRoad;el('#road-credit').hidden=!isRoad;
- el('#download').href=src(s,true);el('#download').download='HeruAhmose-'+s.name+'-UHD.webp';
+ const download=el('#download');
+ download.href=src(s,true);
+ if(isPolicy){download.removeAttribute('download');download.target='_blank';download.rel='noopener noreferrer';download.textContent='Open 4K image';}
+ else{download.download='HeruAhmose-'+s.name+'-UHD.webp';download.removeAttribute('target');download.removeAttribute('rel');download.textContent='UHD WebP ↓';}
  el('#count').textContent=pad(cursor+1)+' / '+book.length;
  el('#meter').style.width=(cursor+1)*100/book.length+'%';
  if(focusPickedScene)focusSceneTitle();
@@ -924,7 +941,8 @@ function filmFrame(force=false){
  frame.alt=shot?shot.alt:'The Living Blueprint by HeruAhmose Studios. Lights across the city at dusk.';
  if(shot){
   frame.style.setProperty('--subject',shot.focus+'%');
-  if(['vow','motion','ridge','road','arrival','harvest','mobility','bridge','aether','melanina','engine','helm','meridian','couture','melange'].includes(shot.name))frame.className='wide';
+  if(['vow','motion','ridge'].includes(shot.name))frame.className='diagram';
+  else if(['road','arrival','harvest','mobility','bridge','aether','melanina','engine','helm','meridian','couture','melange'].includes(shot.name))frame.className='wide';
  }else frame.className='end';
  frame.src=path(edit[i]);
  pending=edit.slice(i+1,i+3).map(item=>{const next=new Image();next.src=path(item);return next});
