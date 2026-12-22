@@ -890,6 +890,24 @@ async function auditStudioResponsiveArtwork(viewport) {
       }
     }
   }
+  await evaluate('location.hash = "tamerian"');
+  await waitFor("Cut Edge whole field and native master", `(() => {
+    const image = document.querySelector("#still"), link = document.querySelector("#download");
+    return image?.dataset.id === "tamerian" && image.complete && image.naturalWidth === 960 &&
+      image.src.endsWith("/tamerian-960.webp") && getComputedStyle(image).objectFit === "contain" &&
+      link?.target === "_blank" && link.href.endsWith("/tamerian-uhd.webp") &&
+      document.querySelector("#info .note").textContent.includes("Native 4K Blender artwork") &&
+      document.documentElement.scrollWidth === document.documentElement.clientWidth;
+  })()`);
+  if (!viewport.mobile) {
+    await evaluate('document.querySelector("#fit").click()');
+    await waitFor("Cut Edge full-frame inspection resolution upgrade", `(() => {
+      const image = document.querySelector("#still");
+      return image?.dataset.id === "tamerian" && image.complete && image.naturalWidth === 1672 &&
+        document.querySelector("#view").classList.contains("clean");
+    })()`);
+    await evaluate('document.querySelector("#fit").click()');
+  }
   const routeIssues = report.runtimeIssues.slice(issueStart);
   if (routeIssues.length) recordFailure(check, "Studio runtime or network errors", routeIssues);
   report.checks.push({
