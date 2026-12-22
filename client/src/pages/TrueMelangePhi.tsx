@@ -46,13 +46,13 @@ const PHI_LAYERS = [
     id: "Φ-13",
     name: "BioDelivery Shell",
     color: "#3a5a8c",
-    desc: "Emulsion system for the Daily SKU. Hemp-CNC Pickering emulsion in development for advanced lanes.",
+    desc: "The Daily concept has a proposed delivery layer. Advanced delivery research is separate and not part of the consumer formulation.",
   },
   {
     id: "Blue Veil",
     name: "The Blue Veil",
     color: "#1a5a8c",
-    desc: "Galdieria extract blue (21 CFR 73.167) — primary colorant. Butterfly pea flower (21 CFR 73.69) — secondary accent. Gardenia blue excluded (soy allergen, less stable).",
+    desc: "Blue color is a sensory design choice. Colorant identity, applicable food-use category and stability remain subject to qualified review.",
   },
   {
     id: "Φ-21",
@@ -63,54 +63,12 @@ const PHI_LAYERS = [
 ];
 
 const MILESTONES = [
-  {
-    months: "1–4",
-    label:
-      "Formulation lock and analytical method validation (saffron HPLC, caffeine, EGCG, ICP-MS, cannabinoids)",
-  },
-  {
-    months: "2–5",
-    label:
-      "Regulatory counsel written opinion: beverage category, colorant use, hemp inputs, claims language, label copy",
-  },
-  {
-    months: "2–4",
-    label:
-      'Trademark counsel on "Melange" — free preliminary knockout search at USPTO first',
-  },
-  {
-    months: "1–2",
-    label:
-      "Confirm entity, trademark, and filing status separately for each organ; no shared approval or registration status is assumed",
-  },
-  {
-    months: "1–2",
-    label:
-      "Co-packer outreach: Carolina Beverage Group (Mooresville NC, 704.799.2337) and Niche Beverage Company",
-  },
-  {
-    months: "4–8",
-    label:
-      "Co-manufacturer qualification, NDA, development batch (bench → pilot 1,000–5,000 units)",
-  },
-  {
-    months: "6–9",
-    label: "Soft DTC launch via Shopify + Amazon; NC specialty retail outreach",
-  },
-  {
-    months: "6–10",
-    label: "Human pilot study IRB approval and ClinicalTrials.gov registration",
-  },
-  {
-    months: "4–12",
-    label:
-      "Saffron agronomic pilot trial — Fibonacci spacing, ISO 3632 testing",
-  },
-  {
-    months: "3–9",
-    label:
-      "Provisional patent filings: Pickering emulsion, Blue-Gold compositions, staged BioReactor process",
-  },
+  { months: "01", label: "Bench formulation and sensory, analytical and stability review." },
+  { months: "02", label: "Qualified process, allergen, food-category, label and claims review." },
+  { months: "03", label: "Entity and intellectual-property status verification with counsel; qualify potential manufacturing partners." },
+  { months: "04", label: "Development and pilot batches only after qualification and process review." },
+  { months: "05", label: "Evaluate distribution and commercial readiness following verified finished-product evidence and release review." },
+  { months: "06", label: "Separately governed research and agronomic projects require their own protocols, approvals and evidence." },
 ];
 
 export default function TrueMelangePhi() {
@@ -328,7 +286,7 @@ export default function TrueMelangePhi() {
             <img
               className="block w-full h-auto"
               src={import.meta.env.BASE_URL + "studio/melange.webp"}
-              srcSet={`${import.meta.env.BASE_URL}studio/melange.webp 1672w, ${import.meta.env.BASE_URL}studio/melange-uhd.webp 3840w`}
+              
               sizes="(max-width: 1023px) 90vw, 45vw"
               width={1672}
               height={941}
@@ -337,7 +295,7 @@ export default function TrueMelangePhi() {
               alt="Blue-to-gold can concept beside amber tea and saffron threads."
             />
             <figcaption className="p-5 text-sm leading-relaxed text-[#f4f0e6]/80">
-              Blue-Gold Daily packaging study. AI-generated concept artwork, not a photograph of a manufactured product or validated formulation.
+              Blue-Gold Daily packaging study. Original 1672 × 941 AI concept, not a photograph of a manufactured product or validated formulation.
             </figcaption>
           </figure>
         </div>
@@ -353,7 +311,7 @@ export default function TrueMelangePhi() {
             viewport={{ once: true }}
           >
             <p className="text-xs tracking-[0.22em] uppercase text-[#d8aa43]/70 mb-3 font-sans">
-              12–18 Month Roadmap
+              Evidence-gated roadmap
             </p>
             <h2
               className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold"
@@ -373,17 +331,14 @@ export default function TrueMelangePhi() {
                 transition={{ delay: i * 0.05 }}
               >
                 <span className="text-xs font-mono text-[#d8aa43]/60 w-16 flex-shrink-0 pt-0.5">
-                  Mo. {m.months}
+                  Gate {m.months}
                 </span>
                 <p className="text-sm text-[#f4f0e6]/70 font-sans">{m.label}</p>
               </motion.div>
             ))}
           </div>
           <p className="mt-6 max-w-2xl text-sm leading-6 text-[#f4f0e6]/45">
-            This is a forward-looking roadmap. Prospective co-manufacturers are
-            outreach targets only; no manufacturing agreement is represented.
-            Dates remain contingent on formulation, counsel, qualification,
-            financing, and validation gates.
+            These are planned stages, not dates or achievements. No manufacturer agreement, commercial pilot or sale is represented. Each stage depends on the relevant review and evidence.
           </p>
         </div>
       </section>
@@ -403,19 +358,19 @@ export default function TrueMelangePhi() {
             className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold"
             style={{ color: "#d8aa43", WebkitTextFillColor: "#d8aa43" }}
           >
-            Provisional filing targets.
+            Research and IP stewardship.
           </h2>
           <p className="text-[#f4f0e6]/40 font-sans text-sm mt-2">
-            Provisional filings in preparation — not yet filed.
+            Proposed research areas; filing status is not represented as confirmed. Technical formulation and process details are reserved for qualified review.
           </p>
         </motion.div>
         <div className="grid sm:grid-cols-2 gap-4 max-w-3xl">
           {[
-            "Hemp-CNC Pickering emulsion compositions for saffron lipid extracts",
-            "Blue-Gold saffron-apocarotenoid beverage compositions using FDA-listed natural blue colorants",
-            "Staged apocarotenoid biomanufacturing using Crocus sativus, Gardenia jasminoides, and Nyctanthes arbor-tristis genetic modules",
-            "Circular fermentation of saffron residue, hemp seed cake, and pomegranate husk into postbiotic co-products",
-            "Chronobiological dawn/midday/nocturne dosing architecture",
+            "Beverage formulation research",
+            "Delivery and ingredient-stability research",
+            "Advanced biological production research, separate from consumer products",
+            "Circular materials and co-product research",
+            "Portfolio architecture and sensory design",
           ].map((ip, i) => (
             <motion.div
               key={i}

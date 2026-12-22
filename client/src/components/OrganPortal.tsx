@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { NeuralNetworkViz } from "./NeuralNetworkViz";
 import { QuantumComputingViz } from "./QuantumComputingViz";
 import { BlockchainVisualization } from "./BlockchainVisualization";
-import { DNAHelix } from "./DNAHelix";
+import { MelangeEvidencePath } from "./MelangeEvidencePath";
 import { AdvancedPhysicsSimulation } from "./AdvancedPhysicsSimulation";
 import AMCVisualization from "./AMCVisualization";
 
@@ -53,18 +53,16 @@ const ORGAN_CONTENT: Record<
   "02": {
     tagline: "What the organism metabolizes. The daily ritual of sovereignty.",
     facts: [
-      "First SKU: Blue-Gold Daily — 12 oz RTD tea, $7–10 tier",
-      "Affron® 28 mg/day (Pharmactive) · ISO 3632 Cat I standardized",
-      "Lepticrosalides® ≥3.5% · US Patent 10933110B2",
-      "Hemp: hempseed oil + protein only (GRAS GRN 765/771/778)",
-      "No CBD · No THC · No flower/leaf derivatives",
-      "Colorant: Galdieria extract blue (21 CFR 73.167)",
-      "Claims: mood support, focus, antioxidant status, stress resilience",
-      "DTC-first · Co-packer outreach: Carolina Beverage Group, Mooresville NC",
+      "Proposed first product: Blue-Gold Daily saffron tea · bench development",
+      "Consumer formulation concept: saffron and hempseed-derived inputs; no intentionally added cannabinoids, flower or leaf",
+      "Ingredient studies are distinct from verified finished-beverage evidence",
+      "No finished-product cannabinoid results, validated health outcomes or final label are presented",
+      "Qualified formulation, process, analytical, stability and counsel review remain required",
+      "Φ-21 describes a proposed governance and return layer, not an ingredient",
     ],
     status: "Formulation Stage · Pre-Launch",
     statusColor: "#d8aa43",
-    viz: <DNAHelix interactive={true} />,
+    viz: <MelangeEvidencePath />,
     color: "#d8aa43",
   },
   "03": {
@@ -258,7 +256,7 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
                   background: `linear-gradient(180deg, transparent, ${content.color}40, transparent)`,
                 }}
               />
-              <div className="w-full h-full min-h-[400px] p-8">
+              <div className="w-full min-w-0 h-full min-h-[400px] p-4 sm:p-8">
                 {content.viz}
               </div>
               {/* Organ number watermark */}
@@ -278,7 +276,7 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
               {/* Header */}
               <div>
                 <div className="flex items-center justify-between mb-8">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap min-w-0 items-center gap-3">
                     <span
                       className="text-xs font-mono tracking-[0.2em] uppercase"
                       style={{ color: `${content.color}80` }}
@@ -297,7 +295,7 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
                   </div>
                   <button
                     onClick={onClose}
-                    className="text-[#f4f0e6]/30 hover:text-[#f4f0e6]/70 transition-colors text-xl leading-none"
+                    className="min-w-11 min-h-11 grid place-items-center shrink-0 text-[#f4f0e6]/70 hover:text-[#f4f0e6] transition-colors text-xl leading-none"
                     aria-label="Close portal"
                   >
                     ✕
