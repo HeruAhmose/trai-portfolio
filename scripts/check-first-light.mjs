@@ -89,6 +89,9 @@ assert.deepEqual(catalog, {
 assert.match(page, /id="visit-ventures" href="#ventures">Visit the ventures/);
 assert.match(page, /id="worlds" aria-label="Choose a scene"/);
 assert.match(page, /frameGo\.href=shot\?'#'\+shot\.id:'#cover'/);
+assert.match(page, /isPrimarySceneLink\(event, link\)\) scenePick = link\.hash/);
+assert.match(page, /frameGo\.onclick=event=>\{\s*if\(!isPrimarySceneLink\(event,frameGo\)\)return;/);
+assert.match(page, /scenePick=frameGo\.hash/);
 assert.match(page, /frameVisit\.href=shot\?shot\.url:'#ventures'/);
 assert.ok(page.includes("frameVisit.textContent=shot?(shot.world==='Queen Califia'?shot.cta:"));
 

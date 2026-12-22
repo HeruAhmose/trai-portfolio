@@ -657,13 +657,19 @@ function focusSceneTitle() {
   fit(false);
   el("#scene-title").focus({ preventScroll: true });
 }
+function isPrimarySceneLink(event, link) {
+  return !event.defaultPrevented && event.button === 0 &&
+    !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
+    (!link.target || link.target === "_self");
+}
+grid.addEventListener("click", event => {
+  const link = event.target.closest("a[data-id]");
+  if (link && isPrimarySceneLink(event, link)) scenePick = link.hash;
+});
 tray.addEventListener("click", event => {
   const link = event.target.closest("a");
-  if (!link) return;
+  if (!link || !isPrimarySceneLink(event, link)) return;
   if (link.closest("#frames")) {
-    if (event.defaultPrevented || event.button !== 0 ||
-        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
-        link.target === "_blank") return;
     if (link.hash === location.hash) {
       event.preventDefault();
       tray.close();
@@ -966,9 +972,16 @@ el('#leave').onclick=()=>screening.close();
 screening.addEventListener('close',()=>{
  cancelAnimationFrame(clock);score.pause();serial++;shown=-1;pending=[];projection.replaceChildren();
 });
-frameGo.onclick=e=>{
+frameGo.onclick=event=>{
+ if(!isPrimarySceneLink(event,frameGo))return;
  screening.close();
- if(frameGo.hash==='#cover'){e.preventDefault();el('#all').click()}
+ if(frameGo.hash==='#cover'){
+  event.preventDefault();el('#all').click();return;
+ }
+ if(frameGo.hash===location.hash){
+  event.preventDefault();focusSceneTitle();return;
+ }
+ scenePick=frameGo.hash;
 };
 frameVisit.addEventListener('click',event=>{
  const isNativePageLink=event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey;
