@@ -861,6 +861,15 @@ async function auditStudioResponsiveArtwork(viewport) {
         return image?.complete && image.naturalWidth >= 960 && link?.target === "_blank" &&
           link.href.endsWith("/filament-uhd.webp") && document.querySelector("#info .note").textContent.includes("Native 4K Blender artwork");
       })()`);
+      if (!viewport.mobile) {
+        await evaluate('document.querySelector("#fit").click()');
+        await waitFor("Filament inspection upgrades to full-frame source", `(() => {
+          const image = document.querySelector("#still");
+          return image?.dataset.id === "filament" && image.complete &&
+            image.naturalWidth === 1672 && document.querySelector("#view").classList.contains("clean");
+        })()`);
+        await evaluate('document.querySelector("#fit").click()');
+      }
     }
   }
   const routeIssues = report.runtimeIssues.slice(issueStart);
