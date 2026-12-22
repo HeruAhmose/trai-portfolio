@@ -183,15 +183,32 @@ it.each([
   }
 );
 
-it("production origin validators preserve a valid operator-selected HTTPS service", async () => {
-  const actual =
-    await vi.importActual<typeof import("./trustedOrigins")>(
-      "./trustedOrigins"
-    );
-  expect(
-    actual.resolveTrustedForgeOrigin(" https://service.example:8443/ ")
-  ).toBe("https://service.example:8443");
-  expect(actual.resolveTrustedOAuthOrigin("https://auth.example/")).toBe(
-    "https://auth.example"
+it("production origin validators reject unapproved HTTPS service configuration", async () => {
+  const actual = await vi.importActual<typeof import("./trustedOrigins")>(
+    "./trustedOrigins"
   );
+  expect(() => actual.resolveTrustedForgeOrigin("https://service.example:8443/"))
+    .toThrow(/not approved/);
+  expect(() => actual.resolveTrustedOAuthOrigin("https://auth.example/"))
+    .toThrow(/not approved/);
+});
+
+it("unconfigured OAuth cannot send code, token, or JWT requests", async () => {
+  const original = config.oAuthServerUrl;
+  config.oAuthServerUrl = "";
+  try {
+    vi.resetModules();
+    const { sdk: unconfigured } = await import("./sdk");
+    await expect(unconfigured.exchangeCodeForToken("synthetic-code", btoa("https://callback.example/")))
+      .rejects.toThrow(/OAuth service is not configured/);
+    await expect(unconfigured.getUserInfo("synthetic-token"))
+      .rejects.toThrow(/OAuth service is not configured/);
+    await expect(unconfigured.getUserInfoWithJwt("synthetic-jwt"))
+      .rejects.toThrow(/OAuth service is not configured/);
+    expect(received).toHaveLength(0);
+    expect(redirectedRequests).toBe(0);
+  } finally {
+    config.oAuthServerUrl = original;
+    vi.resetModules();
+  }
 });
