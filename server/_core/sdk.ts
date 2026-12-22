@@ -90,6 +90,10 @@ const createOAuthHttpClient = (): AxiosInstance => {
     timeout: AXIOS_TIMEOUT_MS,
     // OAuth codes, tokens and redirectUri values belong only to this origin.
     maxRedirects: 0,
+    // A missing optional service must never fall back to making a request.
+    ...(baseURL === undefined
+      ? { adapter: async () => { throw new Error("OAuth service is not configured"); } }
+      : {}),
   });
 };
 
