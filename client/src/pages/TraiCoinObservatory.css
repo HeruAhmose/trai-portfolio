@@ -59,3 +59,5 @@
 
 .coin-choose-again{display:none;color:#b2e1d1;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:3px;background:none;border:0;font-size:.85rem;cursor:pointer;padding:.45rem 0}
 @media(max-width:759px){.coin-choose-again{display:block}}
+
+.coin-photo-links{display:flex;flex-wrap:wrap;gap:.4rem .7rem;margin-top:.45rem}.coin-photo-links a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .15rem;white-space:nowrap}
