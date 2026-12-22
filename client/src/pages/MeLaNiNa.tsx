@@ -316,9 +316,19 @@ export default function MeLaNiNa() {
                 sizes="(min-width: 1024px) 52vw, 88vw" width={3840} height={2160} loading="lazy" decoding="async"
                 alt="Design render of a charcoal crewneck with a tree rooted around a double helix."
                 className="block h-auto w-full" />
-              <figcaption className="mt-3 text-sm text-[#d7c8b4]">Native 4K design render · Not a manufactured sample</figcaption>
+              <figcaption className="mt-3 text-sm text-[#d7c8b4]">Design concept · 3840 × 2160 export; native render provenance unverified. Not a manufactured sample.</figcaption>
             </figure>
-            <a className="inline-flex min-h-11 items-center text-[#f3d7ac] underline underline-offset-4" href={fashionMedia + "root-and-seam-3840.webp"}>View full 4K render ↗</a>
+            <a className="inline-flex min-h-11 items-center text-[#f3d7ac] underline underline-offset-4" href={fashionMedia + "root-and-seam-3840.webp"}>View 4K concept export ↗</a>
+            <figure className="m-0 mt-5 grid grid-cols-[minmax(76px,112px)_minmax(0,1fr)] items-center gap-4 border-t border-[#d6b66a]/25 pt-5">
+              <a href={fashionMedia + "archive-root-back-2048.webp"} aria-label="Inspect original Root and Seam back design" className="block focus-visible:outline focus-visible:outline-[#f3d7ac]">
+                <img src={fashionMedia + "archive-root-back-640.webp"} width={640} height={640} alt="Original Root and Seam archive mockup showing the branching tree and double helix design." loading="lazy" decoding="async" className="block h-auto w-full" />
+              </a>
+              <figcaption className="min-w-0">
+                <p className="m-0 font-serif text-xl text-[#f3d7ac]">The original back design</p>
+                <p className="mt-1 text-sm text-[#d7c8b4]">Owner archive · 2048 × 2048</p>
+                <a href={fashionMedia + "archive-root-back-2048.webp"} className="inline-flex min-h-11 items-center text-sm text-[#f3d7ac] underline underline-offset-4">Inspect original artwork ↗</a>
+              </figcaption>
+            </figure>
           </section>
         </div>
 
