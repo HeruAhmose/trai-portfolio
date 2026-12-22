@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 const args = process.argv.slice(2);
 const supplied = args.find(arg => arg.startsWith("--public="));
@@ -92,6 +93,16 @@ assert.match(page, /frameGo\.href=shot\?'#'\+shot\.id:'#cover'/);
 assert.match(page, /isPrimarySceneLink\(event, link\)\) scenePick = link\.hash/);
 assert.match(page, /frameGo\.onclick=event=>\{\s*if\(!isPrimarySceneLink\(event,frameGo\)\)return;/);
 assert.match(page, /scenePick=frameGo\.hash/);
+const sceneActivationSource = page.match(/function isPrimarySceneLink\(event, link\) \{[\s\S]*?\n\}/)?.[0];
+assert.ok(sceneActivationSource, "Scene activation policy is declared");
+const acceptsSceneActivation = runInNewContext(sceneActivationSource + "\nisPrimarySceneLink", {}, { timeout: 200 });
+assert.equal(acceptsSceneActivation({ button: 0 }, { target: "" }), true);
+assert.equal(acceptsSceneActivation({ button: 0 }, { target: "_self" }), true);
+for (const option of ["defaultPrevented", "ctrlKey", "metaKey", "shiftKey", "altKey"]) {
+  assert.equal(acceptsSceneActivation({ button: 0, [option]: true }, { target: "" }), false, option);
+}
+assert.equal(acceptsSceneActivation({ button: 1 }, { target: "" }), false);
+assert.equal(acceptsSceneActivation({ button: 0 }, { target: "_blank" }), false);
 assert.match(page, /frameVisit\.href=shot\?shot\.url:'#ventures'/);
 assert.ok(page.includes("frameVisit.textContent=shot?(shot.world==='Queen Califia'?shot.cta:"));
 
