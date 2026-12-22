@@ -3,6 +3,11 @@ import { createHash } from "node:crypto";
 
 const contracts = [
   {
+    file: "client/src/components/TechBridgeCasebookPath.tsx",
+    forbidden: ["BlockchainVisualization", "Math.random", "fetch(", "setInterval"],
+    required: ["data-techbridge-case", "data-techbridge-stage", "data-techbridge-result", "SPAN §5.4", "Final FAFSA submission has not been verified", "final application submission is not verified", "Concord, serving Cabarrus County", "access-3840.webp", '"#scenario-"'],
+  },
+  {
     file: "client/src/components/MelaninaAtelierPortal.tsx",
     forbidden: ["QuantumComputingViz", "Math.random"],
     required: ["interrupted-seam", "archive-root-back", "archive-white-crew", "edition-dress", "archive-lowtops", "not a manufactured sample", "Mandate of Mistrust", "aria-pressed={active === index}"],
@@ -19,8 +24,8 @@ const contracts = [
   },
   {
     file: "client/src/components/OrganPortal.tsx",
-    forbidden: ["NeuralNetworkViz", "QuantumComputingViz"],
-    required: ["viz: <CalifiaEvidencePath showPhoto />", "viz: <MelaninaAtelierPortal />"],
+    forbidden: ["NeuralNetworkViz", "QuantumComputingViz", "BlockchainVisualization"],
+    required: ["viz: <CalifiaEvidencePath showPhoto />", "viz: <MelaninaAtelierPortal />", "viz: <TechBridgeCasebookPath />"],
   },
   {
     file: "client/src/components/CalifiaEvidencePath.tsx",

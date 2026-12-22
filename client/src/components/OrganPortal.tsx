@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CalifiaEvidencePath } from "./CalifiaEvidencePath";
 import { MelaninaAtelierPortal } from "./MelaninaAtelierPortal";
-import { BlockchainVisualization } from "./BlockchainVisualization";
+import { TechBridgeCasebookPath } from "./TechBridgeCasebookPath";
 import { MelangeEvidencePath } from "./MelangeEvidencePath";
 import { MobilityEvidenceMap } from "./MobilityEvidenceMap";
 import AMCVisualization from "./AMCVisualization";
@@ -114,18 +114,17 @@ const ORGAN_CONTENT: Record<
   "06": {
     tagline: "The hands that build bridges. Digital access as a right.",
     facts: [
-      "1.2M NC residents lack adequate broadband access (NCDIT 2023)",
-      "$250K planned investment across a 2-year pilot model",
-      "Targets: Year 1, 2 hubs and 4 Navigators · Year 2, 4 hubs",
-      "Two-year service target: 3,200 residents; not an achieved outcome",
-      "Illustrative unit economics: ~$31 then ~$21 per TechMinute",
-      "Budget assumption: Navigator pay $20/hr · 55% payroll / 45% ops",
-      "Deterministic H.K. triage · Named for Horace King",
+      "First proposed Digital Navigator pilot: Concord, serving Cabarrus County",
+      "No active hub, confirmed host, operating hours or delivered outcomes",
+      "Proposed paid Navigators guide tasks; residents retain control of credentials and documents",
+      "TechMinutes® design records duration, issue category and resolution without personal information",
+      "Original SPAN two-year projections are planning scenarios, not achieved outcomes or a funded Concord launch plan",
+      "Deterministic H.K. triage · Named for Horace King; no credential request or replacement for a human Navigator",
       "Contact: aitconsult22@gmail.com · (216) 307-0174",
     ],
     status: "Designed · Pilot Not Yet Operating",
     statusColor: "#2ecc71",
-    viz: <BlockchainVisualization blockCount={6} />,
+    viz: <TechBridgeCasebookPath />,
     color: "#2ecc71",
   },
   "07": {
@@ -212,7 +211,7 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label={organ.name + " — " + organ.role}
-          className="fixed inset-0 z-[200] flex items-stretch"
+          className={"fixed inset-0 flex items-stretch " + (organ.num === "06" ? "z-[2147482600]" : "z-[200]")}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -244,7 +243,7 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
           >
             {/* Left: Visualization */}
             <div
-              className="lg:w-[55%] relative flex items-center justify-center min-h-[320px] lg:min-h-screen overflow-hidden"
+              className={"lg:w-[55%] relative flex justify-center min-h-[320px] lg:min-h-screen " + (organ.num === "06" ? "w-full shrink-0 self-start items-start overflow-visible" : "items-center overflow-hidden")}
               style={{
                 background: `radial-gradient(ellipse at 40% 50%, ${content.color}12 0%, #030406 70%)`,
               }}
@@ -256,7 +255,7 @@ export function OrganPortal({ organ, onClose, onNavigate }: Props) {
                   background: `linear-gradient(180deg, transparent, ${content.color}40, transparent)`,
                 }}
               />
-              <div className="w-full min-w-0 h-full min-h-[400px] p-4 sm:p-8">
+              <div className={"w-full min-w-0 min-h-[400px] p-4 sm:p-8 " + (organ.num === "06" ? "h-auto" : "h-full")}>
                 {content.viz}
               </div>
               {/* Organ number watermark */}
