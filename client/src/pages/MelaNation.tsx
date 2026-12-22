@@ -77,7 +77,7 @@ export default function MelaNation() {
                 </button>
               ))}
             </div>
-            <div className="mobility-field">
+            <div className="mobility-field border-t-2" style={{ borderColor: "#1f66ad" }}>
               <MobilityMap active={active} />
               <AnimatePresence mode="wait">
                 <motion.div
