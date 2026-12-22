@@ -214,6 +214,13 @@ async function main() {
       document.querySelectorAll('img[src*="root-and-seam-"]').length === 1 &&
       document.getElementById('root-and-seam')?.getAttribute('aria-labelledby') === 'root-and-seam-title';
   })()`);
+  await evaluate(`document.querySelector('#root-and-seam img[src*="archive-root-back-"]').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  await waitFor("decoded original Root & Seam archive comparison", `(() => {
+    const image = document.querySelector('#root-and-seam img[src*="archive-root-back-"]');
+    const original = document.querySelector('#root-and-seam a[href$="archive-root-back-2048.webp"]');
+    return image?.complete && image.naturalWidth > 0 && original?.contains(image) &&
+      document.querySelector('#root-and-seam figcaption')?.textContent.includes('native render provenance unverified');
+  })()`);
   const archiveSummary = '[data-melanina-collection-archive="true"] > summary';
   // Use the native summary's default click action, not a forced open attribute.
   // This avoids a fixed portal control intercepting coordinate-based clicks.
@@ -235,7 +242,7 @@ async function main() {
     cursor: Boolean(document.querySelector('[data-sovereign-cursor="true"]')),
     overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
     collectionImage: Boolean(document.querySelector('details[data-melanina-collection-archive="true"][open] img')?.naturalWidth),
-    nativeStudy: Boolean(document.querySelector('#root-and-seam img')?.naturalWidth),
+    conceptDecoded: Boolean(document.querySelector('#root-and-seam img')?.naturalWidth),
     fullHeroLink: /root-and-seam-3840[.]webp$/.test(document.querySelector('#root-and-seam a')?.href || ''),
     collectionAnchors: ['#pyramid-no-scheme', '#root-and-seam', '#atelier-studies'].every(hash =>
       document.querySelector('nav[aria-label="Explore the collection"] a[href="' + hash + '"]') &&
@@ -243,7 +250,7 @@ async function main() {
     ),
     millLink: (document.querySelector('nav[aria-label="Explore the collection"] a[href$="#fashion"]')?.href || '').endsWith('/studio/index.html#fashion')
   })`));
-  if (!reduced.media || reduced.marker !== "true" || reduced.cursor || reduced.overflow > 2 || !reduced.collectionImage || !reduced.nativeStudy || !reduced.fullHeroLink || !reduced.collectionAnchors || !reduced.millLink) {
+  if (!reduced.media || reduced.marker !== "true" || reduced.cursor || reduced.overflow > 2 || !reduced.collectionImage || !reduced.conceptDecoded || !reduced.fullHeroLink || !reduced.collectionAnchors || !reduced.millLink) {
     fail("reduced motion", "Reduced-motion experience contract failed", reduced);
   }
   report.checks.push({ check: "reduced-motion experience", status: report.failures.some(f => f.check === "reduced motion") ? "failed" : "passed", ...reduced });
