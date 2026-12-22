@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import type { ContentRecommendation } from './recommendationService';
 
 export interface EmailTemplate {
@@ -283,7 +284,7 @@ class EmailService {
    * Generate unsubscribe token
    */
   private generateUnsubscribeToken(): string {
-    return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    return randomBytes(32).toString('base64url');
   }
 
   /**
