@@ -141,6 +141,16 @@ for (const name of assetNames) {
     assert.match(row.provenance.introducedIn, /^https:\/\/github\.com\/HeruAhmose\/trai-portfolio\/pull\/\d+$/, name);
     assert.match(row.provenance.commit, /^https:\/\/github\.com\/HeruAhmose\/trai-portfolio\/commit\/[0-9a-f]{40}$/, name);
   } else {
+    if (row.provenance?.status === "native-vector") {
+      assert(["ridge", "motion", "vow"].includes(name), name);
+      assert.equal(row.provenance.sourceFile, "sources/policy-" + name + ".svg", name);
+      const vector = readFileSync(join(publicDir, "studio", row.provenance.sourceFile));
+      assert.equal(createHash("sha256").update(vector).digest("hex"), row.sourceSHA256, name);
+      assert.match(vector.toString(), /width="3840" height="2160" viewBox="0 0 3840 2160"/, name);
+      assert.doesNotMatch(vector.toString(), /<script\b|<foreignObject\b|<image\b|\bhref\s*=/i, name);
+      assert.deepEqual(row.sourcePixels, [3840, 2160], name);
+      assert(isHash(row.provenance.nativeMasterSHA256), name);
+    }
     assert(isHash(row.sourceSHA256), name);
     assert(Array.isArray(row.sourcePixels) && row.sourcePixels.length === 2 &&
       row.sourcePixels.every(value => Number.isInteger(value) && value > 0), name);
@@ -159,6 +169,8 @@ for (const name of assetNames) {
     if (decode) verifyDecode(data, size, file);
   }
 }
+assert.deepEqual(assetNames.filter(name => film.assets[name].provenance?.status === "native-vector"), ["motion", "ridge", "vow"]);
+assert.match(page, /#view #still:is\(\[data-id=ridge\],\[data-id=motion\],\[data-id=vow\]\)\{object-fit:contain\}/);
 console.log("First Light checked", assetNames.length * 2, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
 const studies=JSON.parse(read("studies.json"));
 const studiesPage = read("studies.html").toString();
