@@ -131,7 +131,7 @@ function EditionInspection() {
       <div className="melanina-edition__plates">
         {EDITION.map(([key, number, title, alt], index) => (
           <figure key={key}>
-            <button type="button" aria-haspopup="dialog" aria-controls="melanina-inspection"
+            <button id={key} type="button" aria-haspopup="dialog" aria-controls="melanina-inspection"
               aria-label={`Inspect ${title}`} onClick={event => show(index, event.currentTarget)}>
               <img src={fashionMedia + key + "-768.webp"}
                 srcSet={[768, 1440].map(w => fashionMedia + key + "-" + w + ".webp " + w + "w").join(", ")}
@@ -197,7 +197,7 @@ function StreetwearArchive() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {URBAN_ARCHIVE.map(([key, label, alt, sourceWidth, sourceHeight], index) => (
           <figure key={key} className="m-0 min-w-0 border border-[#d6b66a]/20">
-            <button type="button" aria-haspopup="dialog" aria-controls="melanina-streetwear-inspection"
+            <button id={key} type="button" aria-haspopup="dialog" aria-controls="melanina-streetwear-inspection"
               aria-label={`Inspect ${label}`}
               className="group relative block w-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3d7ac]"
               onClick={event => {
@@ -264,6 +264,9 @@ export default function MeLaNiNa() {
   useArtworkFragment("pyramid-no-scheme");
   useArtworkFragment("root-and-seam");
   useArtworkFragment("streetwear-archive");
+  useArtworkFragment("edition-dress");
+  useArtworkFragment("archive-white-crew");
+  useArtworkFragment("archive-lowtops");
   return (
     <div className="min-h-screen bg-[#050505] text-[#f3eee4] selection:bg-[#d6b66a] selection:text-black">
       <nav aria-label="Explore the collection" className="relative z-10 mx-auto flex w-[92%] max-w-[1500px] flex-wrap gap-x-5 gap-y-1 border-b border-[#d6b66a]/35 py-2 text-sm text-[#f3d7ac]">
