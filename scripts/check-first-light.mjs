@@ -190,4 +190,18 @@ for (const a of Object.values(studies.assets)) {
     assert.equal(createHash("sha256").update(read(a[size+"File"])).digest("hex"),a[size+"SHA256"],a[size+"File"]);
   }
 }
+// Recovered archive sources must agree across both editorial manifests. A
+// 3840 × 2160 delivery file does not make the original 1672 × 941 image native.
+for (const name of ["califia", "crown", "road", "arrival"]) {
+  const first = film.assets[name];
+  const study = studies.assets[name];
+  assert.equal(first.provenance.status, "matching-archive-raster", name);
+  assert.deepEqual(first.sourcePixels, [1672, 941], name);
+  assert.equal(first.sourceSHA256, study.sourceSHA256, name);
+}
+assert.equal(assetNames.filter(name =>
+  film.assets[name].sourcePixels?.join("x") === "1672x941"
+).length, 20);
+assert.match(page, /if\(isPolicy\)\{download\.removeAttribute\('download'\);download\.target='_blank'/);
+assert.match(page, /else\{download\.download='HeruAhmose-'\+s\.name\+'-UHD\.webp';download\.removeAttribute\('target'\)/);
 console.log("First Light passed",scenes.size,"UHD scenes across",worlds.size,"subjects");
