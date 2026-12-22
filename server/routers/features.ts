@@ -378,8 +378,8 @@ const SEARCH_CONTENT = [
     type: "page",
     title: "Jonathan Peoples",
     description:
-      "U.S. Navy veteran, patent applicant, technologist, and TRAI founder",
-    tags: ["founder", "Jonathan Peoples", "veteran", "patent applicant"],
+      "U.S. Navy veteran, inventor, technologist, and TRAI founder; documented 2025 provisional filing",
+    tags: ["founder", "Jonathan Peoples", "veteran", "provisional filing"],
     url: "/founder",
     icon: "◉",
   },

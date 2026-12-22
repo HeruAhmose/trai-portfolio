@@ -64,7 +64,7 @@ const CREDENTIALS = [
   'CompTIA A+ Certified',
   'CompTIA Tech+ Certified',
   '14+ Technology Certifications',
-  'Patent Applicant · App 63/934,269 · 25 Claims',
+  'Provisional filed Dec 11, 2025 · App 63/934,269 · 25 application claims',
   'Founder · AIT Consulting LTD',
   'Founder · TRAI Sovereignty Architecture',
   'GitHub: HeruAhmose · Born Salisbury · Raised Kannapolis, NC',

@@ -1,6 +1,6 @@
 {
   "edition": "First Light",
-  "description": "Concept imagery and illustrated policy replay. Three policy diagrams are native 3840 × 2160 vector artwork. Aether Confluence, Tamerian Materials filament and cut-edge scenes, and Tamerian Engine are original native 3840 × 2160 Blender concept renders, not physical evidence. Sixteen scene illustrations originate at 1672 × 941 and are not verified native UHD. Policy dialogue and outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
+  "description": "Concept imagery and illustrated policy replay. Three policy diagrams are native 3840 × 2160 vector artwork. Aether Confluence, Tamerian Materials filament and cut-edge scenes, and Tamerian Engine are original native 3840 × 2160 Blender concept renders, not physical evidence. The mirror scene is an original native 3840 × 2160 editorial evidence composition of the public Queen Califia synthetic classroom export and a credited keyboard photograph; its portrait reading plate is a native responsive vector reflow, not a live operational image. Fifteen active scene illustrations originate at 1672 × 941 and are not verified native UHD. The original califia portrait remains a 1672 × 941 archive for the Design Studies route, not native UHD. Policy dialogue and outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
   "scenes": [
     {
       "id": "aether",
@@ -220,13 +220,13 @@
     },
     {
       "id": "mirror",
-      "name": "califia",
+      "name": "mirror",
       "world": "Queen Califia",
       "tag": "Policy replay",
       "title": "Before the command",
       "text": "At 0.96, the analyst clears both checks. In approval mode, the last decision belongs to a person. This exercise ends before anyone acts. Outside, the driver still has a promise to keep.",
-      "focus": 65,
-      "alt": "An operator studies Queen Califia’s portrait on a screen at blue hour.",
+      "focus": 70,
+      "alt": "Actual Queen Califia public synthetic classroom: analyst confidence 0.96, both decisions require human review, no live action; editorial workstation photograph, not QC personnel or hardware.",
       "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
       "cta": "Try the dispatch exercise"
     },
@@ -952,6 +952,98 @@
         "compositionCorrelationAt256x144": 0.99987418,
         "meanAbsoluteRgbErrorAt256x144": 0.54555,
         "nativeLargerOriginalVerified": false
+      }
+    },
+    "mirror": {
+      "sourceSHA256": "6c7bf25a330b5c9b63ad3a69fd1266830c0212eed5357adf1ba7cdfdc4da864c",
+      "webSHA256": "127c8b884df37365c0e829aef86d9fc210a14b4200e0800d815be5973fc9cb4d",
+      "uhdSHA256": "0a87f716e8fdb5f8337c28099f21edad25315887c72938207b35bfe2b9e98fe7",
+      "webFile": "mirror.webp",
+      "uhdFile": "mirror-uhd.webp",
+      "sourcePixels": [
+        3840,
+        2160
+      ],
+      "webPixels": [
+        1672,
+        941
+      ],
+      "deliveryPixels": [
+        3840,
+        2160
+      ],
+      "previewFile": "mirror-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "aed8e3202c6b12f76b0bf5839f82ee477b4ed54fbd958dccfc4d87af4a8c1199",
+      "process": "Native 3840 × 2160 browser-authored editorial composition: actual public classroom’s built-in native 4K export downsampled without relabeling, and original-resolution camera-derived keyboard photo as editorial backdrop; no upscale, not a QC personnel or equipment photograph. Portrait view is separately drawn scalable reflow of observed source text.",
+      "provenance": {
+        "status": "native-editorial-evidence",
+        "nativeMasterSHA256": "6c7bf25a330b5c9b63ad3a69fd1266830c0212eed5357adf1ba7cdfdc4da864c",
+        "masterBitDepth": 8,
+        "compositionSourceSHA256": "b5d8b8154964243992759cfd4adce3e0eaf556e35d8d87e3a498ac0c1cb676f4",
+        "classroom": {
+          "entry": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
+          "sourceCommit": "https://github.com/HeruAhmose/QueenCalifia-CyberAI/commit/b0e90872afb69381481d01317d73418321c251d7",
+          "componentURL": "https://github.com/HeruAhmose/QueenCalifia-CyberAI/blob/b0e90872afb69381481d01317d73418321c251d7/frontend/src/components/ClassroomEvidencePlate.jsx",
+          "exportPixels": [
+            3840,
+            2160
+          ],
+          "exportSHA256": "fa8c3fe6bf0ca183c86c0fea2f44a939cfa31317dacc3af3b0aa8aec3d908202",
+          "sourceFile": "sources/mirror-classroom.svg",
+          "sourceSHA256": "38fba4122dae60ded7ee2e3b578e2ccae2407a8538cfb157c9d706cffa3362ff",
+          "role": "analyst",
+          "confidence": 0.96,
+          "prediction": "Send for human review",
+          "referencePolicy": "Send for human review",
+          "rule": "R7_CONTAINMENT_GATED",
+          "disposition": "A person still decides.",
+          "operationalRequests": 0,
+          "classification": "Synthetic exercise; no live action"
+        },
+        "camera": {
+          "file": "../photography/access-3840.webp",
+          "sha256": "808559040a7403de05e95afebf161d4d6a0806b7a418fbc9ec2ca3968d1c205e",
+          "sourcePixels": [
+            6000,
+            4000
+          ],
+          "credit": "Pexels · 37771535",
+          "creditURL": "https://heruahmose.github.io/trai-portfolio/photography/credits.html#access",
+          "source": "https://www.pexels.com/photo/close-up-of-hands-typing-on-a-laptop-keyboard-37771535/",
+          "license": "Pexels",
+          "classification": "Editorial photograph; not QC personnel or equipment"
+        },
+        "mobile": {
+          "sourceFile": "sources/mirror-mobile.svg",
+          "sourceSHA256": "bdfb9ebba6f9df87587c3c66456a6f566d50b03e26d4d828cda096fb4ee3ff52",
+          "sourcePixels": [
+            3840,
+            2880
+          ],
+          "nativeMasterSHA256": "72663b30d9fbab4e6f625e1404e139c09af07b89dccac75f8f0077a84db37856",
+          "preview": {
+            "file": "mirror-mobile-960.webp",
+            "pixels": [
+              960,
+              720
+            ],
+            "sha256": "4414ccce703d5fc6a509e58c2420430c93c1eb96fb9693b124e3456b1fabe9bc"
+          },
+          "master": {
+            "file": "mirror-mobile-3840.webp",
+            "pixels": [
+              3840,
+              2880
+            ],
+            "sha256": "676ee1ab911d82801a1687659283301a8d8c24a3f4453eecc7dbcd2dd0d34584"
+          },
+          "classification": "Responsive vector reflow of source-observed classroom labels; no upscale. Mobile reading variant shares the mirror scene, not an additional scene replacement."
+        },
+        "archiveAsset": "califia"
       }
     }
   },

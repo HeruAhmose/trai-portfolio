@@ -101,8 +101,15 @@ for (const s of scenes.values()) assert.equal(new URL(s.url).protocol, "https:")
 // Validate each responsive pair once, including scenes that also have a separate
 // in-page responsive photograph. This proves the registered bytes, not camera
 // or authoring resolution. --decode also exercises the actual bitstream.
-const assetNames = [...new Set(film.scenes.map(scene => scene.name))].sort();
-assert.deepEqual(Object.keys(film.assets).sort(), assetNames, "First Light asset coverage");
+const activeAssetNames = [...new Set(film.scenes.map(scene => scene.name))].sort();
+// The source portrait remains a separately registered Design Studies archive.
+const archivedStudyAssets = ["califia"];
+const assetNames = [...activeAssetNames, ...archivedStudyAssets].sort();
+assert(!activeAssetNames.includes("califia"));
+assert.equal(scenes.get("mirror").name, "mirror");
+assert.equal(scenes.get("mirror").text,
+  "At 0.96, the analyst clears both checks. In approval mode, the last decision belongs to a person. This exercise ends before anyone acts. Outside, the driver still has a promise to keep.");
+assert.deepEqual(Object.keys(film.assets).sort(), assetNames, "First Light active and archived asset coverage");
 const isHash = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
 
 function webpSize(data, label) {
@@ -158,6 +165,62 @@ for (const name of assetNames) {
         if (decode) verifyDecode(bytes, size, archive[kind + "File"]);
       }
     }
+    if (row.provenance?.status === "native-editorial-evidence") {
+      assert.equal(name, "mirror");
+      assert.deepEqual(row.sourcePixels, [3840, 2160]);
+      assert.equal(row.sourceSHA256, row.provenance.nativeMasterSHA256);
+      assert.equal(row.provenance.masterBitDepth, 8);
+      assert(isHash(row.provenance.compositionSourceSHA256));
+      assert.equal(row.provenance.archiveAsset, "califia");
+      const {classroom, camera, mobile} = row.provenance;
+      assert.equal(classroom.entry, qcClassroom);
+      assert.match(classroom.sourceCommit, /^https:\/\/github\.com\/HeruAhmose\/QueenCalifia-CyberAI\/commit\/[a-f0-9]{40}$/);
+      assert.equal(classroom.sourceFile, "sources/mirror-classroom.svg");
+      assert.deepEqual(classroom.exportPixels, [3840, 2160]);
+      assert(isHash(classroom.exportSHA256));
+      assert.equal(classroom.role, "analyst");
+      assert.equal(classroom.confidence, 0.96);
+      assert.equal(classroom.prediction, "Send for human review");
+      assert.equal(classroom.referencePolicy, "Send for human review");
+      assert.equal(classroom.rule, "R7_CONTAINMENT_GATED");
+      assert.equal(classroom.disposition, "A person still decides.");
+      assert.equal(classroom.operationalRequests, 0);
+      assert.equal(classroom.classification, "Synthetic exercise; no live action");
+      const observed = readFileSync(join(publicDir, "studio", classroom.sourceFile));
+      assert.equal(createHash("sha256").update(observed).digest("hex"), classroom.sourceSHA256);
+      assert.match(observed.toString(), /viewBox="0 0 960 540"/);
+      assert.doesNotMatch(observed.toString(), /<script\b|<foreignObject\b|<image\b|\bhref\s*=/i);
+      assert.equal(camera.file, "../photography/access-3840.webp");
+      const photoLedger=JSON.parse(readFileSync(join(publicDir, "photography", "sources.json")));
+      assert.deepEqual(camera.sourcePixels, photoLedger.access.sourcePixels);
+      assert.equal(camera.credit,photoLedger.access.credit);
+      assert.equal(camera.source,photoLedger.access.source);
+      assert.equal(camera.license,photoLedger.access.license);
+      assert.equal(camera.sha256,photoLedger.access.delivery[3840].sha256);
+      assert.equal(camera.creditURL,trai.href+"photography/credits.html#access");
+      const photo=readFileSync(join(publicDir,"photography","access-3840.webp"));
+      assert.equal(createHash("sha256").update(photo).digest("hex"),camera.sha256);
+      assert.deepEqual(webpSize(photo,"mirror camera source"),[3840,2160]);
+      assert.equal(mobile.sourceFile,"sources/mirror-mobile.svg");
+      assert.deepEqual(mobile.sourcePixels,[3840,2880]);
+      assert(isHash(mobile.nativeMasterSHA256));
+      const reflow=readFileSync(join(publicDir,"studio",mobile.sourceFile));
+      assert.equal(createHash("sha256").update(reflow).digest("hex"),mobile.sourceSHA256);
+      assert.match(reflow.toString(), /width="3840" height="2880" viewBox="0 0 960 720"/);
+      assert.doesNotMatch(reflow.toString(), /<script\b|<foreignObject\b|<image\b|\bhref\s*=/i);
+      for (const phrase of ["LOCAL PREDICTION","REFERENCE POLICY","ANALYST · CONFIDENCE 0.96","Needs human review","Synthetic exercise · No live action","Even a match does not authorize remediation."]) {
+        assert(observed.toString().includes(phrase), phrase);
+        assert(reflow.toString().includes(phrase), phrase);
+      }
+      assert.deepEqual([mobile.preview.file,mobile.master.file],["mirror-mobile-960.webp","mirror-mobile-3840.webp"]);
+      for (const [variant,pixels] of [[mobile.preview,[960,720]],[mobile.master,[3840,2880]]]) {
+        assert.deepEqual(variant.pixels,pixels);
+        const bytes=read(variant.file);
+        assert.equal(createHash("sha256").update(bytes).digest("hex"),variant.sha256);
+        assert.deepEqual(webpSize(bytes,variant.file),pixels);
+        if(decode)verifyDecode(bytes,pixels,variant.file);
+      }
+    }
     if (row.provenance?.status === "native-vector") {
       assert(["ridge", "motion", "vow"].includes(name), name);
       assert.equal(row.provenance.sourceFile, "sources/policy-" + name + ".svg", name);
@@ -172,7 +235,7 @@ for (const name of assetNames) {
     assert(Array.isArray(row.sourcePixels) && row.sourcePixels.length === 2 &&
       row.sourcePixels.every(value => Number.isInteger(value) && value > 0), name);
   }
-  if (["native-vector", "native-blender"].includes(row.provenance?.status)) {
+  if (["native-vector", "native-blender", "native-editorial-evidence"].includes(row.provenance?.status)) {
     assert.equal(row.previewFile, name + "-960.webp", name);
     assert.deepEqual(row.previewPixels, [960, 540], name);
     assert(isHash(row.previewSHA256), name);
@@ -199,7 +262,7 @@ for (const name of assetNames) {
 }
 assert.deepEqual(assetNames.filter(name => film.assets[name].provenance?.status === "native-vector"), ["motion", "ridge", "vow"]);
 assert.match(page, /#view #still:is\(\[data-id=ridge\],\[data-id=motion\],\[data-id=vow\],\[data-id=aether\],\[data-id=filament\],\[data-id=tamerian\],\[data-id=engine\]\)\{object-fit:contain\}/);
-console.log("First Light checked", assetNames.length * 2 + 7, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
+console.log("First Light checked", assetNames.length * 2 + assetNames.filter(name=>film.assets[name].previewFile).length + 2, "WebP deliverables", decode ? "(full decode)" : "(exact bytes and dimensions)");
 const studies=JSON.parse(read("studies.json"));
 const studiesPage = read("studies.html").toString();
 const inlineStudies = JSON.parse(studiesPage.split("const scenes=")[1].split(";\nconst media=null;")[0]);
@@ -251,15 +314,26 @@ for (const name of ["califia", "crown", "road", "arrival"]) {
   assert.deepEqual(first.sourcePixels, [1672, 941], name);
   assert.equal(first.sourceSHA256, study.sourceSHA256, name);
 }
-assert.equal(assetNames.filter(name =>
+assert.equal(activeAssetNames.filter(name =>
   film.assets[name].sourcePixels?.join("x") === "1672x941"
-).length, 16);
-assert.match(page, /if\(isPolicy\|\|isNativeBlender\)\{download\.removeAttribute\('download'\);download\.target='_blank'/);
+).length, 15);
+assert.equal(film.assets.califia.sourcePixels.join("x"),"1672x941");
+assert.match(page, /if\(isPolicy\|\|isNativeBlender\|\|isNativeEditorial\(s\)\)\{download\.removeAttribute\('download'\);download\.target='_blank'/);
 assert.match(page, /else\{download\.download='HeruAhmose-'\+s\.name\+'-UHD\.webp';download\.removeAttribute\('target'\)/);
 // Native diagram previews remain separate from their full-resolution masters.
 assert.match(page, /hasNativePreview\(s\)&&pixels<=960/);
-assert.match(page, /fit==='contain'\?Math\.min\(box\.width,box\.height\*imageAspect\):Math\.max/);
-assert.match(page, /if\(desired\.width<=activeArtwork\.width\)return/);
+assert.match(page, /fit==='contain'\?Math\.min\(box\.width,box\.height\*aspect\):Math\.max/);
+assert.match(page, /if\(desired\.width<=activeArtwork\.width&&desired\.variant===activeArtwork\.variant\)return/);
 assert.match(page, /artwork\(s,scenePixels\(s\),true\)/);
 assert.match(page, /download\.textContent='Enlarged UHD ↓'/);
+assert.match(page, /isNativeEditorial=s=>s\.name==="mirror"/);
+assert.match(page, /"mirror-mobile-"\+width\+"\.webp"/);
+assert.match(page, /desired\.variant===activeArtwork\.variant/);
+const portraitEvidence = "[data-id=mirror],[data-id=ridge],[data-id=motion],[data-id=vow],[data-id=filament],[data-id=tamerian],[data-id=engine]";
+assert(page.includes("#view:not(.clean):has(#still:is("+portraitEvidence+")){height:auto;min-height:100svh;grid-template-rows:auto auto auto auto;overflow:visible}"));
+assert(page.includes("#view:not(.clean) #still:is("+portraitEvidence+"){position:relative;inset:auto;grid-row:2;display:block;width:90%;height:auto;aspect-ratio:16/9;"));
+assert(page.includes("#view:not(.clean) #still[data-id=mirror]{aspect-ratio:4/3}"));
+assert.match(page, /if\(item\.shot\?\.id==='mirror'&&matchMedia\('\(max-aspect-ratio:4\/5\)'\)\.matches\)/);
+assert.match(page, /id="mirror-credit" href="\.\.\/photography\/credits\.html#access"/);
+assert.match(page, /id="mirror-archive" href="califia.webp"[^>]+>Original portrait · 1672 × 941/);
 console.log("First Light passed",scenes.size,"UHD scenes across",worlds.size,"subjects");
