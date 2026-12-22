@@ -839,12 +839,12 @@ async function auditStudioResponsiveArtwork(viewport) {
     return chapter?.textContent.includes("Native 4K optical artwork") &&
       sceneLink?.textContent.includes("Open the Aether scene") && archiveLink?.target === "_blank";
   })()`);
-  for (const [id, native] of [["aether", true], ["filament", true], ["foundation", false]]) {
+  for (const [id, native] of [["aether", true], ["filament", true], ["tamerian", true], ["foundation", false]]) {
     await evaluate(`document.querySelector('[data-collection="${id}"] button.source-print').click()`);
     await waitFor("Study modal native provenance " + id, `(() => {
       const modal = document.querySelector("dialog"), original = document.querySelector("#original-art");
       return modal?.open && document.querySelector("#uhd").textContent === "${native ? "Native 4K ↓" : "4K upscale ↓"}" &&
-        original.hidden === ${!native} && (!${native} || original.getAttribute("href") === "${id}-original.webp") &&
+        original.hidden === ${!native} && (!${native} || original.getAttribute("href") === "${id === "tamerian" ? "engine" : id}-original.webp") &&
         modal.scrollWidth === modal.clientWidth;
     })()`);
     await evaluate('document.querySelector("#close").click()');
@@ -908,6 +908,73 @@ async function auditStudioResponsiveArtwork(viewport) {
     })()`);
     await evaluate('document.querySelector("#fit").click()');
   }
+  await send("Page.navigate", { url: new URL("studio/studies.html#tamerian", baseUrl).href });
+  await waitFor("Engine archive exact route and material link", `(() => {
+    const chapter=document.querySelector('[data-collection="tamerian"]');
+    return !!chapter?.querySelector('a[href="index.html#engine"]') &&
+      !!chapter?.querySelector('a[href="engine-original.webp"]') &&
+      !!chapter?.querySelector('a[href="engine-materials.html"]');
+  })()`);
+  await evaluate(`document.querySelector('[data-collection="tamerian"] a[href="index.html#engine"]').click()`);
+  await waitFor("Engine whole field and labeled material link", `(() => {
+    const image=document.querySelector("#still"), labels=document.querySelector("#engine-materials-study");
+    return location.hash==="#engine" && image?.dataset.id==="engine" && image.complete && image.naturalWidth===960 &&
+      getComputedStyle(image).objectFit==="contain" && !labels.hidden &&
+      labels.href.endsWith("/studio/engine-materials.html") &&
+      document.querySelector("#download").href.endsWith("/engine-uhd.webp") && document.querySelector("#download").target==="_blank" &&
+      document.documentElement.scrollWidth===document.documentElement.clientWidth;
+  })()`);
+  await evaluate('document.querySelector("#engine-materials-study").click()');
+  await waitFor("Engine material observatory loaded", `(() => {
+    const plate=document.querySelector(".plate"), img=plate?.querySelector("img");
+    const names=[...document.querySelectorAll(".materials strong")].map(x=>x.textContent);
+    if(!img?.complete||img.naturalWidth<1||names.join("|")!=="Hemp-derived carbon|Miassite|Magnetite|Black tourmaline|Quartz|Calcite|Pyrite|BSCCO")return false;
+    const p=plate.getBoundingClientRect(), marks=[...plate.querySelectorAll(".mark")].map(x=>x.getBoundingClientRect());
+    return marks.length===6 && marks.every(m=>m.left>=p.left&&m.right<=p.right&&m.top>=p.top&&m.bottom<=p.bottom) &&
+      !marks.some((a,i)=>marks.some((b,j)=>j>i&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)) &&
+      document.documentElement.scrollWidth===document.documentElement.clientWidth;
+  })()`);
+  await waitFor("Engine actual source pixels and native master", `(async () => {
+    // naturalWidth of a srcset image is density-corrected; decode the actual
+    // selected source and the linked native master to test physical pixels.
+    const image=document.querySelector(".plate img");
+    const current=new URL(image.currentSrc).pathname.split("/").pop();
+    const sizes={"engine-960.webp":[960,540],"engine.webp":[1672,941],"engine-uhd.webp":[3840,2160]};
+    if(!sizes[current])return false;
+    const picked=await createImageBitmap(await (await fetch(image.currentSrc)).blob());
+    const matches=picked.width===sizes[current][0]&&picked.height===sizes[current][1];picked.close();
+    const masterLink=document.querySelector('a[href="engine-uhd.webp"]');
+    if(!matches||!masterLink)return false;
+    const master=await createImageBitmap(await (await fetch(masterLink.href)).blob());
+    const full=master.width===3840&&master.height===2160;master.close();
+    return full;
+  })()`);
+  for (const number of [1,2,3,4,5,6]) {
+    await evaluate(`document.querySelector('.mark[data-label="${number}"]').click()`);
+    await waitFor("Engine material marker " + number, `document.querySelector('.entry[data-label="${number}"]').getAttribute("aria-pressed")==="true" && document.querySelector("#visual-coach").textContent.startsWith("0${number} ·")`);
+  }
+  await evaluate('document.querySelector("#toggle").click()');
+  await waitFor("Engine labels toggle off", 'document.querySelector(".plate").classList.contains("labels-off")');
+  await evaluate('document.querySelector("#toggle").click()');
+  await waitFor("Engine labels toggle on", '!document.querySelector(".plate").classList.contains("labels-off")');
+  await waitFor("Hopf fibers drawn and pulse off by default", 'document.querySelectorAll("#fibres path").length===1024 && document.querySelector("#pulse-toggle").getAttribute("aria-pressed")==="false" && document.querySelector("#pulse").getAttribute("visibility")==="hidden"');
+  await evaluate('document.querySelector("#mode-toggle").click()');
+  await waitFor("Isolated linked pair", 'document.querySelectorAll("#fibres path").length===256');
+  await evaluate('document.querySelector("#mode-toggle").click()');
+  await waitFor("Linked fiber family restored", 'document.querySelectorAll("#fibres path").length===1024');
+  await evaluate('document.querySelector("#pulse-toggle").click()');
+  await waitFor("Conceptual pulse opt-in", 'document.querySelector("#pulse-toggle").getAttribute("aria-pressed")==="true" && document.querySelector("#pulse").getAttribute("visibility")==="visible"');
+  await evaluate('document.querySelector("#pulse-toggle").click()');
+  await waitFor("Conceptual pulse pause", 'document.querySelector("#pulse-toggle").getAttribute("aria-pressed")==="false" && document.querySelector("#pulse").getAttribute("visibility")==="hidden"');
+  await waitFor("Public design rationale and research boundaries", `(() => {
+    const section=document.querySelector(".design-rationale");
+    return [...section.querySelectorAll("h3")].map(x=>x.textContent).join("|")==="Fibonacci quantum dots|Flower of Life quantum wells|Casimir caverns · cavity research" &&
+      section.querySelectorAll("svg").length===3 &&
+      section.querySelector(".research-boundary")?.textContent.includes("ZPE research / quantum ground-state energy") &&
+      section.querySelector(".research-boundary")?.textContent.includes("Neither demonstrates net useful energy extraction");
+  })()`);
+  await send("Page.navigate", { url: new URL("research/#engine", baseUrl).href });
+  await waitFor("Research Lab links to labeled Engine materials", `!!document.querySelector('#engine a[href$="studio/engine-materials.html"]')`);
   const routeIssues = report.runtimeIssues.slice(issueStart);
   if (routeIssues.length) recordFailure(check, "Studio runtime or network errors", routeIssues);
   report.checks.push({

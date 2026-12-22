@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 export function SourceStudies({ collection }: { collection: keyof typeof groups }) {
   const group = groups[collection];
   const heading = "source-" + collection;
-  const nativeArtwork = collection === "aether" || collection === "filament";
+  const nativeArtwork = collection === "aether" || collection === "filament" || collection === "tamerian";
   return (
     <section className="source-study" data-collection={collection} aria-labelledby={heading}>
       <div className="source-head">
@@ -26,7 +26,7 @@ export function SourceStudies({ collection }: { collection: keyof typeof groups 
           );
         })}
       </div>
-      {nativeArtwork && <a href={import.meta.env.BASE_URL + "studio/" + collection + "-original.webp"} target="_blank" rel="noopener noreferrer">Original 1672 × 941 concept ↗</a>}
+      {nativeArtwork && <a href={import.meta.env.BASE_URL + "studio/" + (collection === "tamerian" ? "engine" : collection) + "-original.webp"} target="_blank" rel="noopener noreferrer">Original 1672 × 941 concept ↗</a>}
     </section>
   );
 }

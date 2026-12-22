@@ -1,6 +1,6 @@
 {
   "edition": "First Light",
-  "description": "Concept imagery and illustrated policy replay. Three policy diagrams are native 3840 × 2160 vector artwork. Aether Confluence, Tamerian Materials filament and cut-edge scenes are original native 3840 × 2160 Blender concept renders, not physical evidence. Seventeen scene illustrations originate at 1672 × 941 and are not verified native UHD. Policy dialogue and outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
+  "description": "Concept imagery and illustrated policy replay. Three policy diagrams are native 3840 × 2160 vector artwork. Aether Confluence, Tamerian Materials filament and cut-edge scenes, and Tamerian Engine are original native 3840 × 2160 Blender concept renders, not physical evidence. Sixteen scene illustrations originate at 1672 × 941 and are not verified native UHD. Policy dialogue and outcomes come from Queen Califia’s local code. The delivery and dispatch events are fictional.",
   "scenes": [
     {
       "id": "aether",
@@ -8,7 +8,7 @@
       "world": "Project Aether",
       "tag": "Resonance",
       "title": "Where the light holds still",
-      "text": "Standing-wave artwork, not a measurement.",
+      "text": "Trace the blue and gold paths meeting at luminous nodes: a standing-wave design study, not a measurement.",
       "focus": 50,
       "alt": "Symmetric blue and gold waves converge at a luminous center.",
       "url": "https://heruahmose.github.io/trai-portfolio/research/#aether-resonance-lab",
@@ -20,7 +20,7 @@
       "world": "Tamerian Materials",
       "tag": "Hemp and carbon",
       "title": "A strand of light",
-      "text": "",
+      "text": "Follow the light bast fiber into the darker weave: a hemp-carbon material concept, not a physical specimen.",
       "focus": 50,
       "alt": "Clear beads gather between strands of flaxen fiber and a dark twill weave.",
       "url": "https://tamerian-materials.com/#filament-study",
@@ -32,7 +32,7 @@
       "world": "Tamerian Materials",
       "tag": "",
       "title": "The cut edge",
-      "text": "Could a crystal layer help a hemp-derived composite sense strain?",
+      "text": "Look at the cut layers beneath the microscope: hemp-derived carbon and crystalline coupling in a proposed composite.",
       "focus": 58,
       "alt": "A dark layered sample held on a brass microscope stage, its torn edge lit from the side.",
       "url": "https://tamerian-materials.com/#tech",
@@ -44,9 +44,9 @@
       "world": "Tamerian Engine",
       "tag": "",
       "title": "The last lens",
-      "text": "Proposed Engine form study; performance remains unverified.",
+      "text": "Follow the central crystal down to the linked-loop core. Inspect the design-specified Ore materials and research geometry.",
       "focus": 59,
-      "alt": "A hand steadies a ring of clear lenses on a circular model.",
+      "alt": "Two crystalline rings and a central crystal focal point above a dark linked-loop lattice, with an empty seat and a loose crystal on the workshop table.",
       "url": "https://heruahmose.github.io/trai-portfolio/research/#engine",
       "cta": "View the Engine study"
     },
@@ -56,7 +56,7 @@
       "world": "Tamerian Helm",
       "tag": "",
       "title": "The crown at rest",
-      "text": "Proposed neural interface. Who decides what happens after it reads a signal?",
+      "text": "Trace the crystal crown and layered band: a proposed neural interface that leaves decisions with the person.",
       "focus": 54,
       "alt": "The imagined Helm with green crystal points and a V-shaped brass rim on a workbench.",
       "url": "https://heruahmose.github.io/trai-portfolio/research/#helm",
@@ -68,7 +68,7 @@
       "world": "MeLaNiNa",
       "tag": "Pyramid No Scheme",
       "title": "The turn",
-      "text": "",
+      "text": "Follow the copper pleats as they open. Pyramid No Scheme inverts the Foundational Black American Mandate of Mistrust.",
       "focus": 61,
       "alt": "A woman turns in a sculptural gown of pleated copper cloth.",
       "url": "https://heruahmose.github.io/trai-portfolio/melanina/#pyramid-no-scheme",
@@ -80,7 +80,7 @@
       "world": "MeLaNiNa",
       "tag": "",
       "title": "Three silhouettes",
-      "text": "",
+      "text": "Read the forms from left to right: the Fold, the Column, the Mantle. Three MeLaNiNa concept silhouettes.",
       "focus": 55,
       "alt": "Three models in a folded clay wrap, an ivory column and a charcoal mantle in a sunlit stone gallery.",
       "url": "https://heruahmose.github.io/trai-portfolio/melanina/#atelier-studies",
@@ -92,7 +92,7 @@
       "world": "MeLaNiNa",
       "tag": "",
       "title": "The mill jacket",
-      "text": "",
+      "text": "Trace the angular geometry across the jacket’s back: the Mill Jacket is a MeLaNiNa design study.",
       "focus": 65,
       "alt": "A model looks over the shoulder of a geometric jacket in a textile mill.",
       "url": "https://heruahmose.github.io/trai-portfolio/melanina/#atelier-studies",
@@ -104,7 +104,7 @@
       "world": "Nu Ta Meri",
       "tag": "The living city",
       "title": "The water gardens",
-      "text": "Nu Ta Meri is a proposed North Carolina city.",
+      "text": "Follow the terraced water below the transit viaduct: ecology and connected access in a proposed city.",
       "focus": 51,
       "alt": "A train crosses a garden city of waterfalls and curved terraces beneath a glass pyramid.",
       "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
@@ -116,7 +116,7 @@
       "world": "Nu Ta Meri",
       "tag": "",
       "title": "The first boat out",
-      "text": "Unbuilt city concept.",
+      "text": "Trace the path to the water: canopy walkways and floating gardens are Nu Ta Meri design intentions.",
       "focus": 50,
       "alt": "A visitor descends to a lake with forested timber terraces and a conservatory.",
       "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
@@ -128,7 +128,7 @@
       "world": "TechBridge",
       "tag": "The Collective",
       "title": "Her hands on the keys",
-      "text": "Imagined scene for a proposed TechBridge pilot.",
+      "text": "Notice who is at the keys: the resident. TechBridge proposes paid Digital Navigators to help people finish their tasks.",
       "focus": 55,
       "alt": "An imagined library session with a woman using a laptop and a navigator seated beside her.",
       "url": "https://techbridge-collective.org/about#crossing-title",
@@ -140,7 +140,7 @@
       "world": "True Mélange Φ",
       "tag": "Blue-Gold Daily",
       "title": "The first pour",
-      "text": "Proposed product. What evidence supports each claim?",
+      "text": "Notice the amber tea and saffron threads: Blue-Gold is a proposed saffron-hempseed beverage in development.",
       "focus": 57,
       "alt": "Blue and gold packaging concept beside an amber drink and saffron threads in window light.",
       "url": "https://heruahmose.github.io/trai-portfolio/true-melange/#melange-evidence",
@@ -152,7 +152,7 @@
       "world": "The Peoples Foundation",
       "tag": "Community",
       "title": "The first tomato",
-      "text": "The Peoples Foundation imagines a place where growing knowledge can pass between generations.",
+      "text": "See knowledge pass between generations in an imagined garden: community return is proposed, not a funded program.",
       "focus": 52,
       "alt": "Two women laugh together over a ripe tomato in a sunlit community garden.",
       "url": "https://heruahmose.github.io/trai-portfolio/peoples-foundation/",
@@ -164,7 +164,7 @@
       "world": "Mela Nation",
       "tag": "Local delivery",
       "title": "Five minutes to six",
-      "text": "Imagined Mela Nation pilot.",
+      "text": "Follow the parcel from shop to courier: Mela Nation proposes last-mile delivery for local small businesses.",
       "focus": 53,
       "alt": "A shopkeeper hands a parcel to a courier on a rain-darkened street beside a delivery truck.",
       "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/#mobility",
@@ -248,7 +248,7 @@
       "world": "Mela Nation",
       "tag": "Local delivery",
       "title": "The other side of town",
-      "text": "",
+      "text": "See the recipient lift the garment from the parcel: a fictional link from MeLaNiNa to Mela Nation and the customer.",
       "focus": 64,
       "alt": "At a kitchen window, a woman lifts a black jacket with a bronze triangle from a parcel.",
       "url": "https://heruahmose.github.io/trai-portfolio/mela-nation/#arrival",
@@ -260,7 +260,7 @@
       "world": "Nu Ta Meri",
       "tag": "",
       "title": "The walk home",
-      "text": "",
+      "text": "Follow the pedestrian rail beside water and planted balconies: the city concept connects circulation with ecology.",
       "focus": 57,
       "alt": "A pedestrian bridge follows the river past timber terraces and planted balconies in an imagined mountain city at dusk.",
       "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
@@ -272,7 +272,7 @@
       "world": "Nu Ta Meri",
       "tag": "",
       "title": "After the rain",
-      "text": "",
+      "text": "Trace the lights along the water: Nu Ta Meri is a proposed regenerative city, not a built landscape.",
       "focus": 74,
       "alt": "A terraced tower overlooks a river of city lights between blue ridges at dusk.",
       "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
@@ -622,24 +622,63 @@
       ]
     },
     "engine": {
-      "sourceSHA256": "f9147bcbc099c6c5c4af011527a0c4c9c5a3dc10f9573098a0a816c32ba111c4",
-      "webSHA256": "8130f243d2820b2e75c7466eb8c9c98ae9eff78cc22da00540263ff51f813ae6",
-      "uhdSHA256": "d7e4802894074cc667f4e4e620d9070da0f1ec52f832af80f97d53759a78cbb6",
+      "sourceSHA256": "01e212fdb61af155cfb437cbbd7c2f4ea9c2bdf5cf2dfb55f93135830c344bf7",
+      "webSHA256": "75d137f5b620668ec080c1b8ee709b5717309ec43ee97912db932333b1902df4",
+      "uhdSHA256": "e737796790edca882bed90c67c1e4a98ec9298ee96dbd83c5328309af791c786",
       "webFile": "engine.webp",
       "uhdFile": "engine-uhd.webp",
       "sourcePixels": [
-        1672,
-        941
+        3840,
+        2160
       ],
       "deliveryPixels": [
         3840,
         2160
       ],
-      "process": "Upscaled UHD export • Lanczos",
+      "process": "Original native Blender Cycles concept derived from the owner’s two-tier Engine design: dark linked-loop topology motif, restored center crystal, optical ring geometry and workshop context. Native 3840 × 2160, adaptive 256-sample maximum, four losslessly assembled camera border strips, 16-bit master; responsive WebPs from native source, no upscaling.",
       "webPixels": [
         1672,
         941
-      ]
+      ],
+      "previewFile": "engine-960.webp",
+      "previewPixels": [
+        960,
+        540
+      ],
+      "previewSHA256": "3cdce5887d517dae9bb4db19ae0931cec217901b80b9653eede36cefdf7c96c8",
+      "provenance": {
+        "status": "native-blender",
+        "nativeMasterSHA256": "01e212fdb61af155cfb437cbbd7c2f4ea9c2bdf5cf2dfb55f93135830c344bf7",
+        "sceneSHA256": "d8692c67edfff6385defa2c6a3514d7e565e9a07a9eb4e6db2a3160f0ed32e3a",
+        "renderer": "Blender 4.3.2 Cycles CPU",
+        "renderSamples": 256,
+        "masterBitDepth": 16,
+        "nativeBorderStrips": 4,
+        "losslessRowAssembly": true,
+        "nativeLargerOriginalVerified": true,
+        "role": "Illustrative Engine form study from owner concept art and research materials. Not a manufactured device, fabrication drawing, or demonstration of performance. Exact material-site mappings and proprietary specifications are withheld from this public visualization.",
+        "contextTextures": [
+          "https://polyhaven.com/a/fine_grained_wood",
+          "https://polyhaven.com/a/metal_plate_02",
+          "https://polyhaven.com/a/empty_workshop"
+        ],
+        "archive": {
+          "sourcePixels": [
+            1672,
+            941
+          ],
+          "sourceSHA256": "f9147bcbc099c6c5c4af011527a0c4c9c5a3dc10f9573098a0a816c32ba111c4",
+          "webFile": "engine-original.webp",
+          "webSHA256": "8130f243d2820b2e75c7466eb8c9c98ae9eff78cc22da00540263ff51f813ae6",
+          "uhdFile": "engine-original-uhd.webp",
+          "uhdSHA256": "d7e4802894074cc667f4e4e620d9070da0f1ec52f832af80f97d53759a78cbb6",
+          "deliveryPixels": [
+            3840,
+            2160
+          ],
+          "process": "Original concept and its enlarged UHD export retained unchanged."
+        }
+      }
     },
     "crown": {
       "sourceSHA256": "284fe66ba19cb48f769ba94801838726ecb761130106098bad76723c864ef7f7",
