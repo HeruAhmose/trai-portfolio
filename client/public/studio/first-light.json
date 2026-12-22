@@ -179,8 +179,8 @@
       "text": "“I am Queen Califia. I am present, sovereign, and listening. Tell me your name, your goal, or the system you want to understand.” Queen Califia’s local engine returned those words to “Hello.” The dispatch exercise that follows uses invented inputs.",
       "focus": 68,
       "alt": "Queen Califia personified in gold circuitry beside a server cabinet.",
-      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#califia",
-      "cta": "Replay this step"
+      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/",
+      "cta": "Meet Queen Califia"
     },
     {
       "id": "ridge",
@@ -191,8 +191,8 @@
       "text": "A warning lights up at dispatch. A viewer submits a proposal to isolate the workstation. The confidence score reads 0.96. Queen Califia’s policy checks the viewer’s role first and refuses the request.",
       "focus": 69,
       "alt": "A role check denies the request because the viewer lacks analyst privileges.",
-      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#ridge",
-      "cta": "Replay this step"
+      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
+      "cta": "Try the dispatch exercise"
     },
     {
       "id": "motion",
@@ -203,8 +203,8 @@
       "text": "An analyst tries at 0.91. The policy floor in this exercise is 0.92. At that next hundredth the request can reach a human reviewer.",
       "focus": 69,
       "alt": "A circular scale places 0.91 below the 0.92 confidence floor.",
-      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#motion",
-      "cta": "Replay this step"
+      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
+      "cta": "Try the dispatch exercise"
     },
     {
       "id": "vow",
@@ -215,8 +215,8 @@
       "text": "Four test decisions pass the audit check. Change a single score in a copy and run the check again. It finds the break at the second record.",
       "focus": 69,
       "alt": "Four verified records form a linked golden orbit.",
-      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#vow",
-      "cta": "Replay this step"
+      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
+      "cta": "Try the dispatch exercise"
     },
     {
       "id": "mirror",
@@ -227,8 +227,8 @@
       "text": "At 0.96, the analyst clears both checks. In approval mode, the last decision belongs to a person. This exercise ends before anyone acts. Outside, the driver still has a promise to keep.",
       "focus": 65,
       "alt": "An operator studies Queen Califia’s portrait on a screen at blue hour.",
-      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/#mirror",
-      "cta": "Replay this step"
+      "url": "https://heruahmose.github.io/QueenCalifia-CyberAI/?classroom=1",
+      "cta": "Try the dispatch exercise"
     },
     {
       "id": "road",

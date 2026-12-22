@@ -31,7 +31,8 @@ assert.equal(film.scenes.filter(s=>s.world==="Mela Nation").length,3);
 assert.equal(film.scenes.filter(s=>s.world==="Queen Califia").length,5);
 // Route contracts intentionally distinguish an owning venture from a related venture.
 const trai = new URL("https://heruahmose.github.io/trai-portfolio/");
-const qc = "https://heruahmose.github.io/QueenCalifia-CyberAI/#";
+const qc = "https://heruahmose.github.io/QueenCalifia-CyberAI/";
+const qcClassroom = qc + "?classroom=1";
 const materials = "https://tamerian-materials.com/";
 const melange = "true-melange/#melange-evidence";
 const bluegold = "https://heruahmose.github.io/blue-gold-daily/product.html";
@@ -44,10 +45,10 @@ const expected = {
   walk: "nu-ta-meri/#meridian-arrival", horizon: "nu-ta-meri/#meridian-arrival",
   bridge, melange, foundation: "peoples-foundation/",
   mobility: "mela-nation/#mobility", road: "mela-nation/#road", arrival: "mela-nation/#arrival",
-  califia: qc+"califia", ridge: qc+"ridge", motion: qc+"motion", vow: qc+"vow", mirror: qc+"mirror",
+  califia: qc, ridge: qcClassroom, motion: qcClassroom, vow: qcClassroom, mirror: qcClassroom,
 };
 const studyExpected = {
-  tamerian: expected.tamerian, helm: expected.helm, califia: qc+"mirror", bridge, melange,
+  tamerian: expected.tamerian, helm: expected.helm, califia: qcClassroom, bridge, melange,
   melanina: expected.silhouette, mobility: expected.mobility, nutameri: expected.nutameri,
 };
 function assertRoutes(rows, routes, label) {
@@ -57,6 +58,8 @@ function assertRoutes(rows, routes, label) {
   }
 }
 assertRoutes(film.scenes, expected, "First Light");
+assert.equal(scenes.get("califia").cta, "Meet Queen Califia");
+for (const id of ["ridge", "motion", "vow", "mirror"]) assert.equal(scenes.get(id).cta, "Try the dispatch exercise");
 assert.equal(scenes.get("melange").cta, "Read the product evidence");
 assert.equal(scenes.get("filament").cta, "Compare weave and cross-section");
 assert.match(page, /el\('#visit'\)\.href=s\.url;el\('#visit'\)\.textContent=s\.cta/);
