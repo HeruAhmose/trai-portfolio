@@ -3,6 +3,33 @@ import { createHash } from "node:crypto";
 
 const contracts = [
   {
+    file: "client/src/pages/EnergyHarvesting.tsx",
+    forbidden: ["d₃₃ =", "d33 =", "Integrated result\", \"Measured"],
+    required: [
+      "d₁₁ = 2.315(25) pC/N",
+      "10.1016/j.measurement.2022.112274",
+      "10.1002/9781119263722.ch10",
+      "PMC4500231",
+      "10.1021/acsami.1c23284",
+      "Species- and chemistry-dependent response",
+      "does not by itself establish actual device efficiency",
+      "not TRAI results",
+      "owner-specific output targets and formulation parameters are not reproduced here",
+      "data-energy-reference",
+    ],
+  },
+  {
+    file: "client/src/pages/ResearchLab.tsx",
+    forbidden: ["Integrated performance verified", "Research phase completed"],
+    required: [
+      "2026 preprint, not peer reviewed",
+      "references support individual mechanisms, not integrated performance",
+      "Exact owner-specific targets and design parameters are not reproduced",
+      "No phase is represented as complete",
+      "<AetherPlateLab />",
+    ],
+  },
+  {
     file: "client/src/components/MaterialsConstituentPlate.tsx",
     forbidden: ["Math.random", "setInterval", "AMCVisualization"],
     required: ["hemp-carbon", "quartz", "tourmaline", "magnetite", "rare-earth", "No specimen dimensions, composition ratios, or component arrangement", "data-material-study-link", "not a Tamerian specimen", "quartz-3840.webp", "aria-pressed={selected === i}"],
@@ -77,6 +104,22 @@ for (const contract of contracts) {
       console.error(`VISUAL_CONTRACT_FAIL ${contract.file}: missing ${JSON.stringify(token)}`);
       failures += 1;
     }
+  }
+}
+
+// Public evidence is distinct from unpublished design quantities. The one
+// numeric constituent result below is sourced from the linked primary quartz
+// article; do not use this guard to reproduce private targets or recipes.
+const allowedPublicMeasurement = "2.315(25) pC/N";
+const numericPhysicalParameter = /\d+(?:[.,]\d+)?(?:\(\d+\))?\s*(?:°\s*C|[µμ]m|nm|S\/m|mV|ns|pC\/N|[µμ]W\/cm)/giu;
+for (const file of [
+  "client/src/pages/EnergyHarvesting.tsx",
+  "client/src/pages/ResearchLab.tsx",
+]) {
+  const source = readFileSync(file, "utf8").replaceAll(allowedPublicMeasurement, "PUBLIC_QUARTZ_MEASUREMENT");
+  if ([...source.matchAll(numericPhysicalParameter)].length) {
+    console.error(`PUBLIC_RESEARCH_PARAMETER_CONTRACT=FAIL ${file}: unexpected unit-bearing numeric display`);
+    failures += 1;
   }
 }
 

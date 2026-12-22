@@ -132,8 +132,7 @@ export default function ResearchLab() {
                     Planned Phase 4: Manufacturing Study
                   </p>
                   <p className="text-xs text-foreground/70 mt-1">
-                    7-step process: fiber prep, matrix mixing, casting, curing,
-                    machining, assembly, QC
+                    Proposed material preparation, integration and qualification research; not a fabrication protocol.
                   </p>
                 </div>
                 <div className="p-3 bg-background rounded border border-pink-500">
@@ -150,7 +149,7 @@ export default function ResearchLab() {
 
             <div>
               <h4 className="font-bold text-foreground mb-3">
-                DOCUMENTED MARKERS &amp; APPLICATION TARGET
+                DOCUMENTED MARKERS &amp; EVIDENCE
               </h4>
               <div className="grid md:grid-cols-3 gap-4">
                 <div className="p-4 bg-background rounded border border-cyan/50">
@@ -167,10 +166,10 @@ export default function ResearchLab() {
                 </div>
                 <div className="p-4 bg-background rounded border border-lime-500/50">
                   <p className="text-lime-500 font-bold text-lg">
-                    80–800 μW/cm²
+                    Unmeasured
                   </p>
                   <p className="text-xs text-foreground/70">
-                    Application Range · Not Measured
+                    Integrated Output · No Result
                   </p>
                 </div>
               </div>
@@ -207,9 +206,7 @@ export default function ResearchLab() {
                 <li className="flex items-start gap-2">
                   <span className="text-purple-400">▸</span>
                   <span>
-                    <strong>Quantum Sensing:</strong> T₂ &gt;500 ns at 300 K is
-                    an application target and hypothesis, not a confirmed
-                    measurement
+                    <strong>Quantum Sensing:</strong> proposed coherence-time research (T₂), not yet a confirmed integrated-composite measurement
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -224,7 +221,7 @@ export default function ResearchLab() {
             </div>
           </div>
           <p className="mt-6 rounded border border-yellow-400/30 bg-yellow-400/5 p-4 text-sm text-foreground/70">
-            No phase is represented as complete. No integrated performance,
+            Exact owner-specific targets and design parameters are not reproduced in this public overview. No phase is represented as complete. No integrated performance,
             lifecycle benefit, biocompatibility result, or field outcome is
             reported.
           </p>
@@ -259,12 +256,12 @@ export default function ResearchLab() {
               <h3 className="font-bold text-gold mb-4">Performance Testing</h3>
               <ul className="space-y-2 text-sm text-foreground/80">
                 <li>• Mechanical stress-strain under controlled load</li>
-                <li>• Thermal cycling (-20°C to +80°C)</li>
+                <li>• Thermal cycling as a qualification research category</li>
                 <li>
                   • Electrical output measurement under multi-modal stimuli
                 </li>
                 <li>• Quantum coherence time (T₂) via spin echo</li>
-                <li>• Durability: 10,000+ cycle fatigue testing</li>
+                <li>• Durability and fatigue as qualification research categories</li>
                 <li>• Environmental stability in humidity/salt spray</li>
               </ul>
             </div>
@@ -297,9 +294,7 @@ export default function ResearchLab() {
                 Manufacturing Claims (9-18)
               </h3>
               <p className="text-sm text-foreground/80">
-                7-step production process: fiber preparation, matrix
-                formulation, casting, curing, machining, assembly, quality
-                control
+                Proposed material preparation, integration and characterization stages; design-specific parameters are not reproduced.
               </p>
             </div>
             <div className="p-6 border border-gold rounded-lg bg-card">
