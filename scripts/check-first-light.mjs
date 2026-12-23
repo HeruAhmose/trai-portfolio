@@ -388,3 +388,30 @@ assert.match(page, /id="bridge-archive" href="bridge\.webp"[^>]+>Original concep
 assert.match(page, /id="bridge-casebook" href="https:\/\/techbridge-collective\.org\/#scenario-0"/);
 assert.match(page, /id="bridge-disclosure" hidden>Licensed illustrative tutoring photograph; not a TechBridge participant or service record/);
 assert.match(page, /const isNativeBridge=s=>s\.name==="bridge-mentor"/);
+
+// Crown’s companion is an offline replay, outside of the film timeline and its asset ledger.
+const dispatch = read("dispatch-replay.html").toString();
+const dispatchProvenance = JSON.parse(read("dispatch-provenance.json"));
+assert.match(page, /id="crown-replay" href="dispatch-replay\.html" hidden>Replay the recorded greeting/);
+assert.match(page, /el\('#crown-replay'\)\.hidden=s\.id!==\x27califia\x27/);
+assert.match(dispatch, /href="index\.html#califia">← Return to A voice at dispatch/);
+assert.equal(dispatch.match(/<blockquote>([^<]+)<\/blockquote>/)?.[1], scenes.get("califia").text.match(/^“([^”]+)”/)?.[1]);
+assert.match(dispatch, /replay is silent and does not connect to QC/);
+assert(dispatch.includes(dispatchProvenance.credit));
+assert(dispatch.includes(dispatchProvenance.sourcePage));
+assert(dispatch.includes(dispatchProvenance.licenseURL));
+assert.match(dispatchProvenance.classification, /not Queen Califia hardware or evidence of operation/);
+assert(isHash(dispatchProvenance.sourceSHA256) && isHash(dispatchProvenance.nativeMasterSHA256));
+const [x0,y0,x1,y1] = dispatchProvenance.cropBoxLeftTopRightBottomExclusive;
+assert(x0 >= 0 && y0 >= 0 && x1 <= dispatchProvenance.sourcePixels[0] && y1 <= dispatchProvenance.sourcePixels[1]);
+assert.deepEqual([x1-x0,y1-y0],[3840,2160]);
+const dispatchAssets = {"crown.webp":[1672,941],"dispatch-1280.webp":[1280,720],"dispatch-uhd.webp":[3840,2160]};
+assert.deepEqual(Object.keys(dispatchProvenance.files).sort(), Object.keys(dispatchAssets).sort());
+for (const [name,pixels] of Object.entries(dispatchAssets)) {
+  const bytes = read(name), row = dispatchProvenance.files[name];
+  assert.deepEqual(row.pixels,pixels);
+  assert.deepEqual(webpSize(bytes,name),pixels);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),row.sha256);
+  if (decode) verifyDecode(bytes,pixels,name);
+}
+console.log("Crown replay: exact archival quote, scene routes and three image contracts passed");
