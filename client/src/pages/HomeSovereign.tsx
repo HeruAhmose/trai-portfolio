@@ -457,7 +457,7 @@ export default function HomeSovereign() {
         <div className="max-w-[1380px] mx-auto px-6 lg:px-12">
           <motion.div
             className="mb-16"
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -469,16 +469,15 @@ export default function HomeSovereign() {
                 fontFamily: '"Cormorant Garamond", serif',
               }}
             >
-              Seven regions. Seven functions.
+              Ameru-ca. Seven connected worlds.
               <br />
-              <span style={{ color: C.gold }}>One memory.</span>
+              <span style={{ color: C.gold }}>One living memory.</span>
             </h2>
             <p
               className="text-lg font-sans max-w-xl"
               style={{ color: `${C.cream}50` }}
             >
-              Click any region to enter its sovereign domain. Each node is a
-              living organ of the TRAI organism.
+              Explore the Americas in the founder’s visionary atlas. Select an organ to enter its corresponding world.
             </p>
           </motion.div>
           <motion.div
@@ -486,22 +485,18 @@ export default function HomeSovereign() {
             style={{
               borderColor: `${C.gold}15`,
               background: "#030406",
-              minHeight: 520,
+              minHeight: 0,
             }}
-            initial={{ opacity: 0, scale: 0.98 }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ ease: [0.23, 1, 0.32, 1] }}
           >
             <SovereignWorldMap
               onRegionClick={r => {
-                sound.unlock();
                 const organ = ORGANS.find(o => o.route === r.route);
                 if (organ) setPortalOrgan(organ);
               }}
-              onRegionHover={() => sound.hover()}
-              soundHover={() => sound.hover()}
-              soundClick={() => sound.click()}
             />
           </motion.div>
         </div>
