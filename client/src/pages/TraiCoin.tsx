@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { useArtworkFragment } from "@/hooks/useArtworkFragment";
 import "./ReturnLedger.css";
 import "./TraiCoinObservatory.css";
+import TraiCoinAtlas from "./TraiCoinAtlas";
 
 const evidence = [
   { label: "IP milestone", icon: "◇", example: "Filing receipt", proves: "A dated filing and matching applicant record establish that a submission occurred.", limits: "A filing number is not a granted patent or proof the invention works.", source: "USPTO serial + filing record", venture: "Tamerian Materials", route: "/materials" },
@@ -173,6 +174,8 @@ export default function TraiCoin() {
         <p className="ceremonial-label">One organism / Seven distinct organs</p>
         <h2 id="coin-organ-title">Shared evidence, distinct responsibilities</h2>
         <p>The proposed coordination layer would relate each venture’s separately evidenced progress to the whole organism, without collapsing ownership, legal status, approvals or results into one asset.</p>
+        <TraiCoinAtlas organs={organs} evidence={evidence} />
+        <p className="coin-direct-label">Direct venture links</p>
         <div className="coin-organs">{organs.map(([n, role, name, route]) => <Link key={n} href={route} className="coin-organ"><span className="coin-organ-num">{n}</span><span><small>{role}</small><strong>{name}</strong></span><span aria-hidden="true">↗</span></Link>)}</div>
         <nav className="return-ledger-actions" aria-label="Venture ecosystem"><Link href="/">Return to the organism ↗</Link><a href="https://techbridge-collective.org/">TechBridge site ↗</a><a href="https://tamerian-materials.com/">Tamerian Materials site ↗</a><a href="https://heruahmose.github.io/blue-gold-daily/">Blue-Gold Daily ↗</a></nav>
       </section>
