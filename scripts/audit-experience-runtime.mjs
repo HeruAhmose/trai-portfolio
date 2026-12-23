@@ -1,3 +1,4 @@
+import { createMainDocumentReadiness } from "./main-document-readiness.mjs";
 import { writeFileSync } from "node:fs";
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -12,6 +13,7 @@ const report = { startedAt: new Date().toISOString(), checks: [], failures: [] }
 let socket;
 let sequence = 0;
 const pending = new Map();
+const readiness = createMainDocumentReadiness();
 
 function fail(check, message, detail) {
   report.failures.push({ check, message, ...(detail === undefined ? {} : { detail }) });
@@ -75,6 +77,26 @@ async function trustedClickButton(label) {
 async function navigate(url) {
   const result = await send("Page.navigate", { url });
   if (result?.errorText) throw new Error(result.errorText);
+  if (!result?.frameId) throw new Error("Navigation did not identify the main frame");
+  if (result.loaderId) {
+    await readiness.waitFor({
+      send,
+      frameId: result.frameId,
+      href: url,
+      acceptLoader: loader => loader === result.loaderId,
+      allowStateProof: true,
+    });
+  } else {
+    // Same-document navigation has no new loader. Verify the exact destination
+    // in the main frame; do not mistake the previous document for the new route.
+    await readiness.waitFor({
+      send,
+      frameId: result.frameId,
+      href: url,
+      acceptLoader: () => true,
+      requireLoaded: false,
+    });
+  }
   await waitFor("React root", `document.readyState === 'complete' && (document.getElementById('root')?.childElementCount || 0) > 0`);
   await sleep(250);
 }
@@ -94,6 +116,7 @@ async function main() {
   socket = new WebSocket(target.webSocketDebuggerUrl);
   socket.addEventListener("message", event => {
     const message = JSON.parse(event.data);
+    readiness.observe(message);
     if (!message.id) return;
     const waiter = pending.get(message.id);
     if (!waiter) return;
@@ -105,6 +128,7 @@ async function main() {
     socket.addEventListener("error", reject, { once: true });
   });
   await send("Page.enable");
+  await send("Page.setLifecycleEventsEnabled", { enabled: true });
   await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await send("Emulation.setTouchEmulationEnabled", { enabled: false });
@@ -112,7 +136,16 @@ async function main() {
 
   // Establish a deterministic fresh-visitor sound state.
   await navigate(baseUrl);
-  await evaluate(`localStorage.removeItem('soundPreferences'); location.reload()`);
+  await evaluate("localStorage.removeItem('soundPreferences')");
+  const { frameTree: { frame: previous } } = await send("Page.getFrameTree");
+  await send("Page.reload");
+  await readiness.waitFor({
+    send,
+    frameId: previous.id,
+    href: baseUrl,
+    acceptLoader: loader => loader !== previous.loaderId,
+    allowStateProof: true,
+  });
   await waitFor("fresh ceremonial intro", `Boolean(document.querySelector('[role="dialog"][aria-label="TRAI ceremonial introduction"]'))`);
   await waitFor("sound preferences hydration", `document.querySelector('[data-ceremonial-sound]')?.dataset.ceremonialSound === 'off'`);
   await evaluate(`window.__traiSfxEvents = []; window.addEventListener('trai:sfx', event => window.__traiSfxEvents.push(event.detail));`);

@@ -1,3 +1,4 @@
+import { createMainDocumentReadiness } from "./main-document-readiness.mjs";
 const sleep = milliseconds =>
   new Promise(resolve => setTimeout(resolve, milliseconds));
 
@@ -38,8 +39,10 @@ async function main() {
   const socket = new WebSocket(selected.candidate.webSocketDebuggerUrl);
   let sequence = 0;
   const pending = new Map();
+  const readiness = createMainDocumentReadiness();
   socket.addEventListener("message", event => {
     const message = JSON.parse(event.data);
+    readiness.observe(message);
     if (!message.id) return;
     const waiter = pending.get(message.id);
     if (!waiter) return;
@@ -63,10 +66,18 @@ async function main() {
   };
 
   await send("Page.enable");
+  await send("Page.setLifecycleEventsEnabled", { enabled: true });
   const navigation = await send("Page.navigate", { url: selected.root });
   if (navigation?.errorText) throw new Error(`Browser reset failed: ${navigation.errorText}`);
 
-  await sleep(500);
+  if (!navigation?.frameId || !navigation.loaderId)
+    throw new Error("Browser reset did not start a new main document");
+  await readiness.waitFor({
+    send,
+    frameId: navigation.frameId,
+    href: selected.root,
+    acceptLoader: loader => loader === navigation.loaderId,
+  });
   socket.close();
   console.log(`AUDIT_BROWSER_RESET=PASS ${selected.root}`);
 }
