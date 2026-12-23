@@ -1,0 +1,216 @@
+/* The proposed relationship map is a source-native vector, never a ledger or transaction UI. */
+.coin-role-atlas {
+  margin: 1.5rem 0 2rem;
+  min-width: 0;
+}
+.coin-role-board {
+  display: none;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #5e8272;
+}
+.coin-role-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.coin-role-station[data-active="true"] .coin-role-plate {
+  stroke: #f2d08b;
+  stroke-width: 4;
+}
+.coin-role-station[data-active="true"] .coin-role-path {
+  stroke: #f2d08b;
+  stroke-width: 6;
+}
+.coin-role-target {
+  border: 0;
+  background: transparent;
+  position: absolute;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.coin-role-target:hover {
+  box-shadow: inset 0 0 0 3px #d2c98d;
+}
+.coin-role-target:focus-visible {
+  outline: 3px solid #f5dd9d;
+  outline-offset: 3px;
+}
+.coin-role-atlas figcaption {
+  font-size: .82rem;
+  color: #c6d5c8;
+  line-height: 1.5;
+  margin: .65rem 0;
+  overflow-wrap: anywhere;
+}
+.coin-role-mobile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  position: relative;
+  border: 1px solid #52786a;
+  padding: .8rem;
+  background: linear-gradient(140deg, #152c25, #0b1b18);
+}
+.coin-role-mobile::before {
+  content: "";
+  position: absolute;
+  inset: 1.1rem auto 5.6rem 1.4rem;
+  width: 2px;
+  background: #819b78;
+  pointer-events: none;
+}
+.coin-role-mobile-target {
+  min-height: 65px;
+  padding: .65rem 1.75rem .65rem 1.25rem;
+  text-align: left;
+  position: relative;
+  margin-left: 1.25rem;
+  min-width: 0;
+  border: 1px solid #587a70;
+  background: linear-gradient(100deg, #19382b, #152621);
+  color: #e8eee4;
+  border-radius: 2px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+.coin-role-mobile-target::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 13px;
+  left: -14px;
+  height: 2px;
+  background: #8b9f7f;
+  pointer-events: none;
+}
+.coin-role-mobile-target small {
+  color: #dec181;
+  font: 600 .75rem/1.45 ui-monospace, monospace;
+  text-transform: uppercase;
+  display: block;
+}
+.coin-role-mobile-target span:not(.coin-role-cue) {
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  display: block;
+  font-weight: 600;
+}
+.coin-role-mobile-target .coin-role-cue {
+  position: absolute;
+  right: .65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c9d9c8;
+}
+.coin-role-mobile-target[aria-pressed="true"] {
+  border: 2px solid #f2d08b;
+  padding: calc(.65rem - 1px) calc(1.75rem - 1px) calc(.65rem - 1px) calc(1.25rem - 1px);
+  background: #315140;
+}
+.coin-role-mobile-target[aria-pressed="true"]::before {
+  background: #f2d08b;
+  height: 3px;
+}
+.coin-role-mobile-record {
+  position: relative;
+  margin: .65rem 0 0 1.25rem;
+  padding: .95rem .75rem;
+  border: 1px solid #b5a475;
+  background: #203d31;
+  overflow-wrap: anywhere;
+}
+.coin-role-mobile-record::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 19px;
+  width: 13px;
+  height: 2px;
+  background: #b5a475;
+}
+.coin-role-mobile-record strong {
+  display: block;
+  font: 500 clamp(1.25rem, 6vw, 1.5rem)/1.2 "Cormorant Garamond", Georgia, serif;
+  color: #e9d099;
+}
+.coin-role-mobile-record span {
+  display: block;
+  font-size: .85rem;
+  color: #d9e8dc;
+  line-height: 1.5;
+}
+.coin-role-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2.25rem;
+  align-items: start;
+  background: #142620;
+  border-inline-start: 3px solid #c6a86e;
+  padding: clamp(1rem, 2.5vw, 1.9rem);
+  margin-top: 1.25rem;
+  min-width: 0;
+}
+.coin-role-detail h3 {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  margin: 0 0 .4rem;
+  overflow-wrap: anywhere;
+}
+.coin-role-detail p {
+  margin: .35rem 0;
+  color: #d7e4d9;
+}
+.coin-role-detail .coin-role-status {
+  color: #edce8d;
+  font: 600 .8rem/1.5 ui-monospace, monospace;
+  text-transform: uppercase;
+}
+.coin-role-actions {
+  display: grid;
+  gap: .25rem;
+  min-width: 0;
+}
+.coin-role-actions a,
+.coin-role-choose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 44px;
+  background: #203b31;
+  border: 1px solid #86b19b;
+  color: #e0eee4;
+  padding: .7rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.coin-role-choose {
+  text-align: left;
+  justify-content: start;
+  background: none;
+  border: 0;
+  color: #b2e1d1;
+  cursor: pointer;
+}
+.coin-role-mobile-target:focus-visible,
+.coin-role-actions :is(a, button):focus-visible {
+  outline: 3px solid #f5dd9d;
+  outline-offset: 3px;
+}
+.coin-direct-label {
+  font: 500 .76rem/1.4 ui-monospace, monospace;
+  color: #b2e1d1 !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 0 0 .5rem;
+}
+@media (min-width: 1100px) {
+  .coin-role-board { display: block; }
+  .coin-role-mobile, .coin-role-choose { display: none; }
+  .coin-role-detail { grid-template-columns: minmax(0, 1fr) minmax(9rem, auto); }
+}
