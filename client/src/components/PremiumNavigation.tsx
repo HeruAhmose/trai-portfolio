@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Volume2, VolumeX, Search, ChevronDown } from "lucide-react";
 import "../styles/premiumDesign.css";
@@ -23,6 +23,90 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const moreTrigger = useRef<HTMLButtonElement>(null);
+  const moreMenu = useRef<HTMLDivElement>(null);
+  const mobileTrigger = useRef<HTMLButtonElement>(null);
+  const pendingMoreFocus = useRef<"first" | "last" | null>(null);
+
+  function moreItems() {
+    return Array.from(moreMenu.current?.querySelectorAll<HTMLButtonElement>("[role=menuitem]") ?? []);
+  }
+
+  function closeMore(restoreFocus = false) {
+    pendingMoreFocus.current = null;
+    setMoreOpen(false);
+    if (restoreFocus) moreTrigger.current?.focus();
+  }
+
+  function openMore(position: "first" | "last") {
+    if (moreOpen) {
+      const items = moreItems();
+      items[position === "first" ? 0 : items.length - 1]?.focus();
+      return;
+    }
+    pendingMoreFocus.current = position;
+    setMoreOpen(true);
+  }
+
+  useEffect(() => {
+    if (!moreOpen || !pendingMoreFocus.current) return;
+    const items = moreItems();
+    items[pendingMoreFocus.current === "first" ? 0 : items.length - 1]?.focus();
+    pendingMoreFocus.current = null;
+  }, [moreOpen]);
+
+  function onMoreTriggerKey(event: React.KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      openMore(event.key === "ArrowUp" ? "last" : "first");
+    } else if (event.key === "Escape" && moreOpen) {
+      event.preventDefault();
+      closeMore(true);
+    }
+  }
+
+  function onMoreMenuKey(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      closeMore(true);
+      return;
+    }
+    if (event.key === "Tab") {
+      // Let the browser choose the next sequential focus target before closing.
+      window.requestAnimationFrame(() => closeMore());
+      return;
+    }
+    const items = moreItems();
+    if (!items.length) return;
+    const at = items.indexOf(document.activeElement as HTMLButtonElement);
+    let next: number | undefined;
+    if (event.key === "ArrowDown") next = (at + 1) % items.length;
+    if (event.key === "ArrowUp") next = at < 0 ? items.length - 1 : (at - 1 + items.length) % items.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = items.length - 1;
+    if (/^[a-z]$/i.test(event.key) && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      for (let offset = 1; offset <= items.length; offset++) {
+        const index = (at + offset) % items.length;
+        if (items[index].dataset.menuLabel?.toLowerCase().startsWith(event.key.toLowerCase())) {
+          next = index;
+          break;
+        }
+      }
+    }
+    if (next !== undefined) {
+      event.preventDefault();
+      items[next]?.focus();
+    }
+  }
+
+  function closeMobileFromKeyboard(event: React.KeyboardEvent) {
+    if (event.key !== "Escape" || !isOpen) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setIsOpen(false);
+    mobileTrigger.current?.focus();
+  }
 
   const primaryNav = [
     { id: "hero", label: "Home" },
@@ -53,9 +137,10 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
   const activeMoreItem = moreNav.find(item => item.id === activeTab);
 
   const handleNavClick = (id: string) => {
-    onTabChange(id);
+    if (isOpen) mobileTrigger.current?.focus();
     setIsOpen(false);
-    setMoreOpen(false);
+    closeMore(moreOpen);
+    onTabChange(id);
   };
 
   return (
@@ -114,8 +199,12 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
 
             <div className="relative">
               <motion.button
-                onClick={() => setMoreOpen(!moreOpen)}
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all ${activeMoreItem ? "text-accent-gold" : "text-gray-400 hover:text-white"}`}
+                ref={moreTrigger}
+                id="trai-more-button"
+                onClick={() => moreOpen ? closeMore(true) : openMore("first")}
+                onKeyDown={onMoreTriggerKey}
+                aria-controls={moreOpen ? "trai-more-menu" : undefined}
+                className={`relative z-50 flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all ${activeMoreItem ? "text-accent-gold" : "text-gray-400 hover:text-white"}`}
                 aria-label={activeMoreItem ? `More pages — current: ${activeMoreItem.label}` : "More pages"}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -127,20 +216,27 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
                   className={`w-3 h-3 transition-transform ${moreOpen ? "rotate-180" : ""}`}
                 />
               </motion.button>
-              <AnimatePresence>
-                {moreOpen && (
+              {/* Remove closed menu controls immediately so a fast re-open cannot focus an exiting menu. */}
+              {moreOpen && (
                   <>
                     <div
                       className="fixed inset-0 z-40"
-                      onClick={() => setMoreOpen(false)}
+                      onClick={() => closeMore(true)}
                     />
                     <motion.div
                       initial={{ opacity: 0, scale: 0.95, y: -5 }}
                       animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.95, y: -5 }}
                       transition={{ duration: 0.12 }}
                       className="absolute top-full right-0 mt-1 w-60 max-h-[calc(100dvh-5rem)] overflow-y-auto bg-[#0a0d10] border border-[#d6a33a]/20 rounded-xl shadow-2xl z-50 py-1"
+                      ref={moreMenu}
+                      id="trai-more-menu"
                       role="menu"
+                      aria-labelledby="trai-more-button"
+                      onKeyDown={onMoreMenuKey}
+                      onBlur={event => {
+                        // A click on the trigger must reach its own toggle handler.
+                        if (event.relatedTarget !== moreTrigger.current && !event.currentTarget.contains(event.relatedTarget as Node | null)) closeMore();
+                      }}
                     >
                       {moreNav.map(item => (
                         <button
@@ -153,15 +249,17 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
                               : "text-white/70 hover:text-white"
                           }`}
                           role="menuitem"
+                          tabIndex={-1}
+                          aria-label={item.label}
+                          data-menu-label={item.label}
                         >
-                          <span>{item.icon}</span>
+                          <span aria-hidden="true">{item.icon}</span>
                           <span>{item.label}</span>
                         </button>
                       ))}
                     </motion.div>
                   </>
-                )}
-              </AnimatePresence>
+              )}
             </div>
           </div>
 
@@ -199,7 +297,10 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
             </motion.button>
 
             <motion.button
+              ref={mobileTrigger}
               onClick={() => setIsOpen(!isOpen)}
+              onKeyDown={closeMobileFromKeyboard}
+              aria-controls={isOpen ? "trai-mobile-menu" : undefined}
               className="lg:hidden p-2 rounded-lg hover:bg-[#d6a33a]/10 transition-colors"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
@@ -218,6 +319,8 @@ export const PremiumNavigation: React.FC<PremiumNavigationProps> = ({
         <AnimatePresence>
           {isOpen && (
             <motion.div
+              id="trai-mobile-menu"
+              onKeyDown={closeMobileFromKeyboard}
               className="lg:hidden pb-4 space-y-1 border-t border-white/5 pt-3 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
