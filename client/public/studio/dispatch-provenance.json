@@ -1,0 +1,20 @@
+{
+  "classification": "Licensed contextual camera photograph; not Queen Califia hardware or evidence of operation.",
+  "credit": "NOIRLab/NSF/AURA/T. Slovinský",
+  "title": "NOIRLab HQ Server Racks (6V6A0404-CC)",
+  "license": "CC BY 4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_(6V6A0404-CC).jpg",
+  "sourceURL": "https://upload.wikimedia.org/wikipedia/commons/5/5a/NOIRLab_HQ_Server_Racks_%286V6A0404-CC%29.jpg",
+  "sourceSHA256": "d2e2b1375fe740709f7e20a7a06532bafb91affe02e342d765d90563c0e6e1d9",
+  "sourcePixels": [5472, 3648],
+  "cropBoxLeftTopRightBottomExclusive": [770, 255, 4610, 2415],
+  "nativeMasterSHA256": "92dc4cc01f9cf5fc8537c3e79f5af2ffda29f0c0be23ad96425f25be8c1a6837",
+  "changes": "1:1 native UHD crop and blue-amber grade with mild vignette. WebP encoding. Mobile preview is a separate downsample.",
+  "files": {
+    "dispatch-uhd.webp": {"pixels": [3840, 2160], "sha256": "765ab59465ae53c658d5d86058268edc6eb11b143fd2c3fc9e190f90d11f3f82"},
+    "dispatch-1280.webp": {"pixels": [1280, 720], "sha256": "62ec6c1dd8ace2ba77e89936124744a5d2c88700b06a7b371ae9c95b09a859a7"},
+    "crown.webp": {"pixels": [1672, 941], "sha256": "03e5c477b57a593497afe1b58fba6da7a799b3c43eb3b1a2f2b85b69cb3252f5"}
+  },
+  "archivalDialogueSource": "first-light.json#califia"
+}
