@@ -190,8 +190,8 @@ export const QuantumComputingViz: React.FC = () => {
             Research Targets — Not Measured
           </h4>
           <div className="text-xs text-gold-400 space-y-1 font-mono">
-            <div>Coherence hypothesis: &gt;500 ns at 300 K</div>
-            <div>Research range: 1–10 μs — target, not confirmed</div>
+            <div>Coherence hypothesis: room-temperature sensing</div>
+            <div>Numerical objective not reproduced — target, not confirmed</div>
             <div>Gate fidelity: illustrative control only — not measured</div>
             <div>
               Entanglement entropy: illustrative control only — not measured

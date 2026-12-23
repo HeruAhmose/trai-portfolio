@@ -53,8 +53,8 @@ export default function QuantumResearchEnhanced() {
             <p className="max-w-[55ch] leading-relaxed">U.S. Provisional Application 63/934,269, filed December 11, 2025, describes a proposed sensing architecture. A provisional filing is not a grant or measured evidence.</p>
           </div>
           <dl className="divide-y divide-[#78cbc8]/25 border-y border-[#78cbc8]/25 leading-relaxed">
-            <div className="py-4"><dt className="font-semibold text-[#efbd83]">Coherence target</dt><dd>T₂ &gt; 500 ns at 300 K, with a goal of 1–10 μs; not demonstrated for the integrated composite.</dd></div>
-            <div className="py-4"><dt className="font-semibold text-[#efbd83]">Host and dopants (Claim 7)</dt><dd>Proposed quartz (SiO₂) host with Eu³⁺, Nd³⁺, Er³⁺, Yb³⁺, and Ce³⁺ at 0.1–5 atomic %.</dd></div>
+            <div className="py-4"><dt className="font-semibold text-[#efbd83]">Coherence target</dt><dd>Proposed room-temperature coherence objective; not demonstrated for the integrated composite. Numerical design targets are not reproduced in this public summary.</dd></div>
+            <div className="py-4"><dt className="font-semibold text-[#efbd83]">Host and dopants (Claim 7)</dt><dd>Proposed quartz (SiO₂) host with Eu³⁺, Nd³⁺, Er³⁺, Yb³⁺, and Ce³⁺. Precise composition ranges are not reproduced in this public summary.</dd></div>
             <div className="py-4"><dt className="font-semibold text-[#efbd83]">Readout and integration</dt><dd>Proposed optical pumping and spin readout for magnetic field, temperature, and strain. The integrated design proposes a power source based on composite energy harvesting. Synthesis, optical characterization, and device-level tests remain open.</dd></div>
           </dl>
         </section>
