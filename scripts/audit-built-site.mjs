@@ -1,3 +1,5 @@
+import { createMainDocumentReadiness } from "./main-document-readiness.mjs";
+import { createAuditTargetPool } from "./audit-target-pool.mjs";
 import { writeFileSync } from "node:fs";
 
 const sleep = milliseconds =>
@@ -132,9 +134,12 @@ const report = {
 };
 
 let socket;
+let pageSession = null;
+let targetPool;
 let sequence = 0;
 let activeCheck = "startup";
 const pending = new Map();
+const readiness = createMainDocumentReadiness();
 const requestUrls = new Map();
 
 function recordFailure(check, message, detail) {
@@ -159,6 +164,7 @@ function connectSocket(webSocketDebuggerUrl) {
       const waiter = pending.get(message.id);
       if (!waiter) return;
       pending.delete(message.id);
+      clearTimeout(waiter.timer);
       if (message.error) {
         waiter.reject(new Error(JSON.stringify(message.error)));
       } else {
@@ -166,10 +172,23 @@ function connectSocket(webSocketDebuggerUrl) {
       }
       return;
     }
+    if (message.method === "Target.detachedFromTarget" &&
+        message.params?.sessionId === pageSession) {
+      for (const [id, waiter] of pending) {
+        if (waiter.sessionId === pageSession) {
+          pending.delete(id);
+          clearTimeout(waiter.timer);
+          waiter.reject(new Error("Active audit tab detached during " + waiter.method));
+        }
+      }
+      return;
+    }
+    if (!pageSession || message.sessionId !== pageSession) return;
+    readiness.observe(message);
 
     const { method, params = {} } = message;
     if (method === "Network.requestWillBeSent") {
-      requestUrls.set(params.requestId, params.request?.url || "");
+      requestUrls.set(pageSession + ":" + params.requestId, params.request?.url || "");
       return;
     }
     if (method === "Network.responseReceived") {
@@ -186,7 +205,7 @@ function connectSocket(webSocketDebuggerUrl) {
       return;
     }
     if (method === "Network.loadingFailed") {
-      const url = requestUrls.get(params.requestId) || "";
+      const url = requestUrls.get(pageSession + ":" + params.requestId) || "";
       const reason = params.errorText || "unknown";
       if (
         sameOrigin(url) &&
@@ -224,17 +243,34 @@ function connectSocket(webSocketDebuggerUrl) {
       });
     }
   });
+  socket.addEventListener("close", () => {
+    for (const [id, waiter] of pending) {
+      pending.delete(id);
+      clearTimeout(waiter.timer);
+      waiter.reject(new Error("Browser socket closed during " + waiter.method));
+    }
+  });
   return new Promise((resolve, reject) => {
     socket.addEventListener("open", resolve, { once: true });
     socket.addEventListener("error", reject, { once: true });
   });
 }
 
-function send(method, params = {}) {
+function send(method, params = {}, sessionId = pageSession) {
   const id = ++sequence;
   return new Promise((resolve, reject) => {
-    pending.set(id, { resolve, reject });
-    socket.send(JSON.stringify({ id, method, params }));
+    const timer = setTimeout(() => {
+      pending.delete(id);
+      reject(new Error(`CDP command timed out: ${method} id=${id} session=${sessionId || "browser"}${method === "Runtime.evaluate" ? " expression=" + String(params.expression || "").slice(0, 240) : ""}`));
+    }, 15000);
+    pending.set(id, { resolve, reject, timer, method, sessionId });
+    try {
+      socket.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
+    } catch (error) {
+      pending.delete(id);
+      clearTimeout(timer);
+      reject(error);
+    }
   });
 }
 
@@ -263,17 +299,30 @@ async function waitFor(description, expression, timeout = 12000) {
   throw new Error(`Timed out waiting for ${description}`);
 }
 
+async function waitForNavigation(result, url) {
+  if (result?.errorText) throw new Error(`Navigation failed: ${result.errorText}`);
+  if (!result?.frameId) throw new Error("Navigation did not identify the main frame");
+  await readiness.waitFor({
+    send,
+    frameId: result.frameId,
+    href: url,
+    acceptLoader: loader => !result.loaderId || loader === result.loaderId,
+    requireLoaded: Boolean(result.loaderId),
+    allowStateProof: true,
+  });
+}
+
 async function navigate(path) {
   const url = new URL(path ? `${path}/` : "", baseUrl).href;
   const result = await send("Page.navigate", { url });
-  if (result?.errorText)
-    throw new Error(`Navigation failed: ${result.errorText}`);
+  await waitForNavigation(result, url);
   await waitFor(
     `React route ${path || "/"}`,
     `document.readyState === "complete" &&
       (document.getElementById("root")?.childElementCount || 0) > 0 &&
       (document.body?.innerText || "").length > 40`
   );
+  await waitFor("owned audit tab visible", `document.visibilityState === "visible"`, 5000);
   await sleep(350);
   return url;
 }
@@ -321,27 +370,41 @@ async function visibleDialog(label) {
   )`);
 }
 
+async function evaluateSync(expression) {
+  const result = await send("Runtime.evaluate", {
+    expression, awaitPromise: false, returnByValue: true,
+  });
+  if (result?.exceptionDetails) {
+    throw new Error(result.exceptionDetails.exception?.description ||
+      result.exceptionDetails.text || "Synchronous evaluation failed");
+  }
+  return result?.result?.value;
+}
+
 async function sweepPage() {
-  return evaluate(`(async () => {
-    let maxOverflow = 0;
-    const limit = Math.min(
-      Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight || 0),
-      24000
-    );
-    const step = Math.max(360, Math.floor(window.innerHeight * 0.78));
-    for (let y = 0; y <= limit; y += step) {
-      window.scrollTo(0, y);
-      await new Promise(resolve => setTimeout(resolve, 35));
-      maxOverflow = Math.max(
-        maxOverflow,
-        document.documentElement.scrollWidth - window.innerWidth,
-        (document.body?.scrollWidth || 0) - window.innerWidth
-      );
-    }
-    window.scrollTo(0, 0);
-    await new Promise(resolve => setTimeout(resolve, 80));
-    return maxOverflow;
-  })()`);
+  // Browser-owned timers can be throttled or starved during animation.
+  // Drive the same scroll positions from the audit process, keeping every
+  // overflow measurement and dwell, while bounding each protocol command.
+  const dimensions = JSON.parse(await evaluateSync(`JSON.stringify({
+    height: Math.min(Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight || 0), 24000),
+    step: Math.max(360, Math.floor(window.innerHeight * 0.78))
+  })`));
+  if (!Number.isFinite(dimensions.height) || !Number.isFinite(dimensions.step) || dimensions.step < 360)
+    throw new Error("Invalid scroll sweep dimensions");
+  let maxOverflow = 0;
+  for (let y = 0; y <= dimensions.height; y += dimensions.step) {
+    await evaluateSync(`window.scrollTo(0, ${y}); true`);
+    await sleep(35);
+    const overflow = await evaluateSync(`Math.max(
+      document.documentElement.scrollWidth - window.innerWidth,
+      (document.body?.scrollWidth || 0) - window.innerWidth
+    )`);
+    if (!Number.isFinite(overflow)) throw new Error("Invalid overflow during sweep");
+    maxOverflow = Math.max(maxOverflow, overflow);
+  }
+  await evaluateSync("window.scrollTo(0, 0); true");
+  await sleep(80);
+  return maxOverflow;
 }
 
 async function snapshot() {
@@ -537,7 +600,7 @@ async function captureCinematicAtlasMaster() {
   await send("Emulation.setDeviceMetricsOverride", { width: 3840, height: 2160, deviceScaleFactor: 1, mobile: false });
   await send("Emulation.setTouchEmulationEnabled", { enabled: false });
   const navigation = await send("Page.navigate", { url });
-  if (navigation?.errorText) throw new Error("Atlas navigation failed");
+  await waitForNavigation(navigation, url);
   await waitFor("standalone atlas render", "document.readyState === 'complete' && innerWidth === 3840 && innerHeight === 2160 && document.images.length === 1 && document.images[0].complete && document.images[0].naturalWidth === 3840 && document.images[0].naturalHeight === 2160 && document.images[0].getBoundingClientRect().width === 3840 && document.images[0].getBoundingClientRect().height === 2160");
   if (!(await evaluate("document.images[0].src === " + JSON.stringify(assetUrl)))) {
     throw new Error("Atlas capture loaded the wrong image");
@@ -788,10 +851,9 @@ async function auditStudioResponsiveArtwork(viewport) {
   const issueStart = report.runtimeIssues.length;
   await setViewport(viewport);
   await send("Emulation.setEmulatedMedia", { media: "screen", features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
-  const navigation = await send("Page.navigate", {
-    url: new URL("studio/index.html#ridge", baseUrl).href,
-  });
-  if (navigation?.errorText) throw new Error("Studio navigation failed");
+  const studioUrl = new URL("studio/index.html#ridge", baseUrl).href;
+  const navigation = await send("Page.navigate", { url: studioUrl });
+  await waitForNavigation(navigation, studioUrl);
   await waitFor("native policy preview", `(() => {
     const image = document.querySelector("#still");
     return image?.dataset.id === "ridge" && image.complete &&
@@ -1009,22 +1071,47 @@ async function main() {
   baseUrl = new URL(allowedBaseUrl(target.url));
   report.baseUrl = baseUrl.href;
 
-  await connectSocket(target.webSocketDebuggerUrl);
-  await send("Page.enable");
-  await send("Runtime.enable");
-  await send("Network.enable");
+  if (!target.id) throw new Error("Bootstrap target had no ID");
+  const browserVersion = await fetch(`${cdpEndpoint}/json/version`, {
+    redirect: "error", signal: AbortSignal.timeout(5000),
+  }).then(response => {
+    if (!response.ok) throw new Error(`CDP browser version request failed: ${response.status}`);
+    return response.json();
+  });
+  const browserWs = browserVersion.webSocketDebuggerUrl;
+  if (!/^ws:\/\/127\.0\.0\.1:9222\/devtools\/browser\/[A-Za-z0-9-]+$/.test(browserWs || ""))
+    throw new Error("Browser debugging endpoint outside the local audit allowlist");
+  await connectSocket(browserWs);
+  targetPool = createAuditTargetPool({
+    command: send,
+    useSession: id => { pageSession = id; },
+    forbiddenTargetId: target.id,
+  });
 
+  activeCheck = "root audit tab setup";
+  await targetPool.rotate();
   await auditRootDesktop();
   await auditRootMobileAndHk();
   for (const viewport of viewports) {
-    for (const route of canonicalRoutes) {
+    for (const [i, route] of canonicalRoutes.entries()) {
+      if (i % 6 === 0) {
+        activeCheck = `${viewport.name}:route group ${i / 6 + 1} setup`;
+        await targetPool.rotate();
+      }
       await auditRoute(route, viewport);
     }
   }
 
-  for (const viewport of viewports) await auditStudioResponsiveArtwork(viewport);
+  for (const viewport of viewports) {
+    activeCheck = `${viewport.name}:Studio tab setup`;
+    await targetPool.rotate();
+    await auditStudioResponsiveArtwork(viewport);
+  }
 
+  activeCheck = "atlas capture tab setup";
+  if (baseUrl.origin === "http://127.0.0.1:4173") await targetPool.rotate();
   await captureCinematicAtlasMaster();
+  await targetPool.close();
 
   const apiLeaks = [...requestUrls.values()].filter(url =>
     /\/api\/trpc\//.test(url)
@@ -1035,6 +1122,9 @@ async function main() {
       "Static build attempted tRPC requests",
       apiLeaks
     );
+  const expectedChecks = baseUrl.origin === "http://127.0.0.1:4173" ? 45 : 44;
+  if (report.checks.length !== expectedChecks)
+    recordFailure("route coverage", "Original audit coverage changed", { expectedChecks, actual: report.checks.length });
 
   report.finishedAt = new Date().toISOString();
   report.summary = {
@@ -1062,6 +1152,10 @@ try {
     "Audit harness failed",
     String(error?.stack || error)
   );
+  try { await targetPool?.close(); }
+  catch (cleanupError) {
+    recordFailure("owned audit tab cleanup", "Could not close owned audit tab", String(cleanupError));
+  }
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
   console.error(error);
   process.exitCode = 1;

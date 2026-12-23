@@ -253,9 +253,15 @@ jobs:
           echo 'STATIC_RUNTIME_API_LEAK=PASS'
           echo 'LOCAL_BROWSER_RENDER=PASS'
 
-          timeout --kill-after=5s 180s npm run audit:built
+          # Preserve the same audit:built sequence. Give the independently
+          # bounded route matrix, reset and continuous experience their own budgets.
+          timeout --kill-after=5s 240s node scripts/audit-built-site.mjs
           cat /tmp/trai-browser-audit.json
           echo 'LOCAL_CANONICAL_ROUTE_MATRIX=PASS'
+          timeout --kill-after=5s 30s node scripts/reset-audit-browser.mjs
+          timeout --kill-after=5s 150s node scripts/audit-experience-runtime.mjs
+          cat /tmp/trai-experience-audit.json
+          echo 'LOCAL_EXPERIENCE_MATRIX=PASS'
 
       - name: Retain cinematic 4K artwork evidence
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -441,6 +447,6 @@ jobs:
           timeout --kill-after=5s 30s node /tmp/assert-trai-public.mjs
           echo 'PUBLIC_BROWSER_RENDER=PASS'
 
-          timeout --kill-after=5s 180s node scripts/audit-built-site.mjs
+          timeout --kill-after=5s 240s node scripts/audit-built-site.mjs
           cat /tmp/trai-browser-audit.json
           echo 'PUBLIC_CANONICAL_ROUTE_MATRIX=PASS'
