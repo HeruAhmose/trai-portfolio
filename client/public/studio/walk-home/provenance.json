@@ -1,0 +1,49 @@
+{
+  "classification": "Licensed contextual photograph, unrelated to Nu Ta Meri; not evidence of a constructed city, permission, engineering validation or ecological performance. Original concept preserved.",
+  "credit": "fred 9527 / Pexels",
+  "sourcePage": "https://www.pexels.com/photo/a-wooden-bridge-over-a-blue-lake-surrounded-by-trees-27631625/",
+  "licenseURL": "https://www.pexels.com/license/",
+  "sourceURL": "https://images.pexels.com/photos/27631625/pexels-photo-27631625.jpeg",
+  "sourceSHA256": "8e126e4b72e9e4e5e463617bfedd3648bc5a7d6308619ddaced343dafc99a02e",
+  "sourcePixels": [
+    6000,
+    4000
+  ],
+  "cropBoxLeftTopRightBottomExclusive": [
+    0,
+    625,
+    6000,
+    4000
+  ],
+  "changes": "6000 \u00d7 3375 crop; Lanczos downsample to native-detail 3840 \u00d7 2160, 1440 \u00d7 810 and 768 \u00d7 432 WebP, no enlargement.",
+  "files": {
+    "original-walk.webp": {
+      "pixels": [
+        1672,
+        941
+      ],
+      "sha256": "0a9250d85b690cb3893313e2d930fdd9c8c814fa96ab7a9f1df05ba011ed5eb0"
+    },
+    "walk-reference-768.webp": {
+      "pixels": [
+        768,
+        432
+      ],
+      "sha256": "61262dbba45130b841f740ef7c93be22a26ce55283613d7acf4d971dcb0475c0"
+    },
+    "walk-reference-1440.webp": {
+      "pixels": [
+        1440,
+        810
+      ],
+      "sha256": "ead0bd9f56bf854101a16b7980f7e1c23cdd5330739f99967e37a999f27158e9"
+    },
+    "walk-reference-uhd.webp": {
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "5b1c6169f228401c084ff15d5994ec42a388c0e6fcabbe8c57729b9ef77929d6"
+    }
+  }
+}
