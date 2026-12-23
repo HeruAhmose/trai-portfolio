@@ -42,7 +42,7 @@ Tamerian proposes a bio-derived multifunctional composite for self-powered sensi
 Claimed ranges and research targets — not achieved measurements:
 - Electrical conductivity: patent range 10²–10⁶ S/m
 - Energy harvesting: proposed piezoelectric + thermoelectric + spin-Seebeck coupling
-- Quantum sensing: coherence hypothesis >500 ns at 300 K, with a 1–10 μs research target; not confirmed
+- Quantum sensing: proposed room-temperature coherence objective; not confirmed. Numerical design targets are not reproduced in public answers.
 - Biocompatibility: ISO 10993-5 testing is part of the validation plan; compliance is not established
 - Thermal stability: patent target -50°C to +500°C; not independently validated
 
@@ -208,7 +208,7 @@ export const hkAssistantRouter = router({
         energyHarvesting:
           "Proposed piezoelectric + thermoelectric + spin-Seebeck coupling",
         quantumSensing:
-          "Coherence hypothesis >500 ns at 300 K; 1–10 μs research target; not confirmed",
+          "Proposed room-temperature coherence objective; not confirmed. Numerical design targets are not reproduced.",
         biocompatibility:
           "ISO 10993-5 testing planned; compliance is not established",
         thermalStability:

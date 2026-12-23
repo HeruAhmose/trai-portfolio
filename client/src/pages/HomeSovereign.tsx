@@ -920,9 +920,8 @@ export default function HomeSovereign() {
               </h2>
               <p className="text-xl text-[#f4f0e6]/55 font-sans leading-relaxed mb-6">
                 The 2025 provisional filing 63/934,269 describes proposed quantum sensing via
-                NV-center-like defects in the hemp-carbon matrix. Target
-                coherence T&#x2082; &gt; 500 ns at 300K. Active research
-                hypothesis — not yet confirmed.
+                NV-center-like defects in the hemp-carbon matrix. Room-temperature
+                coherence remains an active research hypothesis — not yet confirmed.
               </p>
               <div className="flex flex-wrap gap-2 mb-8">
                 {["Eu", "Nd", "Er", "Yb", "Ce"].map(d => (

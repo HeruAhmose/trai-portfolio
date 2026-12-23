@@ -82,7 +82,7 @@ const applications: ApplicationDirection[] = [
     icon: "⚛️",
     enablingIdeas: ["Rare-earth candidates", "Optical pumping", "Spin readout"],
     validationNeed:
-      "T₂ >500 ns at 300 K is a target and hypothesis—not a confirmed measurement.",
+      "A room-temperature coherence objective is proposed—not a confirmed measurement. Numerical design targets are not reproduced.",
     status: "Research hypothesis",
   },
   {

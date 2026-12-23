@@ -611,6 +611,50 @@ for (const root of ROOTS) {
   }
 }
 
+// Public quantum proposal summaries keep the historical filing, material
+// identities, qualifiers and independent teaching mathematics, not the owner's
+// precise design targets. Scope this check to the affected presentation/answer
+// paths; never print the matched parameter or surrounding source in diagnostics.
+const quantumDisclosurePaths = [
+  "client/src/pages/QuantumResearchEnhanced.tsx",
+  "client/src/components/InteractiveBlochSphere.tsx",
+  "client/src/components/QuantumComputingViz.tsx",
+  "client/src/pages/HomeSovereign.tsx",
+  "client/src/pages/Applications.tsx",
+  "server/routers/hkAssistant.ts",
+  "server/routers/__tests__/hkAssistant.test.ts",
+];
+const quantumDisclosureRules = [
+  {
+    category: "coherence-time target",
+    find: /(?:&gt;|&ge;|>|≥)\s*\d+(?:\.\d+)?\s*(?:ns|μs|µs|us)\b(?:\s+at\s*\d+(?:\.\d+)?\s*K\b)?/gi,
+    context: /coherence|quantum[ -]sensing|T[₂2]|T&#x[\da-f]+;/i,
+  },
+  {
+    category: "coherence-time goal range",
+    find: /\b\d+(?:\.\d+)?\s*[–—-]\s*\d+(?:\.\d+)?\s*(?:ns|μs|µs|us)\b/gi,
+    context: /target|goal|research range|hypothesis|proposed/i,
+  },
+  {
+    category: "proposed dopant composition range",
+    find: /\b\d+(?:\.\d+)?\s*[–—-]\s*\d+(?:\.\d+)?\s*(?:atomic\s*%|at\.?\s*%)/gi,
+    context: /dopant|quartz|host|proposal|proposed/i,
+  },
+];
+for (const file of quantumDisclosurePaths) {
+  const src = readFileSync(file, "utf8");
+  for (const { category, find, context } of quantumDisclosureRules) {
+    const present = [...src.matchAll(find)].some(match => {
+      const at = match.index ?? 0;
+      return context.test(src.slice(Math.max(0, at - 180), at + match[0].length + 180));
+    });
+    if (present) {
+      console.error(`✗ ${file}\n    restricted public quantum proposal category: ${category}\n`);
+      fail++;
+    }
+  }
+}
+
 for (const { file, required, forbidden } of PROJECTION_RULES) {
   const src = readFileSync(file, "utf8");
   scanned++;

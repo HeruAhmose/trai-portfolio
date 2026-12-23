@@ -31,7 +31,7 @@ describe("H.K. Assistant Router", () => {
         conductivity: "10²–10⁶ S/m",
         energyHarvesting: "Piezoelectric + Thermoelectric + Spin-Seebeck",
         quantumSensing:
-          "Coherence hypothesis >500 ns at 300 K; 1–10 μs target; not confirmed",
+          "Proposed room-temperature coherence objective; not confirmed. Numerical design targets are not reproduced.",
       },
       patentClaims: {
         total: 25,

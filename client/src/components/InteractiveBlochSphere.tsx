@@ -216,9 +216,10 @@ export const InteractiveBlochSphere: React.FC<{ className?: string }> = ({
           Research target · hypothesis, not confirmed
         </p>
         <p className="mt-2 text-sm leading-relaxed text-cyan-50/70">
-          The application target is T₂ &gt;500 ns at 300 K, with a stated goal
-          of 1–10 μs. No dopant-specific or integrated-composite coherence time
-          has been measured or represented here.
+          The application proposes a room-temperature coherence objective.
+          Numerical design targets are not reproduced in this public map. No
+          dopant-specific or integrated-composite coherence time has been
+          measured or represented here.
         </p>
       </div>
 
