@@ -415,3 +415,34 @@ for (const [name,pixels] of Object.entries(dispatchAssets)) {
   if (decode) verifyDecode(bytes,pixels,name);
 }
 console.log("Crown replay: exact archival quote, scene routes and three image contracts passed");
+
+// Walk Home's optional contextual photographic study preserves the exact original concept.
+const walkRead = name => {
+  assert(typeof name === "string" && /^[a-z0-9-]+\.(?:html|json|webp)$/.test(name), "Invalid Walk Home filename");
+  return readFileSync(join(publicDir, "studio", "walk-home", name));
+};
+const walkStudy = walkRead("index.html").toString();
+const walkProvenance = JSON.parse(walkRead("provenance.json"));
+assert.match(page, /id="walk-home-study" href="walk-home\/" hidden>Study the architectural reference/);
+assert.match(page, /el\('#walk-home-study'\)\.hidden=s\.id!==\x27walk\x27/);
+assert.equal(scenes.get("walk").name,"nutameri");
+assert.match(walkStudy, /reference photograph is unrelated to Nu Ta Meri/);
+assert.match(walkStudy, /https:\/\/heruahmose\.github\.io\/trai-portfolio\/studio\/#walk/);
+assert.match(walkStudy, /https:\/\/heruahmose\.github\.io\/trai-portfolio\/nu-ta-meri\/#meridian-arrival/);
+assert(walkStudy.includes(walkProvenance.sourcePage) && walkStudy.includes(walkProvenance.licenseURL) && walkStudy.includes(walkProvenance.credit));
+assert.match(walkProvenance.classification, /unrelated to Nu Ta Meri; not evidence of a constructed city/);
+assert(isHash(walkProvenance.sourceSHA256));
+const [wx0,wy0,wx1,wy1]=walkProvenance.cropBoxLeftTopRightBottomExclusive;
+assert(wx0>=0 && wy0>=0 && wx1<=walkProvenance.sourcePixels[0] && wy1<=walkProvenance.sourcePixels[1]);
+assert.deepEqual([wx1-wx0,wy1-wy0],[6000,3375]);
+const walkAssets={"original-walk.webp":[1672,941],"walk-reference-768.webp":[768,432],"walk-reference-1440.webp":[1440,810],"walk-reference-uhd.webp":[3840,2160]};
+assert.deepEqual(Object.keys(walkProvenance.files).sort(),Object.keys(walkAssets).sort());
+assert.deepEqual(walkRead("original-walk.webp"),read("nutameri.webp"));
+for(const [name,pixels] of Object.entries(walkAssets)){
+  const bytes=walkRead(name),row=walkProvenance.files[name];
+  assert.deepEqual(row.pixels,pixels);
+  assert.deepEqual(webpSize(bytes,name),pixels);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),row.sha256);
+  if(decode) verifyDecode(bytes,pixels,name);
+}
+console.log("Walk Home companion: exact original, contextual provenance and four image contracts passed");
