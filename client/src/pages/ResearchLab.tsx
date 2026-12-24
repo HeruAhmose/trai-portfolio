@@ -1,3 +1,4 @@
+import ExternalMeasuredReference from "@/components/research/ExternalMeasuredReference";
 import AetherPlateLab from "@/components/research/AetherPlateLab";
 import { BlueprintChapter } from "@/components/BlueprintChapter";
 import { SourceStudies } from "@/components/SourceStudies";
@@ -9,6 +10,7 @@ export default function ResearchLab() {
   useArtworkFragment("helm");
   useArtworkFragment("engine");
   useArtworkFragment("aether-resonance-lab");
+  useArtworkFragment("aether-external-evidence");
   return (
     <div className="min-h-screen">
       <BlueprintChapter
@@ -33,6 +35,7 @@ export default function ResearchLab() {
         </h2>
         <AetherPlateLab />
       </section>
+      <ExternalMeasuredReference />
       <SourceStudies collection="aether" />
 
 
