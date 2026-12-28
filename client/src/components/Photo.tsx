@@ -121,6 +121,16 @@ type Props = {
 export function Photo({ name, study, mode = "still", lazy = false }: Props) {
   const root = import.meta.env.BASE_URL + "photography/";
   const file = (width: number) => root + name + "-" + width + ".webp";
+  // Route still-photo references to their related study, or the full index.
+  // A generic photo must never default to the unrelated Helm scene.
+  const studyRoutes: Partial<Record<Plate, Study>> = {
+    charlotte: "nutameri",
+    milling: "tamerian",
+  };
+  const relatedStudy = studyRoutes[name];
+  const designStudiesHref =
+    import.meta.env.BASE_URL + "studio/studies.html" +
+    (relatedStudy ? "#" + relatedStudy : "");
   return (
     <figure
       className={
@@ -171,7 +181,7 @@ export function Photo({ name, study, mode = "still", lazy = false }: Props) {
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href={edition + "helm"}
+              href={designStudiesHref}
             >
               Design studies
             </a>
