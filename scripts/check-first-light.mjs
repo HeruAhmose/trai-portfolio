@@ -308,6 +308,18 @@ assert.deepEqual(inlineStudies, studies.scenes.map(({
   sourceSize, sourceSHA256, webSHA256, backdropSize, backdropSHA256, ...visible
 }) => visible));
 assertRoutes(studies.scenes, studyExpected, "Studies");
+// The photo component's contextual study destinations must resolve to real
+// study IDs, never a universal Helm scene. Preserve the full index fallback.
+const photoComponent = readFileSync("client/src/components/Photo.tsx", "utf8");
+const photoRouteBlock = photoComponent.match(/const studyRoutes: Partial<Record<Plate, Study>> = \{([\s\S]*?)\};/);
+assert(photoRouteBlock, "Photo contextual study routes missing");
+const photoRoutes = Object.fromEntries(Array.from(photoRouteBlock[1].matchAll(/(\w+): "(\w+)"/g), m => [m[1],m[2]]));
+assert.deepEqual(photoRoutes, {charlotte: "nutameri", milling: "tamerian"});
+for (const id of Object.values(photoRoutes)) assert(studies.scenes.some(scene => scene.id === id), id);
+assert.match(photoComponent, /import\.meta\.env\.BASE_URL \+ "studio\/studies\.html" \+\s*\(relatedStudy \? "#" \+ relatedStudy : ""\)/);
+assert.match(photoComponent, /href=\{designStudiesHref\}/);
+assert.doesNotMatch(photoComponent, /href=\{edition \+ "helm"\}/);
+
 assert.equal(studies.scenes.find(s => s.id === "califia").link, "Try the dispatch exercise");
 assert.match(studiesPage, /el\('#visit'\)\.href=s\.url;el\('#visit'\)\.textContent=s\.link/);
 console.log("Venture route contracts passed for", film.scenes.length, "First Light and", studies.scenes.length, "Studies scenes");

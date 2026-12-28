@@ -63,6 +63,7 @@ const canonicalRoutes = [
   },
   {
     path: "manufacturing",
+    photoStudy: { name: "milling", path: "studio/studies.html#tamerian" },
     required: ["Proposed Manufacturing Sequence", "not a production record"],
     sectionIntro: true,
   },
@@ -72,6 +73,7 @@ const canonicalRoutes = [
   },
   {
     path: "applications",
+    photoStudy: { name: "systems", path: "studio/studies.html" },
     required: ["Proposed Application Directions", "not a deployment record"],
     sectionIntro: true,
   },
@@ -93,6 +95,7 @@ const canonicalRoutes = [
   },
   {
     path: "nu-ta-meri",
+    photoStudy: { name: "charlotte", path: "studio/studies.html#nutameri" },
     required: [
       "Nu Ta Meri",
       "without treating unbuilt systems as deployed fact",
@@ -830,6 +833,18 @@ async function auditRoute(route, viewport) {
   const sweptOverflow = await sweepPage();
   const page = await snapshot();
   validateSnapshot(check, page, route.required, sweptOverflow);
+  if (route.photoStudy) {
+    const selector = 'img[data-photo=' + JSON.stringify(route.photoStudy.name) + ']';
+    const actualStudyHref = await evaluate(`(() => {
+      const photos = [...document.querySelectorAll(${JSON.stringify(selector)})];
+      const links = photos.flatMap(img => [...(img.closest("figure")?.querySelectorAll("a") || [])])
+        .filter(link => link.textContent.trim() === "Design studies");
+      return links.length === 1 ? links[0].href : null;
+    })()`);
+    const expectedStudyHref = new URL(route.photoStudy.path, baseUrl).href;
+    if (actualStudyHref !== expectedStudyHref)
+      recordFailure(check, "Photo design-study destination is incorrect", { actualStudyHref, expectedStudyHref });
+  }
   const routeIssues = report.runtimeIssues.slice(issueStart);
   if (routeIssues.length)
     recordFailure(check, "Runtime or same-origin network errors", routeIssues);
