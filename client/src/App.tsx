@@ -148,6 +148,7 @@ function SovereignRuntime() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (introPhase !== "done") return;
       if ((event.metaKey || event.ctrlKey) && event.key === "k") {
         event.preventDefault();
         sound.click();
@@ -156,7 +157,7 @@ function SovereignRuntime() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [sound]);
+  }, [sound, introPhase]);
 
   const handleTabChange = (tabId: string) => {
     const route = estatePathForTab(tabId);
@@ -200,6 +201,7 @@ function SovereignRuntime() {
             />
             <motion.main
               key={location}
+              tabIndex={-1}
               data-sovereign-route-motion="true"
               data-motion-reduced={reduceMotion ? "true" : "false"}
               className="pt-16 min-h-screen bg-background"

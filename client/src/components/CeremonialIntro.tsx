@@ -30,6 +30,7 @@ const phaseCopy = [
 export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
   const reduceMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const completedRef = useRef(false);
   const exitTimerRef = useRef<number | null>(null);
   const [phase, setPhase] = useState<IntroPhase>(0);
@@ -60,6 +61,97 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
     return () => {
       if (exitTimerRef.current !== null)
         window.clearTimeout(exitTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const root = document.getElementById("root");
+    if (!dialog || !root || !root.contains(dialog)) return;
+
+    // Keep only the intro interactive. The separately mounted native world
+    // portal dialog remains owned by the browser's top layer.
+    const originalInert = new Map<HTMLElement, boolean>();
+    const isolateBackground = () => {
+      const background = new Set<HTMLElement>();
+      let current: HTMLElement = dialog;
+      while (current !== root && current.parentElement) {
+        const parent: HTMLElement = current.parentElement;
+        for (const sibling of Array.from(parent.children)) {
+          if (sibling !== current && sibling instanceof HTMLElement) {
+            background.add(sibling);
+          }
+        }
+        current = parent;
+      }
+      for (const [element, previous] of originalInert) {
+        if (!background.has(element)) {
+          element.inert = previous;
+          originalInert.delete(element);
+        }
+      }
+      for (const element of background) {
+        if (!originalInert.has(element)) {
+          originalInert.set(element, element.inert);
+          element.inert = true;
+        }
+      }
+    };
+    isolateBackground();
+    const observer = new MutationObserver(isolateBackground);
+    observer.observe(root, { childList: true, subtree: true });
+
+    const tabbable = () =>
+      Array.from(dialog.querySelectorAll<HTMLElement>(
+        'a[href], button, input, select, textarea, [tabindex], [contenteditable="true"]'
+      )).filter(element =>
+        element.tabIndex >= 0 &&
+        !element.matches(":disabled") &&
+        !element.closest("[hidden], [inert]") &&
+        element.getClientRects().length > 0 &&
+        getComputedStyle(element).visibility !== "hidden"
+      );
+    const nativePortalOpen = () => Boolean(document.querySelector("dialog[open]"));
+    const containTab = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || event.defaultPrevented || nativePortalOpen() ||
+          !dialog.isConnected) return;
+      const controls = tabbable();
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (!first || !last) {
+        event.preventDefault();
+        dialog.focus({ preventScroll: true });
+        return;
+      }
+      const active = document.activeElement;
+      if (!dialog.contains(active) || (event.shiftKey && active === first) ||
+          (!event.shiftKey && active === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus({ preventScroll: true });
+      }
+    };
+    const containFocus = (event: FocusEvent) => {
+      if (!dialog.isConnected || nativePortalOpen() ||
+          !(event.target instanceof Node) || dialog.contains(event.target)) return;
+      (tabbable()[0] || dialog).focus({ preventScroll: true });
+    };
+    document.addEventListener("keydown", containTab, true);
+    document.addEventListener("focusin", containFocus);
+    if (!dialog.contains(document.activeElement)) {
+      (tabbable()[0] || dialog).focus({ preventScroll: true });
+    }
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("keydown", containTab, true);
+      document.removeEventListener("focusin", containFocus);
+      for (const [element, previous] of originalInert) {
+        element.inert = previous;
+      }
+      // A first-visit intro has no opening control; return to the main page.
+      if (completedRef.current && !nativePortalOpen()) {
+        document.querySelector<HTMLElement>("main[data-sovereign-route-motion]")?.focus({ preventScroll: true });
+      }
     };
   }, []);
 
@@ -180,6 +272,8 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
+          ref={dialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label="TRAI ceremonial introduction"
