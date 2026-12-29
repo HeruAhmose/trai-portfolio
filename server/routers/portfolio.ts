@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { publicProcedure, router } from '../_core/trpc';
+import { adminProcedure, publicProcedure, router } from '../_core/trpc';
 import { visitorEvents } from '../../drizzle/schema';
 import {
   trackVisitorEvent,
@@ -129,7 +129,7 @@ export const portfolioRouter = router({
     }),
 
   // Get inquiries (admin only)
-  getInquiries: publicProcedure.query(async () => {
+  getInquiries: adminProcedure.query(async () => {
     try {
       const inquiries = await getInquiries(100);
       return {
@@ -144,7 +144,7 @@ export const portfolioRouter = router({
   }),
 
   // Update inquiry status (admin only)
-  updateInquiryStatus: publicProcedure
+  updateInquiryStatus: adminProcedure
     .input(
       z.object({
         inquiryId: z.number(),
