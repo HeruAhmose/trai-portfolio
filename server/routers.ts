@@ -3,6 +3,7 @@ import { COOKIE_NAME } from "@shared/const";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import * as db from "./db";
 import { advancedFeaturesRouter } from "./routers/advancedFeatures";
 import { analyticsRouter } from "./routers/analytics";
@@ -69,8 +70,11 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         return db.createThemePreset({ userId: ctx.user.id, ...input, isPublic: 0 });
       }),
-    deletePreset: protectedProcedure.input(z.number()).mutation(async ({ ctx, input }) => {
-      await db.deleteThemePreset(input);
+    deletePreset: protectedProcedure.input(z.number().int().positive()).mutation(async ({ ctx, input }) => {
+      const deleted = await db.deleteThemePreset(input, ctx.user.id);
+      if (!deleted) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Theme preset not found" });
+      }
       return { success: true };
     }),
     getPublicPresets: publicProcedure.query(async () => {

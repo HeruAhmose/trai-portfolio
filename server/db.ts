@@ -1,4 +1,4 @@
-import { eq, desc } from 'drizzle-orm';
+import { and, eq, desc } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/mysql2';
 import {
   InsertUser,
@@ -393,18 +393,23 @@ export async function updateThemePreset(
   }
 }
 
-export async function deleteThemePreset(presetId: number) {
+export async function deleteThemePreset(presetId: number, ownerUserId: number): Promise<boolean> {
+  if (!Number.isSafeInteger(presetId) || presetId <= 0 ||
+      !Number.isSafeInteger(ownerUserId) || ownerUserId <= 0) {
+    throw new Error('Invalid theme preset identity');
+  }
   const db = await getDb();
   if (!db) {
-    console.warn('[Database] Cannot delete theme preset: database not available');
-    return;
+    throw new Error('Theme preset store unavailable');
   }
 
-  try {
-    await db.delete(themePresets).where(eq(themePresets.id, presetId));
-  } catch (error) {
-    console.error('[Database] Failed to delete theme preset:', error);
-  }
+  // Scope the mutation atomically by the authenticated account, not by a
+  // caller-supplied owner or a separate, potentially stale ownership lookup.
+  const [result] = await db.delete(themePresets).where(and(
+    eq(themePresets.id, presetId),
+    eq(themePresets.userId, ownerUserId),
+  ));
+  return result.affectedRows === 1;
 }
 
 export async function incrementPresetUsage(presetId: number) {
