@@ -74,6 +74,12 @@ async function trustedClickButton(label) {
   await trustedClick(selector);
 }
 
+async function trustedKey(key, code, windowsVirtualKeyCode, modifiers = 0) {
+  const params = { key, code, windowsVirtualKeyCode, modifiers };
+  await send("Input.dispatchKeyEvent", { type: "keyDown", ...params });
+  await send("Input.dispatchKeyEvent", { type: "keyUp", ...params });
+}
+
 async function navigate(url) {
   const result = await send("Page.navigate", { url });
   if (result?.errorText) throw new Error(result.errorText);
@@ -148,6 +154,59 @@ async function main() {
   });
   await waitFor("fresh ceremonial intro", `Boolean(document.querySelector('[role="dialog"][aria-label="TRAI ceremonial introduction"]'))`);
   await waitFor("sound preferences hydration", `document.querySelector('[data-ceremonial-sound]')?.dataset.ceremonialSound === 'off'`);
+  // Keyboard regression: this real intro once allowed focus to reach its
+  // obscured underlying home link on Tab from the in-intro world launcher.
+  const introSelector = '[role="dialog"][aria-label="TRAI ceremonial introduction"]';
+  await waitFor("intro world launcher", `Boolean(document.querySelector(${JSON.stringify(introSelector)} + ' [aria-label="Open TRAI worlds"]'))`);
+  await waitFor("intro initial focus contained", `document.querySelector(${JSON.stringify(introSelector)})?.contains(document.activeElement)`);
+  const focusSteps = [];
+  for (const reverse of [false, true]) {
+    for (let n = 0; n < 8; n++) {
+      await trustedKey("Tab", "Tab", 9, reverse ? 8 : 0);
+      const result = JSON.parse(await evaluate(`JSON.stringify({
+        inside: document.querySelector(${JSON.stringify(introSelector)})?.contains(document.activeElement),
+        label: document.activeElement?.getAttribute("aria-label") || document.activeElement?.textContent?.trim().slice(0, 80)
+      })`));
+      if (!result.inside) fail("intro focus containment", "Tab reached content outside the modal", { reverse, step: n, ...result });
+      focusSteps.push({ reverse, ...result });
+    }
+  }
+  const forwardLabels = new Set(focusSteps.filter(step => !step.reverse).map(step => step.label));
+  const reverseLabels = new Set(focusSteps.filter(step => step.reverse).map(step => step.label));
+  if (forwardLabels.size < 4 || reverseLabels.size < 4) {
+    fail("intro focus order", "Keyboard did not reach the four intro controls in both directions", focusSteps);
+  }
+  const inertMain = await evaluate(`Boolean(document.querySelector("main[data-sovereign-route-motion]")?.closest("[inert]"))`);
+  if (!inertMain) fail("intro background isolation", "Main content remains interactive behind the modal");
+  report.checks.push({
+    check: "intro focus containment and background isolation",
+    status: focusSteps.every(step => step.inside) && forwardLabels.size >= 4 && reverseLabels.size >= 4 && inertMain ? "passed" : "failed",
+    focusSteps, inertMain
+  });
+
+  await trustedClick(introSelector + ' [aria-label="Open TRAI worlds"]');
+  await waitFor("nested native world portal focus", `Boolean(document.querySelector("dialog[open]")?.contains(document.activeElement))`);
+  await trustedKey("Escape", "Escape", 27);
+  await waitFor("native world portal closes without completing intro", `!document.querySelector("dialog[open]") && Boolean(document.querySelector(${JSON.stringify(introSelector)}))`);
+  await waitFor("world launcher focus restored to intro", `document.activeElement?.getAttribute("aria-label") === "Open TRAI worlds" && document.querySelector(${JSON.stringify(introSelector)})?.contains(document.activeElement)`);
+  report.checks.push({ check: "nested native portal Escape and intro focus restoration", status: "passed" });
+
+  await trustedKey("Escape", "Escape", 27);
+  await waitFor("intro Escape completes and returns focus to main", `!document.querySelector(${JSON.stringify(introSelector)}) && document.activeElement === document.querySelector("main[data-sovereign-route-motion]") && !document.activeElement?.closest("[inert]")`);
+  report.checks.push({ check: "keyboard intro dismissal releases background and focuses main", status: "passed" });
+
+  // Restart the original audio exercise with a clean, newly mounted intro.
+  const { frameTree: { frame: afterFocusChecks } } = await send("Page.getFrameTree");
+  await send("Page.reload");
+  await readiness.waitFor({
+    send,
+    frameId: afterFocusChecks.id,
+    href: baseUrl,
+    acceptLoader: loader => loader !== afterFocusChecks.loaderId,
+    allowStateProof: true,
+  });
+  await waitFor("fresh ceremonial intro after keyboard regression", `Boolean(document.querySelector(${JSON.stringify(introSelector)}))`);
+  await waitFor("audio remains off after keyboard exercise", `document.querySelector('[data-ceremonial-sound]')?.dataset.ceremonialSound === 'off'`);
   await evaluate(`window.__traiSfxEvents = []; window.addEventListener('trai:sfx', event => window.__traiSfxEvents.push(event.detail));`);
 
   const initial = JSON.parse(await evaluate(`JSON.stringify({
@@ -193,7 +252,7 @@ async function main() {
   await waitFor("sound re-enable", `document.querySelector('[data-ceremonial-sound]')?.dataset.ceremonialSound === 'on'`);
   await evaluate(`window.__traiSfxEvents = []`);
   await trustedClickButton("Enter TRAI");
-  await waitFor("intro handoff", `!document.querySelector('[role="dialog"][aria-label="TRAI ceremonial introduction"]')`);
+  await waitFor("intro handoff and main focus", `!document.querySelector('[role="dialog"][aria-label="TRAI ceremonial introduction"]') && document.activeElement === document.querySelector("main[data-sovereign-route-motion]") && !document.activeElement?.closest("[inert]")`);
   await waitFor("final transition SFX", `(window.__traiSfxEvents || []).some(event => event.type === 'navigate' || event.type === 'chime')`);
 
   const finePointer = await evaluate(`matchMedia('(pointer: fine)').matches`);
