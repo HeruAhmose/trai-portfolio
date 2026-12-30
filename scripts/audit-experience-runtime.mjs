@@ -50,15 +50,16 @@ async function auditPublicControls(scope, selector) {
       const root=document.querySelector(${JSON.stringify(selector)});
       if (!root) return [{missingRoot:true}];
       const controls=[...root.querySelectorAll('button:not([disabled]),a[href],summary,input:not([disabled]),[role="button"]')].filter(a=>a.getClientRects().length&&getComputedStyle(a).visibility!=='hidden'&&!a.closest('[hidden],[inert],[aria-hidden="true"]'));
+      const initialBounds=controls.map(a=>a.getBoundingClientRect());
       const observed=[];
-      for (const a of controls) {
-        const before=a.getBoundingClientRect();
+      for (const [index,a] of controls.entries()) {
+        const before=initialBounds[index];
         const label=(a.getAttribute('aria-label')||a.innerText||a.textContent||a.getAttribute('title')||a.tagName).trim().slice(0,100);
         a.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
         a.focus({preventScroll:true});
         await new Promise(resolve=>requestAnimationFrame(resolve));
         const r=a.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, hit=document.elementFromPoint(x,y);
-        observed.push({label,tag:a.tagName,initial:{x:before.left,y:before.top,w:before.width,h:before.height},rect:{x:r.left,y:r.top,w:r.width,h:r.height},focus:document.activeElement===a,within:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,hit:hit===a||a.contains(hit),hitTag:hit?.tagName,hitClass:typeof hit?.className==='string'?hit.className:null,documentOverflow:document.documentElement.scrollWidth>innerWidth+2});
+        observed.push({label,tag:a.tagName,initial:{x:before.left,y:before.top,w:before.width,h:before.height},rect:{x:r.left,y:r.top,w:r.width,h:r.height},focus:document.activeElement===a,within:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,fullyWithin:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,hit:hit===a||a.contains(hit),hitTag:hit?.tagName,hitClass:typeof hit?.className==='string'?hit.className:null,documentOverflow:document.documentElement.scrollWidth>innerWidth+2});
       }
       return observed;
     })()`);
@@ -70,8 +71,18 @@ function verifyPublicControls() {
   const failures=[];
   for(const sample of viewportButtonAudit) {
     for(const item of sample.items) {
-      if(item.missingRoot||!item.focus||!item.within||!item.hit||item.rect.w<=0||item.rect.h<=0||item.documentOverflow)
+      const critical=sample.scope==="intro"||/^Enter |^Close world portal$/.test(item.label||"");
+      if(item.missingRoot||!item.focus||!item.within||!item.hit||item.rect.w<=0||item.rect.h<=0||item.documentOverflow||(critical&&!item.fullyWithin))
         failures.push({scope:sample.scope,width:sample.width,height:sample.height,...item});
+    }
+    if(sample.scope==="intro") {
+      const toolbar=sample.items.filter(item=>/^(ENABLE SOUND|SOUND ON|SKIP INTRO|Open TRAI worlds)$/i.test(item.label||""));
+      for(let i=0;i<toolbar.length;i++)for(let j=i+1;j<toolbar.length;j++){
+        const a=toolbar[i].initial,b=toolbar[j].initial;
+        const overlapWidth=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
+        const overlapHeight=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+        if(overlapWidth>1&&overlapHeight>1) failures.push({scope:sample.scope,width:sample.width,height:sample.height,overlap:[toolbar[i].label,toolbar[j].label],overlapWidth,overlapHeight});
+      }
     }
   }
   console.log("PUBLIC_CONTROL_VIEWPORT_AUDIT",JSON.stringify({samples:viewportButtonAudit,failures}));
@@ -235,6 +246,7 @@ async function main() {
   await send("Emulation.setEmulatedMedia", { features: [{name: "prefers-reduced-motion", value: "reduce"}] });
   for (const width of [320, 390, 1440]) {
     await send("Emulation.setDeviceMetricsOverride", {width,height:width===320?568:width===390?844:1000,deviceScaleFactor:1,mobile:false});
+    await evaluate(`new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))`);
     const links = await evaluate(`Array.from(document.querySelectorAll('dialog[open] .trai-v5-companions a')).map(a => ({id:a.dataset.traiEstateId,label:a.textContent,url:a.getAttribute('href')}))`);
     if (JSON.stringify(links) !== JSON.stringify(companionExpected))
       throw new Error("Estate companion identity mismatch at " + width + ": " + JSON.stringify(links));
@@ -252,7 +264,7 @@ async function main() {
         },{once:true});
         return {focus:document.activeElement===a,hit:hit===a||a.contains(hit),width:r.width,height:r.height,left:r.left,right:r.right,top:r.top,bottom:r.bottom,viewport:innerWidth,viewportHeight:innerHeight,hitTag:hit?.tagName,hitClass:typeof hit?.className==='string'?hit.className:null,scrollTop:a.closest('.trai-v5-shell')?.scrollTop,overflow:document.documentElement.scrollWidth>innerWidth+2};
       })()`);
-      if (!rect.focus || !rect.hit || rect.height < 43 || rect.width <= 0 || rect.left < -1 || rect.right > rect.viewport+2 || rect.overflow)
+      if (!rect.focus || !rect.hit || rect.height < 43 || rect.width <= 0 || rect.left < -1 || rect.right > rect.viewport+2 || rect.top < -1 || rect.bottom > rect.viewportHeight+1 || rect.overflow)
         throw new Error("Estate companion focus/reflow failure " + width + " " + item.id + ": " + JSON.stringify(rect));
       await trustedKey("Enter", "Enter", 13);
       const activation = await evaluate(`window.__companionActivation`);
