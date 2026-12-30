@@ -1964,7 +1964,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       "<details>" +
       "<summary>Function briefing</summary>" +
       "<p>" +
-      escapeHtml(world.synopsis || world.thesis || "") +
+      escapeHtml((world.synopsis || world.thesis || "") + (world.qualificationNote ? " " + world.qualificationNote : "")) +
       "</p>" +
       "</details>" +
       status +
