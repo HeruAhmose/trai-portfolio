@@ -1259,10 +1259,12 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
 .trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-world:is(:hover,[data-selected="true"]) { flex:0 0 auto; width:auto; min-height:44px; border:1px solid #92784d52; padding:.25rem .52rem; gap:.3rem; text-align:start; }
 .trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-world__index { min-width:0; }
 .trai-v5-observatory .trai-v5-atlas-target { position:absolute; z-index:3; left:var(--mx); top:var(--my); transform:translate(-50%,-50%); width:max(44px,8.6%); aspect-ratio:1; border-radius:50%; border:1px solid #fff1c361; background:transparent; color:#fff4d6; cursor:pointer; touch-action:manipulation; }
-.trai-v5-companions { width:min(100%,70rem); padding:.55rem 0 0; border-top:1px solid #92784d58; text-align:center; }
+.trai-v5-companions { position:relative; z-index:2; box-sizing:border-box; width:min(100%,70rem); min-width:0; padding:.55rem 0 0; border-top:1px solid #92784d58; text-align:center; }
 .trai-v5-companions p { margin:0 0 .25rem; text-transform:uppercase; letter-spacing:.14em; color:#e2c897; font:600 .64rem/1.3 system-ui,sans-serif; }
 .trai-v5-companions ul { display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem .55rem; padding:0; margin:0; list-style:none; }
-.trai-v5-companions a { display:inline-flex; align-items:center; min-height:44px; padding:.2rem .55rem; color:#f2deba; font:600 .8rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.24em; }
+.trai-v5-companions li { max-width:100%; min-width:0; }
+.trai-v5-companions a { box-sizing:border-box; display:inline-flex; align-items:center; max-width:100%; min-height:44px; padding:.2rem .55rem; color:#f2deba; font:600 .8rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.24em; overflow-wrap:anywhere; scroll-margin-block:.75rem; }
+.trai-v5-observatory .trai-v5-shell[data-prestige="true"] { scroll-padding-block-start:clamp(5rem,20vh,9rem); scroll-padding-block-end:1rem; }
 .trai-v5-companions a:focus-visible { outline:2px solid #ffdfaa; outline-offset:2px; border-radius:2px; }
 .trai-v5-observatory .trai-v5-atlas-target::after { content:"+"; position:absolute; right:0; bottom:0; width:1.15rem; height:1.15rem; border:1px solid #d5b784; border-radius:50%; background:#081016; display:grid; place-items:center; font:700 .9rem/1 system-ui,sans-serif; }
 .trai-v5-observatory .trai-v5-atlas-target:is(:hover,:focus-visible) { outline:2px solid #fff0bd; outline-offset:2px; background:#fff0bd19; }
