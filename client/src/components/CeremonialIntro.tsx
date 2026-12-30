@@ -290,26 +290,26 @@ export function CeremonialIntro({ onComplete }: CeremonialIntroProps) {
             aria-hidden="true"
           />
 
-          <div className="absolute inset-x-4 top-4 z-20 flex flex-wrap items-center justify-end gap-2 sm:inset-x-8 sm:top-8 [@media(max-height:660px)]:top-2">
+          <div className="absolute left-[4.5rem] right-4 top-4 z-20 flex flex-wrap items-center justify-end gap-1 sm:inset-x-8 sm:top-8 sm:gap-2 [@media(max-height:660px)]:top-2">
             <button
               type="button"
               data-intro-sound-toggle="true"
               onClick={() => updatePreferences({ enabled: !preferences.enabled })}
               aria-pressed={preferences.enabled}
-              className="rounded-full border border-[#d8aa43]/45 bg-black/55 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#f7d778] transition-colors hover:border-[#f7d778] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7d778]"
+              className="min-h-11 rounded-full border border-[#d8aa43]/45 bg-black/55 px-2.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] sm:px-4 sm:tracking-[0.14em] text-[#f7d778] transition-colors hover:border-[#f7d778] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7d778]"
             >
               {preferences.enabled ? "Sound on" : "Enable sound"}
             </button>
             <button
               type="button"
               onClick={finish}
-              className="rounded-full border border-white/30 bg-black/55 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-[#d8aa43] hover:text-[#f7d778] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7d778]"
+              className="min-h-11 rounded-full border border-white/30 bg-black/55 px-2.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] sm:px-4 sm:tracking-[0.16em] text-white transition-colors hover:border-[#d8aa43] hover:text-[#f7d778] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7d778]"
             >
               Skip intro
             </button>
           </div>
 
-          <div className="absolute inset-0 z-10 overflow-y-auto overscroll-contain"><div className="mx-auto flex min-h-full w-full max-w-4xl flex-col items-center justify-end px-5 pb-12 pt-[min(45svh,24rem)] text-center sm:pb-16 [@media(max-height:660px)]:pb-4 [@media(max-height:660px)]:pt-[clamp(4.5rem,24svh,9rem)]">
+          <div className="absolute inset-0 z-10 overflow-y-auto overscroll-contain"><div className="mx-auto flex min-h-full w-full max-w-4xl flex-col items-center justify-end px-5 pb-12 pt-[min(45svh,24rem)] text-center sm:pb-16 [@media(max-height:660px)]:pb-3 [@media(max-height:660px)]:pt-[clamp(4rem,18svh,8rem)]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={phase}
