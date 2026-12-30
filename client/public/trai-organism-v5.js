@@ -1259,10 +1259,12 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
 .trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-world:is(:hover,[data-selected="true"]) { flex:0 0 auto; width:auto; min-height:44px; border:1px solid #92784d52; padding:.25rem .52rem; gap:.3rem; text-align:start; }
 .trai-v5-observatory .trai-v5-shell[data-prestige="true"] .trai-v5-world__index { min-width:0; }
 .trai-v5-observatory .trai-v5-atlas-target { position:absolute; z-index:3; left:var(--mx); top:var(--my); transform:translate(-50%,-50%); width:max(44px,8.6%); aspect-ratio:1; border-radius:50%; border:1px solid #fff1c361; background:transparent; color:#fff4d6; cursor:pointer; touch-action:manipulation; }
-.trai-v5-companions { width:min(100%,70rem); padding:.55rem 0 0; border-top:1px solid #92784d58; text-align:center; }
+.trai-v5-companions { position:relative; z-index:2; box-sizing:border-box; width:min(100%,70rem); min-width:0; padding:.55rem 0 0; border-top:1px solid #92784d58; text-align:center; }
 .trai-v5-companions p { margin:0 0 .25rem; text-transform:uppercase; letter-spacing:.14em; color:#e2c897; font:600 .64rem/1.3 system-ui,sans-serif; }
 .trai-v5-companions ul { display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem .55rem; padding:0; margin:0; list-style:none; }
-.trai-v5-companions a { display:inline-flex; align-items:center; min-height:44px; padding:.2rem .55rem; color:#f2deba; font:600 .8rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.24em; }
+.trai-v5-companions li { max-width:100%; min-width:0; }
+.trai-v5-companions a { box-sizing:border-box; display:inline-flex; align-items:center; max-width:100%; min-height:44px; padding:.2rem .55rem; color:#f2deba; font:600 .8rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.24em; overflow-wrap:anywhere; scroll-margin-block:.75rem; }
+.trai-v5-observatory .trai-v5-shell[data-prestige="true"] { scroll-padding-block-start:clamp(5rem,20vh,9rem); scroll-padding-block-end:1rem; }
 .trai-v5-companions a:focus-visible { outline:2px solid #ffdfaa; outline-offset:2px; border-radius:2px; }
 .trai-v5-observatory .trai-v5-atlas-target::after { content:"+"; position:absolute; right:0; bottom:0; width:1.15rem; height:1.15rem; border:1px solid #d5b784; border-radius:50%; background:#081016; display:grid; place-items:center; font:700 .9rem/1 system-ui,sans-serif; }
 .trai-v5-observatory .trai-v5-atlas-target:is(:hover,:focus-visible) { outline:2px solid #fff0bd; outline-offset:2px; background:#fff0bd19; }
@@ -1322,6 +1324,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
 
   function updateAnchor(anchor) {
     if (!(anchor instanceof HTMLAnchorElement)) return;
+    if (isEstateCompanionAnchor(anchor)) return;
 
     var raw = anchor.getAttribute("href");
     if (!raw) return;
@@ -1707,26 +1710,49 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       list.getBoundingClientRect().left - 3, behavior: "instant" });
   }
 
+  // Estate companion contract: public chapter links, never new transport IDs.
+  var ESTATE_COMPANION_REVISION = "TRAI-public-connectivity-r01";
+  var ESTATE_COMPANION_SHA256 = "9a0696f9220419d2a2fa313a4dad9b1c8092a495292f66fc340f0e539ab497c3";
+  var ESTATE_COMPANION_FALLBACK = [{"id":"nu-ta-meri","label":"Nu Ta Meri · Meridian arrival","url":"https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival"},{"id":"trai-coin","label":"TRAI Coin · Decision ledger","url":"https://heruahmose.github.io/trai-portfolio/trai-coin/#decision-ledger"},{"id":"aether-public-lab","label":"Aether Genesis · Public resonance lab","url":"https://heruahmose.github.io/trai-portfolio/research/#aether-resonance-lab"},{"id":"living-blueprint","label":"The Living Blueprint · Venture directory","url":"https://heruahmose.github.io/trai-portfolio/studio/index.html#ventures"}];
+
+  function getEstateCompanions(manifest) {
+    var items = manifest && manifest.companions;
+    // Mixed-version / invalid registry cannot supply arbitrary navigation.
+    // A baked-in exact public allowlist keeps the native links available.
+    if (manifest && manifest.registryRevision === ESTATE_COMPANION_REVISION &&
+        manifest.registrySha256 === ESTATE_COMPANION_SHA256 &&
+        Array.isArray(items) && items.length === ESTATE_COMPANION_FALLBACK.length &&
+        items.every(function (item, i) {
+          var expected = ESTATE_COMPANION_FALLBACK[i];
+          return item && item.id === expected.id && item.label === expected.label && item.url === expected.url;
+        })) return items.map(function (item) { return { id:item.id, label:item.label, url:item.url }; });
+    return ESTATE_COMPANION_FALLBACK.map(function (item) { return { id:item.id, label:item.label, url:item.url }; });
+  }
+
+  function isEstateCompanionAnchor(anchor) {
+    return !!(anchor && anchor.dataset && anchor.dataset.traiEstateStop === "true" &&
+      anchor.closest(".trai-v5-companions") &&
+      ESTATE_COMPANION_FALLBACK.some(function (item) {
+        return anchor.getAttribute("href") === item.url && anchor.dataset.traiEstateId === item.id;
+      }));
+  }
+
   function mountEstateCompanions(index) {
-    if (SELF !== "trai") return;
+    if (SELF !== "trai" || !index) return;
     var nav = document.createElement("nav");
     nav.className = "trai-v5-companions";
     nav.setAttribute("aria-label", "Within the estate");
     nav.innerHTML = "<p>Within the estate</p><ul></ul>";
     var list = nav.querySelector("ul");
-    [
-      ["Nu Ta Meri · Meridian arrival", "nu-ta-meri/#meridian-arrival"],
-      ["TRAI Coin · Decision ledger", "trai-coin/#decision-ledger"],
-      ["Aether Genesis · Public resonance lab", "research/#aether-resonance-lab"],
-      ["The Living Blueprint · Venture directory", "studio/index.html#ventures"],
-    ].forEach(function (item) {
+    getEstateCompanions(state.manifest).forEach(function (item) {
       var row = document.createElement("li");
       var link = document.createElement("a");
-      var destination = new URL(item[1], script.src);
+      var destination = new URL(item.url);
       link.href = destination.href;
-      link.textContent = item[0];
+      link.textContent = item.label;
       // Keep the true link for browser commands, reduced motion, and no JS.
       link.dataset.traiEstateStop = "true";
+      link.dataset.traiEstateId = item.id;
       link.addEventListener("click", function (event) {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
             event.ctrlKey || event.shiftKey || event.altKey ||
@@ -1940,7 +1966,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       "<details>" +
       "<summary>Function briefing</summary>" +
       "<p>" +
-      escapeHtml(world.synopsis || world.thesis || "") +
+      escapeHtml((world.synopsis || world.thesis || "") + (world.qualificationNote ? " " + world.qualificationNote : "")) +
       "</p>" +
       "</details>" +
       status +
@@ -2501,7 +2527,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       return;
     }
 
-    if (anchor.dataset.traiEstateStop === "true") return;
+    if (isEstateCompanionAnchor(anchor)) return;
     updateAnchor(anchor);
 
     var raw = anchor.getAttribute("href");

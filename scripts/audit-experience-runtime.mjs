@@ -186,6 +186,44 @@ async function main() {
 
   await trustedClick(introSelector + ' [aria-label="Open TRAI worlds"]');
   await waitFor("nested native world portal focus", `Boolean(document.querySelector("dialog[open]")?.contains(document.activeElement))`);
+  // R01 companion links: exercise actual hosted Chromium DOM and native keyboard activation.
+  // Deliberately prevent the final navigation in this audit only, after checking
+  // whether application handlers intercepted it. No production endpoint is invoked.
+  const companionExpected = [{"id": "nu-ta-meri", "label": "Nu Ta Meri · Meridian arrival", "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival"}, {"id": "trai-coin", "label": "TRAI Coin · Decision ledger", "url": "https://heruahmose.github.io/trai-portfolio/trai-coin/#decision-ledger"}, {"id": "aether-public-lab", "label": "Aether Genesis · Public resonance lab", "url": "https://heruahmose.github.io/trai-portfolio/research/#aether-resonance-lab"}, {"id": "living-blueprint", "label": "The Living Blueprint · Venture directory", "url": "https://heruahmose.github.io/trai-portfolio/studio/index.html#ventures"}];
+  const companionResults = [];
+  await send("Emulation.setEmulatedMedia", { features: [{name: "prefers-reduced-motion", value: "reduce"}] });
+  for (const width of [320, 390, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", {width,height:width===320?568:width===390?844:1000,deviceScaleFactor:1,mobile:false});
+    const links = await evaluate(`Array.from(document.querySelectorAll('dialog[open] .trai-v5-companions a')).map(a => ({id:a.dataset.traiEstateId,label:a.textContent,url:a.getAttribute('href')}))`);
+    if (JSON.stringify(links) !== JSON.stringify(companionExpected))
+      throw new Error("Estate companion identity mismatch at " + width + ": " + JSON.stringify(links));
+    for (const item of companionExpected) {
+      const rect = await evaluate(`(async () => {
+        const a = document.querySelector('dialog[open] .trai-v5-companions a[data-trai-estate-id="' + ${JSON.stringify(item.id)} + '"]');
+        a.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}); a.focus({preventScroll:true});
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const r = a.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+        window.__companionActivation = null;
+        a.addEventListener('click',event=>{
+          window.__companionActivation={trusted:event.isTrusted,defaultPrevented:event.defaultPrevented,href:a.getAttribute('href')};
+          event.preventDefault();
+        },{once:true});
+        return {focus:document.activeElement===a,hit:hit===a||a.contains(hit),width:r.width,height:r.height,left:r.left,right:r.right,top:r.top,bottom:r.bottom,viewport:innerWidth,viewportHeight:innerHeight,hitTag:hit?.tagName,hitClass:typeof hit?.className==='string'?hit.className:null,scrollTop:a.closest('.trai-v5-shell')?.scrollTop,overflow:document.documentElement.scrollWidth>innerWidth+2};
+      })()`);
+      if (!rect.focus || !rect.hit || rect.height < 43 || rect.width <= 0 || rect.left < -1 || rect.right > rect.viewport+2 || rect.overflow)
+        throw new Error("Estate companion focus/reflow failure " + width + " " + item.id + ": " + JSON.stringify(rect));
+      await trustedKey("Enter", "Enter", 13);
+      const activation = await evaluate(`window.__companionActivation`);
+      if (!activation?.trusted || activation.defaultPrevented || activation.href !== item.url)
+        throw new Error("Estate companion native activation was intercepted: " + JSON.stringify(activation));
+      companionResults.push({width,id:item.id,rect,activation});
+    }
+  }
+  await send("Emulation.setDeviceMetricsOverride", {width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+  await send("Emulation.setEmulatedMedia", {media:"screen",features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
+  console.log("TRAI_COMPANION_NATIVE_LINKS=PASS (12 trusted keyboard activations; 320/390/1440; reduced motion)", JSON.stringify(companionResults));
+
   await trustedKey("Escape", "Escape", 27);
   await waitFor("native world portal closes without completing intro", `!document.querySelector("dialog[open]") && Boolean(document.querySelector(${JSON.stringify(introSelector)}))`);
   await waitFor("world launcher focus restored to intro", `document.activeElement?.getAttribute("aria-label") === "Open TRAI worlds" && document.querySelector(${JSON.stringify(introSelector)})?.contains(document.activeElement)`);
