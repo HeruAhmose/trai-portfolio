@@ -39,6 +39,45 @@ async function evaluate(expression) {
   return result?.result?.value;
 }
 
+
+// Public control viewport contract (actual Chromium; no external navigation).
+const viewportButtonAudit = [];
+async function auditPublicControls(scope, selector) {
+  for (const [width,height] of [[320,568],[390,844],[568,320],[844,390],[1440,1000]]) {
+    await send("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});
+    const items = await evaluate(`(async () => {
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      const root=document.querySelector(${JSON.stringify(selector)});
+      if (!root) return [{missingRoot:true}];
+      const controls=[...root.querySelectorAll('button:not([disabled]),a[href],summary,input:not([disabled]),[role="button"]')].filter(a=>a.getClientRects().length&&getComputedStyle(a).visibility!=='hidden'&&!a.closest('[hidden],[inert],[aria-hidden="true"]'));
+      const observed=[];
+      for (const a of controls) {
+        const before=a.getBoundingClientRect();
+        const label=(a.getAttribute('aria-label')||a.innerText||a.textContent||a.getAttribute('title')||a.tagName).trim().slice(0,100);
+        a.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+        a.focus({preventScroll:true});
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+        const r=a.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, hit=document.elementFromPoint(x,y);
+        observed.push({label,tag:a.tagName,initial:{x:before.left,y:before.top,w:before.width,h:before.height},rect:{x:r.left,y:r.top,w:r.width,h:r.height},focus:document.activeElement===a,within:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,hit:hit===a||a.contains(hit),hitTag:hit?.tagName,hitClass:typeof hit?.className==='string'?hit.className:null,documentOverflow:document.documentElement.scrollWidth>innerWidth+2});
+      }
+      return observed;
+    })()`);
+    viewportButtonAudit.push({scope,width,height,items});
+  }
+  await send("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+}
+function verifyPublicControls() {
+  const failures=[];
+  for(const sample of viewportButtonAudit) {
+    for(const item of sample.items) {
+      if(item.missingRoot||!item.focus||!item.within||!item.hit||item.rect.w<=0||item.rect.h<=0||item.documentOverflow)
+        failures.push({scope:sample.scope,width:sample.width,height:sample.height,...item});
+    }
+  }
+  console.log("PUBLIC_CONTROL_VIEWPORT_AUDIT",JSON.stringify({samples:viewportButtonAudit,failures}));
+  if(failures.length) throw new Error("PUBLIC_CONTROL_VIEWPORT_OBSTRUCTION "+JSON.stringify(failures));
+  console.log("PUBLIC_CONTROL_VIEWPORT_AUDIT=PASS");
+}
 async function waitFor(label, expression, timeout = 12000) {
   const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
@@ -159,6 +198,8 @@ async function main() {
   const introSelector = '[role="dialog"][aria-label="TRAI ceremonial introduction"]';
   await waitFor("intro world launcher", `Boolean(document.querySelector(${JSON.stringify(introSelector)} + ' [aria-label="Open TRAI worlds"]'))`);
   await waitFor("intro initial focus contained", `document.querySelector(${JSON.stringify(introSelector)})?.contains(document.activeElement)`);
+  await auditPublicControls("intro", introSelector);
+  await evaluate(`document.querySelector('button[data-intro-sound-toggle]')?.focus(); true`);
   const focusSteps = [];
   for (const reverse of [false, true]) {
     for (let n = 0; n < 8; n++) {
@@ -223,6 +264,11 @@ async function main() {
   await send("Emulation.setDeviceMetricsOverride", {width:1440,height:1000,deviceScaleFactor:1,mobile:false});
   await send("Emulation.setEmulatedMedia", {media:"screen",features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
   console.log("TRAI_COMPANION_NATIVE_LINKS=PASS (12 trusted keyboard activations; 320/390/1440; reduced motion)", JSON.stringify(companionResults));
+  await auditPublicControls("portal-current", "dialog[open]");
+  await evaluate(`document.querySelector('dialog[open] [data-world-id="tamerian"]')?.scrollIntoView({block:"center",inline:"center",behavior:"instant"}); true`);
+  await trustedClick('dialog[open] [data-world-id="tamerian"]');
+  await auditPublicControls("portal-selected", "dialog[open]");
+  verifyPublicControls();
 
   await trustedKey("Escape", "Escape", 27);
   await waitFor("native world portal closes without completing intro", `!document.querySelector("dialog[open]") && Boolean(document.querySelector(${JSON.stringify(introSelector)}))`);
