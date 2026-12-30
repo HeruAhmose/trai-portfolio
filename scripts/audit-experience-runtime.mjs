@@ -198,9 +198,10 @@ async function main() {
     if (JSON.stringify(links) !== JSON.stringify(companionExpected))
       throw new Error("Estate companion identity mismatch at " + width + ": " + JSON.stringify(links));
     for (const item of companionExpected) {
-      const rect = await evaluate(`(() => {
+      const rect = await evaluate(`(async () => {
         const a = document.querySelector('dialog[open] .trai-v5-companions a[data-trai-estate-id="' + ${JSON.stringify(item.id)} + '"]');
         a.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}); a.focus({preventScroll:true});
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         const r = a.getBoundingClientRect();
         const hit = document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
         window.__companionActivation = null;
@@ -208,7 +209,7 @@ async function main() {
           window.__companionActivation={trusted:event.isTrusted,defaultPrevented:event.defaultPrevented,href:a.getAttribute('href')};
           event.preventDefault();
         },{once:true});
-        return {focus:document.activeElement===a,hit:hit===a||a.contains(hit),width:r.width,height:r.height,left:r.left,right:r.right,viewport:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth+2};
+        return {focus:document.activeElement===a,hit:hit===a||a.contains(hit),width:r.width,height:r.height,left:r.left,right:r.right,top:r.top,bottom:r.bottom,viewport:innerWidth,viewportHeight:innerHeight,hitTag:hit?.tagName,hitClass:typeof hit?.className==='string'?hit.className:null,scrollTop:a.closest('.trai-v5-shell')?.scrollTop,overflow:document.documentElement.scrollWidth>innerWidth+2};
       })()`);
       if (!rect.focus || !rect.hit || rect.height < 43 || rect.width <= 0 || rect.left < -1 || rect.right > rect.viewport+2 || rect.overflow)
         throw new Error("Estate companion focus/reflow failure " + width + " " + item.id + ": " + JSON.stringify(rect));
